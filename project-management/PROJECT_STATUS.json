@@ -25,13 +25,15 @@
     "blocked": 0,
     "cancelled": 0
   },
-  "next_approval": "Owner to initiate Planning 01's administrative acknowledgement and Dashboard 01's independent read-only verification. WO-000 acceptance follows both checks.",
+  "next_approval": "Owner to initiate Dashboard 01 independent read-only verification and status-only refresh; Planning compares evidence before owner acceptance of WO-000.",
   "blockers": [],
   "recent_accomplishments": [
     "Verified local file and Git metadata writes and browser access.",
     "Verified authenticated test push and live main at 79451730920cfc1c69721312dab3626795064b9c.",
     "Prepared administrative records and independent chat prompts.",
-    "Pushed and remotely verified the wo-000-foundation recovery tag."
+    "Pushed and remotely verified the wo-000-foundation recovery tag.",
+    "Planning 01 acknowledgement: P01-WO000-20261130-CEDAR-8F27. Independently verified developer handoff, live main and remote foundation tag; Dashboard 01 independent retrieval and status-only refresh pending.",
+    "Resolved Planning 01 GitHub integration repository-selection restriction after owner authorized the website repository; public metadata reads alone had not established write access."
   ],
   "deployment": {
     "status": "Not initiated",
