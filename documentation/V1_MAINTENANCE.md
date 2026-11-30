@@ -28,3 +28,5 @@ Open the localhost URL printed by the preview server. It serves only the public 
 Keep Version 1 available for evaluation. For any separately authorized update, fetch first, verify the checkout and active order, and review changes to the source revision, file hashes and rights before rebuilding. Run the checks above. Stage only approved source, public outputs and administrative records, commit, push and inspect the Pages deployment and live site.
 
 The `wo-002-prebuild` tag preserves the authorization baseline. The release tag and exact commit are recorded in project status and the WO-002 verification record. Recover through a new reviewed commit from the appropriate tag. Leave the educational repository read-only. Obtain separate owner authority for future versions.
+
+To verify a release after the Pages workflow succeeds, run `node qa/verify-live.mjs v1.0.0`. It requests the 45 public HTML, script, data, style and artwork files and compares their bytes with the chosen revision. The builder versions the stylesheet URL by content so a cached copy refreshes after layout changes.

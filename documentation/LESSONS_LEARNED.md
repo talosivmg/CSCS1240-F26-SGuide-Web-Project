@@ -14,3 +14,7 @@
 | Pages and website behavior were not tested. | Separate foundation success from publication and release readiness. |
 
 Source: [completed WO-000](../work-orders/completed/WO-000.md). Developer/Dashboard execution details are owner-returned reports; Planning independently verified matching remote records. No private account usage data recorded.
+
+## WO-002 · Live release verification
+
+A successful Pages workflow and byte comparison established that GitHub served the committed artifact. A previously opened browser still used an older stylesheet until the URL changed. The builder now includes the stylesheet digest in its URL. Check both fresh responses and an actual returning browser when testing a release.

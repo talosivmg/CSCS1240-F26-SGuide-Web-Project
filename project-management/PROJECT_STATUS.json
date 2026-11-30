@@ -3,20 +3,20 @@
   "repository": "https://github.com/talosivmg/CSCS1240-F26-SGuide-Web-Project",
   "branch": "main",
   "as_of": "2026-11-30",
-  "phase": "Version 1 implementation",
+  "phase": "Version 1 publicly deployed — awaiting owner evaluation",
   "lifecycle": {
     "state": "in_progress",
     "active_order": "WO-002",
-    "gate": "Developer build, testing and deployment"
+    "gate": "Planning review and independent owner evaluation of Version 1"
   },
   "milestones": {
     "environment_verified": true,
     "communication_tested": true,
     "intake_confirmed": false,
-    "index_implemented": false,
-    "attribution_verified": false,
-    "release_tested": false,
-    "deployment_verified": false
+    "index_implemented": true,
+    "attribution_verified": true,
+    "release_tested": true,
+    "deployment_verified": true
   },
   "work_orders": {
     "pending": 0,
@@ -25,7 +25,7 @@
     "blocked": 0,
     "cancelled": 0
   },
-  "next_approval": "Developer 01 may execute WO-002 through verified public deployment without a further routine release approval. Owner evaluation and acceptance follow; WO-001 formal acceptance remains open.",
+  "next_approval": "Owner evaluates the preserved Version 1 release with Planning 01. WO-002 acceptance and WO-001 formal intake acceptance remain open.",
   "blockers": [],
   "recent_accomplishments": [
     "Verified local file and Git metadata writes and browser access.",
@@ -43,12 +43,16 @@
     "Published the draft catalog, owner decision checklist and verification evidence for Planning 01 review.",
     "Owner approved autonomous Version 1 searchable learning environment with read-only Markdown processing and selective PDF checks; Version 2 deferred until owner evaluation.",
     "WO-002 prepared and authorized for local implementation; publication rights and attribution gate retained.",
-    "Owner confirmed no private/security information in the study guides and approved public V1 rendering, indexing and GitHub Pages deployment; no additional routine publication approval required. Preserve provenance and exclude known rights issues."
+    "Owner confirmed no private/security information in the study guides and approved public V1 rendering, indexing and GitHub Pages deployment; no additional routine publication approval required. Preserve provenance and exclude known rights issues.",
+    "Deployed Python Fieldnotes from main /docs with 32 complete guide readers and 1,267 searchable sections.",
+    "Verified code and table fidelity, live search, reader navigation, topic filters, keyboard operation and both reference lab outcomes.",
+    "Corrected narrow-header layout and browser stylesheet caching. Verified all 45 public files against the final release and preserved v1.0.0 on GitHub."
   ],
   "deployment": {
-    "status": "Not initiated",
-    "url": null,
-    "release_commit": null
+    "status": "Publicly deployed and verified",
+    "url": "https://talosivmg.github.io/CSCS1240-F26-SGuide-Web-Project/",
+    "release_commit": "6bc2edc458ba8e98ef80c8445c8e2ab3e35e92cc",
+    "workflow": "https://github.com/talosivmg/CSCS1240-F26-SGuide-Web-Project/actions/runs/46512880646"
   },
   "recovery_checkpoints": [
     {
@@ -60,6 +64,16 @@
       "remote_verified": true,
       "commit": "98f925f6619ece1da02942beea89755e571b7080",
       "tag": "wo-002-prebuild"
+    },
+    {
+      "commit": "f1333f3d4d675daaff084c38d58f26de51e13564",
+      "remote_verified": true,
+      "tag": "wo-002-v1"
+    },
+    {
+      "commit": "6bc2edc458ba8e98ef80c8445c8e2ab3e35e92cc",
+      "remote_verified": true,
+      "tag": "v1.0.0"
     }
   ]
 }

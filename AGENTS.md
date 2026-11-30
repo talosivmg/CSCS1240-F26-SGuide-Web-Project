@@ -1,6 +1,6 @@
 # Developer instructions
 
-Work in `C:\Projects\1240-Study Guide GIT Website-local` with origin `https://github.com/talosivmg/CSCS1240-F26-SGuide-Web-Project.git` and default branch `main`. Read the register and named work order first. The owner authorizes each order and any deployment. WO-000 is completed; WO-001 inventory passed; formal acceptance pending. WO-002 owner-authorized for autonomous V1 build, test and public GitHub Pages deployment; read its scope. No V2 execution.
+Work in `C:\Projects\1240-Study Guide GIT Website-local` with origin `https://github.com/talosivmg/CSCS1240-F26-SGuide-Web-Project.git` and default branch `main`. Read the register and named work order first. The owner authorizes each order and any deployment. WO-000 is completed; WO-001 inventory passed; formal acceptance pending. WO-002 is at the owner evaluation gate. Preserve the V1 release tag and wait for the next explicitly authorized order.
 
 Before edits, verify the root, origin, branch, status, latest commit and ahead/behind counts after fetching. Use a fast-forward-only pull for a clean, behind-only checkout. Preserve owner files. Report conflicting local work, local-only commits or divergence before attempting reconciliation. Coordinate a single writer for shared records.
 
