@@ -3,7 +3,7 @@ Website repository    talosivmg/CSCS1240-F26-SGuide-Web-Project
 Branch                main
 Developer directory   C:\Projects\1240-Study Guide GIT Website-local
 Educational source    talosivmg/CSCS1240-F26-Study-Guides (read-only)
-Current authority     WO-000 completed; WO-001 authorized for README and filename-only inventory. No website development.
+Current authority     WO-000 completed; WO-001 inventory verified, formal acceptance pending. WO-002 authorized for autonomous local V1 build; publication gate remains.
 
 The owner approves work orders, publication and acceptance. Planning 01 prepares orders, verifies results and maintains administrative records on owner authorization. Developer 01 executes only the named order. Dashboard 01 monitors in Mode 4, read-only. GitHub main is the shared record. The owner triggers each chat. Coordinate one writer at a time.
 
@@ -11,4 +11,4 @@ Developer startup: read work-orders/REGISTER.md and the named order. Use AGENTS.
 
 Dashboard initialization: retrieve only this file, project-management/PROJECT_STATUS.json and work-orders/REGISTER.md from main. Report phase, milestones, order counts, blockers, next approval, recent accomplishments and deployment. Routine refresh retrieves only project-management/PROJECT_STATUS.json. Dashboard reports to the owner in chat and never edits repository records.
 
-Future hosting target is GitHub Pages from main /docs. Publication requires a separate owner order. Keep private material outside the repository.
+Future hosting target is GitHub Pages from main /docs. Publication requires documented rights/credits and explicit owner release approval; do not push reproduced content before the gate. Keep private material outside the repository.
