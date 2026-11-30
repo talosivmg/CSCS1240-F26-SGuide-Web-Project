@@ -1,0 +1,1056 @@
+{
+  "schema_version": 1,
+  "status": "Draft for owner intake and selection review",
+  "source": {
+    "repository": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides",
+    "branch": "main",
+    "commit": "feb9ca208236f06ef9da52329f71e04a2b3d1610",
+    "readme_progress_date": "2026-11-26",
+    "directories": [
+      "documentation",
+      "sessions md",
+      "sessions pdf",
+      "supplemental md",
+      "supplemental pdf"
+    ]
+  },
+  "conventions": {
+    "ids": "session- plus the zero-padded source session number. Order is numeric.",
+    "filename_label": "Provisional display text from the Unified_v2 filename with underscores replaced by spaces. Exact edition spellings are preserved in filename_stem.",
+    "pairing": "Within an edition and session number, pair files by identical case-sensitive filename stem across the matching format folders.",
+    "unresolved_values": "Null title, date, lecture URL and edition selection await owner evidence. Session 24 has a generic filename label.",
+    "documentation": "Unassigned source documentation. Image format alone does not identify verification evidence.",
+    "source_url": "Revision-pinned GitHub file view, percent-encoded per path segment."
+  },
+  "coverage": {
+    "source_directories": 5,
+    "source_files": 78,
+    "session_count": 24,
+    "guide_pairs": 32,
+    "guide_files": 64,
+    "documentation_files": 12,
+    "documentation_images": 5,
+    "identified_verification_images": 0,
+    "unobserved_session_numbers_within_1_to_35": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-012",
+      "session_number": 12,
+      "filename_label": "Functions Arguments and Number Systems",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_12_Functions_Arguments_and_Number_Systems_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_12_Functions_Arguments_and_Number_Systems_Unified_v2.md",
+              "size_bytes": 151666,
+              "git_blob_sha": "5edeff1256c81b2109b96b73df9d3bdfb3097748",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_12_Functions_Arguments_and_Number_Systems_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_12_Functions_Arguments_and_Number_Systems_Unified_v2.pdf",
+              "size_bytes": 1307244,
+              "git_blob_sha": "5c36fce962a6687e8aa14ed757ba15236615b743",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_12_Functions_Arguments_and_Number_Systems_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-013",
+      "session_number": 13,
+      "filename_label": "Python Class and Instance Identity and Initialization",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_13_Python_Class_and_Instance_Identity_and_Initialization_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_13_Python_Class_and_Instance_Identity_and_Initialization_Unified_v2.md",
+              "size_bytes": 100466,
+              "git_blob_sha": "23e9c3ac3ca9105bc4f1dd6685416f09adeed7cc",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_13_Python_Class_and_Instance_Identity_and_Initialization_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_13_Python_Class_and_Instance_Identity_and_Initialization_Unified_v2.pdf",
+              "size_bytes": 965452,
+              "git_blob_sha": "eaf36a9d877f8b7d92b9df52cc666e9cddea150b",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_13_Python_Class_and_Instance_Identity_and_Initialization_Unified_v2.pdf"
+            }
+          ]
+        },
+        {
+          "edition": "Supplemental",
+          "filename_stem": "Session_13_Class_and_Instance_Identity_and_Initialization_Supplemental",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "supplemental md/Session_13_Class_and_Instance_Identity_and_Initialization_Supplemental.md",
+              "size_bytes": 33013,
+              "git_blob_sha": "0e1179d6cb3161e1bd18548f3ceaec083aebc4fb",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_13_Class_and_Instance_Identity_and_Initialization_Supplemental.md"
+            },
+            {
+              "format": "PDF",
+              "path": "supplemental pdf/Session_13_Class_and_Instance_Identity_and_Initialization_Supplemental.pdf",
+              "size_bytes": 178828,
+              "git_blob_sha": "173aa158145901d4f99582fece55aba60989f249",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_13_Class_and_Instance_Identity_and_Initialization_Supplemental.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-014",
+      "session_number": 14,
+      "filename_label": "Pseudorandom Generators and Linked Lists",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_14_Pseudorandom_Generators_and_Linked_Lists_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_14_Pseudorandom_Generators_and_Linked_Lists_Unified_v2.md",
+              "size_bytes": 158850,
+              "git_blob_sha": "4faaf23583c94360f42aba58473d1a54089283ba",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_14_Pseudorandom_Generators_and_Linked_Lists_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_14_Pseudorandom_Generators_and_Linked_Lists_Unified_v2.pdf",
+              "size_bytes": 1146285,
+              "git_blob_sha": "25d1a28866ff7d293f5fba2b5f834170a425b60f",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_14_Pseudorandom_Generators_and_Linked_Lists_Unified_v2.pdf"
+            }
+          ]
+        },
+        {
+          "edition": "Supplemental",
+          "filename_stem": "Session_14_Pseudorandom_Generators_and_Linked_Lists_Supplemental",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "supplemental md/Session_14_Pseudorandom_Generators_and_Linked_Lists_Supplemental.md",
+              "size_bytes": 47575,
+              "git_blob_sha": "7473cefeaa223ed54f2a4bd2573aead4c58570d7",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_14_Pseudorandom_Generators_and_Linked_Lists_Supplemental.md"
+            },
+            {
+              "format": "PDF",
+              "path": "supplemental pdf/Session_14_Pseudorandom_Generators_and_Linked_Lists_Supplemental.pdf",
+              "size_bytes": 157297,
+              "git_blob_sha": "fc186afe8fd357cc3c17659a5e8642eb7d514fa9",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_14_Pseudorandom_Generators_and_Linked_Lists_Supplemental.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-015",
+      "session_number": 15,
+      "filename_label": "Following References in Python",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_15_Following_References_in_Python_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_15_Following_References_in_Python_Unified_v2.md",
+              "size_bytes": 37120,
+              "git_blob_sha": "8701384b8c7b95a16ba8235127e9ca95b558e6ca",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_15_Following_References_in_Python_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_15_Following_References_in_Python_Unified_v2.pdf",
+              "size_bytes": 422216,
+              "git_blob_sha": "ec61ad4d5c24a5c69417ba4687813732cbcb4db5",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_15_Following_References_in_Python_Unified_v2.pdf"
+            }
+          ]
+        },
+        {
+          "edition": "Supplemental",
+          "filename_stem": "Session_15_Following_References_in_Python_Supplemental",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "supplemental md/Session_15_Following_References_in_Python_Supplemental.md",
+              "size_bytes": 22573,
+              "git_blob_sha": "43fa72ac2308d710eb849c6d96cf945ae6821ce4",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_15_Following_References_in_Python_Supplemental.md"
+            },
+            {
+              "format": "PDF",
+              "path": "supplemental pdf/Session_15_Following_References_in_Python_Supplemental.pdf",
+              "size_bytes": 92351,
+              "git_blob_sha": "c40e1c2ad3c2642baa08194819209be7a569062e",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_15_Following_References_in_Python_Supplemental.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-016",
+      "session_number": 16,
+      "filename_label": "Linked Nodes Lists Tuples and Sets",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Unified_v2.md",
+              "size_bytes": 52105,
+              "git_blob_sha": "364e74ab7500c8882d48fc68082a14f07b40e09e",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Unified_v2.pdf",
+              "size_bytes": 561144,
+              "git_blob_sha": "4875ad797199db9d765c370110f31c2ea0931cce",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Unified_v2.pdf"
+            }
+          ]
+        },
+        {
+          "edition": "Supplemental",
+          "filename_stem": "Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Supplemental",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "supplemental md/Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Supplemental.md",
+              "size_bytes": 38558,
+              "git_blob_sha": "9e131de170d362b672ffb4bdac12583036fd3041",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Supplemental.md"
+            },
+            {
+              "format": "PDF",
+              "path": "supplemental pdf/Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Supplemental.pdf",
+              "size_bytes": 158383,
+              "git_blob_sha": "57bd275fa2bf19063aeb3aa99867231c30d60f23",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Supplemental.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-017",
+      "session_number": 17,
+      "filename_label": "Collections Call Stacks and Linked Nodes",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_17_Collections_Call_Stacks_and_Linked_Nodes_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_17_Collections_Call_Stacks_and_Linked_Nodes_Unified_v2.md",
+              "size_bytes": 136517,
+              "git_blob_sha": "645ceee9baf9fc6f4ce1a766d7c6a39040f30476",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_17_Collections_Call_Stacks_and_Linked_Nodes_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_17_Collections_Call_Stacks_and_Linked_Nodes_Unified_v2.pdf",
+              "size_bytes": 1057456,
+              "git_blob_sha": "a44d8c54c7ae79c77a20fd05f9dc3c6642f2e1ac",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_17_Collections_Call_Stacks_and_Linked_Nodes_Unified_v2.pdf"
+            }
+          ]
+        },
+        {
+          "edition": "Supplemental",
+          "filename_stem": "Session_17_Collections_Call_Stacks_and_Linked_Nodes_Supplemental",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "supplemental md/Session_17_Collections_Call_Stacks_and_Linked_Nodes_Supplemental.md",
+              "size_bytes": 55261,
+              "git_blob_sha": "f3aebab22328d8dbf288afc07da8e73f1f5a312e",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_17_Collections_Call_Stacks_and_Linked_Nodes_Supplemental.md"
+            },
+            {
+              "format": "PDF",
+              "path": "supplemental pdf/Session_17_Collections_Call_Stacks_and_Linked_Nodes_Supplemental.pdf",
+              "size_bytes": 148889,
+              "git_blob_sha": "81055fde03fc5a99047daf64ec5395a6b37e26f1",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_17_Collections_Call_Stacks_and_Linked_Nodes_Supplemental.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-018",
+      "session_number": 18,
+      "filename_label": "Doubly Linked Lists Tracing Append and Last",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_18_Doubly_Linked_Lists_Tracing_Append_and_Last_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_18_Doubly_Linked_Lists_Tracing_Append_and_Last_Unified_v2.md",
+              "size_bytes": 80905,
+              "git_blob_sha": "c79e0b9938247f7dde9d5d78f84cb04278afa617",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_18_Doubly_Linked_Lists_Tracing_Append_and_Last_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_18_Doubly_Linked_Lists_Tracing_Append_and_Last_Unified_v2.pdf",
+              "size_bytes": 822230,
+              "git_blob_sha": "71f03a440f8c560493a4c49e9714f3138922e880",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_18_Doubly_Linked_Lists_Tracing_Append_and_Last_Unified_v2.pdf"
+            }
+          ]
+        },
+        {
+          "edition": "Supplemental",
+          "filename_stem": "Session_18_Doubly_Linked_Lists_Tracing_Append_and_Last_Supplemental",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "supplemental md/Session_18_Doubly_Linked_Lists_Tracing_Append_and_Last_Supplemental.md",
+              "size_bytes": 34346,
+              "git_blob_sha": "f7aeecec799bbdea3f9ee9d1069e531f45850b52",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_18_Doubly_Linked_Lists_Tracing_Append_and_Last_Supplemental.md"
+            },
+            {
+              "format": "PDF",
+              "path": "supplemental pdf/Session_18_Doubly_Linked_Lists_Tracing_Append_and_Last_Supplemental.pdf",
+              "size_bytes": 113875,
+              "git_blob_sha": "244e173821167dd4aa00e2442dfab4ba5ff1f087",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_18_Doubly_Linked_Lists_Tracing_Append_and_Last_Supplemental.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-019",
+      "session_number": 19,
+      "filename_label": "Sorting by Hand",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_19_Sorting_by_Hand_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_19_Sorting_by_Hand_Unified_v2.md",
+              "size_bytes": 41659,
+              "git_blob_sha": "5156ae9b2dcc1073f1424ebaffe367c05ae0e31f",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_19_Sorting_by_Hand_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_19_Sorting_by_Hand_Unified_v2.pdf",
+              "size_bytes": 537104,
+              "git_blob_sha": "08ef609fc2576294d9fd3c82319bb8a8a570c9be",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_19_Sorting_by_Hand_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-020",
+      "session_number": 20,
+      "filename_label": "Doubly Linked Lists Accessors Insertion and Empty Items",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_20_Doubly_Linked_Lists_Accessors_Insertion_and_Empty_Items_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_20_Doubly_Linked_Lists_Accessors_Insertion_and_Empty_Items_Unified_v2.md",
+              "size_bytes": 144725,
+              "git_blob_sha": "19c655d1f87913a62b3b2158c1cff3872aad29fb",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_20_Doubly_Linked_Lists_Accessors_Insertion_and_Empty_Items_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_20_Doubly_Linked_Lists_Accessors_Insertion_and_Empty_Items_Unified_v2.pdf",
+              "size_bytes": 1118758,
+              "git_blob_sha": "969999c8a24888e442e19539d5b5e84692b3c69f",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_20_Doubly_Linked_Lists_Accessors_Insertion_and_Empty_Items_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-021",
+      "session_number": 21,
+      "filename_label": "Doubly Linked Lists and Object References",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_21_Doubly_Linked_Lists_and_Object_References_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_21_Doubly_Linked_Lists_and_Object_References_Unified_v2.md",
+              "size_bytes": 84430,
+              "git_blob_sha": "a78d85ff4ca98c929f9aa76b932f690e0a8f7a4e",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_21_Doubly_Linked_Lists_and_Object_References_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_21_Doubly_Linked_Lists_and_Object_References_Unified_v2.pdf",
+              "size_bytes": 707395,
+              "git_blob_sha": "5640cafd0c8ace140467f59666488511fd192b10",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_21_Doubly_Linked_Lists_and_Object_References_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-022",
+      "session_number": 22,
+      "filename_label": "Extracting Linked Items and Testing Imports",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_22_Extracting_Linked_Items_and_Testing_Imports_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_22_Extracting_Linked_Items_and_Testing_Imports_Unified_v2.md",
+              "size_bytes": 54744,
+              "git_blob_sha": "3df96749accf5a864872b013a85da7164a010aa0",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_22_Extracting_Linked_Items_and_Testing_Imports_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_22_Extracting_Linked_Items_and_Testing_Imports_Unified_v2.pdf",
+              "size_bytes": 524429,
+              "git_blob_sha": "cbcc95f164c54a60ddb956319b0c30c9c97ca83a",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_22_Extracting_Linked_Items_and_Testing_Imports_Unified_v2.pdf"
+            }
+          ]
+        },
+        {
+          "edition": "Supplemental",
+          "filename_stem": "Session_22_Doubly_Linked_List_Extraction_and_Import_Guards_Supplemental",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "supplemental md/Session_22_Doubly_Linked_List_Extraction_and_Import_Guards_Supplemental.md",
+              "size_bytes": 46233,
+              "git_blob_sha": "1f21f3bf13e0dc31ba37d73fa22c9cf3abb764ff",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_22_Doubly_Linked_List_Extraction_and_Import_Guards_Supplemental.md"
+            },
+            {
+              "format": "PDF",
+              "path": "supplemental pdf/Session_22_Doubly_Linked_List_Extraction_and_Import_Guards_Supplemental.pdf",
+              "size_bytes": 137246,
+              "git_blob_sha": "c8a44ebb290ef37ffbe21590d1d409c017526cbd",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_22_Doubly_Linked_List_Extraction_and_Import_Guards_Supplemental.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-023",
+      "session_number": 23,
+      "filename_label": "Linked List Extraction Callbacks and Python Iterators",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_23_Linked_List_Extraction_Callbacks_and_Python_Iterators_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_23_Linked_List_Extraction_Callbacks_and_Python_Iterators_Unified_v2.md",
+              "size_bytes": 108379,
+              "git_blob_sha": "d19344b4fcccdd7f56020ab25d7dddef7de2883f",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_23_Linked_List_Extraction_Callbacks_and_Python_Iterators_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_23_Linked_List_Extraction_Callbacks_and_Python_Iterators_Unified_v2.pdf",
+              "size_bytes": 1015641,
+              "git_blob_sha": "44c387d7ffede84fbd48195929eea0657e2767d6",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_23_Linked_List_Extraction_Callbacks_and_Python_Iterators_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-024",
+      "session_number": 24,
+      "filename_label": "Worked Teaching Companion",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_24_Worked_Teaching_Companion_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_24_Worked_Teaching_Companion_Unified_v2.md",
+              "size_bytes": 166859,
+              "git_blob_sha": "a2b21b75da37c2e6805ed58c6f06e6c906d4d70e",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_24_Worked_Teaching_Companion_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_24_Worked_Teaching_Companion_Unified_v2.pdf",
+              "size_bytes": 1385973,
+              "git_blob_sha": "0a0317c2e2e96381f0f7447e1701d2e016d606cb",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_24_Worked_Teaching_Companion_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-025",
+      "session_number": 25,
+      "filename_label": "Counting and Indexing a Doubly Linked List",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Unified_v2.md",
+              "size_bytes": 71814,
+              "git_blob_sha": "81dd69d9cb9d5a6ed8a4111381b5cce283683e4f",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Unified_v2.pdf",
+              "size_bytes": 637186,
+              "git_blob_sha": "8c20c0560035a3cc2c183779c2f8ad2b65d5c961",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Unified_v2.pdf"
+            }
+          ]
+        },
+        {
+          "edition": "Supplemental",
+          "filename_stem": "Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Supplemental",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "supplemental md/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Supplemental.md",
+              "size_bytes": 42323,
+              "git_blob_sha": "2037a1bbd537a58ec5f86552cf792670044a5f7d",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Supplemental.md"
+            },
+            {
+              "format": "PDF",
+              "path": "supplemental pdf/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Supplemental.pdf",
+              "size_bytes": 117972,
+              "git_blob_sha": "db3e2f80ec36bc348b454c5f637d1a38f4b5fb01",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Supplemental.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-026",
+      "session_number": 26,
+      "filename_label": "Linked List Protocols File IO and Generators",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_26_Linked_List_Protocols_File_IO_and_Generators_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_26_Linked_List_Protocols_File_IO_and_Generators_Unified_v2.md",
+              "size_bytes": 335330,
+              "git_blob_sha": "59eea06ac7132a38c743a9f4c0c1e053e89ceb6b",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_26_Linked_List_Protocols_File_IO_and_Generators_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_26_Linked_List_Protocols_File_IO_and_Generators_Unified_v2.pdf",
+              "size_bytes": 2317754,
+              "git_blob_sha": "3d92c8cc701f2e26d60ee2ec96c78cdad7fcd526",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_26_Linked_List_Protocols_File_IO_and_Generators_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-027",
+      "session_number": 27,
+      "filename_label": "Truth Tables Unpacking and Bitwise Operations",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_27_Truth_Tables_Unpacking_and_Bitwise_Operations_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_27_Truth_Tables_Unpacking_and_Bitwise_Operations_Unified_v2.md",
+              "size_bytes": 92874,
+              "git_blob_sha": "388e499c77096801abe7711331db1f7f9cd15f5f",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_27_Truth_Tables_Unpacking_and_Bitwise_Operations_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_27_Truth_Tables_Unpacking_and_Bitwise_Operations_Unified_v2.pdf",
+              "size_bytes": 845973,
+              "git_blob_sha": "0dd3e8ecd2c3e8a69a7bb03e5f89f935114540c1",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_27_Truth_Tables_Unpacking_and_Bitwise_Operations_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-028",
+      "session_number": 28,
+      "filename_label": "Bits Trust and Program Interfaces",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_28_Bits_Trust_and_Program_Interfaces_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_28_Bits_Trust_and_Program_Interfaces_Unified_v2.md",
+              "size_bytes": 51828,
+              "git_blob_sha": "578466a6b72c914b7b69ba3762320938991aa3c3",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_28_Bits_Trust_and_Program_Interfaces_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_28_Bits_Trust_and_Program_Interfaces_Unified_v2.pdf",
+              "size_bytes": 416173,
+              "git_blob_sha": "ff62b079cbfaba340b2ed542d950f7513ed50e31",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_28_Bits_Trust_and_Program_Interfaces_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-029",
+      "session_number": 29,
+      "filename_label": "Kivy Interfaces Bitwise Operations and Bounding Pi",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_29_Kivy_Interfaces_Bitwise_Operations_and_Bounding_Pi_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_29_Kivy_Interfaces_Bitwise_Operations_and_Bounding_Pi_Unified_v2.md",
+              "size_bytes": 161825,
+              "git_blob_sha": "2c578735fafaf58b4988f0b323bae60010dcf958",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_29_Kivy_Interfaces_Bitwise_Operations_and_Bounding_Pi_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_29_Kivy_Interfaces_Bitwise_Operations_and_Bounding_Pi_Unified_v2.pdf",
+              "size_bytes": 1044902,
+              "git_blob_sha": "8b5aeb221706b1b33c0b96952175381faac49f0c",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_29_Kivy_Interfaces_Bitwise_Operations_and_Bounding_Pi_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-030",
+      "session_number": 30,
+      "filename_label": "Byte Order Base64 and Kivy Callbacks",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_30_Byte_Order_Base64_and_Kivy_Callbacks_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_30_Byte_Order_Base64_and_Kivy_Callbacks_Unified_v2.md",
+              "size_bytes": 105742,
+              "git_blob_sha": "3c6c1ce4e24c0622cc80a61620d894e8ed725c3c",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_30_Byte_Order_Base64_and_Kivy_Callbacks_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_30_Byte_Order_Base64_and_Kivy_Callbacks_Unified_v2.pdf",
+              "size_bytes": 849933,
+              "git_blob_sha": "e71d6ed065a1965912e5ceb11672a9bcfb063c88",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_30_Byte_Order_Base64_and_Kivy_Callbacks_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-031",
+      "session_number": 31,
+      "filename_label": "Base64 Kivy and UTF8",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_31_Base64_Kivy_and_UTF8_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_31_Base64_Kivy_and_UTF8_Unified_v2.md",
+              "size_bytes": 142387,
+              "git_blob_sha": "1282d11244aa6339ea5264c0ece6d005da833a16",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_31_Base64_Kivy_and_UTF8_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_31_Base64_Kivy_and_UTF8_Unified_v2.pdf",
+              "size_bytes": 1260639,
+              "git_blob_sha": "30d207f9d532fa90338b3ee5f2e1fce72b7985d6",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_31_Base64_Kivy_and_UTF8_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-032",
+      "session_number": 32,
+      "filename_label": "Reading Grammars and Encoding UTF8",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_32_Reading_Grammars_and_Encoding_UTF8_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_32_Reading_Grammars_and_Encoding_UTF8_Unified_v2.md",
+              "size_bytes": 135343,
+              "git_blob_sha": "20c95c912ab1aa38bf28a61e848a2df163c42e26",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_32_Reading_Grammars_and_Encoding_UTF8_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_32_Reading_Grammars_and_Encoding_UTF8_Unified_v2.pdf",
+              "size_bytes": 1228602,
+              "git_blob_sha": "055090f15d43a3750acfa22c8423a93711ebb811",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_32_Reading_Grammars_and_Encoding_UTF8_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-033",
+      "session_number": 33,
+      "filename_label": "Object ID Bytes and Floating Point Precision",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_33_Object_ID_Bytes_and_Floating_Point_Precision_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_33_Object_ID_Bytes_and_Floating_Point_Precision_Unified_v2.md",
+              "size_bytes": 72452,
+              "git_blob_sha": "d9b360949b9f2f06feb646a5a2b53e4f6fa6813f",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_33_Object_ID_Bytes_and_Floating_Point_Precision_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_33_Object_ID_Bytes_and_Floating_Point_Precision_Unified_v2.pdf",
+              "size_bytes": 620014,
+              "git_blob_sha": "1649e1566b82f0900282855d6e71d5716e854613",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_33_Object_ID_Bytes_and_Floating_Point_Precision_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-034",
+      "session_number": 34,
+      "filename_label": "Object Identity and the Eight Byte Puzzle",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_34_Object_Identity_and_the_Eight_Byte_Puzzle_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_34_Object_Identity_and_the_Eight_Byte_Puzzle_Unified_v2.md",
+              "size_bytes": 49734,
+              "git_blob_sha": "73eab46da17afac6831b3b51005feb747b5c8107",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_34_Object_Identity_and_the_Eight_Byte_Puzzle_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_34_Object_Identity_and_the_Eight_Byte_Puzzle_Unified_v2.pdf",
+              "size_bytes": 511473,
+              "git_blob_sha": "bd89118e376fa75bdce69e138932bf2b9b6ef56f",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_34_Object_Identity_and_the_Eight_Byte_Puzzle_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-035",
+      "session_number": 35,
+      "filename_label": "Object Identity Binary Floats and Square Roots",
+      "confirmed_title": null,
+      "date": null,
+      "lecture_url": null,
+      "selected_edition": null,
+      "editions": [
+        {
+          "edition": "Unified_v2",
+          "filename_stem": "Session_35_Object_Identity_Binary_Floats_and_Square_Roots_Unified_v2",
+          "files": [
+            {
+              "format": "Markdown",
+              "path": "sessions md/Session_35_Object_Identity_Binary_Floats_and_Square_Roots_Unified_v2.md",
+              "size_bytes": 153622,
+              "git_blob_sha": "398248d84e62442a233c81ff780714ed29f3c71a",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_35_Object_Identity_Binary_Floats_and_Square_Roots_Unified_v2.md"
+            },
+            {
+              "format": "PDF",
+              "path": "sessions pdf/Session_35_Object_Identity_Binary_Floats_and_Square_Roots_Unified_v2.pdf",
+              "size_bytes": 1199217,
+              "git_blob_sha": "93bfebc69768eb91ef8bf31dd9c797022d9235e6",
+              "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_35_Object_Identity_Binary_Floats_and_Square_Roots_Unified_v2.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unassigned_documentation": [
+    {
+      "format": "PNG",
+      "path": "documentation/AI Study Guide Evolution Roadmap.png",
+      "size_bytes": 2215103,
+      "git_blob_sha": "370c73f8b2df3bacaa6c4e5daf7dc4d3b3fba9a6",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/AI%20Study%20Guide%20Evolution%20Roadmap.png"
+    },
+    {
+      "format": "PNG",
+      "path": "documentation/AI Study Guide Optimization Journey.png",
+      "size_bytes": 2056354,
+      "git_blob_sha": "776d70cf1f506a87038019be1e57ffb0ad42bfcd",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/AI%20Study%20Guide%20Optimization%20Journey.png"
+    },
+    {
+      "format": "Markdown",
+      "path": "documentation/AI_Study_Guide_Optimization_Journey_Full_Storyboard.md",
+      "size_bytes": 79123,
+      "git_blob_sha": "79e595fc1ceaecf6e64cb40c476668799af15a72",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/AI_Study_Guide_Optimization_Journey_Full_Storyboard.md"
+    },
+    {
+      "format": "PDF",
+      "path": "documentation/AI_Study_Guide_Production_Case_Study.pdf",
+      "size_bytes": 2080034,
+      "git_blob_sha": "9b978e7f858cd8c1153998ef2644d4c3a5ab6e9b",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/AI_Study_Guide_Production_Case_Study.pdf"
+    },
+    {
+      "format": "PDF",
+      "path": "documentation/Beam_Up_Picard_Revision.pdf",
+      "size_bytes": 257593,
+      "git_blob_sha": "e218c2c389fe6d1ee43d1113a65a0ef1d5747a5b",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/Beam_Up_Picard_Revision.pdf"
+    },
+    {
+      "format": "PDF",
+      "path": "documentation/Beam_Up_The_Lecture.pdf",
+      "size_bytes": 209507,
+      "git_blob_sha": "9b15cbd0c41d4d025850bbf5790a55eff8ae8970",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/Beam_Up_The_Lecture.pdf"
+    },
+    {
+      "format": "PDF",
+      "path": "documentation/Beam_Up_The_Lecture_Astra.pdf",
+      "size_bytes": 536306,
+      "git_blob_sha": "b4595cb83001d171819909759a69f5a8df72264c",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/Beam_Up_The_Lecture_Astra.pdf"
+    },
+    {
+      "format": "PDF",
+      "path": "documentation/From_Lecture_to_Study_Guide_Infographic.pdf",
+      "size_bytes": 129929,
+      "git_blob_sha": "929d21375a0cc7d8d020e9b1806a74f75132a1fc",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/From_Lecture_to_Study_Guide_Infographic.pdf"
+    },
+    {
+      "format": "PNG",
+      "path": "documentation/Hermes study mission_ Beam up the lecture.png",
+      "size_bytes": 3255446,
+      "git_blob_sha": "a3ec47be1c0f503e3ea97697b1380a366f39c806",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/Hermes%20study%20mission_%20Beam%20up%20the%20lecture.png"
+    },
+    {
+      "format": "PDF",
+      "path": "documentation/Picard_Generations_Tribute.pdf",
+      "size_bytes": 153505,
+      "git_blob_sha": "206f7807f12d41f603e505a2221a0916599f759c",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/Picard_Generations_Tribute.pdf"
+    },
+    {
+      "format": "JPEG",
+      "path": "documentation/Star Trek lecture infographic .jpg",
+      "size_bytes": 795908,
+      "git_blob_sha": "6dc9572abc56557470ed4f3b77e44b260ebe8958",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/Star%20Trek%20lecture%20infographic%20.jpg"
+    },
+    {
+      "format": "PNG",
+      "path": "documentation/Video to study guide process.png",
+      "size_bytes": 2444996,
+      "git_blob_sha": "8333e6c0f5a90c6796dc6ebc2a4df7d6453843ae",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/documentation/Video%20to%20study%20guide%20process.png"
+    }
+  ],
+  "repository_files": [
+    {
+      "format": "Git ignore rules",
+      "path": ".gitignore",
+      "size_bytes": 4907,
+      "git_blob_sha": "780cd68e5ec059924b1df367b57a95a17beb8800",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/.gitignore"
+    },
+    {
+      "format": "Markdown",
+      "path": "README.md",
+      "size_bytes": 2614,
+      "git_blob_sha": "416d28d4967032e0644fff02d3d5f5b85bc12f10",
+      "source_url": "https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/README.md"
+    }
+  ]
+}

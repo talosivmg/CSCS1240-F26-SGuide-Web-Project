@@ -3,11 +3,11 @@
   "repository": "https://github.com/talosivmg/CSCS1240-F26-SGuide-Web-Project",
   "branch": "main",
   "as_of": "2026-11-30",
-  "phase": "Content intake — filename-only inventory in progress",
+  "phase": "Content intake — awaiting owner intake and selection review",
   "lifecycle": {
     "state": "in_progress",
     "active_order": "WO-001",
-    "gate": "Developer inventory and verification"
+    "gate": "Awaiting owner intake and selection review"
   },
   "milestones": {
     "environment_verified": true,
@@ -25,7 +25,7 @@
     "blocked": 0,
     "cancelled": 0
   },
-  "next_approval": "After WO-001 inventory, owner reviews guide edition selection, lecture mappings and intake acceptance.",
+  "next_approval": "Planning 01 reviews the inventory with the owner. Confirm session coverage, edition selection, dates, titles, lecture mappings and documentation/image use before intake acceptance.",
   "blockers": [],
   "recent_accomplishments": [
     "Verified local file and Git metadata writes and browser access.",
@@ -38,7 +38,9 @@
     "Developer 01 independently matched marker after clean fast-forward, verified local/remote 0 ahead and 0 behind, and authenticated dry-run push.",
     "Owner accepted WO-000; foundation and three-chat communication complete.",
     "WO-001 drafted for review only; no intake executed.",
-    "Owner authorized WO-001 full filename-only inventory and source README retrieval; final edition selection and lecture mappings deferred. Developer 01 started the authorized inventory."
+    "Owner authorized WO-001 full filename-only inventory and source README retrieval; final edition selection and lecture mappings deferred. Developer 01 started the authorized inventory.",
+    "Verified source feb9ca208236f06ef9da52329f71e04a2b3d1610: 24 sessions, 32 paired editions and 64 guide files. Inventoried all 78 source paths, including 12 unassigned documentation files and 2 repository files.",
+    "Published the draft catalog, owner decision checklist and verification evidence for Planning 01 review."
   ],
   "deployment": {
     "status": "Not initiated",
