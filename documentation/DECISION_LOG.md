@@ -6,3 +6,5 @@
 | 2026-11-30 | Run Git administration only. Reserve main /docs for future Pages hosting. | Owner, WO-000 |
 | 2026-11-30 | Preserve the local kickoff inputs outside version control. Use a harmless QA record for the authenticated push test and a named tag for the foundation. | Developer 01, within WO-000 |
 | 2026-11-30 | Pause for independent Planning and Dashboard communication checks before acceptance. | Owner, WO-000 |
+| 2026-11-30 | Verify the full communication loop, including Developer fast-forward and marker read-back; accept WO-000 after all checks pass. | Owner and Planning 01 |
+| 2026-11-30 | Keep WO-001 pending review; propose filename-only inventory and metadata catalog outside Pages root, without source-content parsing. | Planning 01 proposal; no execution authority |

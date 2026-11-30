@@ -1,14 +1,9 @@
-# Planning 01 handoff
+# Planning handoff — foundation accepted 2026-11-30
 
-Use this prompt in the independent Planning 01 chat after Developer 01 returns control.
+> Initialize as Planning for the Python Study Guide Website in standard ChatGPT. Use `talosivmg/CSCS1240-F26-SGuide-Web-Project`, branch `main`. Read `documentation/PROJECT_OPERATING_NOTES.txt`, `documentation/CONTEXT_MANAGEMENT.md`, this handoff and `project-management/PROJECT_STATUS.json`. Read the register and named order only as needed. Do not rely on earlier chats or account memory. Report current gate; await owner authorization.
 
-> Initialize as Planning 01 for the Python Study Guide Website. Use `talosivmg/CSCS1240-F26-SGuide-Web-Project`, branch `main`. Read `documentation/PROJECT_OPERATING_NOTES.txt`, `documentation/CONTEXT_MANAGEMENT.md`, this handoff and `project-management/PROJECT_STATUS.json`. Verify the current WO-000 state against `work-orders/REGISTER.md` and the linked order. Confirm the remote recovery tag `wo-000-foundation` and its target. Report the branch, observed commit and current gate to the owner.
+WO-000 completed and accepted. [Evidence and lessons](../work-orders/completed/WO-000.md). Three independent chats verified the acknowledgement `P01-WO000-20261130-CEDAR-8F27` at `c537e99552022935d2dd56398edcbce65d8f2dc9`; Developer reported successful clean fast-forward and authenticated dry-run push. Foundation tag `wo-000-foundation` resolves to `6e5dfa00037b00172bdb07ee1224e33164295b88`.
 
-## Three-chat communication check
+Next: [WO-001](../work-orders/WO-001.md) is pending owner review and separate execution authorization. Confirm permitted filename/metadata inventory, guide edition choices and lecture mapping inputs. No content intake or website development authorized yet. Developer must fetch and verify synchronization after Planning's closeout commit. Dashboard routine refresh reads only status JSON.
 
-1. Developer 01 publishes the administrative records and returns control. The verified probe commit is `79451730920cfc1c69721312dab3626795064b9c`. The foundation tag identifies the full administrative baseline.
-2. With owner authorization for the Planning write and Developer paused, Planning reads current main and adds a fresh acknowledgement marker to the status record's recent accomplishments. Record the same marker in the active order and register in the same update. Keep WO-000 in progress and communication pending. Read back the remote change and record its commit SHA for the owner.
-3. The owner gives Dashboard 01 the initialization prompt without disclosing the marker. Dashboard independently retrieves the three permitted records, reports the marker and state, then confirms a routine status-only refresh. Dashboard replies in chat.
-4. The owner returns Dashboard's evidence to Planning. Planning compares the marker and gate with its verified write. If a check fails, document the failed step and keep the order open. On success, record the evidence and request owner acceptance. Only after acceptance move the order to completed and update the counts, milestones, register and handoff together.
-
-The educational source and pilots were outside the developer's inspection scope. Pages permissions and release testing remain deferred. WO-001 requires a separate owner-approved order.
+Website repository: `talosivmg/CSCS1240-F26-SGuide-Web-Project`, main. Local root: `C:\Projects\1240-Study Guide GIT Website-local`. Educational source: `talosivmg/CSCS1240-F26-Study-Guides`, main, read-only and no retrieval until authorized. Pilot repositories outside scope. Pages permissions and deployment remain untested. No private usage data in Git.
