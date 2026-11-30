@@ -1,0 +1,41 @@
+{
+  "project": "Python Study Guide Website",
+  "repository": "https://github.com/talosivmg/CSCS1240-F26-SGuide-Web-Project",
+  "branch": "main",
+  "as_of": "2026-11-30",
+  "phase": "Foundation — verifying recovery checkpoint",
+  "lifecycle": {
+    "state": "in_progress",
+    "active_order": "WO-000",
+    "gate": "Developer remote checkpoint verification"
+  },
+  "milestones": {
+    "environment_verified": true,
+    "communication_tested": false,
+    "intake_confirmed": false,
+    "index_implemented": false,
+    "attribution_verified": false,
+    "release_tested": false,
+    "deployment_verified": false
+  },
+  "work_orders": {
+    "pending": 0,
+    "in_progress": 1,
+    "completed": 0,
+    "blocked": 0,
+    "cancelled": 0
+  },
+  "next_approval": "Owner to initiate the Planning and Dashboard communication checks after checkpoint verification.",
+  "blockers": [],
+  "recent_accomplishments": [
+    "Verified local file and Git metadata writes and browser access.",
+    "Verified authenticated test push and live main at 79451730920cfc1c69721312dab3626795064b9c.",
+    "Prepared administrative records and independent chat prompts."
+  ],
+  "deployment": {
+    "status": "Not initiated",
+    "url": null,
+    "release_commit": null
+  },
+  "recovery_checkpoints": []
+}
