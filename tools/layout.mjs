@@ -1,3 +1,9 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+const styleVersion = createHash("sha256")
+  .update(readFileSync(new URL("../docs/assets/site.css", import.meta.url)))
+  .digest("hex").slice(0, 12);
+
 export const escape = (value) =>
   String(value).replace(
     /[&<>"']/g,
@@ -57,7 +63,7 @@ export function page({
     ["Library", "library.html"],
     ["Code lab", "lab.html"],
   ];
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escape(description)}"><meta name="theme-color" content="#f8f9fb"><title>${escape(title)} · Python Fieldnotes</title><link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css"><script defer src="${base}assets/site.js"></script>${script}</head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="${base}index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="${base}assets/mark.svg">Fieldnotes</a><nav aria-label="Primary">${nav.map(([name, file]) => `<a href="${base + file}" ${active === name ? 'aria-current="page"' : ""}>${name}</a>`).join("")}</nav>${searchForm(base)}</div></header><main id="main" tabindex="-1" class="wrap">${body}</main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="${base}about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escape(description)}"><meta name="theme-color" content="#f8f9fb"><title>${escape(title)} · Python Fieldnotes</title><link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css?v=${styleVersion}"><script defer src="${base}assets/site.js"></script>${script}</head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="${base}index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="${base}assets/mark.svg">Fieldnotes</a><nav aria-label="Primary">${nav.map(([name, file]) => `<a href="${base + file}" ${active === name ? 'aria-current="page"' : ""}>${name}</a>`).join("")}</nav>${searchForm(base)}</div></header><main id="main" tabindex="-1" class="wrap">${body}</main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="${base}about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>`;
 }
 export function topicPanel() {
   return `<aside class="topics"><h2>Browse by topic</h2><div class="topic-list">${topics.map((t, i) => `<a href="library.html?topic=${i}"><span class="topic-icon">${icon(t.icon)}</span><span>${t.name}</span>${icon("chevron", 15)}</a>`).join("")}</div></aside>`;
