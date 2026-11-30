@@ -8,3 +8,4 @@
 | 2026-11-30 | Pause for independent Planning and Dashboard communication checks before acceptance. | Owner, WO-000 |
 | 2026-11-30 | Verify the full communication loop, including Developer fast-forward and marker read-back; accept WO-000 after all checks pass. | Owner and Planning 01 |
 | 2026-11-30 | Keep WO-001 pending review; propose filename-only inventory and metadata catalog outside Pages root, without source-content parsing. | Planning 01 proposal; no execution authority |
+| 2026-11-30 | Approve full WO-001 filename-only inventory and source README retrieval; defer final guide editions and lecture mapping decisions until inventory review. No website development or external metadata retrieval. | Owner, WO-001 |
