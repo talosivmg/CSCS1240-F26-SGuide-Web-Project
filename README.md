@@ -3,7 +3,7 @@
 
 ## Project administration
 
-The planned website will help classmates find existing Python study guides and their original lectures. WO-000 established and verified the repository and communication process. WO-001 filename inventory passed; WO-002 autonomous Version 1 local development is authorized, with public release gate pending.
+The planned website will help classmates find existing Python study guides and their original lectures. WO-000 established and verified the repository and communication process. WO-001 filename inventory passed; WO-002 autonomous Version 1 development, testing and public GitHub Pages deployment are owner-authorized.
 
 - [Project status](project-management/PROJECT_STATUS.json) and [work-order register](work-orders/REGISTER.md)
 - [Owner guide](documentation/OWNER_GUIDE.md) and [operating notes](documentation/PROJECT_OPERATING_NOTES.txt)
