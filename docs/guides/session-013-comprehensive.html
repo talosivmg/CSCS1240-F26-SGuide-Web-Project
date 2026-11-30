@@ -1,0 +1,1489 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 13 · Python Class and Instance Identity and Initialization · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 13</div><header class="reader-head"><span class="eyebrow">Session 13 · Comprehensive</span><h1>Python Class and Instance Identity and Initialization</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_13_Python_Class_and_Instance_Identity_and_Initialization_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_13_Python_Class_and_Instance_Identity_and_Initialization_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> <a href="session-013-supplemental.html">Read supplemental edition</a></div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">One class, two objects: following Item through a Python run</option><option value="s-2">From the project discussion to a Python class (00:00–04:59)</option><option value="s-3">What does the number mean? (05:00–08:29)</option><option value="s-4">Read the class header, then deliberately break its body (08:30–14:05)</option><option value="s-5">Four questions about the same class (14:06–15:56)</option><option value="s-6">What belongs to the class? Change one name, then one value</option><option value="s-7">From one class to one instance: choose which lines actually run</option><option value="s-8">Which number belongs to the object between the angle brackets?</option><option value="s-9">Make the comparison fair: print each identity in hexadecimal</option><option value="s-10">Count the field, then convert it four bits at a time</option><option value="s-11">Finish the hex conversion: one symbol for four bits (35:00–36:55)</option><option value="s-12">Which of these three lines is different? (36:55–39:18)</option><option value="s-13">Read a class call in execution order (39:18–43:49)</option><option value="s-14">What Python supplies: creation, initialization, and the instance itself (43:49–47:00)</option><option value="s-15">Create a second Item: compare identities within one run (47:00–48:49)</option><option value="s-16">Two equal values do not make one object (48:49–50:58)</option><option value="s-17">One class value, two objects: which one changed? (51:00–54:48)</option><option value="s-18">Ask for the class of the item, then read that class (52:00–54:48)</option><option value="s-19">Start a fresh item: why is only one argument missing? (55:00–57:50)</option><option value="s-20">Give the new item a value, then change only the receiver&#39;s name (57:50–59:45)</option><option value="s-21">Follow the two references: the new item and the string it remembers (59:45–1:03:47)</option><option value="s-22">Syntax to remember</option><option value="s-23">Knowledge check</option><option value="s-24">Answer key</option><option value="s-25">Library of definitions</option><option value="s-26">Sources</option><option value="s-27">Historical screen-code appendix</option><option value="s-28">A.1 · The starting file before the instructor narrows it down — demo.py , 05:00</option><option value="s-29">A.2 · Isolate identity and write a mnemonic — demo.py , 05:37–11:00</option><option value="s-30">A.3 · Remove the indentation, then restore it — demo.py , 11:39–14:00</option><option value="s-31">A.4 · Four probes, then a renamed declaration — demo.py , 15:00–15:56</option><option value="s-32">A.5 · demo.py — the renamed attribute, the repair and the value-change test (0:16:00–0:20:00)</option><option value="s-33">A.6 · demo.py — move the quote boundaries before interpreting the IDs (0:21:00–0:22:00)</option><option value="s-34">A.7 · demo.py — add the object display, then change the formatting of one ID at a time (0:23:00–0:33:00)</option><option value="s-35">A.8 · demo.py — the lower quoted region becomes a scratchpad (0:34:00)</option><option value="s-36">A.9 · demo.py : quoted scratchpad and the one-instance driver (35:00–43:00)</option><option value="s-37">A.10 · demo.py : what the old terminal history establishes (38:00 and 44:00–47:00)</option><option value="s-38">A.11 · demo.py : activating a second instance and changing its display (48:00 and 48:15)</option><option value="s-39">A.12 · demo.py : expose just the first two reads, then expose the instance assignment (49:00–50:58)</option><option value="s-40">A.13 · demo.py : compare the class and two instances (51:00)</option><option value="s-41">A.14 · demo.py : reactivate the type probes (52:00–54:00)</option><option value="s-42">A.15 · demo.py : clear the driver and begin the initializer (55:15–56:00)</option><option value="s-43">A.16 · demo.py : no explicit value (57:00–57:15)</option><option value="s-44">A.17 · demo.py : supply the string (58:00–58:12)</option><option value="s-45">A.18 · demo.py : rename the first parameter (59:00 through the closing explanation)</option><option value="s-46">Micro-Learning Insights · removable appendix</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=13">Search session 13</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">One class, two objects: following <code>Item</code> through a Python run</h1>
+<p><strong>CSCS1240F26 · Session 13 · Worked teaching companion · Unified v2</strong></p>
+<p>When the class first runs the script, it gets a number. The useful question is not “What number should I memorize?” but “Which object did the program ask about?” Keep that question in mind when the instructor adds parentheses to <strong><code>Item</code></strong>, puts a name to the left of a dot, or changes one object’s value. The lesson moves from identifying things to explaining how a particular instance remembers its own data.</p>
+<table>
+<thead>
+<tr>
+<th>Jump into the recording</th>
+<th>Question to carry into the example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.youtube.com/watch?v=ysBjBxdMvwU&amp;t=2s">Opening and first run</a></td>
+<td>How does an unexplained number become information?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=ysBjBxdMvwU&amp;t=480s">Reading the class definition</a></td>
+<td>Which statements belong to the class, and which ask Python about it?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=ysBjBxdMvwU&amp;t=1260s">From a class to an instance</a></td>
+<td>Why do the decimal identity and a hexadecimal display look different?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=ysBjBxdMvwU&amp;t=2280s">Reading a class call</a></td>
+<td>What does calling the class produce, and what does assignment do afterward?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=ysBjBxdMvwU&amp;t=2880s">Two instances, one class default</a></td>
+<td>Why can one object report 12 while the other still reports 11?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=ysBjBxdMvwU&amp;t=3300s">Initializing an instance</a></td>
+<td>Why does a method with two parameters need only one argument from the caller?</td>
+</tr>
+</tbody></table>
+<p><strong>How to read the evidence.</strong> The local English auto-captions contain 1,200 cues, from the greeting at 0:00:01.680 to the sign-off. The last cue ends nominally at 1:03:48.440; the capture manifest records a video duration of 1:03:48.083. The small overhang is caption timing, not extra footage. All 64 whole-minute screenshots are present, plus 14 event frames and a closing frame at 1:03:47. Times identify seek targets, not exact decoded timestamps. The transcript and stills complement each other: they do not establish every keystroke, and older terminal output can remain beside an edited file. Guide-added comments explain the examples; numbered listings near the end preserve what was visible. No earlier guide was used as lesson evidence.[1]</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">From the project discussion to a Python class (00:00–04:59)</h2>
+<p>The September 21 announcement concerned that week only: the instructor would be out of town and mostly unavailable Wednesday, September 23, and Friday, September 25. This class would <strong>not meet Wednesday</strong>, <strong>would meet Thursday</strong>, and did not normally meet Friday. The Friday mention mattered to the Essentials class. This is a historical schedule note, not a current cancellation.</p>
+<p>The instructor pointed the class to the <strong>Link</strong> project, its repository and the discussion in <strong>Joe’s TA</strong>; students could look at the work or post a question under the project. The messages visible at 02:00 show why a project discussion can be more useful than a bare error report. A student working on a login/register page had installed <strong><code>rsa</code></strong>. The reply distinguished that module from the <strong><code>cryptography</code></strong> import containing the <strong><code>rsa.generate_private_key(...)</code></strong> operation the student had in mind. The useful diagnostic question was <em>which package did you actually install?</em> No installation, fix or test of that project was shown.</p>
+<p>A second message showed <strong><code>return_value = function(args)</code></strong>. It asks whether using a variable is better than calling functions inside functions. These are different choices: saving a result gives it a readable name, but a result can also become another call’s input without an intermediate name. The visible reply recommends calling functions from other functions to organize long routines and reuse code rather than copy and paste. The class is about to use both ideas: a name for an object and one function’s result as another’s input.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>September 23–25</strong> — this class would <strong>not meet Wednesday</strong>, <strong>would meet Thursday</strong>, and ordinarily had no Friday meeting.</li>
+<li><strong>Link</strong> — the project whose repository and question thread the class was invited to visit; no repository URL was shown in the discussion.</li>
+<li><strong>Joe’s TA</strong> — the server displaying the project conversation, not the Python editor.</li>
+<li><strong><code>rsa</code></strong> — the package the student said they had installed.</li>
+<li><strong><code>cryptography</code></strong> and <strong><code>rsa.generate_private_key(...)</code></strong> — the reply associated the intended operation with a different import; check the library, not just the familiar name.</li>
+<li><strong><code>return_value = function(args)</code></strong> — names the result; nesting calls instead can pass the result onward directly.</li>
+</ul>
+<p>Returning to the previous Thursday, the class recalled doing arithmetic in any base with the chosen symbols. Python could be taught the same rules; Joe had taken up the idea, and others were invited to join <strong>anybase</strong>. This was a bridge, not a new conversion exercise. The next question was whether the class had already started on <em>classes</em>. Rather than assume they had, the instructor found a small file to take apart “one bite at a time.”</p>
+<p>In PowerShell, the working commands were <strong><code>cd C:\CSCS1240F26\</code>** and **<code>ls</code>**. The directory contained **<code>demo.py</code>**, shown as 354 bytes with a September 17, 6:24 AM last-write time. The date prompted the question whether it had been used or only prepared; it did not establish an earlier demonstration. In the 05:00 frame the command **<code>.\demo.py</code></strong> has returned to a prompt without a printed result, and the file is open in Sublime Text. Its full listing would inspect a class, create two objects, and change values. The instructor put that longer experiment aside to isolate one question first.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>anybase</strong> — invitation to explore arithmetic with different bases and symbols, not a new implementation shown here.</li>
+<li><strong><code>cd C:\CSCS1240F26\</code></strong> — changed to the course working directory in the recorded PowerShell session.</li>
+<li><strong><code>ls</code></strong> — listed the directory and exposed the file’s name, size and modification time.</li>
+<li><strong><code>demo.py</code></strong> — the pre-existing classroom file inspected in Sublime Text.</li>
+<li><strong><code>.\demo.py</code></strong> — the initial direct invocation; the number discussed next belongs to a different command.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">What does the number mean? (05:00–08:29)</h2>
+<p>At 05:37 PowerShell shows <strong><code>py .\demo.py</code></strong> followed by <strong><code>2534258504736</code></strong>. Without knowing what produced those digits, could anyone say what they meant? A student described data as raw information. The instructor started the relationship the other way around: <strong>data</strong> are raw facts, figures or symbols; <strong>information</strong> adds the meaning that lets someone interpret them. At 08:00, the editor records the relationship in words: <strong><code>information = data + meaning</code></strong>. It is a teaching mnemonic, not arithmetic the program executed.</p>
+<p>The small active example gives the number its meaning. The lines after the identity probe were set aside inside a triple-quoted string, not run as a second experiment. Here are the relevant statements; the inactive lower block is omitted. The 09:00 editor view confirms the opening delimiter beneath this excerpt.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:            # Define a class and give that class object the name Item.
+    value = 7          # Store 7 on the class; this statement does not print it.
+
+#print(dir(Item))      # Disabled: do not list the names available on Item yet.
+#print(type(Item))     # Disabled: do not print the class object&#39;s type yet.
+#print(Item.value)     # Disabled: do not print 7 yet.
+print(id(Item))        # Ask for the class object&#39;s identity, then display that integer.</code></pre></div>
+<p>Observed first explicit Python run:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; py .\demo.py
+2534258504736</code></pre></div>
+<p>Read <strong><code>print(id(Item))</code></strong> from the inside out. <strong><code>id(Item)</code></strong> returns an integer identifying the live class object; the outer call prints it. No call creates an instance here, and this is not the integer stored in the class. The instructor used location in memory as an intuition but cautioned against treating the digits as a physical RAM address. Use an identity to distinguish live objects within a run; do not expect this same number when relaunching Python.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>data</strong> — <code>2534258504736</code> as a string of unexplained digits.</li>
+<li><strong>information</strong> — those digits understood as the identity of the class in this run.</li>
+<li><strong><code>information = data + meaning</code></strong> — the instructor’s relationship, typed as explanatory text.</li>
+<li><strong><code>py .\demo.py</code></strong> — explicitly launched Python on the classroom file.</li>
+<li><strong><code>2534258504736</code></strong> — observed first identity output, not the stored value <code>7</code>.</li>
+<li><strong><code>id(Item)</code></strong> — obtains the identity of the class itself, not an instance of it.</li>
+<li><strong><code>print(id(Item))</code></strong> — displays that returned integer; <code>id</code> does not print by itself.</li>
+<li><strong><code>#</code></strong> — makes the rest of a source line a comment; the three prefixed print calls did not execute.</li>
+<li><strong><code>&#39;&#39;&#39;</code></strong> — marks a multiline string here; the lower program is text while enclosed, not a sequence of executed statements.</li>
+</ul>
+</section><section id="s-4" class="passage"><h2 class="source-heading">Read the class header, then deliberately break its body (08:30–14:05)</h2>
+<p>The instructor read <strong><code>class Item:</code></strong> one piece at a time. <strong><code>class</code></strong> is a Python keyword, part of the language rather than a name chosen for this file. The separating space matters: the next word, <strong><code>Item</code></strong>, is the programmer’s identifier. Think <em>classification</em> or <em>category</em>: we are defining a new kind of object. Sublime’s colors help the reader notice a keyword; the colors are not what give the word its meaning. The instructor recalled “35ish” keywords, an approximation rather than a count to memorize.</p>
+<p>The final <strong><code>:</code></strong> introduces the body. The class has already seen a colon followed by an indented block with <strong><code>if</code></strong>, <strong><code>for</code></strong> and <strong><code>def</code></strong>. What if the next actual statement after the header is all the way back at the left margin? At 11:39 there are three blank lines and then an unindented assignment on line 5. This excerpt is intentionally invalid.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:            # Python now expects at least one statement inside the class.
+
+
+
+value = 7              # Line 5: the name starts at the left margin, outside the class.</code></pre></div>
+<p>Observed: <strong><code>py .\demo.py</code></strong> flagged line 5, underlined <code>value</code> and reported <strong><code>IndentationError</code></strong>. It did not execute the later identity print. The assignment is valid Python on its own; the error is that the preceding class header still has no body. Removing one blank line does not give it one. Blank lines may separate the header and the body; the indentation of the next statement is decisive.</p>
+<p><strong>Annotated teaching version — guide-added comments (restored classroom statements)</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:            # Introduce the class again in a new launch of the script.
+    value = 7          # Now this indented assignment belongs to Item.
+
+print(id(Item))        # Back at the left margin: print the identity of this run&#39;s class.</code></pre></div>
+<p>Observed in the terminal by 13:00, below the earlier failure:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; py .\demo.py
+1713038239648</code></pre></div>
+<p>If there is nothing to define <em>yet</em>, the instructor recalled two ways to give Python a real statement: an indented <strong><code>pass</code></strong> does nothing; an indented <strong><code>...</code></strong> is an expression whose result is unused. Either can stand alone as a temporary body. Neither would set the class attribute to 7. The examples below illustrate the spoken alternatives; they are separate definitions, not edits shown running in class.</p>
+<p><strong>Annotated teaching version — guide-added comments (alternatives independently checked; neither prints anything)</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:            # First alternative: define the class without an attribute.
+    pass               # The no-operation statement satisfies the body requirement.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:            # Second alternative: a separate definition in a fresh example.
+    ...                # Evaluate Ellipsis and discard it; this is still a statement.</code></pre></div>
+<p>Compare the instructor’s C, C++ and Java analogy: braces mark both ends of a block in those languages. In this Python definition, look for the colon, then the indented statements, then the return to the outer indentation. The lack of a closing brace does not mean the class includes the rest of the file.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>class Item:</code></strong> — starts the definition of the new class; it does not make an individual <code>Item()</code> instance.</li>
+<li><strong><code>class</code></strong> — reserved keyword, recognizable independently of editor highlighting.</li>
+<li><strong><code>Item</code></strong> — the chosen class identifier; the capital <code>I</code> is part of this name.</li>
+<li><strong><code>:</code></strong> — in this multiline header, signals that an indented body follows.</li>
+<li><strong><code>if</code></strong>, <strong><code>for</code></strong> and <strong><code>def</code></strong> — earlier examples with a header and an indented block.</li>
+<li><strong><code>value = 7</code></strong> — inside the class it gives the class an attribute; flush left after an otherwise empty header it exposes the missing body.</li>
+<li><strong><code>py .\demo.py</code></strong> — a new launch, not a continuation of the previous process.</li>
+<li><strong><code>IndentationError</code></strong> — the unindented line on line 5 meant the class beginning on line 1 had no body.</li>
+<li><strong><code>1713038239648</code></strong> — identity displayed on the successful post-repair launch; not the first run’s identity.</li>
+<li><strong><code>pass</code></strong> — explicit no-operation statement for an unfinished body.</li>
+<li><strong><code>...</code></strong> — a different valid placeholder expression; not a synonym for a comment.</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">Four questions about the same class (14:06–15:56)</h2>
+<p>The instructor removed the three comment markers and ran the script. The console suddenly looked crowded. Before trying to understand every name, the class was asked to separate the output into <strong>four results</strong>. Only the first result wraps across many terminal rows; it is still just one Python list.</p>
+<p><strong>Annotated teaching version — guide-added comments (active portion, 15:00)</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:            # Create the class object for this run.
+    value = 7          # Give it one explicitly named attribute, value.
+
+print(dir(Item))       # Print a list of the names available on the class.
+print(type(Item))      # Print the type of the class object, not of an Item() instance.
+print(Item.value)      # Read the named attribute on Item and print 7.
+print(id(Item))        # Print the class object&#39;s identity for this launch.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>In execution order</th>
+<th>Observed result at 15:00</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>dir(Item)</code></strong></td>
+<td>A list beginning <code>[&#39;__class__&#39;, &#39;__delattr__&#39;, &#39;__dict__&#39;, &#39;__dir__&#39;, &#39;__doc__&#39;,</code> and ending <code>&#39;__str__&#39;, &#39;__subclasshook__&#39;, &#39;__weakref__&#39;, &#39;value&#39;]</code> (middle omitted)</td>
+<td>The quotes enclose names, not the contents of the attributes. The final <code>&#39;value&#39;</code> is the name the instructor supplied.</td>
+</tr>
+<tr>
+<td><strong><code>type(Item)</code></strong></td>
+<td><code>&lt;class &#39;type&#39;&gt;</code></td>
+<td>The object being examined is the class itself.</td>
+</tr>
+<tr>
+<td><strong><code>Item.value</code></strong></td>
+<td><code>7</code></td>
+<td>The dot asks for what is stored under that name on the class.</td>
+</tr>
+<tr>
+<td><strong><code>id(Item)</code></strong></td>
+<td><code>2369932880832</code></td>
+<td>A new run has its own class identity. The repeated <code>7</code> and the changing identities answer different questions.</td>
+</tr>
+</tbody></table>
+<p>Which name in that long directory was not supplied by Python? The instructor selected <strong><code>value</code></strong> and changed the declaration to <strong><code>notvalue</code></strong>. A small trap makes this a better test than just rereading the list: the later <strong><code>print(Item.value)</code></strong> still asks for the old name. At 15:56 the edit is saved, but the terminal still displays the <em>preceding</em> run’s <code>&#39;value&#39;</code>, <code>7</code> and identity. Those are not results of the rename.</p>
+<p><strong>Annotated teaching version — guide-added comments (changed active portion, 15:56)</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:            # In a fresh run, this defines a fresh class.
+    notvalue = 7       # The 7 is now attached to the name notvalue, not value.
+
+print(dir(Item))       # The list now includes &#39;notvalue&#39; in place of &#39;value&#39;.
+print(type(Item))      # Renaming the attribute does not change &lt;class &#39;type&#39;&gt;.
+print(Item.value)      # Looking up the old name fails before print can display a value.
+print(id(Item))        # Not reached if the previous lookup raises an exception.</code></pre></div>
+<p>Independently running that saved active excerpt produced the directory ending in <code>&#39;notvalue&#39;]</code>, then <code>&lt;class &#39;type&#39;&gt;</code>, then <code>AttributeError: type object &#39;Item&#39; has no attribute &#39;value&#39;</code>. There was no new <code>7</code> or identity after that failure. This predicts what to look for when the classroom terminal next changes: distinguish what the class <strong>defines</strong> from what the remaining code <strong>asks for</strong>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>four results</strong> — list of names, type of the class, stored attribute value, identity; wrapping the list does not create extra results.</li>
+<li><strong><code>dir(Item)</code></strong> — names available on this class, including ordinary infrastructure and the application’s own attribute.</li>
+<li><strong><code>type(Item)</code></strong> — returns <code>type</code>; the enclosing print displays <code>&lt;class &#39;type&#39;&gt;</code>.</li>
+<li><strong><code>Item.value</code></strong> — accesses <code>7</code> before the rename and fails when the new class lacks <code>value</code>.</li>
+<li><strong><code>id(Item)</code></strong> — returned the class identity printed as <code>2369932880832</code> in the four-result classroom run.</li>
+<li><strong><code>value</code></strong> — the instructor-supplied name among the names in the original directory listing.</li>
+<li><strong><code>notvalue</code></strong> — replaces the declaration’s name, not every later use of the old spelling.</li>
+<li><strong><code>print(Item.value)</code></strong> — must resolve the dotted lookup first; if it raises <code>AttributeError</code>, nothing is printed by this call.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">What belongs to the class? Change one name, then one value</h2>
+<p>At 0:16:00 the next classroom run confirms the rename test: the directory ends in <strong><code>&#39;notvalue&#39;</code></strong>, the type prints, and the line-6 traceback follows. A runtime error does not erase output from calls that finished first.</p>
+<p>Restoring the spelling answers a second question: what is the type of a class? <strong><code>Item</code></strong> is not just the name of a recipe; the class itself is a Python object. Calling <strong><code>type(Item)</code></strong> asks about <em>that object</em>, not about something made by calling the class. For this ordinary classroom class the answer is <strong><code>type</code></strong>. A student put it another way: defining a class makes a new type. The instructor emphasized that functions are objects too, and that even the built-in <strong><code>type</code></strong> itself has a type. The apparent circularity needn&#39;t be resolved to use the test: first identify the argument inside the parentheses.</p>
+<p><em>Annotated teaching version — guide-added comments (restored run, 0:17:00–0:19:00).</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                # Create the class afresh when this script runs.
+    value = 7              # Give the class itself the attribute named value.
+print(dir(Item))           # The directory ends with &#39;value&#39; again.
+print(type(Item))          # The class object is an instance of type.
+print(Item.value)          # Read 7 from the class and display it.
+print(id(Item))            # Display this run&#39;s integer identity for the class, not for 7.</code></pre></div>
+<p>Observed after the directory: <code>&lt;class &#39;type&#39;&gt;</code>, <code>7</code>, <code>2788779862080</code>, each on its own line. To test where the seven came from, the instructor changed only the class-body assignment and ran the script again. The dot in <strong><code>Item.value</code></strong> asks for a member (attribute) of the object to its left; here that object is the class itself.</p>
+<p><em>Annotated teaching version — guide-added comments (changed definition, 0:20:00).</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                # A new run creates a new class object under the same name.
+    value = 11             # Change the candidate source of the printed number from 7 to 11.
+print(dir(Item))           # The attribute name is still &#39;value&#39;.
+print(type(Item))          # Display the type of the class object: &lt;class &#39;type&#39;&gt;.
+print(Item.value)          # Does the changed definition change what this lookup prints? Yes: 11.
+print(id(Item))            # Display this launch&#39;s class ID, separately from the 11.</code></pre></div>
+<p>Observed after the directory in this separate run: <code>&lt;class &#39;type&#39;&gt;</code>, <code>11</code>, <code>1510962937584</code>. The changed output is evidence that the lookup read the assignment. The final number is <em>not</em> the member value: it&#39;s the identity of the class object during this run. These different numbers across launches are not stable identifiers to memorize.</p>
+<p>The editor also contains a way to test the “everything is an object” claim directly. These three probes are <em>inside</em> the quoted-out area at 0:17:00; the results here are from a separate guide run, not from the classroom terminal. Although all three names can be called, they don&#39;t all have the same type.</p>
+<p><em>Annotated teaching version — guide-added comments (independent execution of the three visible probes).</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>print(type(dir))           # Ask about the built-in function itself; do not call dir().
+print(type(id))            # Inspect id itself, not the integer returned by calling it on an object.
+print(type(type))          # Ask about the callable type object itself; its type is type.</code></pre></div>
+<p>Independently verified output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&lt;class &#39;builtin_function_or_method&#39;&gt;
+&lt;class &#39;builtin_function_or_method&#39;&gt;
+&lt;class &#39;type&#39;&gt;</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Item</code></strong> — class object being inspected before any instance is made.</li>
+<li><strong><code>value</code></strong> — class-body name restored to make the existing lookup work; its value changes from 7 to 11 in a later run.</li>
+<li><strong><code>notvalue</code></strong> / <strong><code>&#39;notvalue&#39;</code></strong> — renamed attribute and its name as shown in the directory; not an alternate spelling Python resolves automatically.</li>
+<li><strong><code>dir(Item)</code></strong> — lists available names, including names supplied by Python as well as the one defined here.</li>
+<li><strong><code>type(Item)</code></strong> — returns <strong><code>type</code></strong>; printing the result displays <code>&lt;class &#39;type&#39;&gt;</code>.</li>
+<li><strong><code>type(dir)</code></strong> and <strong><code>type(id)</code></strong> — inspect the built-ins without calling them; both print as <code>&lt;class &#39;builtin_function_or_method&#39;&gt;</code> in the separate test.</li>
+<li><strong><code>type(type)</code></strong> — the type object is itself an instance of <code>type</code>.</li>
+<li><strong><code>Item.value</code></strong> — reads from the class; the dot is the member-access operator.</li>
+<li><strong><code>AttributeError</code></strong> — line 6 requests a name the renamed class doesn&#39;t have.</li>
+<li><strong><code>id(Item)</code></strong> — identifies the class object, not its attribute or a future instance.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">From one class to one instance: choose which lines actually run</h2>
+<p>Around 0:21:00 the instructor stops printing the directory and changes the experiment. Rather than delete the other probes, he puts them between <strong><code>&#39;&#39;&#39;</code></strong> delimiters. The intervening lines then belong to a multiline string, not to executable calls. This has the effect of setting them aside; it is not the same syntax as a Python line comment. For this first experiment, the only active inspection after the class definition is of an instance.</p>
+<p><em>Annotated teaching version — guide-added comments (active excerpt of the 0:21:00 editor; the class still defines <code>value = 11</code> above it).</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>a = Item()                 # Call the class to create a new Item; then give that object the name a.
+print(id(a))               # Display the identity of the new instance, not of its class.</code></pre></div>
+<p>The class is the object on the right <em>before</em> the call; the result of calling it is a different object. Assignment evaluates the whole right-hand side first. <strong><code>a</code></strong> is just the instructor&#39;s chosen identifier. Binding it to the result doesn&#39;t copy the class or reassign the class&#39;s value. By 0:21:27 the terminal shows a one-number run (<code>2604214551952</code>), consistent with this excerpt; the visible script is already being rearranged for the next test.</p>
+<p>That rearrangement exposes a debugging trap: each triple-quote delimiter changes whether the lines below it are inside or outside a string. In the 0:21:27 editor, lines 3/7 enclose three class probes, and lines 9/12 enclose the two <strong><code>a</code></strong> lines. The later <strong><code>b = Item()</code></strong> experiment now appears outside that second pair. The failed launch in scrollback points at a <code>&#39;&#39;&#39;</code> on line 33 and reports <code>SyntaxError: unterminated triple-quoted string literal (detected at line 35)</code>. Python must parse the <em>whole</em> file before it can execute any of it. There is no successful output from even an early print in that failed launch. The screen doesn&#39;t establish every line of the saved failing version.</p>
+<p>At 0:22:00 line 9 is blank. Now the instructor can compare two objects in one process rather than trying to compare numbers left behind by different launches.</p>
+<p><em>Annotated teaching version — guide-added comments (active probes from 0:22:00, still using the class with value 11).</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>print(id(Item))            # Display the identity of the class itself, before an instance exists here.
+a = Item()                 # Create one new instance and make a refer to it.
+print(id(a))               # Display the identity of that instance.</code></pre></div>
+<p>Observed in that order:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>1434179590848
+1434183959952</code></pre></div>
+<p>Two different IDs in the same run distinguish two live objects. The second number doesn&#39;t say what the instance <em>contains</em>. The instructor&#39;s next question was what Python would show if asked for <strong><code>a</code></strong> itself.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>&#39;&#39;&#39;</code></strong> — paired delimiters temporarily turn enclosed probes into string text; removing one changes the interpretation of later lines.</li>
+<li><strong><code>a = Item()</code></strong> — first call the class to create an instance, then bind the name <strong><code>a</code></strong> to that result.</li>
+<li><strong><code>b = Item()</code></strong> — a separate later experiment, exposed in the transient edit; no successful output from this line is established there.</li>
+<li><strong><code>SyntaxError</code></strong> — an unclosed triple-quoted string stops the whole script before execution, unlike the earlier lookup error.</li>
+<li><strong><code>id(Item)</code></strong> — the class identity, <code>1434179590848</code> in the two-number run.</li>
+<li><strong><code>id(a)</code></strong> — the instance identity, <code>1434183959952</code> in that same run.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">Which number belongs to the object between the angle brackets?</h2>
+<p>The next edit adds <strong><code>print(a)</code></strong> between creating the instance and printing its integer ID. Read all three output lines before deciding which two refer to the same thing.</p>
+<p><em>Annotated teaching version — guide-added comments (active excerpt, 0:23:00–0:25:15).</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>print(id(Item))            # First line: the class object&#39;s ID, written in decimal.
+a = Item()                 # This fresh launch constructs a fresh instance.
+print(a)                   # Second line: display Python&#39;s default description of this Item instance.
+print(id(a))               # Third line: display the same instance&#39;s ID, written in decimal.</code></pre></div>
+<p>Observed together:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>1377438455616
+&lt;__main__.Item object at 0x00000140B5FE86E0&gt;
+1377442891488</code></pre></div>
+<p>Inside the angle brackets, <strong><code>__main__.Item</code></strong> identifies the class defined in the running script. A student recognized the <strong><code>0x</code></strong> prefix as the clue to an address. In this interpreter&#39;s default object display, the number after <code>at</code> is written in hexadecimal (base 16). It matches <strong>the third line</strong>, not the first: <code>0x00000140B5FE86E0</code> and <code>1377442891488</code> denote the same number. This is the earlier number-systems lesson applied to a live object: changing base changes the available symbols and the way a quantity is written, not the quantity. Don&#39;t expect these literal address values on a rerun, or rely on every Python object printing in this format.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>print(a)</code></strong> — asks the instance for its printable form; it does not request the class ID or read the attribute <code>value</code>.</li>
+<li><strong><code>__main__.Item</code></strong> — identifies the class and the module where it was defined in this run.</li>
+<li><strong><code>0x</code></strong> — prefix introducing a hexadecimal numeral; not part of the numeral&#39;s width.</li>
+<li><strong><code>id(a)</code></strong> — an integer; its default decimal display and the address in this instance&#39;s description represent the same value here.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">Make the comparison fair: print each identity in hexadecimal</h2>
+<p>The instructor first wraps the <em>class</em> identity in <strong><code>hex()</code></strong>. Read the nested call from the inside out: find the integer ID, produce a hexadecimal string from it, then display that string. An early attempt on line 8 was <code>print(hex(id(Item))</code> — two closing parentheses for three opening ones. The 0:26:00 terminal records <code>SyntaxError: &#39;(&#39; was never closed</code>, then a separate, corrected launch.</p>
+<p><em>Annotated teaching version — guide-added comments (corrected mixed-base run, 0:26:00–0:28:00).</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>print(hex(id(Item)))       # Convert the class ID to hex and display it.
+a = Item()                 # Create a new instance in this launch.
+print(a)                   # Display this instance&#39;s default description, including its address in hex.
+print(id(a))               # Still display the instance ID as a decimal number.</code></pre></div>
+<p>Observed together:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x13f95960380
+&lt;__main__.Item object at 0x0000013F95D386E0&gt;
+1372608235232</code></pre></div>
+<p>Notice what <em>didn&#39;t</em> change: the last line still uses decimal. Comparing the first two hexadecimal strings as though they were both the instance ID would compare different objects. The instructor explains why hex is a useful display choice: four binary positions have exactly <strong>16</strong> possible settings, just as one hex position has exactly 16 possible numerals. Ten is not a power of two. When written in complete groups of four, four binary symbols can therefore be replaced by one hex symbol, with no information lost.</p>
+<p>A brief aside mentions <strong><code>bin()</code></strong> and a name transcribed as “dec.” The direction matters: <strong><code>hex()</code></strong> and <strong><code>bin()</code></strong> turn an integer <em>into text</em>, not text into a number. There is no Python built-in named <strong><code>dec</code></strong>. Ordinary integer printing already gives the decimal display used above. This is a clarification, not a third conversion run in class.[4]</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>hex()</code></strong> — makes a hexadecimal string from an integer; <code>hex(id(Item))</code> formats the <em>class</em> identity here.</li>
+<li><strong><code>bin()</code></strong> — makes a binary string from an integer; mentioned, not used for the displayed class run.</li>
+<li><strong><code>dec</code></strong> — not a Python built-in; don&#39;t copy the caption as a callable name.</li>
+<li><strong><code>SyntaxError</code></strong> — the missing outer closing parenthesis prevents all three prints from running.</li>
+<li><strong>16</strong> — the number of distinct values in four bits and in one hexadecimal position.</li>
+</ul>
+<p>Around 0:28:55 the instructor makes the last print hexadecimal too. A separate failed attempt on line 12, <code>print(hex(id(a))</code>, produced the same <code>SyntaxError: &#39;(&#39; was never closed</code> as the earlier line-8 mistake. The next launch succeeded. The instructor wondered if the editor was trying to help with parentheses; the traceback establishes the missing delimiter, not its cause.</p>
+<p><em>Annotated teaching version — guide-added comments (active probes reconstructed from the 0:28:55–0:29:00 editor and terminal; the terminal covers some line beginnings).</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>print(hex(id(Item)))       # Display the class ID, this time 0x29833fada80.
+a = Item()                 # Make a fresh instance in this run.
+print(a)                   # Its default description includes the padded hexadecimal address.
+print(hex(id(a)))          # Convert this instance&#39;s ID to hex explicitly, without the padding.</code></pre></div>
+<p>Observed together:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x29833fada80
+&lt;__main__.Item object at 0x0000029834448590&gt;
+0x29834448590</code></pre></div>
+<p>Ignore the prefix and the leading zeros when comparing the last two spellings: the digits <code>29834448590</code> match. Don&#39;t ignore the <em>internal</em> differences between the class and instance numbers: the first is genuinely a different ID. When a comparison surprises you, ask two questions separately: “Which object did I ask about?” and “How was its number formatted?”</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>hex(id(a))</code></strong> — format the instance ID rather than the class ID; the returned string here is <code>0x29834448590</code>.</li>
+<li><strong><code>0x0000029834448590</code></strong> — the same instance identity with a fixed-width hexadecimal field.</li>
+<li><strong><code>0x29833fada80</code></strong> — the class object&#39;s distinct ID from this launch.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">Count the field, then convert it four bits at a time</h2>
+<p>Why would a program write five extra zeros? A student suggested the same number of characters might be displayed every time. Think of a form or a printed report with a fixed-width field: unused places are filled instead of being dropped. At 0:30:00 the leading zeros of the newer instance address are selected; at 0:31:00–0:33:00 the instructor works from an <em>earlier</em> output, selecting <strong><code>0000013F95D386E0</code></strong>. Count its 16 hexadecimal numerals, including the padding but excluding the prefix. The field represents <strong>64 bits</strong>. That tells us the <em>display width</em>, not how many nonzero places the value needs and not the size of the whole object.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Calculation</th>
+<th>What is being counted?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Why one hex numeral per four bits?</td>
+<td>2 × 2 × 2 × 2 = 16</td>
+<td>All settings of four binary positions, from <code>0000</code> to <code>1111</code>.</td>
+</tr>
+<tr>
+<td>How wide is this field?</td>
+<td>16 hex positions × 4 = 64 bits</td>
+<td>Include leading zero positions; do not count <code>0x</code>.</td>
+</tr>
+<tr>
+<td>How many hex places for that many bits?</td>
+<td>64 bits ÷ 4 = 16 hex positions</td>
+<td>Reverse the operation.</td>
+</tr>
+</tbody></table>
+<p>For the next question the instructor ignores the leading zeros and selects <strong><code>13</code></strong> from that older address: not decimal thirteen, but the two hex numerals <strong><code>1</code></strong> and <strong><code>3</code></strong>. Give <em>each</em> numeral four binary places before joining the groups. The first group <strong><code>0001</code></strong> is visible on editor line 34 at 0:34:00, inside the quoted scratch area, not as Python output. The class explains the second group aloud: three is two plus one, with no eights or fours. What about <strong><code>F</code></strong>, the next numeral? Base 16 uses <code>0</code>–<code>9</code>, then <code>A</code>–<code>F</code> for the remaining six values. <code>F</code> is the highest one. The table completes the conversion as a guide calculation, not a claim that all three groups had been typed in the 0:34:00 frame.</p>
+<table>
+<thead>
+<tr>
+<th>Hex numeral in order</th>
+<th align="right">8</th>
+<th align="right">4</th>
+<th align="right">2</th>
+<th align="right">1</th>
+<th>Four-bit group</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>1</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td><code>0001</code></td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td><code>0011</code></td>
+</tr>
+<tr>
+<td><code>F</code> (15)</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td><code>1111</code></td>
+</tr>
+</tbody></table>
+<p>Thus the first three non-padding hex numerals can be read as <code>0001 0011 1111</code>. Keeping the four places inside each group preserves its boundary; it is not the same as stripping leading zeros separately from every group and joining the leftovers.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>0000013F95D386E0</code></strong> — the earlier address field selected for counting, distinct from the later <code>298…</code> run.</li>
+<li><strong>64 bits</strong> — 16 hexadecimal positions times four bits per position.</li>
+<li><strong><code>13</code></strong> — two hex positions selected from the address, converted individually rather than as decimal thirteen.</li>
+<li><strong><code>1</code></strong> / <strong><code>0001</code></strong> — one in a four-bit field; the only completed group visible in the 0:34:00 editor.</li>
+<li><strong><code>3</code></strong> — two plus one; its four-bit spelling is <code>0011</code>.</li>
+<li><strong><code>F</code></strong> — the sixth letter used after <code>9</code>, representing 15, or four one-bits.</li>
+</ul>
+</section><section id="s-11" class="passage"><h2 class="source-heading">Finish the hex conversion: one symbol for four bits (35:00–36:55)</h2>
+<p>How can a letter stand for a number? Decimal uses up all ten of its single-digit symbols at <strong><code>9</code></strong>. Hexadecimal needs sixteen symbols before it rolls over to a second place. Starting at zero matters: <strong><code>A</code></strong> is the <em>eleventh symbol</em>, but its value is <em>ten</em>. The captions momentarily put B and C one place too high. Continue counting from ten to get the mapping below (independently checked).</p>
+<table>
+<thead>
+<tr>
+<th>Hex digit</th>
+<th align="right">A</th>
+<th align="right">B</th>
+<th align="right">C</th>
+<th align="right">D</th>
+<th align="right">E</th>
+<th align="right">F</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Decimal value</td>
+<td align="right">10</td>
+<td align="right">11</td>
+<td align="right">12</td>
+<td align="right">13</td>
+<td align="right">14</td>
+<td align="right">15</td>
+</tr>
+<tr>
+<td>Four bits</td>
+<td align="right">1010</td>
+<td align="right">1011</td>
+<td align="right">1100</td>
+<td align="right">1101</td>
+<td align="right">1110</td>
+<td align="right">1111</td>
+</tr>
+</tbody></table>
+<p>To convert <strong><code>F</code></strong>, ask which of the four place weights <strong><code>8, 4, 2, 1</code></strong> you need to make fifteen. You need all four, so write <strong><code>1111</code></strong>. A leading zero does not change a number&#39;s value, but keeping every group four digits wide makes boundaries between neighboring hex digits unambiguous. This is why hex makes a compact way to display identities: a shorter <em>representation</em>, not a smaller number.</p>
+<p>There are two examples to keep straight. In the spoken question the instructor takes <strong><code>1</code></strong>, then <strong><code>3</code></strong>, then asks for <strong><code>F</code></strong>. The independently checked conversion of those three digits is <strong><code>0001 0011 1111</code></strong>. In the editor scratchpad, line 34 actually ends as <strong><code>0001001100011111</code></strong> (37:00). Grouping those exact digits gives <strong><code>0001 0011 0001 1111</code></strong>, or <strong><code>131F</code></strong>: there is an additional group for one. The scratchpad contains notation inside a quoted block, not a Python calculation or printed result.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>9</code></strong>, <strong><code>A</code></strong> — the last shared decimal digit and the next hex digit; A represents ten, not eleven.</li>
+<li><strong><code>F</code></strong>, <strong><code>8, 4, 2, 1</code></strong>, <strong><code>1111</code></strong> — fifteen uses every binary place in one four-bit group.</li>
+<li><strong><code>1</code></strong>, <strong><code>3</code></strong>, <strong><code>F</code></strong> → <strong><code>0001 0011 1111</code></strong> — four bits for each digit in the spoken example.</li>
+<li><strong><code>0001001100011111</code></strong> → <strong><code>0001 0011 0001 1111</code></strong> → <strong><code>131F</code></strong> — the distinct, literally typed example; spaces are guide-added.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">Which of these three lines is different? (36:55–39:18)</h2>
+<p>The instructor returns to the three-line run already on screen and asks which line is different. It is the <em>first</em>: <strong><code>hex(id(Item))</code></strong> identifies the class. The padded address inside <strong><code>print(a)</code></strong> and the shorter number from <strong><code>hex(id(a))</code></strong> on the third line both identify the instance. The earlier worked run shows the full output; no new execution is implied by the discussion at 38:00.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>hex(id(Item))</code></strong> — the class, not the instance, supplies the distinct first identity.</li>
+<li><strong><code>print(a)</code></strong>, <strong><code>hex(id(a))</code></strong> — two ways to display information about the same live instance.</li>
+</ul>
+</section><section id="s-13" class="passage"><h2 class="source-heading">Read a class call in execution order (39:18–43:49)</h2>
+<p>The instructor gives two clues for reading <strong><code>a = Item()</code></strong>. First, capitalizing the class name and using a lowercase name for an instance makes these roles easier to spot. That is a naming convention, not what makes Python construct an instance. Second, an identifier followed by an opening parenthesis is a useful cue to look for a <em>call</em>. In earlier procedural programs a function grouped steps that could be called again without rewriting them. In object-oriented code the instructor uses <em>method</em> when thinking about behavior belonging to an object or class. The familiar parentheses do not by themselves tell you whether the thing being called is a plain function, a method, or—as here—a class.</p>
+<p>One student predicts “create an object”; another describes storing a return value. They are describing different steps of the same statement. First look up <strong><code>Item</code></strong> and call it with <strong><code>()</code></strong> (no explicit arguments). For this class the call produces a new instance. <em>Then</em> assignment makes <strong><code>a</code></strong> refer to that result. The class body has no explicit return statement and the assignment has no output. You don&#39;t need to write a separate function named Item to make the call work. The instructor calls this the <em>constructor</em> and speaks of returning an address; at Python level the call returns the object, not the numeric ID you could obtain from it.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Item</code></strong> vs. <strong><code>a</code></strong> — uppercase class and lowercase instance name here are reading aids, not an execution rule.</li>
+<li><strong><code>()</code></strong>, <strong><code>a = Item()</code></strong> — call first, then bind the name to the resulting instance; empty parentheses supply no explicit arguments.</li>
+<li><strong>Function</strong> — a reusable group of statements; <strong>method</strong> — function-like behavior associated with an object or class. The bare <code>Item()</code> expression calls the class.</li>
+<li><strong>Constructor</strong> — the class call builds a new instance even though this short class supplies no custom construction methods.</li>
+</ul>
+</section><section id="s-14" class="passage"><h2 class="source-heading">What Python supplies: creation, initialization, and the instance itself (43:49–47:00)</h2>
+<p>Where did the new object come from if the class body only set a number? The instructor scrolls back to the list from <strong><code>dir(Item)</code></strong>. In that earlier output the selection moves from <strong><code>__new__</code></strong> (45:00) to <strong><code>__init__</code></strong> (46:00). The methods already exist without either appearing in the class definition.</p>
+<table>
+<thead>
+<tr>
+<th>Stage in the ordinary call here</th>
+<th>What happens to this particular Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Creation: <code>__new__</code></td>
+<td>Produces the new instance. This is the creation/allocation step; the application did not supply its own version.</td>
+</tr>
+<tr>
+<td>Initialization: <code>__init__</code></td>
+<td>Receives that newly created instance so its starting state can be set. There is no custom initializer here, and this is not a second new object.</td>
+</tr>
+<tr>
+<td>The class call completes</td>
+<td>The instance, not the initializer&#39;s return value, becomes the value assigned to <code>a</code>.</td>
+</tr>
+</tbody></table>
+<p>This is what someone means by <em>instantiating</em> a class or “newing up” an object. The instructor contrasts Python&#39;s class-call syntax with a <strong><code>new</code></strong> keyword in languages such as Java or C++. Python does not require that keyword. In ordinary class definitions you more often customize the initialization step than the creation step. The customary first parameter <strong><code>self</code></strong> in an instance method gives its body a way to refer to the particular object being initialized or used—not the class as a whole. The instructor compares that role to <strong><code>this</code></strong> in other languages: a useful analogy, not a Python spelling requirement. No custom initializer or method body is shown in this example.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>dir(Item)</code></strong> — the earlier list is evidence that the class has names the instructor did not define explicitly.</li>
+<li><strong><code>__new__</code></strong> — creation: supplies the instance for this ordinary call.</li>
+<li><strong><code>__init__</code></strong> — initialization: works with the instance already created; an initializer does not return the instance.</li>
+<li><strong><code>new</code></strong>, <strong>instantiation</strong> — the cross-language expression and the technical term for creating an instance; the Python spelling here is <code>Item()</code>.</li>
+<li><strong><code>self</code></strong>, <strong><code>this</code></strong> — ways of talking about the particular instance; <code>self</code> is the Python naming convention discussed, not a reserved keyword.</li>
+</ul>
+</section><section id="s-15" class="passage"><h2 class="source-heading">Create a second Item: compare identities within one run (47:00–48:49)</h2>
+<p>The class exists once in each execution of the definition, but a second call to <strong><code>Item()</code></strong> makes another instance. The instructor activates two previously quoted lines. Keep the class and first three print results from the earlier hexadecimal run in mind; the new lines add one more result without changing what <strong><code>a</code></strong> refers to.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> First revision, appended to the active first-instance example:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>b = Item()              # Make a second instance, not another name for a.
+print(id(b))            # Print b&#39;s integer ID directly, in decimal in this version.</code></pre></div>
+<p>Observed run (48:00):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x18ef195df60
+&lt;__main__.Item object at 0x0000018EF1DF8590&gt;
+0x18ef1df8590
+1713454875984</code></pre></div>
+<p>The instructor wants a like-for-like comparison. The editor shows the inner formatting expression selected and copied from the line about <strong><code>a</code></strong>. The important change when reusing it is the argument: ask about <strong><code>b</code></strong>, not <strong><code>a</code></strong> again.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> Replacement for the same two lines; a fresh script invocation, not a third instance in the preceding run:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>b = Item()              # This run creates its own second instance.
+print(hex(id(b)))       # Show b&#39;s identity in the same notation used for a.</code></pre></div>
+<p>Observed run (48:15):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x23ca394c7f0
+&lt;__main__.Item object at 0x0000023CA3EA8590&gt;
+0x23ca3ea8590
+0x23ca3e98550</code></pre></div>
+<p>Within this run, the last two lines differ: <strong><code>a</code></strong> and <strong><code>b</code></strong> are distinct living objects of the same class. Across runs even the class ID changes. The instructor notes that allocation and garbage collection occur behind the scenes and memory can be reused. Neither tomorrow&#39;s numerical address nor the ordering or spacing of IDs is a property of the class. Test the same/different relationship while the objects are alive, not a particular literal from an earlier run.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Item()</code></strong>, <strong><code>a</code></strong>, <strong><code>b</code></strong> — a second call makes a new instance; it does not move or overwrite the first.</li>
+<li><strong><code>print(id(b))</code></strong> — the original second-instance line prints <code>1713454875984</code> in decimal in its own run.</li>
+<li><strong><code>print(hex(id(b)))</code></strong> — the revised line prints <code>0x23ca3e98550</code> in a new run, distinct from <code>0x23ca3ea8590</code> for <code>a</code>.</li>
+<li><strong>Identity lifetime</strong> — current, simultaneous instances are distinguishable; a later run or later allocation can use different or reused addresses.</li>
+</ul>
+</section><section id="s-16" class="passage"><h2 class="source-heading">Two equal values do not make one object (48:49–50:58)</h2>
+<p>Now ask a different question: not “Are these the same instance?” but “What does each instance find under the name <strong><code>value</code></strong>?” The class body assigned <strong><code>value = 11</code></strong>. Neither of these freshly constructed instances supplies its own value by that name, so both lookups find the class attribute. Dot notation names the object to start from on the left and the attribute to look up on the right.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> Additional active lines in the 49:00–50:00 revision, following the identity displays for the class and the two instances from the previous state:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>print(a.value)          # a has no value of its own yet; print the class value, 11.
+print(b.value)          # A different instance finds that same class value, 11.</code></pre></div>
+<p>Observed output of the corresponding run (50:00):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x1b4575cf0b0
+&lt;__main__.Item object at 0x000001B457928590&gt;
+0x1b457928590
+0x1b457918550
+11
+11</code></pre></div>
+<p>Next the instructor proposes changing <strong><code>a.value</code></strong> to twelve. Distinguish the two assignment targets in the editor. One sets an attribute on one instance; the other explicitly sets the attribute on the class back to the same value it already had.</p>
+<p>At 50:58 the editor exposes the writes, but the last terminal run still ends in <code>11</code>, <code>11</code>. Those two lines establish the starting values, not what happened after either assignment. The next completed run makes the difference visible.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>print(a.value)</code></strong> and <strong><code>print(b.value)</code></strong> — read the shared 11 through two distinct instances.</li>
+<li><strong><code>a.value = 12</code></strong> versus <strong><code>Item.value = 11</code></strong> — the target changes from an individual item to the class itself. Neither assignment prints.</li>
+</ul>
+</section><section id="s-17" class="passage"><h2 class="source-heading">One class value, two objects: which one changed? (51:00–54:48)</h2>
+<p>The class starts with <strong><code>value = 11</code></strong>. Making two items gives us two distinct objects, but neither one has a value of its own yet. When asked for either object&#39;s value, Python finds the same <strong>class attribute</strong> on <strong><code>Item</code></strong>. The instructor asks what happens if we give just the first object a different number. The crucial question isn&#39;t merely “What is the name of the attribute?” It&#39;s “What is to the left of the dot when we assign it?”</p>
+<p><em>Annotated teaching version — guide-added comments. Attribute experiment from <code>demo.py</code>; the identity prints are omitted here so the changing values stand together.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                  # Define the class, not either of the two items.
+    value = 11               # Store 11 on the class itself.
+
+a = Item()                   # Create the first item; it can look up the class&#39;s 11.
+b = Item()                   # Create a different item with the same fallback.
+print(a.value)               # No value on a yet: print the class&#39;s 11.
+print(b.value)               # No value on b yet: print 11 again.
+a.value = 12                 # Give a its own value, 12; a is still the same item.
+Item.value = 11              # Set the class attribute, not a&#39;s attribute, to 11.
+print(a.value)               # Find the nearer value on a: print 12.
+print(b.value)               # Still look on Item for b: print 11.</code></pre></div>
+<p>Observed numeric portion of the comparison run, visible at 52:00:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>11
+11
+12
+11</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>After this step</th>
+<th align="right">Class attribute</th>
+<th align="right"><code>a</code> reads</th>
+<th align="right"><code>b</code> reads</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Both constructed</td>
+<td align="right">11</td>
+<td align="right">11 (class)</td>
+<td align="right">11 (class)</td>
+</tr>
+<tr>
+<td><code>a.value = 12</code></td>
+<td align="right">11</td>
+<td align="right">12 (instance)</td>
+<td align="right">11 (class)</td>
+</tr>
+<tr>
+<td><code>Item.value = 11</code></td>
+<td align="right">11</td>
+<td align="right">12 (instance)</td>
+<td align="right">11 (class)</td>
+</tr>
+</tbody></table>
+<p>This is <strong>shadowing</strong>: the name still exists on the class, but the value on the individual item takes precedence for that item. The assignment did not change the identity of either item or change the integer 11 into 12. The identity lines earlier in the run measured the class and the two <em>items</em>, not their integer attributes. The instructor calls a shared setting a “static property” and contrasts it with an independent setting. In this particular Python class, writing <strong><code>a.value</code></strong> does <em>not</em> update every item. Writing <strong><code>Item.value</code></strong> changes what items without their own value will find; here the instructor deliberately writes 11, the same number as before. “Property” in this discussion means an attribute; the code does not declare a Python property descriptor.[2]</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>value = 11</code></strong> — in the class body, this supplies the shared starting value.</li>
+<li><strong><code>Item</code></strong> — the class object; the two calls create different instances, not copies of every class attribute.</li>
+<li><strong>Class attribute</strong> — a name stored on the class; both items initially find 11 there.</li>
+<li><strong><code>a.value</code></strong> — reads 11 before assignment and 12 afterward; assigning it leaves the other item alone.</li>
+<li><strong><code>Item.value</code></strong> — still 11 after the class-level assignment; <strong><code>b.value</code></strong> continues to find it.</li>
+<li><strong>Shadowing</strong> — the instance&#39;s own 12 wins over the class&#39;s 11 when reading from the first item.</li>
+</ul>
+</section><section id="s-18" class="passage"><h2 class="source-heading">Ask for the class of the item, then read that class (52:00–54:48)</h2>
+<p>There&#39;s a way to get back to the class even when the starting name refers to an item. In the same experiment, <strong><code>type(a)</code></strong> gives the class that made the first item. Reading <strong><code>type(a).value</code></strong> therefore gives 11, not the 12 found directly on the item. The instructor also inspects the <em>tools</em> being used: passing a function&#39;s name without parentheses asks what kind of object the function itself is. It does not run the function on the item.</p>
+<p><em>Annotated teaching version — guide-added comments. Continuation of the preceding example, with its existing class and items; these lines are active in the later run.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>print(type(a))               # Display a&#39;s class: Item, defined in the running script.
+print(type(a).value)         # Get Item, then read its class attribute: 11.
+print(type(dir))             # Inspect dir itself, not a list of names from dir(...).
+print(type(id))              # Inspect id itself, not the identity returned by id(...).
+print(type(type))            # Inspect type itself: its type is type.</code></pre></div>
+<p>Observed final five lines of the <strong>separate run</strong> at 52:35, after the identity and four numeric lines:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&lt;class &#39;__main__.Item&#39;&gt;
+11
+&lt;class &#39;builtin_function_or_method&#39;&gt;
+&lt;class &#39;builtin_function_or_method&#39;&gt;
+&lt;class &#39;type&#39;&gt;</code></pre></div>
+<p>The first line does not mean that the item <em>is</em> a class. It tells us that the item is an instance of the class defined in the running script. The class is itself an object: it can have attributes of its own and can be passed to functions. The instructor does not claim a separate intended conclusion for the built-in-function probes; their observed results provide a useful comparison.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>type(a)</code></strong> — returns the class of the item; the surrounding print displays <code>&lt;class &#39;__main__.Item&#39;&gt;</code>.</li>
+<li><strong><code>type(a).value</code></strong> — reaches the class through the item and returns 11, bypassing the item&#39;s own 12.</li>
+<li><strong><code>type(dir)</code></strong> and <strong><code>type(id)</code></strong> — both report <code>builtin_function_or_method</code>; neither expression calls the inspected function.</li>
+<li><strong><code>type(type)</code></strong> — reports <code>&lt;class &#39;type&#39;&gt;</code>, a different result from the two built-in functions.</li>
+</ul>
+</section><section id="s-19" class="passage"><h2 class="source-heading">Start a fresh item: why is only one argument missing? (55:00–57:50)</h2>
+<p>At 55:00 File Explorer shows both <strong><code>demo.py</code></strong> and <strong><code>demo - Copy.py</code></strong>. The instructor mentions putting the work in a repository; no commit is demonstrated here. The editor is reduced to the class and its 11, then the 11 is replaced with an initializer. This is a <strong>new version</strong>, not a method added alongside the old class attribute. The purpose of <strong><code>__init__</code></strong> is now to give each new item the value supplied by its caller.</p>
+<p><em>Annotated teaching version — guide-added comments. Completed no-argument version at 57:00–57:15.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                       # This version no longer defines value = 11.
+    def __init__(self, value):    # Requires the new item and a value to store on it.
+        self.value = value        # Would store that supplied value on this item.
+
+a = Item()                        # No value supplied: initialization raises TypeError.
+print(a.value)                    # Never reached; nothing is printed by this line.</code></pre></div>
+<p>Observed after running <strong><code>py .\demo.py</code></strong> at 57:15 (terminal wrapping joined):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Traceback (most recent call last):
+  File &quot;C:\CSCS1240F26\demo.py&quot;, line 5, in &lt;module&gt;
+    a = Item()
+TypeError: Item.__init__() missing 1 required positional argument: &#39;value&#39;</code></pre></div>
+<p>The instructor&#39;s prediction question has two parts: does the program work, and, if not, <em>which</em> exception explains the failure? There are two names in the method definition but only <strong>one</strong> missing argument. Python supplies the new item as the first argument. It cannot supply the second argument, and this version gives no default. Argument matching fails before the initializer body runs. The right-hand call never finishes, so the assignment to the top-level name does not complete either.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>demo.py</code></strong> and <strong><code>demo - Copy.py</code></strong> — both filenames are visible before the rewrite; their presence is not a demonstrated repository commit.</li>
+<li><strong><code>__init__</code></strong> — initializes an already-created item; here it needs a caller-supplied value.</li>
+<li><strong><code>self</code></strong> — receives the new item automatically; it is not the missing argument.</li>
+<li><strong><code>Item()</code></strong> — supplies no explicit argument for <code>value</code> in this version.</li>
+<li><strong><code>py .\demo.py</code></strong> — the PowerShell command used to run the file; each invocation is a separate run.</li>
+<li><strong><code>TypeError</code></strong> — names <code>value</code> as the one required positional argument missing from the call.</li>
+</ul>
+</section><section id="s-20" class="passage"><h2 class="source-heading">Give the new item a value, then change only the receiver&#39;s name (57:50–59:45)</h2>
+<p>There&#39;s nothing special about a number as an initializer argument. The instructor tries a string instead. The screen literal is lowercase <strong><code>&quot;abc&quot;</code></strong>. At 58:00 the editor already shows the fix while the terminal still shows the <em>previous</em> failure; by 58:12 a new invocation has produced its own result.</p>
+<p><em>Annotated teaching version — guide-added comments. First successful version (58:12).</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                       # Define this run&#39;s class.
+    def __init__(self, value):    # self gets the new item; value gets the string.
+        self.value = value        # Keep a reference to &quot;abc&quot; on this item.
+
+a = Item(&quot;abc&quot;)                  # Construct and initialize a new item; bind a to it.
+print(a.value)                    # Read its saved string and print abc, without quotes.</code></pre></div>
+<p>Observed in the first successful run:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; py .\demo.py
+abc</code></pre></div>
+<p>Next, a student asks whether the first parameter always has to be “self.” Its <em>role</em> here is fixed, but the spelling <strong><code>self</code></strong> is a Python naming convention, not a reserved word. The instructor demonstrates this by changing the parameter and its use together, without changing what the caller supplies. Other languages sometimes call the corresponding object “this”; that is an analogy, not the Python spelling required here.</p>
+<p><em>Annotated teaching version — guide-added comments. Renamed version (59:00–59:02); this is a fresh program invocation.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                       # Define the class for this run.
+    def __init__(me, value):      # me now names the new item; value still gets &quot;abc&quot;.
+        me.value = value          # Write to that item&#39;s attribute via the renamed parameter.
+
+a = Item(&quot;abc&quot;)                  # Same caller syntax; no explicit argument for me.
+print(a.value)                    # Same result: display abc.</code></pre></div>
+<p>Observed in the <strong>second</strong> successful run:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; py .\demo.py
+abc</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>&quot;abc&quot;</code></strong> — the string the caller supplies; the quotes mark a literal in source and are not printed.</li>
+<li><strong><code>Item(&quot;abc&quot;)</code></strong> — supplies one explicit argument for the initializer&#39;s second parameter.</li>
+<li><strong><code>self</code></strong> — conventional first parameter name for an instance method; use it in ordinary code for readability.</li>
+<li><strong><code>me</code></strong> — classroom substitution for <code>self</code>; it receives the same item because of its position, not its spelling.</li>
+<li><strong><code>me.value = value</code></strong> — the dot specifies where to keep the string; the bare name on the right supplies what to keep.</li>
+<li><strong><code>print(a.value)</code></strong> — displays <code>abc</code> in each successful run; it is not output from the initializer.</li>
+</ul>
+</section><section id="s-21" class="passage"><h2 class="source-heading">Follow the two references: the new item and the string it remembers (59:45–1:03:47)</h2>
+<p>The instructor returns to an earlier list of class names in the terminal and highlights <strong><code>__new__</code></strong> and <strong><code>__init__</code></strong> in turn. The earlier errors in that scrollback are <em>not</em> fresh failures of the renamed initializer. The question now is what happens between the call and the print in the successful example.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>What happens for <code>a = Item(&quot;abc&quot;)</code></th>
+<th>What exists afterward</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Evaluate the right side, including the argument expression <code>&quot;abc&quot;</code>, before assigning to <code>a</code>.</td>
+<td>A string object is available to pass; the expression need not allocate a fresh copy of that literal every time.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Calling the class uses <code>__new__</code> to create the new item in this example.</td>
+<td>There is an item distinct from the string.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Python&#39;s normal class-call machinery then calls <code>__init__</code> on that item, with the caller&#39;s string.</td>
+<td><code>me</code> refers to the item; <code>value</code> refers to <code>&quot;abc&quot;</code>.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>me.value = value</code> takes the right-hand reference and stores it as an attribute on the item.</td>
+<td>The attribute now refers to the same string as the parameter, not to a copied string.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Initialization finishes and the class call yields the item, which is bound to <code>a</code>.</td>
+<td>The initializer&#39;s local parameter names are no longer needed. The item still has its attribute.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>print(a.value)</code> reads the attribute through <code>a</code>.</td>
+<td>The screen shows <code>abc</code>.</td>
+</tr>
+</tbody></table>
+<p>The instructor uses “address” as a way to picture a reference. The initializer receives the <em>object</em>, not an integer address that the student must look up or pass. Nor does the student need to write a call to the initializer inside the allocation method: the normal construction machinery coordinates the two. See the Python data model for this ordering.[3] The assignment&#39;s two uses of <strong><code>value</code></strong> are also different: the right side is a name local to this particular call; the name after the dot identifies an attribute on the item. They could be spelled differently if the corresponding uses were changed consistently.</p>
+<p>That difference answers the final question: how does an ordinary function call “remember” a value once its parameters are gone? The call doesn&#39;t have to remember it. The <em>item</em> holds the reference. Returning from the initializer does not erase the string while the item still refers to it, and <strong><code>a</code></strong> lets the rest of the program reach that item. The demonstration ends there; it shows no object deletion or further program run.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>__new__</code></strong> — creates the item in this ordinary construction; the class uses the inherited implementation here.</li>
+<li><strong><code>__init__</code></strong> — receives that item and the supplied string, and initializes the item rather than returning it to the caller itself.</li>
+<li><strong><code>value</code></strong> — the local parameter referring to the incoming string; getting the same spelling as the attribute does not make it the same storage location.</li>
+<li><strong><code>me.value</code></strong> — the attribute kept on the individual item, readable after the initializer returns.</li>
+<li><strong><code>a</code></strong> — refers to the completed item, not to the string or the initializer&#39;s return value.</li>
+</ul>
+</section><section id="s-22" class="passage"><h2 class="source-heading">Syntax to remember</h2>
+<table>
+<thead>
+<tr>
+<th>Write this</th>
+<th>Question it answers in this lesson</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Item</code> / <code>Item()</code></td>
+<td>Am I referring to the class itself or calling it to make an instance? The no-argument call stops working once the new initializer requires a value.</td>
+</tr>
+<tr>
+<td><code>dir(Item)</code></td>
+<td>What attribute names can Python find here? Look for the name added by the class, not just the inherited names.</td>
+</tr>
+<tr>
+<td><code>type(a)</code> / <code>type(a).value</code></td>
+<td>What class is this instance of? What does the attribute on <strong>that class</strong> contain? The second expression does not read the instance’s own override.</td>
+</tr>
+<tr>
+<td><code>id(a)</code> / <code>hex(id(a))</code></td>
+<td>Which live object is this? How would the same integer look in base 16?</td>
+</tr>
+<tr>
+<td><code>a.value = 12</code></td>
+<td>Give this instance its own attribute; do not rebind <code>a</code> or assign through <code>Item</code>.</td>
+</tr>
+<tr>
+<td><code>def __init__(self, value):</code></td>
+<td>Define what to do with an already-created instance and the argument supplied by its caller.</td>
+</tr>
+<tr>
+<td><code>self.value = value</code></td>
+<td>Read the parameter on the right; store its object reference under an attribute name on this instance.</td>
+</tr>
+</tbody></table>
+</section><section id="s-23" class="passage"><h2 class="source-heading">Knowledge check</h2>
+<ol>
+<li>A student sees one integer from the script and calls it “the value of the item.” Which two expressions should they look for to decide whether it was the class’s identity or the class attribute?</li>
+<li>In the original class, suppose you put <code>pass</code> in the body, move <code>value = 7</code> flush left, and then try <code>print(Item.value)</code>. Is this the same error as giving the class no indented body? Explain the difference.</li>
+<li>The instance display has a padded hexadecimal address, while the last line has fewer digits and lowercase letters. How can you test whether these lines identify the same object? Why would comparing with a line from yesterday’s run be a bad test?</li>
+<li>In the version with a class default of 11, <code>a</code> and <code>b</code> start as separate instances. After <code>a.value = 12</code>, predict <code>a.value</code>, <code>b.value</code>, and <code>type(a).value</code>. Which assignment could change the default consulted by <code>b</code> without changing <code>a.value</code>?</li>
+<li>You see <code>a = Item()</code> fail after the initializer is rewritten. The error says one positional argument is missing, although the definition has two parameters. Identify the two inputs in the succeeding call and explain why <code>print(a.value)</code> can still display the string after initialization is over.</li>
+</ol>
+</section><section id="s-24" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li><strong><code>print(id(Item))</code></strong> displays a number identifying the live class object. <strong><code>print(Item.value)</code></strong> reads the named class attribute and displays its contents. A line of digits by itself cannot tell you which question was asked.</li>
+<li>These fail at different stages. An empty multiline class header has no suite, so the parser raises <strong><code>IndentationError</code></strong> before the program runs. An indented <strong><code>pass</code></strong> is a valid suite. With the assignment flush left, <strong><code>value</code></strong> is instead a name at module level; looking up the absent <strong><code>Item.value</code></strong> raises <strong><code>AttributeError</code></strong> at runtime.</li>
+<li>Within one run, interpret both hex fields as base-16 integers, ignoring the prefix, case and leading zero padding. Compare their values with <strong><code>id(a)</code></strong>, not <strong><code>id(Item)</code></strong>. The runtime can use a different identity integer on another launch, or reuse a number after an object’s lifetime ends.</li>
+<li>The answers are <strong>12, 11, 11</strong>. For these plain attributes, lookup starts with the instance’s own data; <strong><code>b</code></strong> has no override, so it reads the class default. For example, assigning <strong><code>Item.value = 15</code></strong> would make <strong><code>b.value</code></strong> read 15 but leave <strong><code>a.value</code></strong> at 12. That last assignment is a transfer case, not a classroom edit.</li>
+<li>Python supplies the new instance as the first argument to <strong><code>__init__</code></strong>. The caller supplies the string <strong><code>&quot;abc&quot;</code></strong> for <strong><code>value</code></strong>. Saving the reference as an instance attribute makes it accessible through <strong><code>a.value</code></strong> after the local parameter is no longer in scope. Returning the string from the initializer is neither necessary nor correct.</li>
+</ol>
+</section><section id="s-25" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it names here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Data / information</td>
+<td>A numeral in the terminal is data. Connecting it to the specific <code>id</code> call gives it meaning: the instructor’s working distinction.</td>
+</tr>
+<tr>
+<td>Class / type</td>
+<td><code>Item</code> defines a kind of object and is itself a Python object. In this example <code>type(Item)</code> is <code>type</code>, while <code>type(a)</code> is <code>Item</code>.</td>
+</tr>
+<tr>
+<td>Instance / instantiation</td>
+<td><code>a</code> refers to one concrete <code>Item</code>. Instantiation is making such an instance, not defining another class.</td>
+</tr>
+<tr>
+<td>Name / binding / identity</td>
+<td>A name such as <code>a</code> is bound to an object; <code>id(a)</code> is an integer identifying that object during its lifetime. The name and integer are not the object itself.</td>
+</tr>
+<tr>
+<td>Attribute / member</td>
+<td>A name looked up after a dot. The receiver to its left matters: <code>Item.value</code> and <code>a.value</code> need not agree. “Property” is used informally in class; the demo does not define a Python <code>property</code> descriptor.</td>
+</tr>
+<tr>
+<td>Class attribute / instance attribute</td>
+<td>The class body sets a default visible via instances; assignment to <code>a.value</code> stores a separate entry on <code>a</code> in this example.</td>
+</tr>
+<tr>
+<td>Shadowing</td>
+<td>An instance attribute of the same name takes precedence over this class’s plain default on a read. The class attribute has not been erased.</td>
+</tr>
+<tr>
+<td>Function / method / callable</td>
+<td>A callable can be invoked with parentheses. An instance method is defined on the class and receives the instance when bound to it. A class is callable too; that does not make the class an ordinary function.</td>
+</tr>
+<tr>
+<td>Construction / initialization</td>
+<td>Construction makes the instance available. <code>__new__</code> creates/returns it; for the ordinary class here, the call machinery then invokes <code>__init__</code> on it to set its starting state.</td>
+</tr>
+<tr>
+<td>Parameter / argument / receiver</td>
+<td><code>value</code> is a parameter in the definition; <code>&quot;abc&quot;</code> is the argument supplied in the call; the new instance is the receiver passed in first. <code>self</code> is the conventional name for it, not a keyword.</td>
+</tr>
+<tr>
+<td>Hexadecimal numeral / bit</td>
+<td>One hex position has 16 possibilities, exactly enough to represent four binary positions. Leading zeros can keep a display width fixed without changing its number.</td>
+</tr>
+<tr>
+<td>Exception / traceback</td>
+<td>An exception reports a failure. A traceback helps locate the call or expression involved; a parse-time diagnostic instead points to invalid source syntax.</td>
+</tr>
+</tbody></table>
+</section><section id="s-26" class="passage"><h2 class="source-heading">Sources</h2>
+<p>The recording and its matched local captions and frames are the historical sources.[1] The Python references below clarify the language rather than supply missing classroom events: class and instance namespaces and method binding[2]; identity versus an address and the roles of creation and initialization[3]; and what the built-in inspection and base-formatting operations return[4].</p>
+<p>[1] <a href="https://www.youtube.com/watch?v=ysBjBxdMvwU&amp;t=2s">https://www.youtube.com/watch?v=ysBjBxdMvwU&amp;t=2s</a> — CSCS1240F26 13</p>
+<p>[2] <a href="https://docs.python.org/3/tutorial/classes.html">https://docs.python.org/3/tutorial/classes.html</a> — Python tutorial: Classes</p>
+<p>[3] <a href="https://docs.python.org/3/reference/datamodel.html">https://docs.python.org/3/reference/datamodel.html</a> — Python reference: Data model</p>
+<p>[4] <a href="https://docs.python.org/3/builtins/functions.html">https://docs.python.org/3/builtins/functions.html</a> — Python: Built-in functions</p>
+</section><section id="s-27" class="passage"><h2 class="source-heading">Historical screen-code appendix</h2>
+<p>Read these listings as evidence of successive editor states, not as a single program. The numbers before each vertical bar are editor line numbers, <strong>not code to type</strong>. A later traceback may belong to a different saved revision than the adjacent editor.</p>
+</section><section id="s-28" class="passage"><h3 class="source-heading">A.1 · The starting file before the instructor narrows it down — <code>demo.py</code>, 05:00</h3>
+<p>The numbers before the vertical bars reproduce the Sublime Text gutter; do not type them. Source: <code>00-05-00.png</code>, lines 1–29 of <code>C:\CSCS1240F26\demo.py</code>. This is the longer experiment visible when the file is first opened. Line 8 is blank: unlike the later state, these two instance constructions are executable here. No classroom run of this entire visible state is established by this frame.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 7
+ 3 |
+ 4 | #print(dir(Item))
+ 5 | #print(type(Item))
+ 6 | #print(Item.value)
+ 7 | print(id(Item))
+ 8 |
+ 9 | a = Item()
+10 | print(id(a))
+11 |
+12 | b = Item()
+13 | print(id(b))
+14 |
+15 | print(a.value)
+16 | print(b.value)
+17 |
+18 | a.value = 12
+19 | Item.value = 11
+20 |
+21 | print(a.value)
+22 | print(b.value)
+23 |
+24 | print(type(a))
+25 | print(type(a).value)
+26 |
+27 | print(type(dir))
+28 | print(type(id))
+29 | print(type(type))</code></pre></div>
+<ul>
+<li>Lines 1–7 define the class, give it <code>value = 7</code>, and print its identity; three other probes are commented out.</li>
+<li>Lines 9–16 create two distinct objects, not two names for a single object. With no individual <code>value</code> yet, each sees the <code>7</code> on its class. Lines 18–22 give <code>a</code> its own <code>12</code> and change the class’s value to <code>11</code>; <code>a</code> now sees <code>12</code>, while <code>b</code> still looks to the class and sees <code>11</code>.</li>
+<li>Lines 24–25 ask first for <code>a</code>’s type and then for the attribute on that type, not on <code>a</code> itself. Lines 27–29 inspect the objects named <code>dir</code>, <code>id</code> and <code>type</code> without calling those inner names.</li>
+<li><strong>Independent run of the visible lines, not classroom output:</strong> three distinct numeric identities, followed by <code>7</code>, <code>7</code>, <code>12</code>, <code>11</code>, <code>&lt;class &#39;__main__.Item&#39;&gt;</code>, <code>11</code>, <code>&lt;class &#39;builtin_function_or_method&#39;&gt;</code>, <code>&lt;class &#39;builtin_function_or_method&#39;&gt;</code>, and <code>&lt;class &#39;type&#39;&gt;</code>, each on its own line. The three identities vary. The single number in the 05:37 classroom terminal is not output of this complete listing.</li>
+</ul>
+</section><section id="s-29" class="passage"><h3 class="source-heading">A.2 · Isolate identity and write a mnemonic — <code>demo.py</code>, 05:37–11:00</h3>
+<p><strong>Assembled visual reconstruction.</strong> <code>00-09-00.png</code> supplies lines 1–29 (also visible at 10:00 and 11:00); <code>00-08-00.png</code> supplies lines 19–32. Their shared lines 19–29 and line numbers agree. The earlier lower viewport contains the closing quotes; the later upper viewport shows the opening quotes. The composite explains the matching visible states, not an assertion that a complete saved file was captured at a single instant.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 7
+ 3 |
+ 4 | #print(dir(Item))
+ 5 | #print(type(Item))
+ 6 | #print(Item.value)
+ 7 | print(id(Item))
+ 8 | &#39;&#39;&#39;
+ 9 | a = Item()
+10 | print(id(a))
+11 |
+12 | b = Item()
+13 | print(id(b))
+14 |
+15 | print(a.value)
+16 | print(b.value)
+17 |
+18 | a.value = 12
+19 | Item.value = 11
+20 |
+21 | print(a.value)
+22 | print(b.value)
+23 |
+24 | print(type(a))
+25 | print(type(a).value)
+26 |
+27 | print(type(dir))
+28 | print(type(id))
+29 | print(type(type))
+30 |
+31 | information = data + meaning
+32 | &#39;&#39;&#39;</code></pre></div>
+<p>Here the multiline string starts <strong>at line 8</strong>, before either <code>Item()</code> call. Its contents are text: no instances are constructed and no <code>data</code> or <code>meaning</code> variables are evaluated there. At 07:00, line 31 read <code>informat</code> with the caret after the <code>t</code> and line 32 already showed <code>&#39;&#39;&#39;</code>; the full mnemonic is visible by 08:00. At 09:00 the editor highlights <code>class</code>; at 10:00, <code>Item</code>; at 11:00, <code>:</code>. These are selections, not changes to the definition.</p>
+<p>The earlier 05:37 terminal places two distinct invocations in order. After the first, no textual result is visible before the next prompt. Only the second, explicitly invoking Python, produced the displayed number. At 06:00 that same number is selected, not recalculated.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; .\demo.py
+PS C:\CSCS1240F26&gt; py .\demo.py
+2534258504736</code></pre></div>
+</section><section id="s-30" class="passage"><h3 class="source-heading">A.3 · Remove the indentation, then restore it — <code>demo.py</code>, 11:39–14:00</h3>
+<p>At <code>00-11-39.png</code> the indented class assignment has become a top-level assignment on line 5. The altered opening appears below; the subsequent string text begins with <code>a = Item()</code> at line 12. The blank lines are part of the evidence.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |
+ 3 |
+ 4 |
+ 5 | value = 7
+ 6 |
+ 7 | #print(dir(Item))
+ 8 | #print(type(Item))
+ 9 | #print(Item.value)
+10 | print(id(Item))
+11 | &#39;&#39;&#39;
+12 | a = Item()</code></pre></div>
+<p>The top-level assignment is not a class body. The classroom run flags the first nonblank line after the header. The right side of the exception text is covered by the editor; the visible wrap continues on the following terminal row.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; py .\demo.py
+  File &quot;C:\CSCS1240F26\demo.py&quot;, line 5
+    value = 7
+    ^^^^^
+IndentationError: expected an indented block after class defini[remainder not visible]
+line 1</code></pre></div>
+<p>At <code>00-12-00.png</code> one fewer blank line separates the header and assignment, but it is <strong>still not indented</strong>. The terminal still reports the prior line-5 failure; it is not a record of executing this line-4 edit.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |
+ 3 |
+ 4 | value = 7
+ 5 |
+ 6 | #print(dir(Item))
+ 7 | #print(type(Item))
+ 8 | #print(Item.value)
+ 9 | print(id(Item))
+10 | &#39;&#39;&#39;
+11 | a = Item()</code></pre></div>
+<p>At <code>00-13-00.png</code> the assignment is back inside the class. The opening delimiter follows the one active print; <code>00-14-00.png</code> shows the successful number selected, not another launch.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 7
+ 3 |
+ 4 | #print(dir(Item))
+ 5 | #print(type(Item))
+ 6 | #print(Item.value)
+ 7 | print(id(Item))
+ 8 | &#39;&#39;&#39;</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; py .\demo.py
+1713038239648</code></pre></div>
+</section><section id="s-31" class="passage"><h3 class="source-heading">A.4 · Four probes, then a renamed declaration — <code>demo.py</code>, 15:00–15:56</h3>
+<p>At <code>00-15-00.png</code> the first three print calls are no longer comments. The opening delimiter beneath line 7 still excludes the instance experiment.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 7
+ 3 |
+ 4 | print(dir(Item))
+ 5 | print(type(Item))
+ 6 | print(Item.value)
+ 7 | print(id(Item))
+ 8 | &#39;&#39;&#39;</code></pre></div>
+<p>PowerShell shows another <code>py .\demo.py</code> call. The first result is a list ending in <code>&#39;value&#39;]</code>; the right-hand portion of several rows is hidden by the editor. Readable names include <code>__class__</code>, <code>__delattr__</code>, <code>__dict__</code>, <code>__dir__</code>, <code>__doc__</code>, <code>__firstlineno__</code>, <code>__format__</code>, <code>__ge__</code>, <code>__getattribute__</code>, <code>__gt__</code>, <code>__hash__</code>, <code>__init__</code>, <code>__init_subclass__</code>, <code>__lt__</code>, <code>__module__</code>, <code>__ne__</code>, <code>__new__</code>, <code>__reduce__</code>, <code>__repr__</code>, <code>__setattr__</code>, <code>__sizeof__</code>, <code>__str__</code>, <code>__subclasshook__</code>, <code>__weakref__</code> and <code>value</code>. This is not a purported full transcription. The next three output lines are completely visible:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&lt;class &#39;type&#39;&gt;
+7
+2369932880832</code></pre></div>
+<p>At <code>00-15-56.png</code> the declaration and the use no longer agree. The editor’s status shows the file saved; the terminal still contains the earlier directory (with <code>value</code> selected), type, <code>7</code>, and identity.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     notvalue = 7
+ 3 |
+ 4 | print(dir(Item))
+ 5 | print(type(Item))
+ 6 | print(Item.value)
+ 7 | print(id(Item))
+ 8 | &#39;&#39;&#39;</code></pre></div>
+<p>The definition now installs <code>notvalue</code>, but line 6 requests <code>value</code>. A fresh execution prints the directory and class type before that lookup fails; it cannot reach line 7. This is a prediction from the edited text, separately checked in the teaching section, not a claim that the older scrollback records execution of this version.</p>
+</section><section id="s-32" class="passage"><h3 class="source-heading">A.5 · <code>demo.py</code> — the renamed attribute, the repair and the value-change test (0:16:00–0:20:00)</h3>
+<p>Numbers to the left of <code>|</code> identify source lines; do not type the numbers or the separator. The blocks below are source records, not the teaching versions with added comments. Output uses the instructor&#39;s actual per-run IDs. All the launches identified here show the same PowerShell command, <code>py .\demo.py</code>, at <code>PS C:\CSCS1240F26&gt;</code>; the prompt itself is not part of the command.</p>
+<p><strong>Renamed state, <code>00-16-00.png</code> (partial).</strong> The original top lines and the line reproduced by the traceback are independently visible. The terminal overlays the left edge of several editor lines. The later restored listing below shows the original four-probe arrangement after the repair, not proof of every covered character before it.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     notvalue = 7
+ 3 |
+ 4 | print(dir(Item))</code></pre></div>
+<p>Terminal identifies this line in the failed run:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 6 | print(Item.value)</code></pre></div>
+<p>The directory ended with <code>&#39;notvalue&#39;</code>, then <code>&lt;class &#39;type&#39;&gt;</code> printed. Lookup failed on line 6:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Traceback (most recent call last):
+  File &quot;C:\CSCS1240F26\demo.py&quot;, line 6, in &lt;module&gt;
+    print(Item.value)
+          ^^^^^^^^^^
+AttributeError: type object &#39;Item&#39; has no attribute &#39;value&#39;</code></pre></div>
+<p>Earlier, separate scrollback still visible at 0:16:00: <code>IndentationError: expected an indented block after class definition on line 1</code>; a launch printing <code>1713038239648</code>; and a launch printing the directory ending in <code>&#39;value&#39;</code>, then <code>&lt;class &#39;type&#39;&gt;</code>, <code>7</code>, <code>2369932880832</code>. None of those IDs is output from the renamed-attribute failure.</p>
+<p><strong>Restored editor, <code>00-17-00.png</code>, lines 1–29.</strong> This is the full readable numbered region of the editor, not the bottom of the file. The triple quote on line 8 is as important as the code above it: the subsequent gray text is not this run&#39;s driver.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 7
+ 3 |
+ 4 | print(dir(Item))
+ 5 | print(type(Item))
+ 6 | print(Item.value)
+ 7 | print(id(Item))
+ 8 | &#39;&#39;&#39;
+ 9 | a = Item()
+10 | print(id(a))
+11 |
+12 | b = Item()
+13 | print(id(b))
+14 |
+15 | print(a.value)
+16 | print(b.value)
+17 |
+18 | a.value = 12
+19 | Item.value = 11
+20 |
+21 | print(a.value)
+22 | print(b.value)
+23 |
+24 | print(type(a))
+25 | print(type(a).value)
+26 |
+27 | print(type(dir))
+28 | print(type(id))
+29 | print(type(type))</code></pre></div>
+<p>Lines 4–7 respectively ask for available names, the class object&#39;s type, the value stored on the class, and the class object&#39;s identity. Lines 9–29 show the further experiments set aside: constructing two instances, inspecting their attributes, assigning separately to an instance and the class, and inspecting types. No output for those disabled lines should be inferred from this run.</p>
+<p>Observed directory for the restored name, legible with the terminal foreground at <code>00-19-00.png</code> (reflowed for reading; item order retained):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>[&#39;__class__&#39;, &#39;__delattr__&#39;, &#39;__dict__&#39;, &#39;__dir__&#39;, &#39;__doc__&#39;, &#39;__eq__&#39;,
+&#39;__firstlineno__&#39;, &#39;__format__&#39;, &#39;__ge__&#39;, &#39;__getattribute__&#39;,
+&#39;__getstate__&#39;, &#39;__gt__&#39;, &#39;__hash__&#39;, &#39;__init__&#39;, &#39;__init_subclass__&#39;,
+&#39;__le__&#39;, &#39;__lt__&#39;, &#39;__module__&#39;, &#39;__ne__&#39;, &#39;__new__&#39;, &#39;__reduce__&#39;,
+&#39;__reduce_ex__&#39;, &#39;__repr__&#39;, &#39;__setattr__&#39;, &#39;__sizeof__&#39;,
+&#39;__static_attributes__&#39;, &#39;__str__&#39;, &#39;__subclasshook__&#39;, &#39;__weakref__&#39;,
+&#39;value&#39;]</code></pre></div>
+<p>The remaining output was <code>&lt;class &#39;type&#39;&gt;</code>, <code>7</code>, <code>2788779862080</code>. At <code>00-20-00.png</code>, lines 1–29 match this numbered excerpt except for the following changed source line:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 2 |     value = 11</code></pre></div>
+<p>The new run displayed the directory ending in <code>&#39;value&#39;</code>, then <code>&lt;class &#39;type&#39;&gt;</code>, <code>11</code>, <code>1510962937584</code>. The unchanged spelling but changed printed number is the useful experimental control.</p>
+</section><section id="s-33" class="passage"><h3 class="source-heading">A.6 · <code>demo.py</code> — move the quote boundaries before interpreting the IDs (0:21:00–0:22:00)</h3>
+<p><strong><code>00-21-00.png</code>, lines 1–13.</strong> Editor-only transitional state (modified-buffer indicator visible). The class still owns 11. Here lines 4–7 are inside one string, lines 9–10 are active and line 11 begins a further quoted region. The terminal still shows the previous 11 run.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 11
+ 3 | &#39;&#39;&#39;
+ 4 | print(dir(Item))
+ 5 | print(type(Item))
+ 6 | print(Item.value)
+ 7 | print(id(Item))
+ 8 | &#39;&#39;&#39;
+ 9 | a = Item()
+10 | print(id(a))
+11 | &#39;&#39;&#39;
+12 | b = Item()
+13 | print(id(b))</code></pre></div>
+<p><strong><code>00-21-27.png</code>, lines 3–14.</strong> In this edit a delimiter on line 7 now releases the class-ID print. Lines 9/12 enclose the <code>a</code> experiment instead; the visible <code>b</code> lines following 12 are outside that string. Do not infer a successful execution of those <code>b</code> lines: the terminal shows a one-number run, then a completely separate parser failure. Its line-33 text is established by the terminal, not by extrapolating down from the editor.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 3 | &#39;&#39;&#39;
+ 4 | print(dir(Item))
+ 5 | print(type(Item))
+ 6 | print(Item.value)
+ 7 | &#39;&#39;&#39;
+ 8 | print(id(Item))
+ 9 | &#39;&#39;&#39;
+10 | a = Item()
+11 | print(id(a))
+12 | &#39;&#39;&#39;
+13 | b = Item()
+14 | print(id(b))</code></pre></div>
+<p>Separate launch results (0:21:27; full error legible in <code>00-24-00.png</code> scrollback): first <code>2604214551952</code>; then:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>  File &quot;C:\CSCS1240F26\demo.py&quot;, line 33
+    &#39;&#39;&#39;
+    ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 35)</code></pre></div>
+<p><strong><code>00-22-00.png</code>, lines 7–14.</strong> Line 9 is now blank. The class and instance IDs can both print; line 12 opens the string containing the later material. This run printed <code>1434179590848</code> followed by <code>1434183959952</code>.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 7 | &#39;&#39;&#39;
+ 8 | print(id(Item))
+ 9 |
+10 | a = Item()
+11 | print(id(a))
+12 | &#39;&#39;&#39;
+13 | b = Item()
+14 | print(id(b))</code></pre></div>
+</section><section id="s-34" class="passage"><h3 class="source-heading">A.7 · <code>demo.py</code> — add the object display, then change the formatting of one ID at a time (0:23:00–0:33:00)</h3>
+<p><strong><code>00-23-00.png</code>, lines 1–15.</strong> Adding <code>print(a)</code> shifts the instance ID to line 12 and the next delimiter to line 13. Reading the probes in order prevents accidentally comparing the class ID with the instance address.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 11
+ 3 | &#39;&#39;&#39;
+ 4 | print(dir(Item))
+ 5 | print(type(Item))
+ 6 | print(Item.value)
+ 7 | &#39;&#39;&#39;
+ 8 | print(id(Item))
+ 9 |
+10 | a = Item()
+11 | print(a)
+12 | print(id(a))
+13 | &#39;&#39;&#39;
+14 | b = Item()
+15 | print(id(b))</code></pre></div>
+<p>Observed output, particularly clear at <code>00-24-00.png</code> and <code>00-25-00.png</code>:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>1377438455616
+&lt;__main__.Item object at 0x00000140B5FE86E0&gt;
+1377442891488</code></pre></div>
+<p><strong>Line 8, error then correction.</strong> This is not an error from <code>print(a)</code>. The first edit supplied too few closing parentheses; the displayed traceback points to line 8 and reports <code>SyntaxError: &#39;(&#39; was never closed</code>. Compare the line as shown by the traceback at <code>00-26-00.png</code> with the corrected line as shown in the editor at <code>00-27-00.png</code>:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 8 | print(hex(id(Item))</code></pre></div>
+<p>Corrected active region:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 8 | print(hex(id(Item)))
+ 9 |
+10 | a = Item()
+11 | print(a)
+12 | print(id(a))
+13 | &#39;&#39;&#39;</code></pre></div>
+<p>Now only the class ID is explicitly formatted in hex. Observed corrected run:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x13f95960380
+&lt;__main__.Item object at 0x0000013F95D386E0&gt;
+1372608235232</code></pre></div>
+<p><strong>Line 12, separate error then correction.</strong> The instruction to “keep these consistent” prompted the second edit. The traceback visible at <code>00-28-55.png</code> shows this <em>different</em> malformed line and again reports <code>SyntaxError: &#39;(&#39; was never closed</code>:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>12 | print(hex(id(a))</code></pre></div>
+<p>In the corrected editor at <code>00-29-00.png</code> the terminal overlaps the start of line 12; its readable tail is <code>t(hex(id(a)))</code>. The main teaching version reconstructs the full call as <code>print(hex(id(a)))</code> from that tail, the spelling in the traceback, and the new output. This is not a wholly visible line at 0:29:00. At 0:39:00, line 12 is independently legible as <code>print(hex(id(a)))</code> in the later editor view. The class-ID call on line 8 remains <code>print(hex(id(Item)))</code>.</p>
+<p>Observed corrected run, after the line-12 error, not the earlier line-8 repair:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x29833fada80
+&lt;__main__.Item object at 0x0000029834448590&gt;
+0x29834448590</code></pre></div>
+<p>At <code>00-30-00.png</code>, five leading zeros are highlighted in this last instance display. From <code>00-31-00.png</code> through <code>00-33-00.png</code>, the selected field is instead <code>0000013F95D386E0</code> in the <em>preceding</em> mixed-base output. Its width, not the lower run&#39;s class identity, is what the class counts.</p>
+</section><section id="s-35" class="passage"><h3 class="source-heading">A.8 · <code>demo.py</code> — the lower quoted region becomes a scratchpad (0:34:00)</h3>
+<p><strong><code>00-34-00.png</code>, lines 13–36.</strong> This is a single lower-editor view, not the unseen bottom of the earlier failed script. It shows the two matching triple quotes and the planned class/instance probes between them. Near the bottom, <code>information = data + meaning</code> is a note; <code>0001</code> is the first four-bit group being worked by hand. Neither is terminal output, and neither line executes inside this string.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>13 | &#39;&#39;&#39;
+14 | b = Item()
+15 | print(id(b))
+16 |
+17 | print(a.value)
+18 | print(b.value)
+19 |
+20 | a.value = 12
+21 | Item.value = 11
+22 |
+23 | print(a.value)
+24 | print(b.value)
+25 |
+26 | print(type(a))
+27 | print(type(a).value)
+28 |
+29 | print(type(dir))
+30 | print(type(id))
+31 | print(type(type))
+32 |
+33 | information = data + meaning
+34 | 0001
+35 |
+36 | &#39;&#39;&#39;</code></pre></div>
+<p>Lines 14–31 retain the material the instructor is <em>not</em> testing now. Lines 33–34 show what the number-system discussion added to this region. At this moment only <code>13</code> is selected in the earlier terminal address, and only <code>0001</code> is typed on line 34; the following four-bit groups belong to the discussion or later editor states.</p>
+</section><section id="s-36" class="passage"><h3 class="source-heading">A.9 · <code>demo.py</code>: quoted scratchpad and the one-instance driver (35:00–43:00)</h3>
+<p>Numbers before <code>|</code> are editorial copies of the Sublime gutter, not Python to type. This is an <strong>assembled visual reconstruction</strong>, not a separately recovered file: lines 1–29 are legible at 39:00 and the overlapping tail at 37:00 supplies lines 30–36. Lines 19–29 agree; 35:00 and 36:00 independently show the opening and closing delimiters at 13 and 36. The scratchpad&#39;s final digits are visible at 37:00; they are below the 39:00 viewport. The visible overlap supports the combination, not a claim that an unseen save or execution took place.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 11
+ 3 | &#39;&#39;&#39;
+ 4 | print(dir(Item))
+ 5 | print(type(Item))
+ 6 | print(Item.value)
+ 7 | &#39;&#39;&#39;
+ 8 | print(hex(id(Item)))
+ 9 |
+10 | a = Item()
+11 | print(a)
+12 | print(hex(id(a)))
+13 | &#39;&#39;&#39;
+14 | b = Item()
+15 | print(id(b))
+16 |
+17 | print(a.value)
+18 | print(b.value)
+19 |
+20 | a.value = 12
+21 | Item.value = 11
+22 |
+23 | print(a.value)
+24 | print(b.value)
+25 |
+26 | print(type(a))
+27 | print(type(a).value)
+28 |
+29 | print(type(dir))
+30 | print(type(id))
+31 | print(type(type))
+32 |
+33 | information = data + meaning
+34 | 0001001100011111
+35 |
+36 | &#39;&#39;&#39;</code></pre></div>
+<p>Lines 1–2 create the class. The string at 3–7 keeps earlier probes from running. Line 8 prints the class ID; 10–12 create one instance and show it two ways. The string beginning at 13 means that neither the second instance nor the later type probes run, and that line 33 is a teaching formula rather than an attempted addition. Line 34 changes in the following observed states; the gutters label <strong>separate revisions of the same scratch line</strong>, not successive Python statements:</p>
+<table>
+<thead>
+<tr>
+<th>Frame</th>
+<th align="right">Gutter</th>
+<th>Exact scratch text</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>35:00</td>
+<td align="right">34</td>
+<td><code>0001001100</code></td>
+</tr>
+<tr>
+<td>36:00 and event 36:09</td>
+<td align="right">34</td>
+<td><code>000100110001</code></td>
+</tr>
+<tr>
+<td>37:00</td>
+<td align="right">34</td>
+<td><code>0001001100011111</code></td>
+</tr>
+</tbody></table>
+<p>At 38:00–43:00 the last completed PowerShell <code>py .\demo.py</code> run ends with these three lines, not with the scratch string:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x29833fada80
+&lt;__main__.Item object at 0x0000029834448590&gt;
+0x29834448590</code></pre></div>
+</section><section id="s-37" class="passage"><h3 class="source-heading">A.10 · <code>demo.py</code>: what the old terminal history establishes (38:00 and 44:00–47:00)</h3>
+<p>At 38:00 the scrollback above that final run preserves several <em>previous</em> invocations of <strong><code>py .\demo.py</code></strong>. Read down the table in the order visible; each row represents a separate invocation. The two misses are genuine parse errors in earlier saved states, not failures of the corrected line in the editor alongside them.</p>
+<table>
+<thead>
+<tr>
+<th>Earlier run in the 38:00 scrollback</th>
+<th>Actual output, in order (semicolons separate display lines)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Two numbers</td>
+<td><code>1434179590848</code>; <code>1434183959952</code></td>
+</tr>
+<tr>
+<td>Added object display</td>
+<td><code>1377438455616</code>; <code>&lt;__main__.Item object at 0x00000140B5FE86E0&gt;</code>; <code>1377442891488</code></td>
+</tr>
+<tr>
+<td>Malformed class-ID expression</td>
+<td>Line 8, <code>print(hex(id(Item))</code> → <code>SyntaxError: &#39;(&#39; was never closed</code></td>
+</tr>
+<tr>
+<td>Hex class ID, decimal instance ID</td>
+<td><code>0x13f95960380</code>; <code>&lt;__main__.Item object at 0x0000013F95D386E0&gt;</code>; <code>1372608235232</code></td>
+</tr>
+<tr>
+<td>Malformed instance-ID expression</td>
+<td>Line 12, <code>print(hex(id(a))</code> → <code>SyntaxError: &#39;(&#39; was never closed</code></td>
+</tr>
+</tbody></table>
+<p>At 44:00 the terminal is scrolled back still farther. At the top, the visible tail of a run is <code>&lt;class &#39;type&#39;&gt;</code>, <code>7</code>, <code>2788779862080</code>; the start is off-screen. The next command shows a directory listing, then <code>&lt;class &#39;type&#39;&gt;</code>, <code>11</code>, <code>1510962937584</code>. Here is the observed list, rewrapped for reading without changing the names or order:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>[&#39;__class__&#39;, &#39;__delattr__&#39;, &#39;__dict__&#39;, &#39;__dir__&#39;, &#39;__doc__&#39;, &#39;__eq__&#39;,
+ &#39;__firstlineno__&#39;, &#39;__format__&#39;, &#39;__ge__&#39;, &#39;__getattribute__&#39;, &#39;__getstate__&#39;,
+ &#39;__gt__&#39;, &#39;__hash__&#39;, &#39;__init__&#39;, &#39;__init_subclass__&#39;, &#39;__le__&#39;, &#39;__lt__&#39;,
+ &#39;__module__&#39;, &#39;__ne__&#39;, &#39;__new__&#39;, &#39;__reduce__&#39;, &#39;__reduce_ex__&#39;, &#39;__repr__&#39;,
+ &#39;__setattr__&#39;, &#39;__sizeof__&#39;, &#39;__static_attributes__&#39;, &#39;__str__&#39;,
+ &#39;__subclasshook__&#39;, &#39;__weakref__&#39;, &#39;value&#39;]</code></pre></div>
+<p>A separate invocation below it shows <code>2604214551952</code>. The next reports line 33 of <code>C:\CSCS1240F26\demo.py</code>, displays <code>&#39;&#39;&#39;</code> and reports <code>SyntaxError: unterminated triple-quoted string literal (detected at line 35)</code>. These are not fresh outputs from the one-instance driver at right. The reason to revisit this history is the selection in the list: <code>__new__</code> at 45:00, <code>__init__</code> at 46:00–47:00. The instructor points out the preexisting machinery without writing either method. In the neighboring editor, 40:00 places the caret after <code>Item()</code>; 41:00 selects the call, 42:00 selects <code>Item(</code> and 43:00 selects <code>Item</code>, highlighting matches. The focus changes, not the expression&#39;s executable spelling.</p>
+</section><section id="s-38" class="passage"><h3 class="source-heading">A.11 · <code>demo.py</code>: activating a second instance and changing its display (48:00 and 48:15)</h3>
+<p>The earlier upper lines 1–12 remain legible in both frames. These are the distinct lower excerpts where the active code changes; the new string boundary at line 16 leaves the attribute reads below it inactive.</p>
+<p>48:00 — decimal ID of <code>b</code>:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>13 |
+14 | b = Item()
+15 | print(id(b))
+16 | &#39;&#39;&#39;
+17 | print(a.value)
+18 | print(b.value)</code></pre></div>
+<p>The editor has selected <code>hex(id(a))</code> in line 12 and reports ten characters copied. The last completed <code>py .\demo.py</code> at left has four outputs:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x18ef195df60
+&lt;__main__.Item object at 0x0000018EF1DF8590&gt;
+0x18ef1df8590
+1713454875984</code></pre></div>
+<p>48:15 — hexadecimal ID of <code>b</code>, <strong>new invocation</strong>:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>13 |
+14 | b = Item()
+15 | print(hex(id(b)))
+16 | &#39;&#39;&#39;
+17 | print(a.value)
+18 | print(b.value)</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x23ca394c7f0
+&lt;__main__.Item object at 0x0000023CA3EA8590&gt;
+0x23ca3ea8590
+0x23ca3e98550</code></pre></div>
+<p>Both revisions call the class again at line 14. Only the formatting of the last printed ID changes in the source. New allocations in the new run account for the different concrete numbers on the other lines. Do not convert the decimal result from the <em>first</em> run and expect it to equal the hex result from the <em>second</em>.</p>
+</section><section id="s-39" class="passage"><h3 class="source-heading">A.12 · <code>demo.py</code>: expose just the first two reads, then expose the instance assignment (49:00–50:58)</h3>
+<p>49:00 — the visible changed region puts the new quotation boundary at 19. At this instant, the console still ends at the previous <code>0x23ca3e98550</code>; it does not yet show two elevens. 50:00 corroborates this source state and shows the separate six-line result below.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>14 | b = Item()
+15 | print(hex(id(b)))
+16 |
+17 | print(a.value)
+18 | print(b.value)
+19 | &#39;&#39;&#39;
+20 | a.value = 12
+21 | Item.value = 11
+22 |
+23 | print(a.value)
+24 | print(b.value)
+25 |
+26 | print(type(a))
+27 | print(type(a).value)
+28 |
+29 | print(type(dir))
+30 | print(type(id))
+31 | print(type(type))</code></pre></div>
+<p>50:00 — observed <code>py .\demo.py</code> result. Lines 17–18 account for the last two outputs; lines 20–24 are still quoted.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x1b4575cf0b0
+&lt;__main__.Item object at 0x000001B457928590&gt;
+0x1b457928590
+0x1b457918550
+11
+11</code></pre></div>
+<p>50:58 — <strong>observed editor</strong>, from a single frame; the boundary has moved to 25. This transcribes the visible program down to the final legible line. The closing boundary and lower lines are not in this viewport; the older closing line 36 is not assumed to persist.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 11
+ 3 | &#39;&#39;&#39;
+ 4 | print(dir(Item))
+ 5 | print(type(Item))
+ 6 | print(Item.value)
+ 7 | &#39;&#39;&#39;
+ 8 | print(hex(id(Item)))
+ 9 |
+10 | a = Item()
+11 | print(a)
+12 | print(hex(id(a)))
+13 |
+14 | b = Item()
+15 | print(hex(id(b)))
+16 |
+17 | print(a.value)
+18 | print(b.value)
+19 |
+20 | a.value = 12
+21 | Item.value = 11
+22 |
+23 | print(a.value)
+24 | print(b.value)
+25 | &#39;&#39;&#39;
+26 | print(type(a))
+27 | print(type(a).value)
+28 |
+29 | print(type(dir))</code></pre></div>
+<p>Here line 20 sets <code>value</code> on the first instance; line 21 <strong>assigns</strong>, rather than prints, <code>Item.value</code>. Lines 23–24 now read through <code>a</code> and <code>b</code>. But the last completed command in the same 50:58 terminal shows only six outputs. The address literals prove this is a different invocation from the one at 50:00, even though both end with <code>11</code> and <code>11</code>:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x19f6ba5d400
+&lt;__main__.Item object at 0x0000019F6BE28590&gt;
+0x19f6be28590
+0x19f6be18550
+11
+11</code></pre></div>
+<p>No additional <code>12</code> appears in that terminal result. The editor predicts the next pair; the six printed lines cannot establish which unprinted assignments ran.</p>
+</section><section id="s-40" class="passage"><h3 class="source-heading">A.13 · <code>demo.py</code>: compare the class and two instances (51:00)</h3>
+<p>The numbers before the bars are the editor gutter, not Python to type. This first state is a visible excerpt (lines 1–29 of <code>00-51-00.png</code>); later lines are offscreen. Lines 3 and 7 put the first three print statements inside a triple-quoted string. Line 25 starts a different string: the type probes below it are not active here. Do not use the later blank line 25 to fill in this earlier state.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 11
+ 3 | &#39;&#39;&#39;
+ 4 | print(dir(Item))
+ 5 | print(type(Item))
+ 6 | print(Item.value)
+ 7 | &#39;&#39;&#39;
+ 8 | print(hex(id(Item)))
+ 9 |
+10 | a = Item()
+11 | print(a)
+12 | print(hex(id(a)))
+13 |
+14 | b = Item()
+15 | print(hex(id(b)))
+16 |
+17 | print(a.value)
+18 | print(b.value)
+19 |
+20 | a.value = 12
+21 | Item.value = 11
+22 |
+23 | print(a.value)
+24 | print(b.value)
+25 | &#39;&#39;&#39;
+26 | print(type(a))
+27 | print(type(a).value)
+28 |
+29 | print(type(dir))</code></pre></div>
+<p>Lines 8–15 distinguish the class from the two newly created instances. Compare the object representation on line 11 with the hexadecimal identity on line 12: in this classroom run, the digits for <code>a</code> match apart from case and padding. Lines 17–24 test a different question: reading a shared attribute and then giving <code>a</code> a value of its own. The editor has the final two prints by 51:00, but the <strong>last run then visible</strong> ends in just <code>11</code>, <code>11</code> (its class identity is <code>0x19f6ba5d400</code>). The later run ending in four values is visible at 52:00. These are not the same execution.</p>
+<p>Observed comparison run, visible at 52:00. The first four lines after the command identify the class, display the first item, show that item&#39;s identity, then show the second item&#39;s identity. Addresses are historical observations, not expected constants.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; py .\demo.py
+0x224dee8f220
+&lt;__main__.Item object at 0x00000224DF408590&gt;
+0x224df408590
+0x224df3f8550
+11
+11
+12
+11</code></pre></div>
+</section><section id="s-41" class="passage"><h3 class="source-heading">A.14 · <code>demo.py</code>: reactivate the type probes (52:00–54:00)</h3>
+<p><em>Assembled visual reconstruction:</em> <code>00-53-00.png</code> supplies lines 1–29; <code>00-52-35.png</code> supplies 30–38 and displays the overlap at 10–29. The overlap agrees, including the now-blank line 25; the join describes the compatible editor views, not unseen keystrokes. The root-level notes at lines 33–34 are data inside triple quotes, not active arithmetic or a Python binary literal.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 11
+ 3 | &#39;&#39;&#39;
+ 4 | print(dir(Item))
+ 5 | print(type(Item))
+ 6 | print(Item.value)
+ 7 | &#39;&#39;&#39;
+ 8 | print(hex(id(Item)))
+ 9 |
+10 | a = Item()
+11 | print(a)
+12 | print(hex(id(a)))
+13 |
+14 | b = Item()
+15 | print(hex(id(b)))
+16 |
+17 | print(a.value)
+18 | print(b.value)
+19 |
+20 | a.value = 12
+21 | Item.value = 11
+22 |
+23 | print(a.value)
+24 | print(b.value)
+25 |
+26 | print(type(a))
+27 | print(type(a).value)
+28 |
+29 | print(type(dir))
+30 | print(type(id))
+31 | print(type(type))
+32 | &#39;&#39;&#39;
+33 | information = data + meaning
+34 | 0001001100011111
+35 |
+36 | &#39;&#39;&#39;
+37 |
+38 |</code></pre></div>
+<p>Lines 26–27 distinguish “what is <code>a</code>?” from “what is the value on its class?” Lines 29–31 ask about <code>dir</code>, <code>id</code>, and <code>type</code> themselves, without invoking the first two. The later comparison-and-type run is now visible at 52:35; its leading addresses differ from the comparison-only run.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; py .\demo.py
+0x1f4b7d3d390
+&lt;__main__.Item object at 0x000001F4B82E8590&gt;
+0x1f4b82e8590
+0x1f4b82d8550
+11
+11
+12
+11
+&lt;class &#39;__main__.Item&#39;&gt;
+11
+&lt;class &#39;builtin_function_or_method&#39;&gt;
+&lt;class &#39;builtin_function_or_method&#39;&gt;
+&lt;class &#39;type&#39;&gt;</code></pre></div>
+</section><section id="s-42" class="passage"><h3 class="source-heading">A.15 · <code>demo.py</code>: clear the driver and begin the initializer (55:15–56:00)</h3>
+<p>Two distinct in-progress buffers. <code>00-55-15.png</code> shows only the class and its class attribute after the longer driver disappears. At <code>00-56-00.png</code>, the initializer has replaced the class attribute, but the assignment still has no right-hand expression. Neither image shows either draft being run; the older PowerShell text is unchanged.</p>
+<p>At 55:15:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     value = 11
+ 3 |</code></pre></div>
+<p>At 56:00:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     def __init__(self, value):
+ 3 |         self.value =&#32;
+ 4 |</code></pre></div>
+</section><section id="s-43" class="passage"><h3 class="source-heading">A.16 · <code>demo.py</code>: no explicit value (57:00–57:15)</h3>
+<p><code>00-57-00.png</code> shows a complete assignment inside the initializer and a call with empty parentheses outside the class. <code>py .\demo.py</code> is present on the input line at 57:00; the traceback is visible at <code>00-57-15.png</code>. Line 5 fails before <code>a</code> can receive a result, so line 6 does not print an old or default value.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     def __init__(self, value):
+ 3 |         self.value = value
+ 4 |
+ 5 | a = Item()
+ 6 | print(a.value)
+ 7 |</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; py .\demo.py
+Traceback (most recent call last):
+  File &quot;C:\CSCS1240F26\demo.py&quot;, line 5, in &lt;module&gt;
+    a = Item()
+TypeError: Item.__init__() missing 1 required positional argument: &#39;value&#39;</code></pre></div>
+</section><section id="s-44" class="passage"><h3 class="source-heading">A.17 · <code>demo.py</code>: supply the string (58:00–58:12)</h3>
+<p>In <code>00-58-00.png</code>, the argument is already in the editor; the terminal error alongside it still quotes the <em>old</em> <code>a = Item()</code>. <code>00-58-12.png</code> adds a new invocation and the first <code>abc</code>. Line 3 remembers the argument on the new object, and line 6—not line 3—produces the output.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     def __init__(self, value):
+ 3 |         self.value = value
+ 4 |
+ 5 | a = Item(&quot;abc&quot;)
+ 6 | print(a.value)
+ 7 |</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; py .\demo.py
+abc</code></pre></div>
+</section><section id="s-45" class="passage"><h3 class="source-heading">A.18 · <code>demo.py</code>: rename the first parameter (59:00 through the closing explanation)</h3>
+<p><code>00-59-00.png</code> and <code>00-59-02.png</code> show <code>me</code> at lines 2–3 and a second <code>abc</code> after a second successful invocation. The class-call syntax and the printed attribute have not changed. The final editor highlights at <code>01-02-00.png</code> and <code>01-03-00.png</code> point out the string argument and the repeated <code>value</code> spelling without introducing another revision.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     def __init__(me, value):
+ 3 |         me.value = value
+ 4 |
+ 5 | a = Item(&quot;abc&quot;)
+ 6 | print(a.value)
+ 7 |</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26&gt; py .\demo.py
+abc</code></pre></div>
+<p>At <code>01-00-00.png</code> the terminal is looking back: <code>__new__</code> is selected in an older name list; at <code>01-01-00.png</code> it is <code>__init__</code>. The old list runs end respectively in <code>&lt;class &#39;type&#39;&gt;</code>, <code>7</code>, <code>2788779862080</code> and <code>&lt;class &#39;type&#39;&gt;</code>, <code>11</code>, <code>1510962937584</code>; another older invocation prints <code>2604214551952</code>. Older errors also visible in scrollback include <code>AttributeError: type object &#39;Item&#39; has no attribute &#39;value&#39;</code> and a triple-quoted-string <code>SyntaxError</code> pointing to line 33. These do not come from the six-line <code>me</code> version and are not additional runs of it. At <code>01-03-47.png</code> OBS is in front of the editor with its Stop Recording control visible; the still does not establish a click.</p>
+</section><section id="s-46" class="passage"><h2 class="source-heading">Micro-Learning Insights · removable appendix</h2>
+<ul>
+<li><strong>Give a number its question back.</strong> Before interpreting terminal digits, find the expression inside <code>print</code>. In this lesson <code>Item.value</code> and <code>id(Item)</code> both produce integers but answer different questions.</li>
+<li><strong>Use indentation as evidence.</strong> Before reasoning about <code>value = 7</code>, ask whether it is inside the class. An indented <code>pass</code> can satisfy the parser; it cannot turn an unindented assignment into a class attribute.</li>
+<li><strong>Change one recognizable value.</strong> The instructor changes 7 to 11 and reruns. That distinguishes a live connection to <code>Item.value</code> from a coincidental 7 in earlier output.</li>
+<li><strong>Read nested calls inside out.</strong> In <code>print(hex(id(a)))</code>, identify the object, convert its identity integer to text, then display the text. Conversion did not make another <code>Item</code>.</li>
+<li><strong>Compare within the same run.</strong> A padded uppercase address and a shorter lowercase hex number can represent the same integer. Discard neither until you have accounted for base, case, and leading zeros.</li>
+<li><strong>Convert four bits at a time.</strong> For the instructor’s discussed hex prefix <code>13F</code>, retain one four-bit group per numeral: <code>0001 0011 1111</code>. The final <code>F</code> uses all four place weights. Do not copy the extra <code>0001</code> group from the editor scratchpad into that conversion.</li>
+<li><strong>Read the left side of the dot.</strong> After <code>a.value = 12</code>, <code>type(a).value</code> still asks the class for its value. Changing the expression from <code>a</code> to <code>type(a)</code> changes where you look.</li>
+<li><strong>Predict the next line that will not run.</strong> If <code>Item()</code> fails during initialization, assignment to <code>a</code> does not complete and the following print never displays a value. Start debugging at the reported call, not the absent output.</li>
+<li><strong>Rename the receiver as a test, not a style recommendation.</strong> The instructor’s alternate <code>me</code> works when the body uses it consistently. Use <code>self</code> in ordinary Python so other readers recognize the role immediately.</li>
+<li><strong>Distinguish a short-lived name from lasting data.</strong> <code>value</code> disappears as a local parameter when the method finishes; the object still has its attribute. Matching spellings on the two sides of <code>self.value = value</code> do not make them the same storage location.</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

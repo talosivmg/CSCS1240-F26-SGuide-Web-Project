@@ -1,0 +1,7 @@
+import { page } from "./layout.mjs";
+export default page({
+  title: "Reference lab",
+  active: "Code lab",
+  script: '<script defer src="assets/lab.js"></script>',
+  body: `<div class="crumb"><a href="index.html">Overview</a> / Code lab</div><header class="page-title"><span class="eyebrow">Original Fieldnotes experiment</span><h1>Reference lab</h1><p>Step through a Python list assignment. Watch what happens to each name when two variables share a list or one takes a copy.</p></header><div class="lab-controls"><label for="experiment">Experiment</label><select id="experiment"><option value="alias">Shared reference</option><option value="copy">Independent copy</option></select></div><div class="lab-grid"><section class="editor"><div class="editor-title">reference_study.py</div><ol id="program"></ol></section><section class="memory"><span class="eyebrow">Object view</span><h2>Names &amp; lists</h2><div id="objects"></div><p class="output">Output <samp id="output">—</samp></p></section></div><div class="step-controls"><button id="prev" class="btn" type="button">Previous</button><button id="next" class="btn primary" type="button">Next step</button><button id="reset" class="quiet" type="button">Reset</button><span id="step-count"></span></div><p id="explanation" role="status" class="explanation"></p><a class="text-link" href="library.html?topic=1">Explore guides on objects &amp; references</a>`,
+});

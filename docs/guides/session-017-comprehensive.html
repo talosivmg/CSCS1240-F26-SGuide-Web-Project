@@ -1,0 +1,1821 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 17 · Collections Call Stacks and Linked Nodes · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 17</div><header class="reader-head"><span class="eyebrow">Session 17 · Comprehensive</span><h1>Collections Call Stacks and Linked Nodes</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_17_Collections_Call_Stacks_and_Linked_Nodes_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_17_Collections_Call_Stacks_and_Linked_Nodes_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> <a href="session-017-supplemental.html">Read supplemental edition</a></div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">Python collections, call stacks, and the missing banana</option><option value="s-2">0:02:36 — Choose a collection by what must stay true</option><option value="s-3">0:04:24 — Ask Python what each notation actually made</option><option value="s-4">0:09:27 — Add one member, not a list of members</option><option value="s-5">0:13:13 — Separate what changed from what came back</option><option value="s-6">0:15:30 — From a traceback to a call inside a string</option><option value="s-7">0:17:00 — Read the other definitions in the same editor window</option><option value="s-8">0:19:54 — Push and pop from the same end</option><option value="s-9">0:22:00 — How does &quot;fresh&quot; get into milk , and where does the answer go?</option><option value="s-10">A later screen reveals one more version: omit the flour</option><option value="s-11">0:25:00 — Read a traceback from the failure back to its caller</option><option value="s-12">0:28:00 — The set is not a stack: keep the return value separate from the mutation</option><option value="s-13">0:31:00 — Make an empty dictionary; distinguish a key from a position</option><option value="s-14">0:34:00 — Why j[&quot;2&quot;] fails but i[&quot;one&quot;] works</option><option value="s-15">0:38:00 — Ask one dictionary three different questions</option><option value="s-16">0:42:00 — Change i , inspect k : what did the saved view remember?</option><option value="s-17">0:44:00 — Syntax to remember from these examples</option><option value="s-18">0:45:00 — Write the pairs directly: why quoting red matters</option><option value="s-19">0:46:30 — From a dictionary to JSON text and back</option><option value="s-20">0:51:00 — Which parser sees the quotation marks first?</option><option value="s-21">0:55:00 — A module, a class, and an apple are three different things</option><option value="s-22">0:58:00 — Read the rest of the successful driver: walk the links in both directions</option><option value="s-23">1:00:00 — Why neither id(item) nor type(item) can work here</option><option value="s-24">1:01:00 — Naming conveys intent; spelling controls lookup</option><option value="s-25">1:04:45 — Constructing an item does not link it to a neighbor</option><option value="s-26">1:08:00 — What must exist before you can append?</option><option value="s-27">1:11:15 — Why can a method call its own class, and which names must match?</option><option value="s-28">1:15:42 — Remove the initializer: make the error move</option><option value="s-29">1:17:42 — One typed argument, two parameters</option><option value="s-30">1:21:33 — After line four, does fruit still mean apple?</option><option value="s-31">1:31:00 — Walk the links without losing the end</option><option value="s-32">1:32:00 — One more step back: distinguish the move from the failed print</option><option value="s-33">1:37:12 — The reverse operation: put a new item before apple</option><option value="s-34">1:38:37 — Ignore the two return values: which node does the second call change?</option><option value="s-35">1:41:54 — Start from apple instead: read the output before predicting the error</option><option value="s-36">1:46:38 — Can going backward bring banana back?</option><option value="s-37">1:48:38 — Separate saved files, uncommitted edits, and the history Git can show</option><option value="s-38">Knowledge check</option><option value="s-39">Answer key</option><option value="s-40">Library of definitions</option><option value="s-41">Sources</option><option value="s-42">Historical screen-code appendix</option><option value="s-43">0:03:00 — Earlier Item checkout and fruit-driver scrollback</option><option value="s-44">0:05:00–0:16:00 — Python shell record: types, a failed add, and two ways to remove</option><option value="s-45">0:22:00–0:29:00 — example.py : calls, return values and successive definitions</option><option value="s-46">0:32:00–0:44:00 — The dictionary experiment in the interactive shell</option><option value="s-47">0:45:00–0:55:00 — Interactive source record: dictionary, module, and JSON text</option><option value="s-48">0:56:00 / 1:05:00–1:07:00 — src/item.py : the visible class prefix</option><option value="s-49">0:58:00 — test/fruit.py : the early, one-ID editor state</option><option value="s-50">0:59:00 — test/fruit.py : successful three-ID version</option><option value="s-51">1:00:00–1:04:00 — test/fruit.py : two failing probes and two naming edits</option><option value="s-52">1:10:00 — src/item.py : the class behind each linked node</option><option value="s-53">1:14:00 — src/item.py : rename both uses inside append</option><option value="s-54">1:15:58–1:19:00 — src/item.py and test/fruit.py : the two failures</option><option value="s-55">1:20:00 — src/item.py : initializer active again</option><option value="s-56">1:22:00–1:31:00 — test/fruit.py : a movable reference and a manual walk</option><option value="s-57">1:32:00–1:38:00 — src/item.py : the class and the unfinished method</option><option value="s-58">1:32:00–1:33:34 — test/fruit.py : keep the tail, then try a third backward move</option><option value="s-59">1:39:00 — test/fruit.py : two bare calls and the original two-hop start</option><option value="s-60">1:42:00–1:43:00 — test/fruit.py : start from the retained apple</option><option value="s-61">1:48:00 — test/fruit.py : reverse the second move</option><option value="s-62">1:48:57–1:50:00 — Checkout evidence and the last preview</option><option value="s-63">Micro-Learning Insights · removable appendix</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=17">Search session 17</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">Python collections, call stacks, and the missing banana</h1>
+<p><strong>CSCS1240F26 · Session 17 · Worked teaching companion</strong></p>
+<p>When the class asks a set to remove <code>2</code>, the number disappears, but the variable meant to receive it does not contain <code>2</code>. Later, a call that creates a banana succeeds, yet the next walk through the fruit list skips the banana. These are two different surprises with the same useful starting question: <em>what did the call change, and what did the caller do with the value it returned?</em></p>
+<p><strong>Reading route.</strong> Start in the interactive Python shell with lists, tuples, and sets. Follow the question about <code>pop()</code> into the call stack and tracebacks. Then use dictionaries and JSON to separate a Python object from the text that describes it. Finally, trace the same apple, banana, and peach through both directions of a hand-built list. The knowledge check and definitions precede the historical screen listings; the final insights appendix is detachable.</p>
+<p><strong>Recording and evidence.</strong> <a href="https://www.youtube.com/watch?v=scn2bNF9RRA&amp;t=1s">JoesTA · CSCS1240F26 17</a>.[1] Times are elapsed recording times, not clock times. The saved English auto-captions have 2,716 cues, beginning at 0:00:00.560 and ending at 1:49:50.520. Their words match the saved timestamped transcript. Turns are not reliably named. The capture manifests report a video duration of 1:50:01.550. The final 11.03 seconds have no caption; that does not establish silence.</p>
+<p><strong>Visual coverage.</strong> The same-recording PNGs cover all 111 whole minutes, 0:00:00 through 1:50:00, with nine additional event frames and a closing frame at 1:50:00.800. All 121 images decoded at 1920 × 1080. These are requested seek times, not probed timestamps of individual decoded frames. No source movie was located for a fresh pixel comparison. A still can establish what was visible, not that the instructor saved or ran the editor buffer next to a terminal. The annotated examples explain behavior; the historical appendix preserves what was legible on screen.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">0:02:36 — Choose a collection by what must stay true</h2>
+<p>The class has been building a doubly linked list: neighboring items can be connected in both directions. Before extending it, the instructor returns to the previous session’s question: why would Python offer several ways to collect values? If two apples occur in a sequence, you might need both occurrences and their positions. If all you need is which fruits occur, counting apple twice is precisely what you do <em>not</em> want. Start with the problem, not the familiar list.</p>
+<p>A terminal visible at 0:03:00 supplies a reminder of the custom project. Its existing scrollback shows <strong><code>git checkout master~17</code></strong>, a checkout at <strong><code>fc6c333</code></strong>, and <strong><code>py .\test\fruit.py</code></strong> displaying <strong><code>apple</code></strong>, <strong><code>banana</code></strong>, <strong><code>peach</code></strong>, <strong><code>banana</code></strong>, <strong><code>apple</code></strong>, one per line. The output is consistent with visiting fruit in both directions; the driver&#39;s instructions aren&#39;t visible here, so it does not establish a particular traversal implementation. This is not a run of the collection expressions below.</p>
+<table>
+<thead>
+<tr>
+<th>Ask of the collection</th>
+<th>List</th>
+<th>Tuple</th>
+<th>Set</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Can I change its membership or replace entries in place?</td>
+<td>Yes</td>
+<td>No: its sequence of entries is fixed</td>
+<td>Yes: add or remove members</td>
+</tr>
+<tr>
+<td>Is position part of its meaning?</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No: membership has no first or last position</td>
+</tr>
+<tr>
+<td>Can equal values occur more than once?</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No: adding an existing value does not increase membership</td>
+</tr>
+</tbody></table>
+<p>A tuple&#39;s immutability means you cannot replace one of its entries, not that a name can never be assigned another tuple. Similarly, an unordered set may display its members in a particular sequence without promising that sequence to your program.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>list</code></strong> — keep an ordered, editable sequence; repeating a fruit is allowed.</li>
+<li><strong><code>tuple</code></strong> — preserve a sequence of entries without allowing replacement, insertion or removal in that tuple.</li>
+<li><strong><code>set</code></strong> — track distinct members, not their positions or counts of repetitions.</li>
+<li><strong><code>git checkout master~17</code></strong> and <strong><code>fc6c333</code></strong> — the checkout shown in the custom-list shell; the message identifies addition of the append operation.</li>
+<li><strong><code>py .\test\fruit.py</code></strong> — earlier visible driver run; <strong><code>apple</code></strong>, <strong><code>banana</code></strong>, <strong><code>peach</code></strong>, <strong><code>banana</code></strong>, <strong><code>apple</code></strong> are its five output lines, not a set display.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">0:04:24 — Ask Python what each notation actually made</h2>
+<p>In the interactive Python shell, a bare expression can display its value without an explicit print. The instructor uses <strong><code>type()</code></strong> to test an assumption: does calling a class and writing a literal produce the same <em>kind</em> of object? Both list expressions produce empty lists, but they create two distinct lists, not one object under two names.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> Read these as inputs at the interactive prompt. Results in comments are the classroom displays (completed sequence visible at 0:08:00).</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>a = list()       # Call the list constructor; a refers to a new empty list.
+b = []           # Create another empty list using square brackets.
+type(a)          # &lt;class &#39;list&#39;&gt;
+type(b)          # &lt;class &#39;list&#39;&gt;; same type does not mean same object.
+c = tuple()      # No items supplied: c refers to the empty tuple.
+type(c)          # &lt;class &#39;tuple&#39;&gt;
+d = (3)          # Group the expression 3; d refers to an integer.
+type(d)          # &lt;class &#39;int&#39;&gt;, not a tuple.
+e = (2,3)        # The comma separates two entries; keep their order.
+type(e)          # &lt;class &#39;tuple&#39;&gt;
+f = set()        # Create an empty set; keep it for the next experiments.
+type(f)          # &lt;class &#39;set&#39;&gt;</code></pre></div>
+<p>Why was <strong><code>(3)</code></strong> not a tuple? Parentheses can just group an arithmetic expression. Three in parentheses is still three. In <strong><code>(2,3)</code></strong>, the comma does different work. A useful refinement to the class&#39;s “multiple values” explanation: <strong><code>(3,)</code></strong> really is a one-item tuple. It needs a comma, not a second value. The empty tuple <strong><code>()</code></strong> is a special case.</p>
+<p>The instructor says sets have no literal and later calls the braces in the display just a representation. The empty-set example is right; the wider claim is not. <strong><code>set()</code></strong> makes an empty set because <strong><code>{}</code></strong> already means empty dictionary. Braces with comma-separated values, such as <strong><code>{2,4,6}</code></strong>, <em>do</em> construct a nonempty set. There is no need to invent new punctuation. The following checks were run independently, not typed in the recording:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>type((3,))     # &lt;class &#39;tuple&#39;&gt;: one value and a trailing comma.
+type({})       # &lt;class &#39;dict&#39;&gt;: empty braces alone are not a set.
+{2,2,4}        # {2, 4}: equal members collapse even in the literal.</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>type()</code></strong> — inspect the object rather than identifying it from its punctuation alone.</li>
+<li><strong><code>list()</code></strong> and <strong><code>[]</code></strong> — each makes an empty list; <strong><code>a</code></strong> and <strong><code>b</code></strong> refer to separate objects.</li>
+<li><strong><code>tuple()</code></strong> and <strong><code>()</code></strong> — two ways to express the empty tuple.</li>
+<li><strong><code>(3)</code></strong>, <strong><code>(3,)</code></strong>, <strong><code>(2,3)</code></strong> — respectively an integer, a one-item tuple, and a two-item tuple.</li>
+<li><strong><code>set()</code></strong> — the constructor used for the empty set <strong><code>f</code></strong>.</li>
+<li><strong><code>{}</code></strong> versus <strong><code>{2,4,6}</code></strong> — empty dictionary versus nonempty set. <strong><code>{2,2,4}</code></strong> contains just two distinct integers.</li>
+</ul>
+</section><section id="s-4" class="passage"><h2 class="source-heading">0:09:27 — Add one member, not a list of members</h2>
+<p>How do you put something into the empty set? Rather than guessing a method name, the instructor enters <strong><code>dir(f)</code></strong>. It lists names available on this particular object; among them are <strong><code>add</code></strong>, <strong><code>pop</code></strong>, and <strong><code>remove</code></strong>. Why not call the operation <strong><code>append</code></strong> or <strong><code>insert</code></strong>? Appending to a list puts a value <em>at the end</em>. Inserting at a position also assumes an order. Adding to a set promises only that the member will be present. The instructor initially overlooks <strong><code>remove</code></strong> in the long list, then finds it: inspect the actual names rather than relying on the first glance.</p>
+<p>The test at 0:13:00 is more specific than “sets can&#39;t hold lists of values.” The call passes <em>one</em> argument: a list containing three integers. Python tries to store the list itself as one member; it does not unpack the three integers. A set needs elements with a usable stable hash for membership lookup. Ordinary lists are mutable and unhashable. The attempt therefore raises an exception before anything is added.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> Each statement was entered at a separate prompt; the exception does not prevent entering the next command.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>f.add([2,4,6])   # One argument, a list. Raises TypeError; f stays empty.
+f.add(2)         # Store the integer 2, not a list. f now contains 2.
+f.add(4)         # Add a distinct member to the same set: 2 and 4.
+f.add(6)         # Add a third member. The existing set changed in place.
+f                # REPL displays {2, 4, 6}; the add calls printed nothing.</code></pre></div>
+<p>Classroom error, exactly as displayed:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>TypeError: cannot use &#39;list&#39; as a set element (unhashable type: &#39;list&#39;)</code></pre></div>
+<p>The instructor acknowledges that a loop could avoid retyping the three calls. The instructor also recalls that adding a duplicate did not add another occurrence. A small independently run version makes both points visible:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>f = set()                 # Start over with a NEW empty set for this example.
+for v in [2,4,6,6]:       # Visit four integers; the last repeats 6.
+    f.add(v)              # Add this integer, not the list used by the loop.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Pass</th>
+<th align="right">Integer supplied</th>
+<th>Members after call</th>
+<th>Return from the call</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">2</td>
+<td><code>{2}</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">4</td>
+<td><code>{2, 4}</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">6</td>
+<td><code>{2, 4, 6}</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td align="right">6</td>
+<td><code>{2, 4, 6}</code> — unchanged</td>
+<td><code>None</code></td>
+</tr>
+</tbody></table>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>dir(f)</code></strong> — asks for available names, including <strong><code>add</code></strong>, <strong><code>pop</code></strong>, and <strong><code>remove</code></strong>; it does not call them.</li>
+<li><strong><code>append</code></strong> / <strong><code>insert</code></strong> — imply an end or a position; neither describes set membership.</li>
+<li><strong><code>f.add([2,4,6])</code></strong> — tries to add an unhashable list as one member and raises <strong><code>TypeError</code></strong>.</li>
+<li><strong><code>f.add(2)</code></strong>, <strong><code>f.add(4)</code></strong>, <strong><code>f.add(6)</code></strong> — three calls with individually hashable integers. A repeated 6 adds nothing new.</li>
+<li><strong><code>for v in [2,4,6,6]:</code></strong> — it is fine to <em>loop over</em> a list to add its members; the error concerns <em>storing</em> the list itself.</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">0:13:13 — Separate what changed from what came back</h2>
+<p>A student chooses 2 to remove from the three-member set. When <strong><code>g = f.remove(2)</code></strong> finishes, there are two different questions to ask: <em>What remains in the set?</em> and <em>What did the call return to the assignment?</em> Examining just one name cannot answer both. Continue from the classroom set with members 2, 4 and 6.</p>
+<p><strong>Annotated teaching version — guide-added comments; classroom inputs and results.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>g = f.remove(2)   # Change f by deleting 2; bind g to the return value, None.
+f                 # Displays {4, 6}; the original set itself has changed.
+g                 # No REPL echo for None. This is not an undefined name.
+g                 # Still no echo; looking at g does not remove another item.
+type(g)           # Displays &lt;class &#39;NoneType&#39;&gt;, positive evidence about g.
+h = f.pop()       # Remove an arbitrary remaining member AND return it to h.
+h                 # Displays 4 in this run.
+f                 # Displays {6}; this is a one-member set, not an integer.</code></pre></div>
+<p>A student wonders whether inspecting <strong><code>g</code></strong> is still removing things. It is not: the call ran once, on the right side of the assignment. The name now holds <strong><code>None</code></strong>, a real value representing the absence of a useful result. The interactive shell suppresses its display for a bare expression. <strong><code>f.pop()</code></strong>, by contrast, both mutates the set and hands back the removed member. It took 4 <em>in this run</em>; it did not promise “the smallest,” “the first,” or “the last.” That distinction will matter when the class borrows the word <em>pop</em> from a structure that really does have a particular end.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>g = f.remove(2)</code></strong> — remove the named member 2; <strong><code>f</code></strong> retains 4 and 6, and <strong><code>g</code></strong> gets <strong><code>None</code></strong>.</li>
+<li><strong><code>type(g)</code></strong> — displays <strong><code>&lt;class &#39;NoneType&#39;&gt;</code></strong>; no REPL echo from <strong><code>g</code></strong> is not the same as no binding.</li>
+<li><strong><code>f.pop()</code></strong> — chooses an existing member with no position guarantee and returns it as it removes it.</li>
+<li><strong><code>h</code></strong> and <strong><code>{6}</code></strong> — the saved member is 4; the surviving set contains 6.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">0:15:30 — From a traceback to a call inside a string</h2>
+<p>Where does <em>pop</em> come from? The instructor points back to the traceback for the rejected list. An error report like that is often called a <em>stack trace</em>: it identifies active calls leading to a failure. To see what a call actually involves, the instructor opens <strong><code>example.py</code></strong> in the demo project&#39;s source folder. The editor is in front of the terminal; the set results behind it aren&#39;t outputs from this file.</p>
+<p>First distinguish a function from a call to it. When Python reaches the definition below, <strong><code>doNothing</code></strong> becomes a name for a function object. Its body does not execute at definition time. The three inspection expressions pass the <em>object</em> to another function. Only the fourth asks Python to execute its body.</p>
+<p><strong>Annotated teaching version — guide-added comments; editor lines 1–7.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def doNothing():     # Define a function taking no arguments.
+    pass             # Do nothing when called; reaching the end returns None.
+
+print(f&quot;dir(doNothing): {dir(doNothing)}\n&quot;)    # Display names on the function object.
+print(f&quot;type(doNothing): {type(doNothing)}\n&quot;)  # Display &lt;class &#39;function&#39;&gt;.
+print(f&quot;id(doNothing): {id(doNothing)}\n&quot;)      # Display this object&#39;s identity number.
+print(f&quot;call of doNothing(): {doNothing()}\n&quot;)  # Call it; format None and print the line.</code></pre></div>
+<p>Independently running these displayed lines produced a list of attribute names (including <strong><code>__call__</code></strong> and <strong><code>__name__</code></strong>), <strong><code>&lt;class &#39;function&#39;&gt;</code></strong>, a run-specific integer, and <strong><code>call of doNothing(): None</code></strong>, each followed by a blank line. The instructor describes the identity as “some place in memory”; the portable observation is that <strong><code>id(doNothing)</code></strong> identifies this object during its lifetime. An exact number from another run would tell you nothing about this one.</p>
+<p>How many arguments go to the final <strong><code>print</code></strong>? Look for commas <em>at the level of the call</em>, not a comma inside quoted text, not one in a nested call, and not merely how many operations are visible. Here there is <strong>one</strong> argument: a formatted string. The early <strong><code>doNothing()</code></strong> before the colon is literal label text; only the one inside the replacement field is executed. A formatted string has an <strong><code>f</code></strong> prefix. Its unescaped braces delimit an expression whose result is formatted into the string; doubled braces would stand for literal braces. The <strong><code>\n</code></strong> adds a newline <em>inside</em> the string; the print function normally adds another at the end.</p>
+<table>
+<thead>
+<tr>
+<th>Order in this line</th>
+<th>What happens</th>
+<th>Value passed on</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Evaluate the expression in <code>{doNothing()}</code>; enter the no-argument function.</td>
+<td>No arguments go into the inner call.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Execute <code>pass</code>, then reach the end of the body.</td>
+<td>The inner call returns <code>None</code>; it prints nothing.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Format that value after the literal label and include the newline.</td>
+<td>One completed string, not a string and a separate return value.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Call <code>print</code> with that string.</td>
+<td>Visible line <code>call of doNothing(): None</code>, then a blank line.</td>
+</tr>
+</tbody></table>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>example.py</code></strong> — the older demo file opened to reason about calls; the set REPL is a separate window.</li>
+<li><strong><code>doNothing</code></strong> — the function object. <strong><code>doNothing()</code></strong> — call it with zero arguments.</li>
+<li><strong><code>pass</code></strong> — valid empty action; reaching the end returns <strong><code>None</code></strong> without printing.</li>
+<li><strong><code>dir(doNothing)</code></strong> — available names include <strong><code>__call__</code></strong> and <strong><code>__name__</code></strong>; <strong><code>type(doNothing)</code></strong> returns <strong><code>&lt;class &#39;function&#39;&gt;</code></strong>.</li>
+<li><strong><code>id(doNothing)</code></strong> — an identity integer for this run, not a class-wide or permanent ID.</li>
+<li><strong><code>f</code></strong>, <strong><code>{doNothing()}</code></strong>, <strong><code>\n</code></strong> — mark the formatted string, evaluate the actual call, and put a newline in the string.</li>
+<li><strong><code>print</code></strong> — receives one completed string here; its visible line is <strong><code>call of doNothing(): None</code></strong>.</li>
+</ul>
+</section><section id="s-7" class="passage"><h3 class="source-heading">0:17:00 — Read the other definitions in the same editor window</h3>
+<p>The same file supplies useful contrasts. Read downward as Python would: each new <strong><code>def doNothing</code></strong> binds that name to a <em>new function</em>. Earlier calls already happened under the earlier definition; there is no choice among several versions based on how many arguments you supply. These are visible editor examples, not additional classroom shell runs.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> The following excerpts retain the editor&#39;s unusual extra closing parentheses <em>inside printed labels</em>. Results are independently verified with Python 3.14; they are not terminal output visible behind the editor.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def doNothing():        # Replace the earlier no-argument function.
+    return None         # Return the same value as falling off the end.
+print(f&quot;call of doNothing()): {doNothing()}\n&quot;)  # Prints the label followed by None.
+
+def douglasAdams():     # Define a separate no-argument function.
+    return 42           # Hand the integer 42 back to the caller.
+print(f&quot;call of douglasAdams()): {douglasAdams()}\n&quot;)  # Prints the label followed by 42.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def doNothing(milk):                      # Replace the zero-argument version.
+    if milk == &quot;fresh&quot;: return &quot;spoiled&quot;  # With &quot;fresh&quot;, return the other string.
+    else: return milk                     # Otherwise hand back the supplied value.
+print(f&quot;doNothing(\&quot;fresh\&quot;)): {doNothing(&quot;fresh&quot;)}\n&quot;)  # Give one argument; result: spoiled.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def doNothing(milk, flour):                  # Replace it again; now both arguments are required.
+    if milk == &quot;fresh&quot;:                      # Only fresh milk leads to the flour test.
+        if flour != None: return &quot;matzah&quot;    # &quot;white&quot; differs from None: choose matzah.
+        else: return milk                    # Fresh with None returns the original &quot;fresh&quot;.
+    else: return &quot;spoiled&quot;                   # Non-fresh bypasses the flour test.
+print(f&quot;doNothing(\&quot;fresh\&quot;, \&quot;white\&quot;): {doNothing(&quot;fresh&quot;, &quot;white&quot;)}\n&quot;)  # Result: matzah.</code></pre></div>
+<p>These expressions contain two kinds of quotation marks: escaped quotes in the printed label, and quotes around actual string arguments inside the replacement field. Likewise, the last line passes two arguments to the <em>inner</em> function but still only one completed string to the <em>outer</em> print. Independently verified output from these four print calls, with the extra blank lines omitted here:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>call of doNothing()): None
+call of douglasAdams()): 42
+doNothing(&quot;fresh&quot;)): spoiled
+doNothing(&quot;fresh&quot;, &quot;white&quot;): matzah</code></pre></div>
+<p>The illustrated two-argument call satisfies both tests. To separate the other branches, a guide-created check of <strong><code>doNothing(&quot;fresh&quot;, None)</code></strong> returned <strong><code>&quot;fresh&quot;</code></strong>; <strong><code>doNothing(&quot;old&quot;, &quot;white&quot;)</code></strong> returned <strong><code>&quot;spoiled&quot;</code></strong> without testing the flour. The inner test compares specifically against <strong><code>None</code></strong>, not against every value that might count as false: fresh milk and an empty string for flour still returned <strong><code>&quot;matzah&quot;</code></strong> in the independent check.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>def doNothing</code></strong> — a later definition replaces the name for subsequent calls; it does not change a return value from an earlier call.</li>
+<li><strong><code>return None</code></strong> — explicitly returns the same value that the first function returned implicitly.</li>
+<li><strong><code>douglasAdams()</code></strong> — takes no arguments and returns <strong><code>42</code></strong>; the outer print displays it.</li>
+<li><strong><code>milk == &quot;fresh&quot;</code></strong> — one-argument version returns <strong><code>&quot;spoiled&quot;</code></strong> for fresh milk, otherwise the original input.</li>
+<li><strong><code>flour != None</code></strong> — two-argument version returns <strong><code>&quot;matzah&quot;</code></strong> if milk is fresh and flour is not <strong><code>None</code></strong>.</li>
+<li><strong><code>doNothing(&quot;fresh&quot;, None)</code></strong> — returns <strong><code>&quot;fresh&quot;</code></strong>; <strong><code>doNothing(&quot;old&quot;, &quot;white&quot;)</code></strong> returns <strong><code>&quot;spoiled&quot;</code></strong> under the outer else.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">0:19:54 — Push and pop from the same end</h2>
+<p>A student pictures a stack of papers: you put a sheet on top and take a sheet from the top. Pulling from the middle would be more like Jenga. Whether a stack has zero, one, or a million entries, its permitted access end stays the same. <em>Push</em> puts an item on top; <em>pop</em> takes that top item away. This is <em>last in, first out</em> (LIFO). A set&#39;s pop shares the idea of removing and returning an item, <strong>not</strong> the stack&#39;s guarantee of which item comes next.</p>
+<table>
+<thead>
+<tr>
+<th>Paper action (illustrative)</th>
+<th>Stack, bottom → top</th>
+<th>Item returned</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Push sheet A, then push sheet B</td>
+<td>A, B</td>
+<td>Neither is removed</td>
+</tr>
+<tr>
+<td>Pop once</td>
+<td>A</td>
+<td>B, the most recently pushed sheet</td>
+</tr>
+<tr>
+<td>Pop again</td>
+<td>Empty</td>
+<td>A</td>
+</tr>
+</tbody></table>
+<p>Now change what the stack holds in your mental picture: instead of sheets, think of calls that started but have not finished. The <em>call stack</em> keeps the current function&#39;s work associated with the work that must resume afterward. The traceback from the rejected set insertion gives this an immediate use: it points back to the call at which execution failed. The next question the class poses is how a supplied argument reaches a function and how its result gets back to the waiting caller.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Stack</strong> — a collection accessed at one end; the top is the only removal point in the paper analogy.</li>
+<li><strong>Push</strong> — put the new sheet on top; <strong>pop</strong> — remove and return that top sheet.</li>
+<li><strong>LIFO</strong> — with A then B pushed, B comes off before A. A set makes no corresponding order promise.</li>
+<li><strong>Call stack</strong> — the current chain of unfinished calls; a <strong>stack trace</strong> or Python <strong>traceback</strong> helps locate an error in that chain.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">0:22:00 — How does <code>&quot;fresh&quot;</code> get into <code>milk</code>, and where does the answer go?</h2>
+<p>In the editor, the instructor selects <strong><code>doNothing(&quot;fresh&quot;)</code></strong> inside a longer print statement. There are two different pieces of text on that line: a label for a reader, and a call that Python must actually evaluate. The outer print cannot display the answer until the inner call finishes. In the one-parameter version, <strong><code>milk</code></strong> becomes a local name for the string passed by the caller. Compare the word to <strong><code>&quot;fresh&quot;</code></strong>: it matches, so the function hands <strong><code>&quot;spoiled&quot;</code></strong> back to the waiting expression. Returning that string is not the same as printing it.</p>
+<p>Annotated teaching version — guide-added comments; editor lines 17–20, frames 0:23:00–0:25:00:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def doNothing(milk):                  # On a call, milk names the supplied argument.
+    if milk == &quot;fresh&quot;: return &quot;spoiled&quot;  # The actual call takes this branch and stops here.
+    else: return milk                 # Otherwise hand back the original argument.
+print(f&quot;doNothing(\&quot;fresh\&quot;)): {doNothing(&quot;fresh&quot;)}\n&quot;)  # Insert the result, then print.</code></pre></div>
+<p>Independent execution of these screen lines (Python 3.14; not a classroom terminal run):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>doNothing(&quot;fresh&quot;)): spoiled</code></pre></div>
+<p>The extra closing parenthesis before the colon is part of the printed label, not part of the call; the trailing newline in the string adds a blank line. The backslashes in the label put quotation marks in the text. The braces, by contrast, enclose a Python expression that runs.</p>
+<table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>What is active?</th>
+<th>What is waiting or returned?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Reach the print expression</td>
+<td>Module evaluates the replacement field in the formatted string.</td>
+<td>Formatting and printing must wait.</td>
+</tr>
+<tr>
+<td>Enter the call</td>
+<td>The argument is <code>&quot;fresh&quot;</code>; local parameter <code>milk</code> refers to it.</td>
+<td>The caller&#39;s place is retained.</td>
+</tr>
+<tr>
+<td>Take the matching branch</td>
+<td><code>return &quot;spoiled&quot;</code> finishes this call immediately.</td>
+<td><code>&quot;spoiled&quot;</code> becomes the value of the call expression.</td>
+</tr>
+<tr>
+<td>Resume at the caller</td>
+<td>Formatting inserts the returned string; the outer print displays the line.</td>
+<td>The module can proceed to the next statement.</td>
+</tr>
+</tbody></table>
+<p>The instructor&#39;s <strong>call stack</strong> model is a pile of papers: push new work on top; pop the most recent work when it finishes. The spoken walkthrough describes pushing the argument and the address to return to, transferring control to the function, picking up its parameter, then returning a value to the suspended expression. Distinguish <em>where to start the called function</em> from <em>where to resume its caller</em>. Python keeps track of active calls for you; this model explains that control flow without requiring a particular physical push/pop sequence. The function object&#39;s identity is not the caller&#39;s return location.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>doNothing(&quot;fresh&quot;)</code></strong> — calls the current one-parameter function; the label alone does not call it.</li>
+<li><strong><code>milk</code></strong> — local parameter that refers to the argument <strong><code>&quot;fresh&quot;</code></strong> during this call.</li>
+<li><strong><code>return &quot;spoiled&quot;</code></strong> — delivers <strong><code>&quot;spoiled&quot;</code></strong> to the caller; the surrounding print displays it.</li>
+<li><strong><code>{...}</code></strong> in the formatted string — evaluate this expression before displaying its value.</li>
+<li><strong>Call stack</strong> — records the caller waiting underneath the active call; a return resumes the waiting caller.</li>
+</ul>
+</section><section id="s-10" class="passage"><h3 class="source-heading">A later screen reveals one more version: omit the flour</h3>
+<p>The earlier two-argument function required both inputs. Scrolling reveals two separate changes: the second argument becomes optional, and the inner alternative returns a different string. The following annotated teaching version includes guide-added comments.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def doNothing(milk, flour=None):         # New definition: omit flour to use None.
+    if milk == &quot;fresh&quot;:                  # Only fresh milk enters the inner test.
+        if flour != None: return &quot;matzah&quot;  # Supplying &quot;white&quot; still returns &quot;matzah&quot;.
+        else: return &quot;spoiled&quot;           # Changed: fresh milk with no flour now returns &quot;spoiled&quot;.
+    else: return &quot;spoiled&quot;               # Non-fresh milk also returns &quot;spoiled&quot;.</code></pre></div>
+<p>With guide-selected inputs, the required-flour version returns <code>&quot;fresh&quot;</code> for <code>(&quot;fresh&quot;, None)</code>, while the defaulted version returns <code>&quot;spoiled&quot;</code> for <code>(&quot;fresh&quot;,)</code> and <code>&quot;matzah&quot;</code> for <code>(&quot;fresh&quot;, &quot;white&quot;)</code>. Those are returned values, not messages the definitions themselves print. The exact driver below this last definition is vertically clipped in the 0:28:00–0:29:00 frames.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>flour=None</code></strong> — the one-argument call is now legal; no flour is supplied.</li>
+<li><strong><code>else: return &quot;spoiled&quot;</code></strong> — with fresh milk and no flour, the new version returns <code>&quot;spoiled&quot;</code>, not the earlier <code>&quot;fresh&quot;</code>.</li>
+</ul>
+</section><section id="s-11" class="passage"><h2 class="source-heading">0:25:00 — Read a traceback from the failure back to its caller</h2>
+<p>Suppose the module calls a function, which calls another function. The module remains paused while the first function waits on the second. A normal return resumes the most recent caller first. If a call raises an exception that no one handles, the pending calls unwind instead. A <strong>traceback</strong> records the path of calls to the failure; it can show one Python location, as here, or many. It does not require a hand-written stack in the program.</p>
+<p>At 0:26:00–0:27:00 the instructor brings earlier interactive output to the front, not a failure of the milk example. The input was <strong><code>f.add([2,4,6])</code></strong>: the brackets created <em>one list</em>, not three separate set elements. That type of object is unhashable and cannot be an element of a set. Selected observed lines:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&gt;&gt;&gt; f.add([2,4,6])
+Traceback (most recent call last):
+  File &quot;&lt;python-input-13&gt;&quot;, line 1, in &lt;module&gt;
+    f.add([2,4,6])
+TypeError: cannot use &#39;list&#39; as a set element (unhashable type: &#39;list&#39;)</code></pre></div>
+<p>Read the bottom line for the exception and the last listed source location for the operation that failed. Then move up through earlier calls to find who supplied the bad argument. The point of failure need not be where the mistake originated. The instructor contrasted this order with stack displays one might encounter in other language tools; read the actual header rather than assuming all tools display frames alike. A possible future stack challenge was mentioned, not assigned here with a specification.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Traceback</strong> — shows the path to the error; <strong><code>most recent call last</code></strong> tells you where to start reading.</li>
+<li><strong><code>f.add([2,4,6])</code></strong> — tries to insert a single list, not <code>2</code>, <code>4</code>, and <code>6</code> individually.</li>
+<li><strong><code>TypeError</code></strong> — the list is an unsuitable set element; look at both the failing operation and where the argument came from.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">0:28:00 — The set is not a stack: keep the return value separate from the mutation</h2>
+<p>Why was the class discussing stacks? The name <strong><code>pop</code></strong> prompted the detour. A stack removes its most recently pushed item; a set contains unique elements but offers no corresponding promise about which one will come out. In the earlier console history, adding three integers individually produced <code>{2, 4, 6}</code>. Here is the contrast the instructor returns to, with the REPL inputs annotated (0:26:00 and 0:30:00). Bare expressions display their values at this prompt except for <code>None</code>.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>g = f.remove(2)     # Remove the named member 2; bind g to None, not to 2.
+f                   # Displays {4, 6} in the captured run.
+g                   # No displayed line: the result is None.
+type(g)             # Displays &lt;class &#39;NoneType&#39;&gt;.
+h = f.pop()         # Remove one arbitrary member and save it in h; here it was 4.
+h                   # Displays 4 in this run.
+f                   # Displays {6}; the set itself has changed.</code></pre></div>
+<p>The spoken return-address analogy adds that a call hands back <em>one object</em>; the caller may store it, use it immediately, or discard it. That object can itself contain multiple values. No explicit argument appears inside <strong><code>f.pop()</code></strong>, but the method operates on <strong><code>f</code></strong>. The screen resolves two verbal slips: <strong><code>h</code></strong>, not <code>f</code>, holds the returned integer; in this particular call it was <em>saved</em>, not thrown away. Neither the pop operation nor its assignment prints the integer. It appears when <code>h</code> is evaluated on the next prompt.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>f</code></strong> — the same set is changed; after the remove it contains <code>4</code> and <code>6</code>.</li>
+<li><strong><code>g = f.remove(2)</code></strong> — selects a particular member to remove; <code>g</code> is <code>None</code>, not the removed member.</li>
+<li><strong><code>pop</code></strong> / <strong><code>f.pop()</code></strong> — chooses an arbitrary remaining member and returns it; do not predict a last-in/first-out order.</li>
+<li><strong><code>h</code></strong> — saved the returned <code>4</code> in the captured run; only <code>6</code> remained in the set.</li>
+</ul>
+</section><section id="s-13" class="passage"><h2 class="source-heading">0:31:00 — Make an empty dictionary; distinguish a key from a position</h2>
+<p>The fourth collection introduced after lists, tuples and sets is a <strong>dictionary</strong>. A list answers “what is at position 2?” A dictionary answers “what value did we associate with this key?” A learner suggests the keys on a keyboard as an analogy: an input leads to an output. The useful part is the association. The dictionary need not compute an answer; it can simply look up a value that someone stored earlier.</p>
+<p>Annotated teaching version — guide-added comments; observed interactive setup, 0:32:00–0:35:00:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>i = dict()          # Make a new empty dictionary; i names that object.
+type(i)             # The prompt displays &lt;class &#39;dict&#39;&gt;.
+dir(i)              # Ask which attribute names this particular object offers.
+i[&quot;one&quot;] = 1        # Store integer 1 under the string key &quot;one&quot;. No output.</code></pre></div>
+<p>The method inventory includes double-underscore names and the ordinary names <code>clear</code>, <code>copy</code>, <code>fromkeys</code>, <code>get</code>, <code>items</code>, <code>keys</code>, <code>pop</code>, <code>popitem</code>, <code>setdefault</code>, <code>update</code>, <code>values</code>. Seeing a name in <strong><code>dir(i)</code></strong> is evidence that it exists, not that the class tried it. One question was whether <strong><code>fromkeys</code></strong> takes keys out of the dictionary. The instructor left that question open and demonstrated <strong><code>keys()</code></strong> later. To settle the distinction, here is a <em>separate, independently checked example</em> using the two keys the class would shortly store:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>i = {&quot;one&quot;: 1, 2: 2}       # Guide fixture: recreate the later two-entry mapping.
+print(i.keys())             # Show existing keys: dict_keys([&#39;one&#39;, 2]).
+print(dict.fromkeys(i, 0))  # Make a NEW dictionary: {&#39;one&#39;: 0, 2: 0}; i is unchanged.</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Dictionary</strong> / <strong><code>dict()</code></strong> — a new empty mapping; entries are stored by key, not by numbered position.</li>
+<li><strong><code>type(i)</code></strong> — displays <strong><code>&lt;class &#39;dict&#39;&gt;</code></strong>; <code>i</code> is an instance, not the class name.</li>
+<li><strong><code>dir(i)</code></strong> — lists available attribute names; it neither calls the methods nor lists the keys of the stored data.</li>
+<li><strong><code>i[&quot;one&quot;] = 1</code></strong> — associates the integer <code>1</code> with the string <code>&quot;one&quot;</code>.</li>
+<li><strong><code>keys()</code></strong> — view of the keys already present. <strong><code>fromkeys</code></strong> — constructs a new dictionary from supplied keys, with a common initial value.</li>
+</ul>
+</section><section id="s-14" class="passage"><h3 class="source-heading">0:34:00 — Why <code>j[&quot;2&quot;]</code> fails but <code>i[&quot;one&quot;]</code> works</h3>
+<p>Same brackets, different object. <strong><code>j</code></strong> names a list of three integers. Its positions count from zero. The third value is at integer position two; putting quotes around the digit changes its type, not just its appearance. The instructor notes that slices are also allowed, but postpones teaching them. Compare the observed prompt operations below (0:35:00–0:39:00). Enter the failing lookup on its <em>own</em> prompt so the investigation can continue afterward.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>j=[5,7,9]          # Make a new list: position 0 holds 5, position 1 holds 7, position 2 holds 9.
+j[2]               # Display 9: integer position 2 selects the third element.
+j[&quot;2&quot;]             # Raise TypeError: the string &quot;2&quot; is not a list position.</code></pre></div>
+<p>Observed final error line: <code>TypeError: list indices must be integers or slices, not str</code>.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>i[2] = 2           # Same dictionary as the earlier i[&quot;one&quot;] = 1; add integer key 2.
+i                  # Displays {&#39;one&#39;: 1, 2: 2}; two entries, not three positions.
+i[&quot;one&quot;]           # Look up the string key; displays 1.</code></pre></div>
+<p>Nothing requires two intervening items before a dictionary can use integer key <code>2</code>. The number is a label, not an offset. The instructor says lists often suit integer positions, with exceptions; choose a dictionary if the integers name things rather than their places in a sequence.</p>
+<p>The instructor describes using a <strong>hash</strong> to help find the entry. One qualification matters: Python doesn&#39;t discard the original key or guarantee a unique hash for every possible key. It uses hashing to narrow the search and key equality to distinguish entries. You can recover the original keys from this very dictionary. An independent check also found that <code>hash(-1)</code> and <code>hash(-2)</code> both returned <code>-2</code> on the test interpreter, yet <code>{-1: &#39;first&#39;, -2: &#39;second&#39;}</code> kept both entries. Keys need a stable hash while stored. The earlier refusal to accept a list as a set element illustrates the same hashability constraint.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>j</code></strong> — refers to <code>[5, 7, 9]</code>; its integer positions are <code>0</code>, <code>1</code>, <code>2</code>.</li>
+<li><strong><code>j[2]</code></strong> — retrieves <code>9</code>. <strong><code>j[&quot;2&quot;]</code></strong> — raises a <strong><code>TypeError</code></strong> because a string is neither an integer position nor a slice.</li>
+<li><strong><code>i[2] = 2</code></strong> — stores the value <code>2</code> under the integer key <code>2</code>; it does not refer to a third entry.</li>
+<li><strong><code>i[&quot;one&quot;]</code></strong> — retrieves the original integer <code>1</code> by its string key.</li>
+<li><strong>Hash</strong> — lookup aid, not a substitute for the actual key and not guaranteed unique; unequal keys can coexist despite a collision.</li>
+</ul>
+</section><section id="s-15" class="passage"><h2 class="source-heading">0:38:00 — Ask one dictionary three different questions</h2>
+<p>To get a single value, supply a key. To inspect <em>which keys</em>, <em>which values</em>, or <em>which pairings</em> are present, ask the dictionary for the corresponding view. A <strong>view</strong> supplies a way to look at the contents of the dictionary itself; it is not a separately built list. The shell displays wrappers named <code>dict_keys</code>, <code>dict_values</code>, and <code>dict_items</code>. Read those outer names as carefully as the brackets inside them.</p>
+<p>Annotated teaching version — guide-added comments; actual REPL results, 0:39:00–0:41:00:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>i.keys()           # dict_keys([&#39;one&#39;, 2]): keys to use for lookups.
+i.values()         # dict_values([1, 2]): associated values, without the keys.
+dict.items()       # Failed attempt on the CLASS: no dictionary instance supplied.
+dict.item()        # Another attempt; no singular item method on dict.
+i.items()          # Correct: dict_items([(&#39;one&#39;, 1), (2, 2)]).</code></pre></div>
+<p>The class initially tries changing the method name. Two distinct questions diagnose the failures:</p>
+<table>
+<thead>
+<tr>
+<th>Input at its own prompt</th>
+<th>Observed result</th>
+<th>How to interpret it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dict.items()</code></td>
+<td><code>TypeError: unbound method dict.items() needs an argument</code></td>
+<td>The plural method exists, but <em>whose</em> entries should it show? No instance was supplied.</td>
+</tr>
+<tr>
+<td><code>dict.item()</code></td>
+<td><code>AttributeError: type object &#39;dict&#39; has no attribute &#39;item&#39;. Did you mean: &#39;items&#39;?</code></td>
+<td>The singular name isn&#39;t on the class. Changing the spelling hasn&#39;t provided a receiver either.</td>
+</tr>
+<tr>
+<td><code>i.items()</code></td>
+<td><code>dict_items([(&#39;one&#39;, 1), (2, 2)])</code></td>
+<td>Calling the plural method on the actual dictionary supplies the object whose entries are wanted.</td>
+</tr>
+</tbody></table>
+<p>Within the last result, <strong><code>(&#39;one&#39;, 1)</code></strong> is a two-element <strong>tuple</strong>: first the key, then its value. The next pair is <strong><code>(2, 2)</code></strong>. The discussion calls this a “list of tuples,” which describes the visual grouping but not the outer type: it is a live items view <em>yielding</em> tuples. Each pair is immutable: you cannot replace its first or second slot to edit the dictionary. You <em>can</em> change a value by assigning through its key, as the instructor does next. Don&#39;t conclude that a value must be immutable just because its pair is a tuple.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>i.keys()</code></strong> — view of the two keys, <code>&#39;one&#39;</code> and <code>2</code>; <strong><code>i.values()</code></strong> — view of the associated values, <code>1</code> and <code>2</code>.</li>
+<li><strong><code>dict.items()</code></strong> — missing a dictionary instance; an existing method called without the object it needs raises <strong><code>TypeError</code></strong>.</li>
+<li><strong><code>dict.item()</code></strong> — singular name absent, so attribute lookup raises <strong><code>AttributeError</code></strong>.</li>
+<li><strong><code>i.items()</code></strong> — on the proper instance, returns a <strong>view</strong>, not a copied list.</li>
+<li><strong>Tuple</strong> — <strong><code>(&#39;one&#39;, 1)</code></strong> and <strong><code>(2, 2)</code></strong> each retain the key–value order; the slots in the returned pair cannot be reassigned.</li>
+</ul>
+</section><section id="s-16" class="passage"><h2 class="source-heading">0:42:00 — Change <code>i</code>, inspect <code>k</code>: what did the saved view remember?</h2>
+<p>The first <code>i.items()</code> call displayed a result without assigning it to a name. Now the instructor saves the view as <strong><code>k</code></strong>. Ask what the <em>same</em> <code>k</code> will show after changing <code>i</code>, without calling the method again or assigning anything else to <code>k</code>.</p>
+<p>Annotated teaching version — guide-added comments; REPL state at 0:43:00–0:44:00:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>k = i.items()      # Keep a view onto the dictionary, not a copy of the two pairs.
+k                  # Before: dict_items([(&#39;one&#39;, 1), (2, 2)]).
+i[2] = 37          # Replace only the value belonging to integer key 2; no output.
+k                  # After:  dict_items([(&#39;one&#39;, 1), (2, 37)]).</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Entry for key <code>2</code> in <code>i</code></th>
+<th>What&#39;s visible through <code>k</code>?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Save and display the view</td>
+<td><code>2</code></td>
+<td>The pair is <code>(2, 2)</code>.</td>
+</tr>
+<tr>
+<td>Assign through key <code>2</code></td>
+<td><code>37</code></td>
+<td>No new view was assigned and nothing was displayed by the assignment.</td>
+</tr>
+<tr>
+<td>Display <code>k</code> again</td>
+<td>Still <code>37</code></td>
+<td>The pair is now <code>(2, 37)</code>; <code>(&#39;one&#39;, 1)</code> is unchanged.</td>
+</tr>
+</tbody></table>
+<p>A student correctly points out that changing the dictionary changes what the view will show. This is not a retroactive change to the text already printed in the terminal; the two display lines remain on screen for comparison. The spoken recap abbreviates the number, but the command and the later display both show <code>37</code>.</p>
+<p>The contrast with a “list” is clearest if we explicitly <em>copy</em> the pairs. Two names for the same ordinary list can see one another&#39;s mutations, too; the difference here is a live view versus a snapshot, not that lists never reflect changes. Independently verified comparison (guide-created, not a classroom run):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>i = {&quot;one&quot;: 1, 2: 2}        # Reset: make a NEW two-entry dictionary for this example.
+k = i.items()               # A new live view onto this new dictionary.
+snapshot = list(k)          # Collect its current pair tuples in a separate list.
+i[2] = 37                   # Change i; do not assign to k or to snapshot.
+print(k)                    # Shows the replacement, (2, 37).
+print(snapshot)             # Still has (2, 2), the pair collected earlier.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>dict_items([(&#39;one&#39;, 1), (2, 37)])
+[(&#39;one&#39;, 1), (2, 2)]</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>k</code></strong> / <strong><code>k = i.items()</code></strong> — keep a live view of this specific dictionary; no repeat call is necessary.</li>
+<li><strong><code>i[2] = 37</code></strong> — reassign the value for an existing key; <code>i</code> still has two entries.</li>
+<li><strong><code>list(k)</code></strong> — collect the pairs now. In this example the second pair in the separate list stays <code>(2, 2)</code>.</li>
+</ul>
+</section><section id="s-17" class="passage"><h3 class="source-heading">0:44:00 — Syntax to remember from these examples</h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Meaning here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code> versus <code>name(...)</code></td>
+<td>The first can refer to the function object; the second evaluates arguments and calls it.</td>
+</tr>
+<tr>
+<td><code>return value</code></td>
+<td>End the current call and make its value available at the waiting call site; this does not itself print.</td>
+</tr>
+<tr>
+<td><code>f&quot;label: {expression}\n&quot;</code></td>
+<td>The label is text, the braces request evaluation, and the escape adds a newline.</td>
+</tr>
+<tr>
+<td><code>j[2]</code> versus <code>i[2]</code></td>
+<td>On this list, select the third element; on this dictionary, look up the integer key <code>2</code>.</td>
+</tr>
+<tr>
+<td><code>i[key] = value</code></td>
+<td>Add an association or replace its value; use the existing key <code>2</code> to replace <code>2</code> with <code>37</code>.</td>
+</tr>
+<tr>
+<td><code>i.items()</code> versus <code>list(i.items())</code></td>
+<td>Keep a view of current pairs, or collect the pairs currently present into a separate list.</td>
+</tr>
+</tbody></table>
+<p>At 0:44:00 the instructor begins a different construction, choosing the name <code>m</code> and proposing color words as keys. The next demonstration asks what curly braces, quotes and colons contribute when the pairs are written out directly rather than added one at a time.</p>
+</section><section id="s-18" class="passage"><h2 class="source-heading">0:45:00 — Write the pairs directly: why quoting <code>red</code> matters</h2>
+<p>The earlier items view still shows the change from 2 to 37. Now the instructor makes a <em>different</em> dictionary, with color names for keys. Instead of starting empty and assigning one key at a time, write both pairs between braces. The colon joins each key to its value; the comma separates one pair from the next. The prompt returns without printing anything: assigning a dictionary and asking the shell to display it are different actions.</p>
+<p>Annotated teaching version — guide-added comments; successful assignment at 0:46:00 and display at 0:50:00:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>m = {&quot;red&quot;: &quot;apple&quot;, &quot;blue&quot;:&quot;sky&quot;}  # Create a new dictionary and name it m.
+m                                  # At the Python prompt, display its representation.</code></pre></div>
+<p>Observed display:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>{&#39;red&#39;: &#39;apple&#39;, &#39;blue&#39;: &#39;sky&#39;}</code></pre></div>
+<p>A student tried removing all the quotes. The instructor changes just one thing instead: remove the quotes around the first key and leave the other strings alone. In <strong><code>&quot;red&quot;</code></strong>, the characters themselves are the key. In <strong><code>red</code></strong>, Python must first find an object already named red. No such name exists in this session. The braces and colon are fine; the lookup fails <em>before</em> the new dictionary can be assigned. The successful mapping in <strong><code>m</code></strong> survives the failed experiment with <strong><code>n</code></strong>.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>n = {red: &quot;apple&quot;, &quot;blue&quot;:&quot;sky&quot;}    # Try to evaluate the name red, not the string &quot;red&quot;.</code></pre></div>
+<p>Observed at 0:49:00–0:50:00, including a repeat attempt:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>NameError: name &#39;red&#39; is not defined</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>m</code></strong> — the name assigned to the new two-pair dictionary.</li>
+<li><strong><code>{...}</code></strong>, <strong><code>:</code></strong>, <strong><code>,</code></strong> — enclose the dictionary, connect key to value, and separate pairs, respectively.</li>
+<li><strong><code>&quot;red&quot;</code></strong> — literal text that maps to <strong><code>&quot;apple&quot;</code></strong>; <strong><code>&quot;blue&quot;</code></strong> maps to <strong><code>&quot;sky&quot;</code></strong>.</li>
+<li><strong><code>red</code></strong> — an identifier; Python looks it up rather than using the letters as data.</li>
+<li><strong><code>n</code></strong> — the proposed destination; this failed assignment never places a new dictionary there.</li>
+<li><strong><code>NameError</code></strong> — the expression is valid Python syntax, but a required name is missing.</li>
+</ul>
+</section><section id="s-19" class="passage"><h2 class="source-heading">0:46:30 — From a dictionary to JSON text and back</h2>
+<p>Why spend time on those braces? The instructor recognizes a notation used to send data from one place to another: <strong>JSON</strong> (JavaScript Object Notation). Its two <em>container</em> forms are objects, which associate names with values, and arrays, which keep values in order. Objects can contain other objects or arrays. A JSON object written as text may look like the Python dictionary above, but a piece of text and a dictionary already in memory are different things. The detour through the missing name sets up the next question: is a name available just because Python ships a library with that name?</p>
+<p>At the Python prompt, <strong><code>json</code></strong> initially raises <strong><code>NameError</code></strong> with the hint <code>Did you forget to import &#39;json&#39;?</code>. After <strong><code>import json</code></strong>, the same name displays a module and its installation path. A module groups related definitions behind a name. The class checks the data and then inspects the tool that will read it.</p>
+<p>Annotated teaching version — guide-added comments; REPL displays at 0:50:00–0:51:00 and 0:55:00:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import json     # Make the standard-library module available by this name.
+json            # Displays a module and the location Python loaded it from.
+type(m)         # Displays &lt;class &#39;dict&#39;&gt;: m is already Python data.
+dir(json)       # Lists names available on the module; look for dumps and loads.</code></pre></div>
+<p>The <strong><code>s</code></strong> is a useful direction cue: <strong><code>json.dumps</code></strong> takes Python data and produces JSON text; <strong><code>json.loads</code></strong> takes JSON text and produces Python data. The instructor points out both names but demonstrates loading. This short round trip separately checks the other direction with the same two pairs. It is not classroom output.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>text = json.dumps(m)             # New string; m is still the original dictionary.
+print(text)                      # Print JSON text, including the double quotes.
+print(json.loads(text) == m)     # Read it back; compare the keys and values.</code></pre></div>
+<p>Independently verified output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>{&quot;red&quot;: &quot;apple&quot;, &quot;blue&quot;: &quot;sky&quot;}
+True</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>JSON</strong> — transferable text notation; objects use named members, arrays hold ordered elements.</li>
+<li><strong><code>json</code></strong> — the module, not a particular JSON document or decoded dictionary.</li>
+<li><strong><code>NameError</code></strong> — before import, this interactive session has no binding for the name <strong><code>json</code></strong>.</li>
+<li><strong><code>import json</code></strong> — brings the module name into this session; evaluating the name now identifies its origin.</li>
+<li><strong><code>type(m)</code></strong> — confirms that the original color mapping is a Python dictionary.</li>
+<li><strong><code>dir(json)</code></strong> — discovers module names, including the two string conversion functions.</li>
+<li><strong><code>s</code></strong>, <strong><code>json.dumps</code></strong>, <strong><code>json.loads</code></strong> — dump <em>to</em> a string or load <em>from</em> a string; the two operations run in opposite directions.</li>
+</ul>
+</section><section id="s-20" class="passage"><h3 class="source-heading">0:51:00 — Which parser sees the quotation marks first?</h3>
+<p>The instructor copies the valid dictionary-shaped text into a call to <strong><code>json.loads</code></strong>. The caller now needs to pass <em>one string</em>, not a dictionary literal. First attempt, as entered (deliberately invalid Python; note is guide-added):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>p = json.loads(&quot;{&quot;red&quot;: &quot;apple&quot;, &quot;blue&quot;:&quot;sky&quot;}&quot;)  # Inner double quote ends the Python string early.</code></pre></div>
+<p>Observed at 0:53:00:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>SyntaxError: invalid syntax. Is this intended to be part of the string?</code></pre></div>
+<p>Read from left to right as Python must. The first double quote opens a string. The next character, the opening brace, is ordinary text inside it. The double quote immediately before <strong><code>red</code></strong> now <em>closes</em> that string. What follows does not form a valid Python expression; the JSON function never receives an argument. Deleting all the inner quotes, as a student suggests, would lose part of the JSON notation. The repair is to change only the <em>outer</em> delimiters.</p>
+<p>Annotated teaching version — guide-added comments; corrected call at 0:54:00, displays at 0:55:00:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>p = json.loads(&#39;{&quot;red&quot;: &quot;apple&quot;, &quot;blue&quot;:&quot;sky&quot;}&#39;)  # One Python string; JSON receives the inner double quotes.
+p                                                # Display the new Python dictionary.
+type(p)                                          # Ask what the decoded data is.
+type(json)                                       # Student question: what is the library itself?</code></pre></div>
+<p>Observed displays, in order:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>{&#39;red&#39;: &#39;apple&#39;, &#39;blue&#39;: &#39;sky&#39;}
+&lt;class &#39;dict&#39;&gt;
+&lt;class &#39;module&#39;&gt;</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What is being read?</th>
+<th>What results?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Python reads the corrected argument</td>
+<td>Outer single quotes delimit one string.</td>
+<td>The string contains braces, colons, commas, and double-quoted names and values. The outer quotes are not part of its contents.</td>
+</tr>
+<tr>
+<td>The JSON decoder reads that string</td>
+<td>It finds an object with the two color members.</td>
+<td>It returns a Python dictionary; the assignment names it <strong><code>p</code></strong> without printing.</td>
+</tr>
+<tr>
+<td>The prompt evaluates the new name</td>
+<td>It asks Python to display the dictionary.</td>
+<td>Python shows single quotes around the strings. The quote style of that display does not change either pair or prescribe JSON syntax.</td>
+</tr>
+</tbody></table>
+<p>The instructor&#39;s suggestion to mix quote styles is about protecting the <em>Python</em> string boundary. The inner JSON names and string values still need double quotes. Compare the two failures: missing <strong><code>red</code></strong> in a valid Python expression previously gave a name lookup error; mismatched string delimiters here give a <strong><code>SyntaxError</code></strong> before any lookup inside the JSON decoder. This is why it helps to ask which language layer is reading a given character.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>json.loads</code></strong> — consumes correctly formed JSON text; it is not called at all in the first attempt.</li>
+<li><strong><code>red</code></strong> — in the faulty call these letters fall <em>outside</em> the prematurely closed Python string; this is not the earlier missing-key-name experiment.</li>
+<li><strong><code>SyntaxError</code></strong> — Python cannot parse the input line, so no result is assigned.</li>
+<li><strong><code>p</code></strong> — the newly decoded mapping, separate from the earlier literal dictionary.</li>
+<li><strong><code>type(p)</code></strong> — the data is a <strong><code>dict</code></strong>; <strong><code>type(json)</code></strong> — the library is a <strong><code>module</code></strong>.</li>
+</ul>
+</section><section id="s-21" class="passage"><h2 class="source-heading">0:55:00 — A module, a class, and an apple are three different things</h2>
+<p>The REPL experiment ends: the terminal shows <strong><code>exit</code></strong> followed by the PowerShell prompt. The instructor notes that the bare form worked in this interpreter; <strong><code>exit()</code></strong> is the call form. Back in the project, <strong><code>item.py</code></strong> supplies a module, while <strong><code>Item</code></strong> names a class defined inside it. Its instances are the individual items that will be linked. Unlike the interactive prompt, a script does not automatically display the value of an expression. The driver therefore uses explicit prints to compare identities.</p>
+<p>Annotated teaching version — guide-added comments; successful driver prefix at 0:59:00:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item       # Bind the class named Item in this driver.
+thing = Item                # A second name for the class; no item was created.
+print(id(Item))             # Print the identity of the class itself.
+print(id(thing))            # Print that very same identity through its second name.
+fruit = Item(&quot;apple&quot;)        # Call the class; create a distinct instance for apple.
+print(id(fruit))            # Print the identity of the apple instance, not of the class.</code></pre></div>
+<p>Observed command and first three output lines (fruit traversal continues below):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26\Item&gt; py .\test\fruit.py
+1499181725904
+1499181725904
+1499185972624</code></pre></div>
+<p>Predict the <em>relationship</em>, not the digits. The first two names refer to one live object, the class; the third refers to a different live object, the apple item. Assigning <strong><code>thing = Item</code></strong> does not copy the class or call it. The parentheses in <strong><code>Item(&quot;apple&quot;)</code></strong> are the change that matters. The identity numbers belong to this one process; another run need not reuse them.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>exit</code></strong>, <strong><code>exit()</code></strong> — leave the interactive Python session; the subsequent <code>py</code> command belongs to PowerShell.</li>
+<li><strong><code>item.py</code></strong> — the module file; <strong><code>Item</code></strong> — the class imported from it.</li>
+<li><strong><code>from item import Item</code></strong> — makes the uppercase class name available directly in the driver.</li>
+<li><strong><code>thing = Item</code></strong> — creates another reference to the class, not another fruit.</li>
+<li><strong><code>Item(&quot;apple&quot;)</code></strong> — creates an instance initialized with the apple string.</li>
+<li><strong><code>id</code></strong>, <strong><code>print</code></strong> — obtain an identity, then display it; only the equality pattern is predictable here.</li>
+</ul>
+</section><section id="s-22" class="passage"><h3 class="source-heading">0:58:00 — Read the rest of the successful driver: walk the links in both directions</h3>
+<p>The identity check sits in an existing fruit driver. Its five remaining output lines come from following links, not from the constructor or the identity function. After starting with apple, each assignment replaces the name <strong><code>fruit</code></strong> with the item returned by this project&#39;s <strong><code>append</code></strong>. By the time peach is added, that name is at the last item. The snippets below follow the actual driver; this trace uses the visible calls and the successful output, without assuming how the hidden method body was implemented.</p>
+<p>Annotated teaching version — guide-added comments; follows the apple construction above:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>fruit = fruit.append(&quot;banana&quot;)  # Add banana after apple; keep the returned banana item.
+fruit = fruit.append(&quot;peach&quot;)   # Add peach after banana; fruit now names the peach end.
+iter = fruit.prev.prev          # From peach, go back through banana to apple.
+print( iter.object )            # Print apple, the value stored at this item.
+iter = iter.next                # Move the separate position name forward to banana.
+print( iter.object )            # Print banana.
+iter = iter.next                # Move forward to peach.
+print( iter.object )            # Print peach.
+iter = iter.prev                # Reverse direction; return to banana.
+print( iter.object )            # Print banana again.
+iter = iter.prev                # Go back once more, to apple.
+print( iter.object )            # Print apple again.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Driver action</th>
+<th>Position used for printing</th>
+<th>Observed line (0:59:00)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Go back twice from the item named by <code>fruit</code>.</td>
+<td>apple</td>
+<td><code>apple</code></td>
+</tr>
+<tr>
+<td>Follow the next link.</td>
+<td>banana</td>
+<td><code>banana</code></td>
+</tr>
+<tr>
+<td>Follow the next link again.</td>
+<td>peach</td>
+<td><code>peach</code></td>
+</tr>
+<tr>
+<td>Follow the previous link.</td>
+<td>banana</td>
+<td><code>banana</code></td>
+</tr>
+<tr>
+<td>Follow the previous link again.</td>
+<td>apple</td>
+<td><code>apple</code></td>
+</tr>
+</tbody></table>
+<p>Moving the position name does not move an item within the chain or change its stored fruit. Notice what the driver does <em>not</em> do: it never asks for the item before the first apple or after the last peach. Also, <strong><code>iter</code></strong> here is a variable chosen by the instructor, not a call to Python&#39;s built-in iterator function. Reusing that name hides the built-in under that spelling in this driver.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>fruit</code></strong> — starts at apple, is rebound to banana, then to peach by the two assignments.</li>
+<li><strong><code>append</code></strong> — this custom method gives the driver the added item to use in the next assignment; do not generalize its return value to every similarly named method.</li>
+<li><strong><code>fruit.prev.prev</code></strong> — follows two backward references before the first print, so output starts at apple rather than peach.</li>
+<li><strong><code>iter</code></strong> — a separate current-position name; changing it leaves the chain in place.</li>
+<li><strong><code>iter.next</code></strong>, <strong><code>iter.prev</code></strong> — the forward and backward links used for the five-stop walk.</li>
+<li><strong><code>iter.object</code></strong> — the stored value passed to each print, not the entire linked item.</li>
+</ul>
+</section><section id="s-23" class="passage"><h2 class="source-heading">1:00:00 — Why neither <code>id(item)</code> nor <code>type(item)</code> can work here</h2>
+<p>A student predicts the next failure: the driver imported the uppercase class, not a lowercase variable. To test that distinction the instructor adds a print on line 2, before any fruit is made. Then the class tries a different inspection function. These are two separate versions, not two consecutive lines of the same script.</p>
+<p>Annotated teaching versions — guide-added comments:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item      # Bind Item, not item, as a driver name.
+print(id(item))            # First revision: must find item before id can run.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item      # The same import in the next run.
+print(type(item))          # Second revision: changing the function cannot supply its missing argument.</code></pre></div>
+<p>Observed at 1:01:00: PowerShell runs <strong><code>py .\test\fruit.py</code></strong> for each revision. Each traceback points to its own line 2 and ends:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>NameError: name &#39;item&#39; is not defined. Did you mean: &#39;Item&#39;?</code></pre></div>
+<p>Python must resolve <strong><code>item</code></strong> before it calls either inspection function, and before <strong><code>print</code></strong> receives anything. Neither failed run emits identities or fruit. The numbers and fruit above the tracebacks belong to the earlier successful run. The traceback&#39;s <strong><code>&lt;module&gt;</code></strong> identifies top-level execution in the driver; it does not mean that an object named <strong><code>item</code></strong> is available to the expression. Contrast this with the earlier whole-module import of <strong><code>json</code></strong>, after which checking the module&#39;s type succeeded.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>item</code></strong> — module name in the import statement, but not a lowercase local name bound by <code>from item import Item</code>.</li>
+<li><strong><code>id(item)</code></strong> — first attempt; lookup fails before an identity can be obtained.</li>
+<li><strong><code>type(item)</code></strong> — second attempt; lookup fails before a type can be obtained.</li>
+<li><strong><code>print</code></strong> — never runs at line 2, because evaluating its argument failed.</li>
+<li><strong><code>py .\test\fruit.py</code></strong> — the PowerShell command used for the separate runs.</li>
+<li><strong><code>&lt;module&gt;</code></strong> — traceback context, not an automatic binding of the module filename.</li>
+<li><strong><code>json</code></strong> — unlike lowercase <code>item</code> in this driver, that module name was bound by an explicit whole-module import.</li>
+</ul>
+</section><section id="s-24" class="passage"><h3 class="source-heading">1:01:00 — Naming conveys intent; spelling controls lookup</h3>
+<p>The failure gives the instructor a reason to distinguish a style convention from a language rule. Python <em>does</em> distinguish uppercase and lowercase names. The instructor <em>recommends</em> lowercase module filenames such as <strong><code>fruit.py</code></strong> and <strong><code>item.py</code></strong>, alluding to package tooling; the demonstration does not establish a universal packaging restriction. For classes the instructor uses <strong>Pascal case</strong>: begin each word, including the first, with a capital letter. For identifiers inside a class, the instructor favors <strong>camel case</strong>: begin lowercase and capitalize later words. The capital in the middle looks like a camel&#39;s hump. The instructor connects the name Pascal to the language and its mathematician namesake.</p>
+<p>In <strong>snake case</strong>, underscores mark word breaks where a space cannot go. The class briefly distinguishes that from the doubled underscores students remembered. During the illustration, the import line actually shows <strong><code>Item_one</code></strong> at 1:03:00 and <strong><code>itemOne</code></strong> at 1:04:00. The former is a transitional mixed spelling, <em>not</em> the all-lowercase snake-case example described aloud. These were naming illustrations, not successful imports of new classes.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>fruit.py</code></strong>, <strong><code>item.py</code></strong> — lowercase module filenames in this project; a naming choice, not the reason the driver&#39;s lowercase lookup failed.</li>
+<li><strong>Pascal case</strong> — initial capital plus word capitals; <code>ItemOne</code> illustrates the spoken class-naming pattern.</li>
+<li><strong>camel case</strong> — lowercase start, later capital; <strong><code>itemOne</code></strong> is the edited example with the “hump.”</li>
+<li><strong>snake case</strong> — underscores between words, as in the illustrative <code>item_one</code>; unlike a special name such as <code>__init__</code>, it needs no paired double underscores.</li>
+<li><strong><code>Item_one</code></strong> — actual mixed-case intermediate editor text; do not mistake it for a newly defined class.</li>
+</ul>
+</section><section id="s-25" class="passage"><h2 class="source-heading">1:04:45 — Constructing an item does not link it to a neighbor</h2>
+<p>Back in <strong><code>item.py</code></strong>, the instructor distinguishes making an item from connecting items. Calling the class could already make an instance before this class supplied its own initializer. What the new initializer adds is a convenient way to put a different value into each new item. The instructor refers back to <strong><code>__new__</code></strong> and <strong><code>__init__</code></strong>: creation and initialization are related steps, not two separate items. The code actually visible here customizes initialization, not allocation.</p>
+<p>Annotated teaching version — guide-added comments; class excerpt at 1:05:00–1:07:00; two calls below are an independently tested illustration of this initializer alone:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                          # Define the class, not an individual fruit.
+    object = None                    # Class default: no stored value yet.
+    next = None                      # Class default: no forward neighbor yet.
+    prev = None                      # Class default: no backward neighbor yet.
+
+    def __init__(self, obj = None):    # Python supplies the new item; caller may omit obj.
+        self.object = obj             # Store this call&#39;s value on this particular item.
+
+fruit = Item(&quot;apple&quot;)                 # Create an apple item; its object is &quot;apple&quot;.
+other = Item()                        # Create another item; no argument means its object is None.
+print(fruit.object, other.object)     # Read each stored value independently.
+print(other.next, other.prev)         # No links were set during initialization.</code></pre></div>
+<p>Independently verified values (initializer isolated from the longer class):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>apple None
+None None</code></pre></div>
+<p>The name <strong><code>obj</code></strong> belongs to one initializer call; <strong><code>self.object</code></strong> belongs to the item being initialized and remains readable afterward. The similar names prompted the instructor to remark that the naming could be clearer. Neither link is assigned inside this initializer. Making a dozen such items would not, by itself, tell any one item which of the other eleven is its neighbor.</p>
+<p>To motivate the next method, the instructor asks where you would add another entry on a grocery list: usually at the bottom. The visible header is <strong><code>def append(self, obj):</code></strong>. Unlike the initializer, it offers no default for the new value. In the ordinary instance call <strong><code>fruit.append(&quot;banana&quot;)</code></strong>, the existing item supplies <strong><code>self</code></strong>; the caller supplies banana for <strong><code>obj</code></strong>. That is the answer to the instructor&#39;s question at 1:07:00: in this calling pattern there must already be an item on which to call the method. It is not enough to have several disconnected items; the method will have to establish how they lead to one another.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>item.py</code></strong> — defines the class with a value and two neighbor references.</li>
+<li><strong><code>__new__</code></strong>, <strong><code>__init__</code></strong> — creation versus initialization; only the custom initializer is shown here.</li>
+<li><strong><code>obj</code></strong> — input value, optional in the initializer because it defaults to <code>None</code>.</li>
+<li><strong><code>self.object</code></strong> — this instance&#39;s stored value; initializing another object does not overwrite the first apple.</li>
+<li><strong><code>next</code></strong>, <strong><code>prev</code></strong> — initially <code>None</code> through class defaults, so construction alone establishes no neighbor.</li>
+<li><strong><code>def append(self, obj):</code></strong> — instance-method header requiring a new value in this version; the visible excerpt does not show its body.</li>
+<li><strong><code>fruit.append(&quot;banana&quot;)</code></strong> — call on the already existing fruit item with one explicit argument; <strong><code>self</code></strong> receives the existing item.</li>
+</ul>
+</section><section id="s-26" class="passage"><h2 class="source-heading">1:08:00 — What must exist before you can append?</h2>
+<p>To attach banana to apple, you need something to attach it <strong>to</strong>. In this design, that something is an <strong><code>Item</code></strong> instance representing apple. The class itself is also an object in Python, but the class describes the nodes; it isn&#39;t the particular apple node whose link needs changing. Calling <strong><code>fruit.append(&quot;banana&quot;)</code></strong> supplies both pieces: the object found under <strong><code>fruit</code></strong> before the dot, and the string in parentheses. This method attaches a node directly after its receiver; it does not search for the end of a list. The driver deliberately calls it on the current last node.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> The class as displayed at 1:10:00–1:13:00, before the parameter renaming:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                         # Define the class, not an apple or banana yet.
+    object = None                   # Class default: no stored value yet.
+    next = None                     # No forward neighbor until a link is assigned.
+    prev = None                     # No backward neighbor until a link is assigned.
+
+    def __init__(self, obj = None):  # Initialize this new node; the value is optional here.
+        self.object = obj           # Item(&quot;apple&quot;) stores &quot;apple&quot; on this node.
+
+    def append(self, obj):          # When apple receives the call, obj is &quot;banana&quot;.
+        newItem = Item(obj)         # Create a different node, initialized with &quot;banana&quot;.
+        newItem.prev = self         # The new banana node now points back to apple.
+        self.next = newItem         # The existing apple node now points forward to banana.
+        return newItem              # Give back the banana node, not the string &quot;banana&quot;.</code></pre></div>
+<p>The two assignments make the links. The return does a different job: it lets the caller keep the new node as its starting point for the next operation. The local name <strong><code>newItem</code></strong> goes out of scope when this call finishes; the banana object does not disappear with its name. Apple&#39;s forward link already refers to it, and the caller can also retain the returned reference. This is the useful distinction in the discussion of lifetime and garbage collection: losing a local name does not reclaim an object that is still reachable.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Item</code></strong> — the class shared by apple and banana; each node is a separate instance.</li>
+<li><strong><code>fruit</code></strong> — the caller&#39;s name for one node, initially apple in this example.</li>
+<li><strong><code>fruit.append(&quot;banana&quot;)</code></strong> — uses apple as the receiver and supplies banana as the new stored value.</li>
+<li><strong><code>self</code></strong> — the particular instance a method is working on, not the entire class.</li>
+<li><strong><code>object</code></strong>, <strong><code>next</code></strong>, <strong><code>prev</code></strong> — the stored value, forward link, and backward link. The class provides <code>None</code> defaults; assignments through an instance set attributes on that instance.</li>
+<li><strong><code>newItem</code></strong> — a temporary local name for a node that remains reachable after the method exits.</li>
+<li><strong><code>return newItem</code></strong> — returns the new node without printing it or rebinding the caller&#39;s name by itself.</li>
+</ul>
+</section><section id="s-27" class="passage"><h3 class="source-heading">1:11:15 — Why can a method call its own class, and which names must match?</h3>
+<p>The expression <strong><code>Item(obj)</code></strong> is inside the definition of <strong><code>Item</code></strong>. Why isn&#39;t that too early to use the name? Defining the method records what to do later; it does not construct a node at definition time. When the driver finally calls <strong><code>append</code></strong>, the class already exists. Creating the new node initializes it; that initialization stores the value and does <strong>not</strong> call append again. Nor is the argument necessarily <strong><code>None</code></strong>: that is the initializer&#39;s default if the caller omits the value, not a replacement for an explicit banana.</p>
+<p>To test whether the two methods need identically named parameters, the professor changes the append parameter from <strong><code>obj</code></strong> to <strong><code>nobj</code></strong>. A student&#39;s NAND-gate comparison prompts a useful correction: the letter n is just part of an identifier, not logical negation. Later <strong><code>xobj</code></strong> serves the same purpose. The change must be consistent <em>within the method</em>. At the call boundary, it is the value that crosses, not its local name.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> The revised beginning of the method (1:14:00); its two link assignments and return remain as above.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def append(self, nobj):         # The caller&#39;s &quot;banana&quot; is named nobj here.
+        newItem = Item(nobj)        # Pass that value; __init__ still calls it obj.</code></pre></div>
+<p>At 1:13:27 the class reports the forward-and-back sequence, and at 1:14:00 the terminal shows this successful run below the older lowercase-name errors. Independent runs of the three consistently named versions also yielded these same five lines; the most recent run shown beside the later <strong><code>xobj</code></strong> editor is a different, failing experiment.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26\Item&gt; py .\test\fruit.py
+apple
+banana
+peach
+banana
+apple</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Item(obj)</code></strong> — looks up the already-defined <strong><code>Item</code></strong> class when <strong><code>append</code></strong> runs; creates one new node.</li>
+<li><strong><code>obj</code></strong> — the initializer&#39;s own name for its incoming value; it need not match the caller&#39;s name.</li>
+<li><strong><code>None</code></strong> — the default in the initializer, used only when its optional value is omitted.</li>
+<li><strong><code>nobj</code></strong> — renamed parameter; <strong><code>Item(nobj)</code></strong> passes its value to the initializer.</li>
+<li><strong><code>xobj</code></strong> — later spelling of the append parameter, also used in its constructor call.</li>
+<li><strong><code>py .\test\fruit.py</code></strong> — the PowerShell command runs the driver; the five words come from the driver&#39;s print statements, not from the constructor or append.</li>
+</ul>
+</section><section id="s-28" class="passage"><h3 class="source-heading">1:15:42 — Remove the initializer: make the error move</h3>
+<p>How can you tell whether <strong><code>Item(&quot;apple&quot;)</code></strong> really uses the initializer? Disable exactly the initializer and try the same driver. Now change just the first construction to <strong><code>Item()</code></strong>. If the two runs fail at different lines, that tells you which operation Python got past. The instructor saves the commented-out version before the first test (1:15:42–1:15:58).</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> These are excerpts of the disabled state, not a second initializer. The leading <code>#</code> characters on the first two lines are the instructor&#39;s edit; the explanatory notes are added.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    #def __init__(self, obj = None):  # Disabled: no custom initializer accepts a fruit value.
+        #self.object = obj           # Disabled: no instance value is stored here.
+
+    def append(self, xobj):          # Can still be called on an existing Item.
+        newItem = Item(xobj)         # Would need to construct a node with one supplied value.
+        newItem.prev = self          # Not reached if that construction raises.
+        self.next = newItem          # No new forward link in that failed attempt.
+        return newItem               # No node is returned on that path.</code></pre></div>
+<p><strong>Experiment 1 — 1:15:58.</strong> The class still exists, but without this initializer its inherited construction behavior doesn&#39;t accept the extra fruit value.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>fruit = Item(&quot;apple&quot;)               # Driver line 2: raises before fruit is assigned.</code></pre></div>
+<p><strong>Observed, final lines of traceback:</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    fruit = Item(&quot;apple&quot;)
+TypeError: Item() takes no arguments</code></pre></div>
+<p><strong>Experiment 2 — 1:17:00.</strong> The driver has changed, not the meaning of the error. This time the first call takes no argument and succeeds. In particular, it has <strong>not</strong> stored apple.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>fruit = Item()                      # Driver line 2: create a node with no supplied value.
+fruit = fruit.append(&quot;banana&quot;)      # Line 3 enters append; its Item(xobj) now raises.</code></pre></div>
+<p><strong>Observed, second run:</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26\Item&gt; py .\test\fruit.py
+Traceback (most recent call last):
+  File &quot;C:\CSCS1240F26\Item\test\fruit.py&quot;, line 3, in &lt;module&gt;
+    fruit = fruit.append(&quot;banana&quot;)
+  File &quot;C:\CSCS1240F26\Item\src\item.py&quot;, line 10, in append
+    newItem = Item(xobj)
+TypeError: Item() takes no arguments</code></pre></div>
+<p>Read from the driver into the method: the outer line explains <em>why</em> Python entered append; the innermost line shows the operation it could not finish. There are no fruit prints in either failing run. Both failure locations and messages were separately reproduced from the transcribed code. By 1:20:00 the editor shows the initializer active again; the error still on the screen is terminal history, not evidence that the restored version fails.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Item(&quot;apple&quot;)</code></strong> — with the initializer disabled, the first test stops at driver line 2.</li>
+<li><strong><code>Item()</code></strong> — succeeds without the custom initializer; this does not mean <code>Item(&quot;banana&quot;)</code> will succeed.</li>
+<li><strong><code>fruit = fruit.append(&quot;banana&quot;)</code></strong> — in the second test, enters the method before the right-hand side fails; the assignment does not complete.</li>
+<li><strong><code>newItem = Item(xobj)</code></strong> — the inner failure, <code>item.py</code> line 10; the explicit argument is banana.</li>
+<li><strong><code>TypeError</code></strong> — here the supplied argument doesn&#39;t fit this version of the class; the traceback distinguishes two occurrences of the same message.</li>
+</ul>
+</section><section id="s-29" class="passage"><h3 class="source-heading">1:17:42 — One typed argument, two parameters</h3>
+<p>With the initializer restored, <strong><code>Item(&quot;apple&quot;)</code></strong> yields an initialized node, not the string and not the return value of <strong><code>__init__</code></strong>. The professor describes a blueprint, allocation and an address: each apple, banana or peach needs its <em>own</em> storage and the class&#39;s shared method needs to know which instance it is changing. In Python terms, construction uses <strong><code>__new__</code></strong> to obtain the instance; Python then invokes the initializer on that instance. The first parameter <strong><code>self</code></strong> receives the object itself, not an integer address that you must calculate or pass. The explicit string supplies the second parameter, <strong><code>obj</code></strong>. The initializer sets the node&#39;s attribute and finishes without an explicit return; the overall <em>class call</em> yields the node.</p>
+<p>The same distinction applies again inside a bound method call. At 1:20:24–1:21:54, the instructor follows the banana value from the caller through two local names. The identities of the two instances matter more than the spellings of those names.</p>
+<table>
+<thead>
+<tr>
+<th>Call reached</th>
+<th>Which instance is <code>self</code> here?</th>
+<th>Explicit value</th>
+<th>What changes or comes back?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Item(&quot;apple&quot;)</code> → <code>__init__</code></td>
+<td>Newly created apple node</td>
+<td><code>obj</code> is <code>&quot;apple&quot;</code></td>
+<td>Its <code>object</code> becomes <code>&quot;apple&quot;</code>; the class call yields the initialized node.</td>
+</tr>
+<tr>
+<td><code>fruit.append(&quot;banana&quot;)</code> → <code>append</code></td>
+<td>Existing apple node</td>
+<td><code>xobj</code> is <code>&quot;banana&quot;</code></td>
+<td>This call will attach the new node to apple.</td>
+</tr>
+<tr>
+<td><code>Item(xobj)</code> inside <code>append</code> → <code>__init__</code></td>
+<td>Newly created banana node, <strong>not apple</strong></td>
+<td><code>obj</code> is <code>&quot;banana&quot;</code></td>
+<td>Sets banana&#39;s <code>object</code>; the class call yields that new node.</td>
+</tr>
+<tr>
+<td>Resume <code>append</code></td>
+<td>Still the apple node</td>
+<td><code>newItem</code> refers to banana</td>
+<td>Links both directions and explicitly returns banana.</td>
+</tr>
+</tbody></table>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Item(&quot;apple&quot;)</code></strong> — the expression that produces the new initialized node for the caller.</li>
+<li><strong><code>__new__</code></strong> — the creation step, described by the professor in terms of allocating memory.</li>
+<li><strong><code>__init__</code></strong> — sets up that already-created instance; it doesn&#39;t return the new node to the driver.</li>
+<li><strong><code>self</code></strong> — apple in the outer append, banana in the initializer for the new node.</li>
+<li><strong><code>obj</code></strong> — the initializer receives the explicit value here. It is independent of the outer method&#39;s local name.</li>
+<li><strong><code>xobj</code></strong> — the banana value in the outer append, passed as the explicit argument of the inner construction.</li>
+</ul>
+</section><section id="s-30" class="passage"><h3 class="source-heading">1:21:33 — After line four, does fruit still mean apple?</h3>
+<p>A student hesitates between apple and peach: nothing in the driver says “move to the next node” during construction. The decisive operation is <strong>assignment</strong>, not traversal. On each line Python evaluates the right-hand side <em>using the old binding</em>, waits for the call to return, and only then changes what the name on the left refers to. The existing nodes do not move. The professor later asks which <em>file and line</em> the call reaches (1:25:20–1:29:16), describing a call stack that keeps track of where execution resumes. Driver line 2 reaches the initializer in <strong><code>item.py</code></strong> at line 6; driver line 3 reaches <strong><code>append</code></strong> at line 9, which constructs its new node at line 10 before setting the links. The editor confirms where to look: its “Definition of append” pop-up shows <code>item.py:9</code> and identifies <code>fruit.py:4</code> as another reference (1:29:00). That pop-up locates source; it does not report which line ran.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> The restored driver and class are side by side at 1:22:00.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item               # Make the class available by its capitalized name.
+fruit = Item(&quot;apple&quot;)               # Create apple; fruit now refers to this first node.
+fruit = fruit.append(&quot;banana&quot;)      # Apple receives the call; rebind fruit to returned banana.
+fruit = fruit.append(&quot;peach&quot;)       # Banana receives this call; rebind fruit to returned peach.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Driver line completed</th>
+<th>Receiver used on the right</th>
+<th>Link changes during the call</th>
+<th>What <code>fruit</code> now names</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>New instance is initialized</td>
+<td>Both neighbor lookups still give <code>None</code>.</td>
+<td>Apple node</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Apple</td>
+<td>Banana&#39;s <code>prev</code> becomes apple; apple&#39;s <code>next</code> becomes banana.</td>
+<td>Banana node</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Banana, <strong>not apple</strong></td>
+<td>Peach&#39;s <code>prev</code> becomes banana; banana&#39;s <code>next</code> becomes peach. The apple–banana links remain.</td>
+<td>Peach node</td>
+</tr>
+</tbody></table>
+<p>To isolate the question “what does this name refer to <em>here</em>?”, the editor briefly shows just <strong><code>fruit</code></strong> on line 5 (1:25:00–1:30:00). As a bare expression in a script it would look up the peach node and discard the result, not print it and not follow a link. The line is blank again at 1:31:00. An independent run with the expression inserted produced the same five fruit lines, not a sixth line.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Assignment</strong> — finish the right-hand call before rebinding the name on the left.</li>
+<li><strong><code>fruit = Item(&quot;apple&quot;)</code></strong> — creates the first node; the initializer stores its value, but the <em>class call</em> supplies the node.</li>
+<li><strong><code>fruit = fruit.append(&quot;banana&quot;)</code></strong> — changes two links, then changes the caller&#39;s binding from apple to banana.</li>
+<li><strong><code>fruit = fruit.append(&quot;peach&quot;)</code></strong> — same method, different receiver; <code>fruit</code> ends at the third node.</li>
+<li><strong><code>fruit</code></strong> — on line 5 the name denotes peach; writing a name in a script is not a print statement.</li>
+<li><strong><code>item.py</code></strong> — defines <strong><code>append</code></strong> on line 9; the editor distinguishes its definition from callers such as <code>fruit.py:4</code>.</li>
+<li><strong>Call stack</strong> — return from constructing banana to the unfinished append, then return from append to the assignment in the driver.</li>
+</ul>
+</section><section id="s-31" class="passage"><h3 class="source-heading">1:31:00 — Walk the links without losing the end</h3>
+<p>At the end of construction, <strong><code>fruit</code></strong> still refers to peach. To start printing at apple, the driver follows <strong><code>fruit.prev.prev</code></strong>: peach&#39;s previous node is banana, and banana&#39;s previous is apple. It assigns that reference to <strong><code>iter</code></strong>, a separate name for the current node. Here “iterator” means a manually moved position; this code uses neither an iteration protocol nor a loop. No nodes are copied, and walking the links does not reassign fruit.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> Continued driver from the 1:31:00 frame; the discussion at that point follows the same walk.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>iter = fruit.prev.prev              # Start at peach; follow two back links to apple.
+print( iter.object )                # Read the current node&#39;s value; print apple.
+iter = iter.next                    # Move only the walking name, from apple to banana.
+print( iter.object )                # Print banana.
+iter = iter.next                    # Move from banana to peach.
+print( iter.object )                # Print peach (the same node fruit still names).
+
+iter = iter.prev                    # Turn around: peach back to banana.
+print( iter.object )                # Print banana a second time.
+iter = iter.prev                    # Banana back to apple.
+print( iter.object )                # Print apple; fruit is still at peach.</code></pre></div>
+<p>The print order is <strong>apple → banana → peach → banana → apple</strong>, the five-line sequence observed in the earlier successful run and independently verified with the restored code. Each print reads the stored string from the current node; reading a value does not advance the walker. Only the assignments to the walking name do that. The left terminal in the 1:31:00 frame still ends with the earlier failed experiment, not a fresh run of this buffer.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>fruit</code></strong> — remains bound to peach for the whole walk.</li>
+<li><strong><code>fruit.prev.prev</code></strong> — follows two links, peach → banana → apple, to find the first node from the last.</li>
+<li><strong><code>iter</code></strong> — the driver&#39;s movable name; ends at apple independently of <code>fruit</code>.</li>
+<li><strong><code>iter = iter.next</code></strong> — follows one forward link; the two moves reach banana and peach.</li>
+<li><strong><code>iter = iter.prev</code></strong> — follows one backward link; the two return moves reach banana and apple.</li>
+<li><strong><code>print( iter.object )</code></strong> — displays the value without moving. The output sequence is <strong>apple → banana → peach → banana → apple</strong>.</li>
+</ul>
+</section><section id="s-32" class="passage"><h2 class="source-heading">1:32:00 — One more step back: distinguish the move from the failed print</h2>
+<p>The working walk finishes on apple. The class asks what will happen if it takes one more step backward. To predict it, first fix the picture in mind: this version <strong>keeps the return value</strong> of each append. Apple’s successor is banana, banana’s successor is peach, and the backward links point the other way. The name <strong><code>fruit</code></strong> ends on peach, so two backward links are needed just to start the printout at apple. The driver calls its moving reference <strong><code>iter</code></strong>; it is an ordinary variable here, not a call to Python’s iterator machinery.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong> (extended driver visible at 1:33:14):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item              # Use the class whose nodes hold the fruit and two links.
+fruit = Item(&quot;apple&quot;)              # Create apple; it has no predecessor or successor yet.
+fruit = fruit.append(&quot;banana&quot;)     # Link banana after apple; rebind fruit to banana.
+fruit = fruit.append(&quot;peach&quot;)      # Link peach after banana; rebind fruit to peach.
+
+iter = fruit.prev.prev             # Peach → banana → apple; fruit itself stays on peach.
+print( iter.object )               # Display apple, not the Item instance&#39;s representation.
+iter = iter.next                   # Apple → banana.
+print( iter.object )               # Display banana.
+iter = iter.next                   # Banana → peach.
+print( iter.object )               # Display peach.
+
+iter = iter.prev                   # Peach → banana.
+print( iter.object )               # Display banana again.
+iter = iter.prev                   # Banana → apple.
+print( iter.object )               # Display apple again. The earlier walk stopped here.
+iter = iter.prev                   # Apple has no predecessor: iter now holds None.
+print( iter.object )               # Fails while evaluating the argument; no sixth print.</code></pre></div>
+<p>The first attempt did <strong>not</strong> test the new boundary. PowerShell reported <strong><code>TypeError: Item() takes no arguments</code></strong> when the driver tried to create the first apple. The instructor recalled commenting out the constructor, saving that state, then uncommenting it without saving the class file. The editor could show a perfectly usable constructor while a fresh <strong><code>py .\test\fruit.py</code></strong> still loaded the saved version. There are two files to check, not just the driver. An earlier traceback in the same terminal even stops inside the banana call at <strong><code>newItem = Item(xobj)</code></strong>; it is a different run, not another step of this failed apple construction.</p>
+<p>After correcting the saved class, the extended driver actually reached the boundary. Observed output at 1:33:34 (traceback abbreviated):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>apple
+banana
+peach
+banana
+apple
+  File &quot;C:\CSCS1240F26\Item\test\fruit.py&quot;, line 18, in &lt;module&gt;
+    print( iter.object )
+AttributeError: &#39;NoneType&#39; object has no attribute &#39;object&#39;</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Step in the extended driver</th>
+<th>Reference before the move</th>
+<th>Value obtained</th>
+<th>Result at the following print</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Line 6: choose the start</td>
+<td>peach</td>
+<td>banana’s predecessor, apple</td>
+<td>apple</td>
+</tr>
+<tr>
+<td>Line 8: move forward</td>
+<td>apple</td>
+<td>banana</td>
+<td>banana</td>
+</tr>
+<tr>
+<td>Line 10: move forward</td>
+<td>banana</td>
+<td>peach</td>
+<td>peach</td>
+</tr>
+<tr>
+<td>Line 13: move backward</td>
+<td>peach</td>
+<td>banana</td>
+<td>banana</td>
+</tr>
+<tr>
+<td>Line 15: move backward</td>
+<td>banana</td>
+<td>apple</td>
+<td>apple</td>
+</tr>
+<tr>
+<td>Line 17: move backward</td>
+<td>apple</td>
+<td>no predecessor: <strong><code>None</code></strong></td>
+<td>Line 18 raises; nothing printed</td>
+</tr>
+</tbody></table>
+<p>The traceback names line 18, not 17. The first apple really does have a <strong><code>prev</code></strong> field, so reading it succeeds. Its value is <strong><code>None</code></strong>. The failure comes only when line 18 requests <strong><code>object</code></strong> from that value. This is not an undefined variable, a “none statement,” or an inability to print the value itself. <strong><code>NoneType</code></strong> is the type of <strong><code>None</code></strong>; more precisely than the classroom shorthand, it is an object, but not a fruit node with these fields. At the other boundary peach’s <strong><code>next</code></strong> is also <strong><code>None</code></strong>. The instructor’s design caution was to think carefully before giving callers a possible non-node where they expect a node—not a Python rule forbidding <strong><code>None</code></strong>, nor a change to the implementation in this example.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>fruit</code></strong> — ends on peach because each call’s result is assigned back to the name.</li>
+<li><strong><code>iter</code></strong> — the separate moving reference; walking it back to apple does not move <strong><code>fruit</code></strong>.</li>
+<li><strong><code>fruit.prev.prev</code></strong> — evaluated left to right: peach → banana → apple.</li>
+<li><strong><code>py .\test\fruit.py</code></strong> — launches the on-disk driver; check the class file’s saved state too.</li>
+<li><strong><code>TypeError: Item() takes no arguments</code></strong> — construction failed before this run could test a link. <strong><code>newItem = Item(xobj)</code></strong> is a different constructor call in older scrollback.</li>
+<li><strong><code>prev</code></strong> / <strong><code>next</code></strong> — predecessor and successor fields. At the ends apple has no predecessor and peach has no successor.</li>
+<li><strong><code>None</code></strong> / <strong><code>NoneType</code></strong> — a value marking no neighboring node, and that value’s type.</li>
+<li><strong><code>object</code></strong> — the fruit field on an <strong><code>Item</code></strong>; asking for it after the move onto <strong><code>None</code></strong> raises <strong><code>AttributeError</code></strong>.</li>
+</ul>
+</section><section id="s-33" class="passage"><h3 class="source-heading">1:37:12 — The reverse operation: put a new item before apple</h3>
+<p>The oral assignment was to create a <strong><code>prepend</code></strong> method using the linked items just discussed. <strong><code>append</code></strong> is supposed to add after the last item; prepending adds before the first. With the three classroom items, the new item goes before apple, not between banana and peach and not merely before whichever node the variable happens to name. The editor briefly shows <strong><code>def prepend</code></strong> at 1:38:00. That is the beginning of a definition, not a working method, test result, or complete assignment specification.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>prepend</code></strong> — the assigned operation: add before the first node; in this example that is apple.</li>
+<li><strong><code>append</code></strong> — the contrasting promise: add at the end. The closing experiment tests whether the implementation actually keeps that promise.</li>
+<li><strong><code>def prepend</code></strong> — unfinished editor text; no body or completed implementation is shown.</li>
+</ul>
+</section><section id="s-34" class="passage"><h3 class="source-heading">1:38:37 — Ignore the two return values: which node does the second call change?</h3>
+<p>The instructor removes the extra failing pair of lines at the bottom of the driver and makes a different change at the top: call <strong><code>append</code></strong> twice without assigning either result. A student compares it with earlier list operations and wonders whether it changes the type or replaces each fruit with the next fruit. Neither explains this code. The class still makes a banana and a peach; the change is <strong>which node receives the second call</strong>. An ignored return value does not undo links already written.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong> (method and changed caller; the following excerpts run in the class and driver respectively):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def append(self, xobj):       # self is the node to which this call is addressed.
+        newItem = Item(xobj)      # Create a NEW banana or peach node, not just a string link.
+        newItem.prev = self       # The new node points back to the receiver.
+        self.next = newItem       # Replace the receiver&#39;s forward link, even if it was occupied.
+        return newItem            # Give the caller the actual node; do not print it.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item             # Start the revised driver in a fresh run.
+fruit = Item(&quot;apple&quot;)             # New apple; fruit stays bound to it for the rest of this run.
+fruit.append(&quot;banana&quot;)            # Apple.next becomes banana. Returned banana is not assigned.
+fruit.append(&quot;peach&quot;)             # Same apple: replace its banana link with a new peach link.
+
+iter = fruit.prev.prev            # First prev is None; the second lookup fails here (line 6).
+print( iter.object )              # Not reached. This version prints no fruit at all.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>After driver line</th>
+<th>Node referred to by <strong><code>fruit</code></strong></th>
+<th>Forward path starting at that node</th>
+<th>Backward link just set</th>
+<th>Returned node</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>apple</td>
+<td>apple → no neighbor</td>
+<td>none set</td>
+<td>constructor supplies the apple instance</td>
+</tr>
+<tr>
+<td>3</td>
+<td>apple</td>
+<td>apple → banana</td>
+<td>banana → apple</td>
+<td>banana, discarded by the caller</td>
+</tr>
+<tr>
+<td>4</td>
+<td>apple</td>
+<td>apple → peach</td>
+<td>peach → apple</td>
+<td>peach, discarded by the caller</td>
+</tr>
+</tbody></table>
+<p>In class, “returns banana’s ID” means that the caller gets a reference to the very banana instance just created. <strong><code>return newItem</code></strong> does not call <strong><code>id()</code></strong> or return a number. The two bare calls each receive the <em>same apple</em> as <strong><code>self</code></strong>. Only the first one writes a link to banana. The second does not find banana and continue from it; it writes peach into the same place, <strong><code>self.next</code></strong>. No operation in either call gives apple a predecessor. In this state, <strong><code>fruit.prev.prev</code></strong> fails before even the first print. The terminal identifies line 6 and the failing lookup of <strong><code>prev</code></strong> (1:42:00–1:43:00); a separate run of the transcribed example confirmed the full message:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>AttributeError: &#39;NoneType&#39; object has no attribute &#39;prev&#39;</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>append</code></strong> — this revision attaches after its receiver, not necessarily at the list’s end.</li>
+<li><strong><code>fruit</code></strong> — remains apple on both bare calls because the driver never assigns another node to it.</li>
+<li><strong><code>self</code></strong> — apple on both calls in this version; it was apple then banana in the assigning version.</li>
+<li><strong><code>return newItem</code></strong> — supplies the new instance to the caller; <strong><code>id()</code></strong> is not invoked.</li>
+<li><strong><code>self.next</code></strong> — the one field overwritten: first with banana, then with peach.</li>
+<li><strong><code>fruit.prev.prev</code></strong> — lookup of the second <strong><code>prev</code></strong> fails because apple’s first <strong><code>prev</code></strong> yielded <strong><code>None</code></strong>.</li>
+</ul>
+</section><section id="s-35" class="passage"><h3 class="source-heading">1:41:54 — Start from apple instead: read the output before predicting the error</h3>
+<p>Now change only the starting position. The actual line is <strong><code>iter = fruit</code></strong>, with neither backward hop. This gets past the failed initialization. A student predicts failure at the second print, reasoning there is nothing after apple. The instructor asks what <em>did</em> run, as well as what did not. The two printed lines settle the question: apple was not the last reachable node, but banana wasn’t its successor either.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong> (same two bare append calls; replacement traversal, 1:42:00–1:43:00):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>iter = fruit                      # Start on apple; no predecessor lookup.
+print( iter.object )              # Line 7: apple.
+iter = iter.next                  # Line 8: apple&#39;s current successor is peach.
+print( iter.object )              # Line 9: peach, not banana.
+iter = iter.next                  # Line 10: peach has no successor; assigning None succeeds.
+print( iter.object )              # Line 11: None has no object field; no third fruit printed.</code></pre></div>
+<p>Observed at 1:43:00: <strong><code>apple</code></strong>, then <strong><code>peach</code></strong>, then a traceback at line 11 on <strong><code>print( iter.object )</code></strong>. The error’s right edge is covered by the editor; the independent run confirmed <strong><code>AttributeError: &#39;NoneType&#39; object has no attribute &#39;object&#39;</code></strong>. The two later backward moves in the file never execute in this run.</p>
+<p>A student asks whether the banana line might as well have a <strong><code>#</code></strong> in front of it. The instructor corrects the distinction: it was <em>apple’s forward link</em>, not the variable naming apple, that was overwritten. With a comment, no banana would be constructed and no link to it would ever be established. With the line active, both things happened; only the final path from apple is the same. The driver keeps no separate banana reference, so walking forward or backward from apple or peach cannot recover it. That is a claim about <em>reachability</em>, not a measurement of whether the object remains allocated in memory.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>iter = fruit</code></strong> — starts on apple, avoiding the failed two-hop lookup.</li>
+<li><strong><code>apple</code></strong>, <strong><code>peach</code></strong> — the first and second printed values; the second value proves apple had a successor.</li>
+<li><strong><code>print( iter.object )</code></strong> — at line 11, it needs a node after peach; there isn’t one.</li>
+<li><strong><code>AttributeError: &#39;NoneType&#39; object has no attribute &#39;object&#39;</code></strong> — the independently confirmed exception after those two prints.</li>
+<li><strong><code>#</code></strong> — commenting out banana would prevent its creation; overwriting a link afterward is not the same event.</li>
+</ul>
+</section><section id="s-36" class="passage"><h3 class="source-heading">1:46:38 — Can going backward bring banana back?</h3>
+<p>A student proposes changing line 10 to a backward move, like the one on line 13. This is testable: <strong><code>iter.prev</code></strong> from peach follows the link actually written when peach was created. That link leads to apple, because the receiver of the peach call was apple. Banana’s old link <em>to</em> apple does not give apple a way back to banana.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong> (driver at 1:48:00; same bare calls and starting apple):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>iter = fruit                      # Apple.
+print( iter.object )              # Line 7: apple.
+iter = iter.next                  # Follow apple&#39;s current link to peach.
+print( iter.object )              # Line 9: peach.
+iter = iter.prev                  # Changed line 10: peach points back to apple.
+print( iter.object )              # Line 11: apple, not banana.
+
+iter = iter.prev                  # Line 13: apple has no predecessor; iter becomes None.
+print( iter.object )              # Line 14 fails. The final move and print are not reached.</code></pre></div>
+<p>Observed terminal result (1:48:57; traceback abbreviated):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>apple
+peach
+apple
+  File &quot;C:\CSCS1240F26\Item\test\fruit.py&quot;, line 14, in &lt;module&gt;
+    print( iter.object )
+AttributeError: &#39;NoneType&#39; object has no attribute &#39;object&#39;</code></pre></div>
+<p>This reveals a design flaw, not a limitation of backward traversal. If a caller remembers to keep the return value, the next call happens to be made on the tail. If the caller keeps apple instead, exactly the same method overwrites apple’s existing successor. The promised operation is to attach after the <strong>last reachable node</strong>, regardless of which return values the caller saves. The instructor proposes finding the last node first and then doing the attachment. The class does not implement that repair here.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>iter.prev</code></strong> — changing line 10 walks peach → apple; line 13 then walks apple → <strong><code>None</code></strong>.</li>
+<li><strong><code>last</code></strong> — proposed helper to reach the list’s end before changing its links; not an implementation demonstrated here.</li>
+<li><strong><code>append</code></strong> — “put it at the end” is the intended behavior; “write to this node’s next field” is what the demonstrated body actually does.</li>
+</ul>
+</section><section id="s-37" class="passage"><h3 class="source-heading">1:48:38 — Separate saved files, uncommitted edits, and the history Git can show</h3>
+<p>The instructor tries to change revisions. This time saving an editor buffer is not enough: the working files differ from the checked-out version, and the requested checkout would overwrite them. Git refuses rather than discarding them. After discussing restoration and a switch to <strong><code>master</code></strong>, the instructor looks at the history to locate the point reached in class and preview the next design step.</p>
+<table>
+<thead>
+<tr>
+<th>Action in order</th>
+<th>Evidence</th>
+<th>Meaning in this example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>git checkout master~16</code></strong></td>
+<td>Command and refusal, 1:48:57</td>
+<td>Requested an ancestor of master. Git lists <strong><code>src/item.py</code></strong> and <strong><code>test/fruit.py</code></strong>; checkout aborts. No switch occurs.</td>
+</tr>
+<tr>
+<td><strong><code>git checkout master</code></strong></td>
+<td>Second command and second refusal, same frame</td>
+<td>Naming the branch does not remove the conflicting changes. Git suggests committing or stashing before switching.</td>
+</tr>
+<tr>
+<td>Restore the two files; try master again</td>
+<td>Spoken, 1:48:57–1:49:24</td>
+<td>The instructor names restoring the class and test driver. The complete restore command lines and their individual responses are not captured; restoring a working file is not the same as preserving an edit in a commit.</td>
+</tr>
+<tr>
+<td>View the short history</td>
+<td>Spoken request for <strong><code>git log --oneline</code></strong>; resulting history visible at 1:49:38</td>
+<td>The log now shows <strong><code>843e915 (HEAD -&gt; master) generator</code></strong>. That verifies the eventual branch, not a successful result for either earlier aborted attempt.</td>
+</tr>
+</tbody></table>
+<p>The selected history entry <strong><code>fc6c333</code></strong> is the addition of append. In chronological order the next two entries above it are <strong><code>4847342</code></strong>, addition of last, and <strong><code>6cdb33d</code></strong>, calling last from append. That explains the preview: first find the last node, <em>then</em> attach the new one. These are later revisions in the repository, not new methods typed or run in the closing minutes. The final captures at 1:50:00 show recording controls rather than another classroom run.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>git checkout master~16</code></strong> — failed request for the older revision; <strong><code>~16</code></strong> means follow the first parent sixteen times from <strong><code>master</code></strong>.</li>
+<li><strong><code>git checkout master</code></strong> — initially aborts too; the later history, not the failed command, establishes the final branch.</li>
+<li><strong><code>src/item.py</code></strong> / <strong><code>test/fruit.py</code></strong> — the working files Git warns would be overwritten; saving to disk does not commit a file.</li>
+<li><strong><code>git restore</code></strong> — the restoration action named in speech; do not use it to preserve edits you mean to keep.</li>
+<li><strong><code>git log --oneline</code></strong> — compact history discussed at the end; <strong><code>843e915 (HEAD -&gt; master) generator</code></strong> marks the later checked-out branch tip.</li>
+<li><strong><code>fc6c333</code></strong> → <strong><code>4847342</code></strong> → <strong><code>6cdb33d</code></strong> — addition of append, addition of last, then calling last from append.</li>
+</ul>
+</section><section id="s-38" class="passage"><h2 class="source-heading">Knowledge check</h2>
+<ol>
+<li>You need an empty collection of unique items. Why is <code>{}</code> the wrong starting point? Why is <code>add</code> a more accurate verb than <code>append</code> for what happens next?</li>
+<li>A set contains <code>2</code>, <code>4</code>, and <code>6</code>. After <code>g = f.remove(2)</code>, what can you predict about <code>f</code> and <code>g</code>? What changes if you next call <code>h = f.pop()</code>?</li>
+<li>Suppose a function call is inside a replacement field of an f-string passed to <code>print</code>. Which call must finish first? If the inner call raises, where would you start reading the traceback?</li>
+<li>Given <code>k = i.items()</code>, why can looking at <code>k</code> a second time show <code>(2, 37)</code> even though nobody reassigned <code>k</code>? How would you keep the earlier pairs instead?</li>
+<li>Explain the two sets of quotation marks in <code>json.loads(&#39;{&quot;red&quot;: &quot;apple&quot;}&#39;)</code>. What type do you have before decoding, and what lookup works afterward?</li>
+<li>Why can <code>thing = Item</code> and <code>fruit = Item(&quot;apple&quot;)</code> both succeed yet refer to different kinds of objects? Does the initializer have to return the apple node explicitly?</li>
+<li>With the class&#39;s append-to-current-node method, compare <code>fruit = fruit.append(&quot;banana&quot;)</code> with <code>fruit.append(&quot;banana&quot;)</code>. If the next call is made on <code>fruit</code>, which node receives it in each case? Why can a successful peach append make a subsequent traversal fail?</li>
+<li>Your editor shows an initializer that accepts a value, but the terminal reports that <code>Item</code> takes no arguments. What should you verify before changing the signature? Once a run reaches an end link, is assigning <code>None</code> to a traversal variable itself the failing operation?</li>
+</ol>
+</section><section id="s-39" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li><strong><code>{}</code> builds a dictionary.</strong> Use <strong><code>set()</code></strong> for an empty set; a nonempty set can be written <strong><code>{2, 4, 6}</code></strong>. A set tracks membership, not a last position where the caller can request insertion.</li>
+<li><strong><code>f</code></strong> now contains only <code>4</code> and <code>6</code>; <strong><code>g</code></strong> is <code>None</code>. Removal changed the existing set; it did not return the deleted number. <strong><code>pop()</code></strong> both removes and returns a remaining member. Class saw <code>4</code>; code should not depend on which member is chosen.</li>
+<li>The inner call must supply a value before the string can be finished and passed to <strong><code>print</code></strong>. Read the exception type and message, inspect the last frame for the failing operation, then follow the callers upward to see who supplied its inputs. The last frame is not necessarily where a bad value originated.</li>
+<li><strong><code>k</code> refers to a view of <code>i</code>.</strong> Changing the value for the existing key <code>2</code> changes what that view shows. A separate <strong><code>list(i.items())</code></strong> made <em>before</em> the change would keep the old pair in this integer-valued example.</li>
+<li>The outer single quotes delimit a Python <strong><code>str</code></strong>. Its content includes double quotes around the JSON names and strings; they belong to the encoded text. <strong><code>json.loads</code></strong> decodes this JSON object to a Python <strong><code>dict</code></strong>, so looking up <strong><code>[&quot;red&quot;]</code></strong> on the result yields <code>apple</code>.[4]</li>
+<li><strong><code>Item</code></strong> without parentheses refers to the class. Calling it constructs an instance; the initializer sets that instance&#39;s payload. <strong><code>__init__</code></strong> must not return the new object. The class call produces the instance for <strong><code>fruit</code></strong>.[3]</li>
+<li>Both forms first link a new banana after apple. Only the assignment makes <strong><code>fruit</code></strong> refer to banana. The next call therefore writes <strong><code>banana.next</code></strong> in the first version, but <strong><code>apple.next</code></strong> in the second. In the second version peach replaces banana as apple&#39;s successor. Walking from apple now reaches peach and then <code>None</code>; asking that <code>None</code> for an attribute raises an exception.</li>
+<li>Check the filename, import, save status and <strong>newly executed</strong> command before treating scrollback as evidence about the editor. A link may legally hold <code>None</code>, and assigning that value to a name succeeds. Trying to read <strong><code>.object</code></strong>, <strong><code>.next</code></strong>, or <strong><code>.prev</code></strong> <em>from</em> <code>None</code> is the failure.</li>
+</ol>
+</section><section id="s-40" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this session</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Literal or display</td>
+<td>Source notation that constructs or denotes a value directly: <code>[]</code>, <code>(3,)</code>, and <code>{&quot;red&quot;: &quot;apple&quot;}</code> do not require the reader to identify a separately named constructor.</td>
+</tr>
+<tr>
+<td>Mutable / immutable</td>
+<td>A list&#39;s entries can change in place. A tuple&#39;s sequence of references cannot be replaced in place; reassigning a variable to another tuple is a different operation.</td>
+</tr>
+<tr>
+<td>Hashable</td>
+<td>A value has a hash stable during its lifetime and agrees in hash with values it compares equal to. Set members and dictionary keys must be hashable. A list is not.</td>
+</tr>
+<tr>
+<td>Index / key</td>
+<td>A sequence index selects a position. A mapping key selects its associated value; dictionary key <code>2</code> does not mean “third entry.”</td>
+</tr>
+<tr>
+<td>View / snapshot</td>
+<td>A dictionary view reflects later mapping changes. Converting its items to a list captures the pairs at that time; it is not a deep copy of their contents.</td>
+</tr>
+<tr>
+<td>Serialization / deserialization</td>
+<td>Turn supported Python data into interchange text, or read that text back into Python values. A displayed Python dictionary is not necessarily valid JSON text.</td>
+</tr>
+<tr>
+<td>Argument / parameter</td>
+<td>An argument is a value supplied by the caller. A parameter is the name that receives it for this call, as with the fruit label passed to the initializer.</td>
+</tr>
+<tr>
+<td>Call stack / traceback</td>
+<td>The stack represents active, unfinished calls. A traceback reports the chain of frames involved in an exception; it is not an instruction log of every line that ran.</td>
+</tr>
+<tr>
+<td>Identity / reference</td>
+<td>Identity distinguishes one live object from another. A variable refers to an object; assigning another reference need not copy or change that object.</td>
+</tr>
+<tr>
+<td>Class / instance</td>
+<td><code>Item</code> is a class and itself an object. A particular <code>Item(&quot;apple&quot;)</code> is an instance with its own identity.</td>
+</tr>
+<tr>
+<td>Method / receiver</td>
+<td>A method is behavior defined on a class. In <code>fruit.append(&quot;peach&quot;)</code>, the current object referred to by <code>fruit</code> is the receiver supplied to the bound method.</td>
+</tr>
+<tr>
+<td>Local name / reachability</td>
+<td>A method&#39;s local name can go out of scope while its object remains reachable through a returned reference or a link held by another object. Losing one path does not prove immediate destruction.</td>
+</tr>
+<tr>
+<td>Node / payload / link</td>
+<td>One <code>Item</code> is a node; <code>object</code> holds its fruit label, and <code>next</code> and <code>prev</code> link to neighboring nodes. The label is not itself a node.</td>
+</tr>
+<tr>
+<td>Endpoint / sentinel</td>
+<td>At an end of the chain there is no neighboring node in one direction. <code>None</code>, a real Python object, represents that absence; it has no fruit attributes.</td>
+</tr>
+<tr>
+<td>Rebinding / mutation</td>
+<td>Assigning the call result to <code>fruit</code> changes which node the name refers to. Writing <code>self.next</code> changes a link on an existing node. One call may do both, or only the latter if the caller discards the result.</td>
+</tr>
+</tbody></table>
+<p><strong>Reference notes.</strong> The Python references below support technical clarifications, not claims about what happened on screen. Built-in collection behavior is documented in <em>Built-in Types</em>.[2] Python&#39;s data model distinguishes identity from an implementation-specific memory address and objects from the names that refer to them.[3] The JSON module describes the distinction between decoding text and encoding Python values.[4]</p>
+</section><section id="s-41" class="passage"><h2 class="source-heading">Sources</h2>
+<p>[1] <a href="https://www.youtube.com/watch?v=scn2bNF9RRA&amp;t=1s">https://www.youtube.com/watch?v=scn2bNF9RRA&amp;t=1s</a> — CSCS1240F26 17 — JoesTA</p>
+<p>[2] <a href="https://docs.python.org/3/builtins/stdtypes.html">https://docs.python.org/3/builtins/stdtypes.html</a> — Python: Built-in Types</p>
+<p>[3] <a href="https://docs.python.org/3/reference/datamodel.html">https://docs.python.org/3/reference/datamodel.html</a> — Python: Data model</p>
+<p>[4] <a href="https://docs.python.org/3/library/json.html">https://docs.python.org/3/library/json.html</a> — Python: JSON encoder and decoder</p>
+</section><section id="s-42" class="passage"><h2 class="source-heading">Historical screen-code appendix</h2>
+<p>Editor line numbers are evidence, not code to type. Console line numbers, where added, are editorial. An ellipsis or visibility marker is not an instruction. Follow the timestamps to distinguish an editor change from a saved file, and both from a completed run.</p>
+</section><section id="s-43" class="passage"><h3 class="source-heading">0:03:00 — Earlier Item checkout and fruit-driver scrollback</h3>
+<p>The terminal visible at 0:03:00–0:04:00 already contains the following commands and results. The older history entries describe construction and navigation before the addition of append. The checkout reports a modified path script, so the checkout message alone does not establish a pristine working tree. No linked-list implementation is printed here.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\com\joesta&gt; cd C:\CSCS1240F26\Item\
+PS C:\CSCS1240F26\Item&gt; .\script\path.ps1
+PS C:\CSCS1240F26\Item&gt; git log --oneline
+fc6c333 (HEAD) Item: addition of append( ).
+2499ca0 Item: addition of constructor.
+0203781 Fruit: use of prev attribute.
+f70c1ad Fruit: use of second reference to fruit.
+47413b4 Item: with object, next, and prev attributes. Fruit: direct assignments to object, and next attributes.
+PS C:\CSCS1240F26\Item&gt; git checkout master~17
+HEAD is now at fc6c333 Item: addition of append( ).
+M       script/path.ps1
+PS C:\CSCS1240F26\Item&gt; py .\test\fruit.py
+apple
+banana
+peach
+banana
+apple</code></pre></div>
+<p>A separate image posted in Discord behind the shell shows an older <strong><code>py .\subproc.py</code></strong> run: ping output under <strong><code>STDOUT:</code></strong>, no text under <strong><code>STDERR:</code></strong>, and <strong><code>Exit Code: 0</code></strong>. It is not the live fruit test or an exercise assigned in this segment.</p>
+</section><section id="s-44" class="passage"><h3 class="source-heading">0:05:00–0:16:00 — Python shell record: types, a failed add, and two ways to remove</h3>
+<p>The PowerShell command <strong><code>py</code></strong> starts the Python 3.14.7 interactive interpreter. These are completed inputs and their results, not lines from an editor. The <strong><code>&gt;&gt;&gt;</code></strong> symbols are prompts, not part of the input. The 0:05:10 event shows <strong><code>type</code></strong> still being typed; later frames show the complete call. At 0:07:00, <strong><code>e = (2</code></strong> is also in progress. Both the 0:08:00 and 0:08:47 frames show the completed six type checks.</p>
+<div class="listing"><div class="listing-bar"><span>pycon</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&gt;&gt;&gt; a = list()
+&gt;&gt;&gt; b = []
+&gt;&gt;&gt; type(a)
+&lt;class &#39;list&#39;&gt;
+&gt;&gt;&gt; type(b)
+&lt;class &#39;list&#39;&gt;
+&gt;&gt;&gt; c = tuple()
+&gt;&gt;&gt; type(c)
+&lt;class &#39;tuple&#39;&gt;
+&gt;&gt;&gt; d = (3)
+&gt;&gt;&gt; type(d)
+&lt;class &#39;int&#39;&gt;
+&gt;&gt;&gt; e = (2,3)
+&gt;&gt;&gt; type(e)
+&lt;class &#39;tuple&#39;&gt;
+&gt;&gt;&gt; f = set()
+&gt;&gt;&gt; type(f)
+&lt;class &#39;set&#39;&gt;</code></pre></div>
+<p>At 0:10:00, the next result is a single list. Its wrapping below is editorial; the names and sequence follow the screen. At 0:11:00 the instructor has highlighted <strong><code>&#39;add&#39;</code></strong>.</p>
+<div class="listing"><div class="listing-bar"><span>pycon</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&gt;&gt;&gt; dir(f)
+[&#39;__and__&#39;, &#39;__class__&#39;, &#39;__class_getitem__&#39;, &#39;__contains__&#39;, &#39;__delattr__&#39;,
+&#39;__dir__&#39;, &#39;__doc__&#39;, &#39;__eq__&#39;, &#39;__format__&#39;, &#39;__ge__&#39;, &#39;__getattribute__&#39;,
+&#39;__getstate__&#39;, &#39;__gt__&#39;, &#39;__hash__&#39;, &#39;__iand__&#39;, &#39;__init__&#39;,
+&#39;__init_subclass__&#39;, &#39;__ior__&#39;, &#39;__isub__&#39;, &#39;__iter__&#39;, &#39;__ixor__&#39;, &#39;__le__&#39;,
+&#39;__len__&#39;, &#39;__lt__&#39;, &#39;__ne__&#39;, &#39;__new__&#39;, &#39;__or__&#39;, &#39;__rand__&#39;, &#39;__reduce__&#39;,
+&#39;__reduce_ex__&#39;, &#39;__repr__&#39;, &#39;__ror__&#39;, &#39;__rsub__&#39;, &#39;__rxor__&#39;,
+&#39;__setattr__&#39;, &#39;__sizeof__&#39;, &#39;__str__&#39;, &#39;__sub__&#39;, &#39;__subclasshook__&#39;,
+&#39;__xor__&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;copy&#39;, &#39;difference&#39;, &#39;difference_update&#39;,
+&#39;discard&#39;, &#39;intersection&#39;, &#39;intersection_update&#39;, &#39;isdisjoint&#39;, &#39;issubset&#39;,
+&#39;issuperset&#39;, &#39;pop&#39;, &#39;remove&#39;, &#39;symmetric_difference&#39;,
+&#39;symmetric_difference_update&#39;, &#39;union&#39;, &#39;update&#39;]</code></pre></div>
+<p>At 0:12:00 the unfinished prompt reads <strong><code>f.add([2,3</code></strong>. It is <em>not</em> the submitted call. At 0:13:00 the failing call shows <strong><code>[2,4,6]</code></strong>, followed by the three successful integer adds. The later frames at 0:14:00, 0:15:00 and 0:16:00 add the removal, checks of the saved result, and pop respectively. The consecutive prompts after evaluating <strong><code>g</code></strong> are deliberate: the REPL produced no output for either evaluation.</p>
+<div class="listing"><div class="listing-bar"><span>pycon</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&gt;&gt;&gt; f.add([2,4,6])
+Traceback (most recent call last):
+  File &quot;&lt;python-input-13&gt;&quot;, line 1, in &lt;module&gt;
+    f.add([2,4,6])
+    ~~~~~^^^^^^^^^
+TypeError: cannot use &#39;list&#39; as a set element (unhashable type: &#39;list&#39;)
+&gt;&gt;&gt; f.add(2)
+&gt;&gt;&gt; f.add(4)
+&gt;&gt;&gt; f.add(6)
+&gt;&gt;&gt; f
+{2, 4, 6}
+&gt;&gt;&gt; g = f.remove(2)
+&gt;&gt;&gt; f
+{4, 6}
+&gt;&gt;&gt; g
+&gt;&gt;&gt; g
+&gt;&gt;&gt; type(g)
+&lt;class &#39;NoneType&#39;&gt;
+&gt;&gt;&gt; h = f.pop()
+&gt;&gt;&gt; h
+4
+&gt;&gt;&gt; f
+{6}</code></pre></div>
+<p>At 0:17:00 the editor shows lines 1–27 of <code>F26Demo\src\example.py</code>. The selections move from lines 6–7 to the formatted string, then to its inner call. Selecting text is not executing it. The following longer listing includes this prefix; the right end of line 27 is also legible at 0:20:00.</p>
+</section><section id="s-45" class="passage"><h3 class="source-heading">0:22:00–0:29:00 — <code>example.py</code>: calls, return values and successive definitions</h3>
+<p>Assembled visual reconstruction, not a claim about a saved file or a completed classroom run. The gutter numbers below are editor line numbers, <strong>not Python to type</strong>. <code>00-22-00.png</code> through <code>00-25-00.png</code> show lines 1–27; <code>00-28-00.png</code> and <code>00-29-00.png</code> show the overlapping region from line 7 through line 33. Line 27&#39;s full right end is readable in <code>00-24-00.png</code> and <code>00-29-00.png</code>. The overlapping text and numbering agree; intervening off-screen changes cannot be ruled out. Indentation is reproduced as spaces at the visible levels.</p>
+<p>The top of the file distinguishes inspecting a function from calling it. The next definitions reuse a name but change the accepted arguments and return branches. Read the actual expressions in braces separately from the labels that precede them.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | def doNothing():
+ 2 |     pass
+ 3 |
+ 4 | print(f&quot;dir(doNothing): {dir(doNothing)}\n&quot;)
+ 5 | print(f&quot;type(doNothing): {type(doNothing)}\n&quot;)
+ 6 | print(f&quot;id(doNothing): {id(doNothing)}\n&quot;)
+ 7 | print(f&quot;call of doNothing(): {doNothing()}\n&quot;)
+ 8 |
+ 9 | def doNothing():
+10 |     return None
+11 | print(f&quot;call of doNothing()): {doNothing()}\n&quot;)
+12 |
+13 | def douglasAdams():
+14 |     return 42
+15 | print(f&quot;call of douglasAdams()): {douglasAdams()}\n&quot;)
+16 |
+17 | def doNothing(milk):
+18 |     if milk == &quot;fresh&quot;: return &quot;spoiled&quot;
+19 |     else: return milk
+20 | print(f&quot;doNothing(\&quot;fresh\&quot;)): {doNothing(&quot;fresh&quot;)}\n&quot;)
+21 |
+22 | def doNothing(milk, flour):
+23 |     if milk == &quot;fresh&quot;:
+24 |         if flour != None: return &quot;matzah&quot;
+25 |         else: return milk
+26 |     else: return &quot;spoiled&quot;
+27 | print(f&quot;doNothing(\&quot;fresh\&quot;, \&quot;white\&quot;): {doNothing(&quot;fresh&quot;, &quot;white&quot;)}\n&quot;)
+28 |
+29 | def doNothing(milk, flour=None):
+30 |     if milk == &quot;fresh&quot;:
+31 |         if flour != None: return &quot;matzah&quot;
+32 |         else: return &quot;spoiled&quot;
+33 |     else: return &quot;spoiled&quot;
+34 | [remainder not visible]</code></pre></div>
+<ul>
+<li>Lines 1–7: inspect attributes, type and identity; finally call the no-op function and interpolate its <code>None</code> return. The identity depends on the run.</li>
+<li>Lines 9–15: explicit <code>return None</code> and integer <code>42</code> contrast with the earlier fall-through return. Lines 11 and 15 have an extra <code>)</code> in the printed label.</li>
+<li>Lines 17–20: <code>&quot;fresh&quot;</code> chooses <code>&quot;spoiled&quot;</code>; the extra <code>)</code> belongs to the label on line 20, too. Other input takes the <code>else</code> branch and is returned unchanged.</li>
+<li>Lines 22–27: <code>&quot;fresh&quot;</code> and <code>&quot;white&quot;</code> choose <code>&quot;matzah&quot;</code>. In this version fresh milk with <code>None</code> flour would return the milk itself.</li>
+<li>Lines 29–33: omitting flour is now legal. The inner <code>else</code> also changed, so omitting it with fresh milk returns <code>&quot;spoiled&quot;</code>, not <code>&quot;fresh&quot;</code>. Only the upper portions of the characters on line 34 are visible in the two later captures; no full driver is transcribed or treated as a historical run. The lesson&#39;s separate set traceback came from the REPL, not from this file.</li>
+</ul>
+<p>At 0:26:00–0:31:00 the original set error, subsequent calls, and return values reappear in the foreground. These are the same REPL lines transcribed above, not a failure produced by the function listing.</p>
+</section><section id="s-46" class="passage"><h3 class="source-heading">0:32:00–0:44:00 — The dictionary experiment in the interactive shell</h3>
+<p>Selected console history, assembled from compatible overlapping scrollback, not a script or one uninterrupted screenshot. <code>00-32-00.png</code>–<code>00-33-00.png</code> show the constructor, type and attribute list; <code>00-34-00.png</code> shows an unfinished assignment, completed by <code>00-35-00.png</code>. <code>00-36-00.png</code>–<code>00-40-00.png</code> supply the subsequent lookups and view results. The placeholder on line 5 below is editorial; the ordinary method names from that display are given in the lesson.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | &gt;&gt;&gt; i = dict()
+ 2 | &gt;&gt;&gt; type(i)
+ 3 | &lt;class &#39;dict&#39;&gt;
+ 4 | &gt;&gt;&gt; dir(i)
+ 5 | [attribute-list display omitted here]
+ 6 | &gt;&gt;&gt; i[&quot;one&quot;] = 1
+ 7 | &gt;&gt;&gt; j=[5,7,9]
+ 8 | &gt;&gt;&gt; j[2]
+ 9 | 9
+10 | &gt;&gt;&gt; j[&quot;2&quot;]
+11 | Traceback (most recent call last):
+12 |   File &quot;&lt;python-input-32&gt;&quot;, line 1, in &lt;module&gt;
+13 |     j[&quot;2&quot;]
+14 |     ~^^^^^
+15 | TypeError: list indices must be integers or slices, not str
+16 | &gt;&gt;&gt; i[2] = 2
+17 | &gt;&gt;&gt; i
+18 | {&#39;one&#39;: 1, 2: 2}
+19 | &gt;&gt;&gt; i[&quot;one&quot;]
+20 | 1
+21 | &gt;&gt;&gt; i.keys()
+22 | dict_keys([&#39;one&#39;, 2])
+23 | &gt;&gt;&gt; i.values()
+24 | dict_values([1, 2])</code></pre></div>
+<p>Lines 6–15 compare a named dictionary key to a list position: the list lookup fails only after the argument changes to a string. Lines 16–24 use both the string and integer keys of <code>i</code> and request separate views rather than a single value.</p>
+<p>The following continuation preserves the error order. <code>00-40-00.png</code> contains the two failed calls; <code>00-41-00.png</code>–<code>00-42-00.png</code> show the corrected one. <code>00-43-00.png</code> already shows the reassignment through <code>i</code> but not the second display of <code>k</code>, which is visible in <code>00-44-00.png</code>.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>25 | &gt;&gt;&gt; dict.items()
+26 | Traceback (most recent call last):
+27 |   File &quot;&lt;python-input-38&gt;&quot;, line 1, in &lt;module&gt;
+28 |     dict.items()
+29 |     ~~~~~~~~~~^^
+30 | TypeError: unbound method dict.items() needs an argument
+31 | &gt;&gt;&gt; dict.item()
+32 | Traceback (most recent call last):
+33 |   File &quot;&lt;python-input-39&gt;&quot;, line 1, in &lt;module&gt;
+34 |     dict.item()
+35 |     ^^^^^^^^^
+36 | AttributeError: type object &#39;dict&#39; has no attribute &#39;item&#39;. Did you mean: &#39;items&#39;?
+37 | &gt;&gt;&gt; i.items()
+38 | dict_items([(&#39;one&#39;, 1), (2, 2)])
+39 | &gt;&gt;&gt; k = i.items()
+40 | &gt;&gt;&gt; k
+41 | dict_items([(&#39;one&#39;, 1), (2, 2)])
+42 | &gt;&gt;&gt; i[2] = 37
+43 | &gt;&gt;&gt; k
+44 | dict_items([(&#39;one&#39;, 1), (2, 37)])</code></pre></div>
+<p>Lines 25–36 show two different problems: a missing instance, then a missing attribute. Lines 37–44 use the correct instance and preserve the first view result alongside the changed one. The only assignment between the two displays of <code>k</code> targets <code>i[2]</code>.</p>
+</section><section id="s-47" class="passage"><h3 class="source-heading">0:45:00–0:55:00 — Interactive source record: dictionary, module, and JSON text</h3>
+<p>These are selected Python prompt entries, not a <code>.py</code> file: the numbers before <code>|</code> are editorial, <strong>not</strong> part of commands to type. The source frames are <code>00-46-00.png</code>, <code>00-49-00.png</code>, <code>00-50-00.png</code>, <code>00-51-00.png</code>, <code>00-53-00.png</code>, <code>00-54-00.png</code>, and <code>00-55-00.png</code>. Terminal scrollback overlaps across frames. Repeated errors and intervening prompts are omitted; the bad quoting is intentionally preserved.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | m = {&quot;red&quot;: &quot;apple&quot;, &quot;blue&quot;:&quot;sky&quot;}
+ 2 | n = {red: &quot;apple&quot;, &quot;blue&quot;:&quot;sky&quot;}
+ 3 | json
+ 4 | import json
+ 5 | json
+ 6 | m
+ 7 | type(m)
+ 8 | dir(json)
+ 9 | p = json.loads(&quot;{&quot;red&quot;: &quot;apple&quot;, &quot;blue&quot;:&quot;sky&quot;}&quot;)
+10 | p = json.loads(&#39;{&quot;red&quot;: &quot;apple&quot;, &quot;blue&quot;:&quot;sky&quot;}&#39;)
+11 | p
+12 | type(p)
+13 | type(json)</code></pre></div>
+<ul>
+<li>Entries 1–3: the literal succeeds. Bare <code>red</code> raises <code>NameError: name &#39;red&#39; is not defined</code>; bare <code>json</code>, before import, raises <code>NameError: name &#39;json&#39; is not defined. Did you forget to import &#39;json&#39;?</code>.</li>
+<li>Entries 4–8: the module name becomes available; evaluating it displays its origin, reproduced below as represented by Python. The data in <code>m</code> displays as <code>{&#39;red&#39;: &#39;apple&#39;, &#39;blue&#39;: &#39;sky&#39;}</code>, its type is <code>&lt;class &#39;dict&#39;&gt;</code>, and the directory listing includes <code>dump</code>, <code>dumps</code>, <code>load</code>, and <code>loads</code>.</li>
+</ul>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&lt;module &#39;json&#39; from &#39;C:\\Users\\joe\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\json\\__init__.py&#39;&gt;</code></pre></div>
+<ul>
+<li>Entry 9: the completed, invalid line generates <code>SyntaxError: invalid syntax. Is this intended to be part of the string?</code> at <code>red</code>. The 0:52:00 image instead shows an unfinished input; it is not the executed line.</li>
+<li>Entries 10–13: the corrected expression is accepted without output. The next three expressions display <code>{&#39;red&#39;: &#39;apple&#39;, &#39;blue&#39;: &#39;sky&#39;}</code>, <code>&lt;class &#39;dict&#39;&gt;</code>, and <code>&lt;class &#39;module&#39;&gt;</code> respectively. Nothing in these captures shows an execution of <code>json.dumps</code>.</li>
+</ul>
+</section><section id="s-48" class="passage"><h3 class="source-heading">0:56:00 / 1:05:00–1:07:00 — <code>src/item.py</code>: the visible class prefix</h3>
+<p>Observed editor lines from <code>00-56-00.png</code>, confirmed in <code>00-57-00.png</code> and <code>01-05-00.png</code> through <code>01-07-00.png</code>. The terminal covers the rest of this file in these views. Gutter numbers are not Python.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     object = None
+ 3 |     next = None
+ 4 |     prev = None
+ 5 |
+ 6 |     def __init__(self, obj = None):
+ 7 |         self.object = obj
+ 8 |
+ 9 |     def append(self, obj):</code></pre></div>
+<p>Lines 2–4 establish defaults, not three new linked items. Lines 6–7 put the supplied value on the newly created instance; a missing argument uses <code>None</code>. Line 9 adds a separate operation with a required value. Its body cannot be recovered from these particular frames; the console&#39;s lower-case-name errors come from the driver, not from this method.</p>
+</section><section id="s-49" class="passage"><h3 class="source-heading">0:58:00 — <code>test/fruit.py</code>: the early, one-ID editor state</h3>
+<p>Observed, <code>00-58-00.png</code>. This whole visible driver already contains a bidirectional walk; it has only one identity print at line 4. Do not attach the separate <em>three</em>-ID run to this exact version.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from item import Item
+ 2 |
+ 3 | thing = Item
+ 4 | print(id(Item))
+ 5 | fruit = Item(&quot;apple&quot;)
+ 6 | fruit = fruit.append(&quot;banana&quot;)
+ 7 | fruit = fruit.append(&quot;peach&quot;)
+ 8 |
+ 9 | iter = fruit.prev.prev
+10 | print( iter.object )
+11 | iter = iter.next
+12 | print( iter.object )
+13 | iter = iter.next
+14 | print( iter.object )
+15 |
+16 | iter = iter.prev
+17 | print( iter.object )
+18 | iter = iter.prev
+19 | print( iter.object )
+20 |</code></pre></div>
+<p>Lines 3–7 name the class, identify it, and build the chain. Lines 9–14 start at apple and follow forward links to peach; lines 16–19 retrace the last two links. The name <code>iter</code> holds an item here; these lines select attributes, not a Python iterator protocol.</p>
+</section><section id="s-50" class="passage"><h3 class="source-heading">0:59:00 — <code>test/fruit.py</code>: successful three-ID version</h3>
+<p>Observed prefix and terminal from <code>00-59-00.png</code>; the terminal covers the editor after line 9. The preceding and following frames show a matching traversal, but the successful frame alone does not show the entire saved file.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from item import Item
+ 2 |
+ 3 | thing = Item
+ 4 | print(id(Item))
+ 5 | print(id(thing))
+ 6 | fruit = Item(&quot;apple&quot;)
+ 7 | print(id(fruit))
+ 8 | fruit = fruit.append(&quot;banana&quot;)
+ 9 | fruit = fruit.append(&quot;peach&quot;)</code></pre></div>
+<p>The new prints at lines 5 and 7 compare the second name for the class against the first actual instance. Output and command in the same frame:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26\Item&gt; py .\test\fruit.py
+1499181725904
+1499181725904
+1499185972624
+apple
+banana
+peach
+banana
+apple</code></pre></div>
+</section><section id="s-51" class="passage"><h3 class="source-heading">1:00:00–1:04:00 — <code>test/fruit.py</code>: two failing probes and two naming edits</h3>
+<p>First probe, <code>01-00-00.png</code>, full visible editor state. This frame still has the earlier success in its terminal; <code>01-01-00.png</code> separately shows this first probe failing and the revised probe failing afterward.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from item import Item
+ 2 | print(id(item))
+ 3 | thing = Item
+ 4 | print(id(Item))
+ 5 | print(id(thing))
+ 6 | fruit = Item(&quot;apple&quot;)
+ 7 | print(id(fruit))
+ 8 | fruit = fruit.append(&quot;banana&quot;)
+ 9 | fruit = fruit.append(&quot;peach&quot;)
+10 |
+11 | iter = fruit.prev.prev
+12 | print( iter.object )
+13 | iter = iter.next
+14 | print( iter.object )
+15 | iter = iter.next
+16 | print( iter.object )
+17 |
+18 | iter = iter.prev
+19 | print( iter.object )
+20 | iter = iter.prev
+21 | print( iter.object )
+22 |</code></pre></div>
+<p>Second probe: <code>01-01-00.png</code> and the unobstructed driver in <code>01-02-00.png</code>. Only line 2 differs from the preceding 22 displayed lines:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 2 | print(type(item))</code></pre></div>
+<p>Each run stops before line 3. Each ends <code>NameError: name &#39;item&#39; is not defined. Did you mean: &#39;Item&#39;?</code>, once for an attempt to obtain an identity, then for an attempt to obtain a type. Subsequent line-1 edits illustrate capitalization; no run of either naming illustration is shown. Separate editor states:</p>
+<p><code>01-03-00.png</code>:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from item import Item_one</code></pre></div>
+<p><code>01-04-00.png</code>:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from item import itemOne</code></pre></div>
+<p>Line 2 still reads <code>print(type(item))</code> in both images. Neither changed import is evidence that the module acquired a newly named class.</p>
+</section><section id="s-52" class="passage"><h3 class="source-heading">1:10:00 — <code>src/item.py</code>: the class behind each linked node</h3>
+<p>The gutter numbers below identify lines in the editor; do not type them as Python. In <code>01-10-00.png</code> (also <code>01-13-00.png</code>), lines 2–4 provide class defaults, and lines 6–7 initialize one node&#39;s stored value. Lines 9–13 create the neighbor, install reciprocal links, and return the neighbor. The lowercase-name tracebacks beside this listing are from earlier tests, not failures in this method.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     object = None
+ 3 |     next = None
+ 4 |     prev = None
+ 5 |
+ 6 |     def __init__(self, obj = None):
+ 7 |         self.object = obj
+ 8 |
+ 9 |     def append(self, obj):
+10 |         newItem = Item(obj)
+11 |         newItem.prev = self
+12 |         self.next = newItem
+13 |         return newItem</code></pre></div>
+</section><section id="s-53" class="passage"><h3 class="source-heading">1:14:00 — <code>src/item.py</code>: rename both uses inside append</h3>
+<p><code>01-14-00.png</code> and <code>01-15-00.png</code> show the following method with its first explicit argument renamed. The initializer above it still says <code>obj</code>; it isn&#39;t necessary to change names in two different method scopes. The latest run visible here prints apple, banana, peach, banana, apple on separate lines, matching the result the instructor reports.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 9 |     def append(self, nobj):
+10 |         newItem = Item(nobj)
+11 |         newItem.prev = self
+12 |         self.next = newItem
+13 |         return newItem</code></pre></div>
+</section><section id="s-54" class="passage"><h3 class="source-heading">1:15:58–1:19:00 — <code>src/item.py</code> and <code>test/fruit.py</code>: the two failures</h3>
+<p>In <code>event_01-15-58.png</code> the terminal covers the lower part of the class, but the two comment markers and the <code>xobj</code> parameter are visible. <code>01-18-00.png</code> independently shows the full disabled class below. The first failed invocation stops in <code>fruit.py</code> line 2 at <code>fruit = Item(&quot;apple&quot;)</code>; no call to append is necessary to expose this failure.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     object = None
+ 3 |     next = None
+ 4 |     prev = None
+ 5 |
+ 6 |     #def __init__(self, obj = None):
+ 7 |         #self.object = obj
+ 8 |
+ 9 |     def append(self, xobj):
+10 |         newItem = Item(xobj)
+11 |         newItem.prev = self
+12 |         self.next = newItem
+13 |         return newItem</code></pre></div>
+<p>At <code>01-17-00.png</code>, the driver&#39;s line 2 instead says <code>Item()</code>; here are the visible lines, not a reconstruction of what was behind the terminal. This second invocation gets past line 2, reaches driver line 3, and fails at <code>item.py</code> line 10 before a banana node or either link is assigned. The terminal&#39;s two distinct tracebacks are reproduced in the worked section above.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from item import Item
+ 2 | fruit = Item()
+ 3 | fruit = fruit.append(&quot;banana&quot;)
+ 4 | fruit = fruit.append(&quot;peach&quot;)
+ 5 |
+ 6 | iter = fruit.prev.prev
+ 7 | print( iter.object )
+ 8 | iter = iter.next
+ 9 | print( iter.object )</code></pre></div>
+</section><section id="s-55" class="passage"><h3 class="source-heading">1:20:00 — <code>src/item.py</code>: initializer active again</h3>
+<p><code>01-20-00.png</code> and <code>01-21-00.png</code> show this complete version in the editor. The assignment in line 7 is executable again and the append parameter remains <code>xobj</code>. The displayed buffer is evidence of the restoration; beside it are earlier terminal errors, not a successful rerun of the restored file.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     object = None
+ 3 |     next = None
+ 4 |     prev = None
+ 5 |
+ 6 |     def __init__(self, obj = None):
+ 7 |         self.object = obj
+ 8 |
+ 9 |     def append(self, xobj):
+10 |         newItem = Item(xobj)
+11 |         newItem.prev = self
+12 |         self.next = newItem
+13 |         return newItem</code></pre></div>
+</section><section id="s-56" class="passage"><h3 class="source-heading">1:22:00–1:31:00 — <code>test/fruit.py</code>: a movable reference and a manual walk</h3>
+<p><code>01-22-00.png</code> shows the full driver below with line 5 blank. <code>01-31-00.png</code> independently shows the same blank-line state. Lines 2–4 bind the driver name to apple, then banana, then peach. Lines 6–16 walk from peach back to the beginning, then across and back while printing the stored strings. These frames show the editor, not a fresh successful invocation.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from item import Item
+ 2 | fruit = Item(&quot;apple&quot;)
+ 3 | fruit = fruit.append(&quot;banana&quot;)
+ 4 | fruit = fruit.append(&quot;peach&quot;)
+ 5 |
+ 6 | iter = fruit.prev.prev
+ 7 | print( iter.object )
+ 8 | iter = iter.next
+ 9 | print( iter.object )
+10 | iter = iter.next
+11 | print( iter.object )
+12 |
+13 | iter = iter.prev
+14 | print( iter.object )
+15 | iter = iter.prev
+16 | print( iter.object )</code></pre></div>
+<p><strong>Intermediate editor state, not an inserted output line.</strong> <code>01-25-00.png</code> (also <code>01-27-00.png</code> and <code>01-30-00.png</code>) shows line 5 occupied while the class discusses what <code>fruit</code> means at that point. Lines 4–6 in <em>that</em> state read:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 4 | fruit = fruit.append(&quot;peach&quot;)
+ 5 | fruit
+ 6 | iter = fruit.prev.prev</code></pre></div>
+<p>Two editor pop-ups make the source locations concrete. <code>01-26-00.png</code> shows “References to print” with <code>fruit.py:9</code>, <code>fruit.py:11</code>, <code>fruit.py:14</code> and <code>fruit.py:16</code> while the first print is visible at line 7. <code>01-29-00.png</code> shows “Definition of append” at <code>item.py:9</code> and another reference at <code>fruit.py:4</code>. These are navigation aids over the source, not Python output or evidence that a line executed.</p>
+</section><section id="s-57" class="passage"><h3 class="source-heading">1:32:00–1:38:00 — <code>src/item.py</code>: the class and the unfinished method</h3>
+<p>Historical editor transcription from <code>event_01-33-14.png</code>, corroborated at <code>01-37-00.png</code>. Numbers at left reproduce the editor gutter; do not type them. The split pane cuts off the suffix of line 6. The independently executed fixture supplied a definition-ending colon; this transcription does not silently add it.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | class Item:
+ 2 |     object = None
+ 3 |     next = None
+ 4 |     prev = None
+ 5 |
+ 6 |     def __init__(self, obj = None)[remainder not visible]
+ 7 |         self.object = obj
+ 8 |
+ 9 |     def append(self, xobj):
+10 |         newItem = Item(xobj)
+11 |         newItem.prev = self
+12 |         self.next = newItem
+13 |         return newItem</code></pre></div>
+<p>Lines 2–4 supply initial field values; line 7 stores this node’s fruit. Lines 10–13 give the new neighbor a backward link, give the receiver a forward link, and return the new <em>node</em>. A return does not move the caller’s variable unless the caller makes an assignment. At 1:38:00, <code>01-38-00.png</code> shows the following additional, incomplete editor text after the unchanged line 13:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>14 |
+15 |     def prepend</code></pre></div>
+<p>No parameters or body are present. The stub is absent at <code>01-39-00.png</code>; no sampled run shows it executing.</p>
+</section><section id="s-58" class="passage"><h3 class="source-heading">1:32:00–1:33:34 — <code>test/fruit.py</code>: keep the tail, then try a third backward move</h3>
+<p><code>01-32-00.png</code> shows lines 1–16 below, with line 17 blank: the driver stores both returns, starts two predecessors back, and prints a five-step walk through three nodes. The entire listing below, <strong>including lines 17–18</strong>, is the later <code>event_01-33-14.png</code> state. At line 17 apple’s predecessor is a valid field containing <code>None</code>; line 18 is the first attempt to read a fruit from that value.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from item import Item
+ 2 | fruit = Item(&quot;apple&quot;)
+ 3 | fruit = fruit.append(&quot;banana&quot;)
+ 4 | fruit = fruit.append(&quot;peach&quot;)
+ 5 |
+ 6 | iter = fruit.prev.prev
+ 7 | print( iter.object )
+ 8 | iter = iter.next
+ 9 | print( iter.object )
+10 | iter = iter.next
+11 | print( iter.object )
+12 |
+13 | iter = iter.prev
+14 | print( iter.object )
+15 | iter = iter.prev
+16 | print( iter.object )
+17 | iter = iter.prev
+18 | print( iter.object )</code></pre></div>
+<p><code>01-33-00.png</code> preserves several independent invocations of <code>py .\test\fruit.py</code>. Reading down: an earlier five-value run has no traceback before the next prompt; one run stops at driver line 2 (<code>fruit = Item(&quot;apple&quot;)</code>); another stops at driver line 3 (<code>fruit = fruit.append(&quot;banana&quot;)</code>) inside class line 10 (<code>newItem = Item(xobj)</code>); then another stops at driver line 2. All three construction failures report <code>TypeError: Item() takes no arguments</code>. The command at the bottom of that frame is input, not a completed result in the frame. The instructor explains why an uncommented constructor in the editor and a failing launch can coexist: the uncommented class file had not yet been saved. At 1:33:00 the class tab still shows the modified dot, while the driver tab shows a close mark; at 1:33:34 both show close marks.</p>
+<p>The lower run in <code>event_01-33-34.png</code> prints <code>apple</code>, <code>banana</code>, <code>peach</code>, <code>banana</code>, <code>apple</code> on separate lines, then stops at driver line 18 with <code>AttributeError: &#39;NoneType&#39; object has no attribute &#39;object&#39;</code>. That is the run for the extended version; the preceding runs are not evidence of the same saved files.</p>
+</section><section id="s-59" class="passage"><h3 class="source-heading">1:39:00 — <code>test/fruit.py</code>: two bare calls and the original two-hop start</h3>
+<p>Observed in <code>01-39-00.png</code>. Compared with the extended driver, lines 3 and 4 no longer store the returned nodes, and lines 17–18 have been removed. Lines 6–16 have not been adapted to the changed starting node. That mismatch stops the execution at line 6, before any print.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from item import Item
+ 2 | fruit = Item(&quot;apple&quot;)
+ 3 | fruit.append(&quot;banana&quot;)
+ 4 | fruit.append(&quot;peach&quot;)
+ 5 |
+ 6 | iter = fruit.prev.prev
+ 7 | print( iter.object )
+ 8 | iter = iter.next
+ 9 | print( iter.object )
+10 | iter = iter.next
+11 | print( iter.object )
+12 |
+13 | iter = iter.prev
+14 | print( iter.object )
+15 | iter = iter.prev
+16 | print( iter.object )</code></pre></div>
+<p>The shell behind the editor at 1:39:00 still contains <strong>older</strong> output. The matching failure is in later scrollback (<code>01-42-00.png</code>, <code>01-43-00.png</code>): line 6, <code>iter = fruit.prev.prev</code>, <code>AttributeError</code> on the second <code>prev</code> lookup. No fruit printed in that invocation.</p>
+</section><section id="s-60" class="passage"><h3 class="source-heading">1:42:00–1:43:00 — <code>test/fruit.py</code>: start from the retained apple</h3>
+<p>Historical driver at <code>01-43-00.png</code>. The 1:42:00 status bar explicitly says the driver is saved, even though the adjacent terminal still shows the earlier two-<code>prev</code> failure. This revision changes line 6; both forward moves remain. At 1:43:00 the matching later invocation prints <code>apple</code> and <code>peach</code>, then fails at line 11 on <code>print( iter.object )</code>.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from item import Item
+ 2 | fruit = Item(&quot;apple&quot;)
+ 3 | fruit.append(&quot;banana&quot;)
+ 4 | fruit.append(&quot;peach&quot;)
+ 5 |
+ 6 | iter = fruit
+ 7 | print( iter.object )
+ 8 | iter = iter.next
+ 9 | print( iter.object )
+10 | iter = iter.next
+11 | print( iter.object )
+12 |
+13 | iter = iter.prev
+14 | print( iter.object )
+15 | iter = iter.prev
+16 | print( iter.object )</code></pre></div>
+</section><section id="s-61" class="passage"><h3 class="source-heading">1:48:00 — <code>test/fruit.py</code>: reverse the second move</h3>
+<p>Historical driver at <code>01-48-00.png</code>. Only line 10 changes relative to the previous listing; <code>01-47-00.png</code> still reads <code>iter = iter.next</code> there. The student’s proposed change was not yet code at that earlier instant. With <code>prev</code> in place, line 11 prints apple; line 14 tries to get <code>object</code> from apple’s absent predecessor. Lines 15–16 remain in the file but never run.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from item import Item
+ 2 | fruit = Item(&quot;apple&quot;)
+ 3 | fruit.append(&quot;banana&quot;)
+ 4 | fruit.append(&quot;peach&quot;)
+ 5 |
+ 6 | iter = fruit
+ 7 | print( iter.object )
+ 8 | iter = iter.next
+ 9 | print( iter.object )
+10 | iter = iter.prev
+11 | print( iter.object )
+12 |
+13 | iter = iter.prev
+14 | print( iter.object )
+15 | iter = iter.prev
+16 | print( iter.object )</code></pre></div>
+<p>Observed lower run at <code>event_01-48-57.png</code>:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26\Item&gt; py .\test\fruit.py
+apple
+peach
+apple
+Traceback (most recent call last):
+  File &quot;C:\CSCS1240F26\Item\test\fruit.py&quot;, line 14, in &lt;module&gt;
+    print( iter.object )
+           ^^^^^^^^^^^
+AttributeError: &#39;NoneType&#39; object has no attribute &#39;object&#39;</code></pre></div>
+</section><section id="s-62" class="passage"><h3 class="source-heading">1:48:57–1:50:00 — Checkout evidence and the <code>last</code> preview</h3>
+<p><code>event_01-48-57.png</code> shows two <strong>completed, failed</strong> commands. Git issues the same warning for each (terminal wrapping normalized):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26\Item&gt; git checkout master~16
+error: Your local changes to the following files would be overwritten by checkout:
+        src/item.py
+        test/fruit.py
+Please commit your changes or stash them before you switch branches.
+Aborting
+PS C:\CSCS1240F26\Item&gt; git checkout master
+error: Your local changes to the following files would be overwritten by checkout:
+        src/item.py
+        test/fruit.py
+Please commit your changes or stash them before you switch branches.
+Aborting</code></pre></div>
+<p>At <code>01-49-00.png</code> only <code>g</code> precedes the caret; <code>it checkout master</code> is a gray suggestion. The spoken restore attempts and subsequent checkout fall between the available frames; the exact restore spellings and individual terminal responses are not visible. At <code>event_01-49-38.png</code> the history pager identifies <code>HEAD -&gt; master</code>, and the editor status bar says <code>master</code>. An older-looking driver remains visible beside the pager; that is not proof of a fresh run or of the saved master source. Selected history rows, in their on-screen newest-first order (other entries omitted):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>843e915 (HEAD -&gt; master) generator
+ab909a4 Item: first( ), prepend( ), insertBefore( )
+e01cc6d Item: avoid returning None.
+7653923 Item: private attributes with accessor methods.
+6cdb33d Item: call last( ) from append( ).
+4847342 Item: addition of last( ).
+fc6c333 Item: addition of append( ).
+2499ca0 Item: addition of constructor.
+0203781 Fruit: use of prev attribute.
+f70c1ad Fruit: use of second reference to fruit.</code></pre></div>
+<p>Read bottom to top to see the sequence of design revisions. The instructor locates the append addition and previews reaching the last item before appending. The entries above it show what exists in repository history, not what was implemented during this closing discussion. The two closing PNGs (<code>01-50-00.png</code>, <code>01-50-00.800.png</code>) show OBS with <strong>Stop Recording</strong> still visible, not a completed stop.</p>
+</section><section id="s-63" class="passage"><h2 class="source-heading">Micro-Learning Insights · removable appendix</h2>
+<ul>
+<li><strong>Choose a collection by the question you need to ask.</strong> “What is third?” needs an ordered sequence. “Is this already present?” fits a set. “What value goes with this key?” fits a dictionary.</li>
+<li><strong>In <code>(3,)</code>, the comma does the work.</strong> <code>(3)</code> still evaluates to the integer <code>3</code>; grouping a number is not constructing a one-item tuple.</li>
+<li><strong>No REPL echo does not mean no effect.</strong> After <code>g = f.remove(2)</code>, examine the set for the change and use <code>print(g)</code> to see <code>None</code>. Those observations answer different questions.</li>
+<li><strong>A word shared by two APIs need not promise the same selection rule.</strong> A stack pops its top. A set&#39;s <code>pop()</code> gives you a member without promising <em>which</em> member.</li>
+<li><strong>Read a nested expression from the inside out.</strong> A call in an f-string finishes before the outer <code>print</code> gets its string. In a traceback, find the failing line, then walk back to the caller that supplied its value.</li>
+<li><strong>Distinguish a view from a photograph.</strong> The saved <code>items()</code> view shows the change to <code>(2, 37)</code> without being assigned again. Make a list first if the earlier pairs are what you need to keep.</li>
+<li><strong>Ask which parser sees a quotation mark.</strong> Python first builds the string. Only then does <code>json.loads</code> see its contents. An invalid Python string literal and invalid JSON inside a valid Python string are different failures.</li>
+<li><strong>Compare identities, not the printed digits.</strong> Whether <code>thing is Item</code> is a repeatable question. The particular integer returned by <code>id(Item)</code> in one process is not a repeatable answer.</li>
+<li><strong>Track arrows on paper.</strong> For each append, write down the receiver, that receiver&#39;s new <code>next</code>, and the returned node. Add a fourth column for <code>fruit</code> only after the call returns. That is enough to locate the missing banana.</li>
+<li><strong>Returning is not assigning.</strong> <code>fruit.append(&quot;banana&quot;)</code> still creates and links banana. Discarding the result leaves <code>fruit</code> at apple; it does not undo the operation.</li>
+<li><strong>The end marker is a value, not a node.</strong> <code>iter = iter.prev</code> can successfully put <code>None</code> in <code>iter</code>. It is the <em>next attribute lookup</em> that needs a node and fails.</li>
+<li><strong>Test the promise in a method&#39;s name.</strong> “Attach after this node” and “append at the end” agree only when this node is last. The instructor proposed finding the last node first; the proposal is not a completed Session 17 repair.</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

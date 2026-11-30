@@ -1,0 +1,955 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 16 · Linked Nodes Lists Tuples and Sets · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 16</div><header class="reader-head"><span class="eyebrow">Session 16 · Supplemental</span><h1>Linked Nodes Lists Tuples and Sets</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Supplemental.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_16_Linked_Nodes_Lists_Tuples_and_Sets_Supplemental.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> <a href="session-016-comprehensive.html">Read comprehensive edition</a></div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">Linked nodes, lists, tuples, and sets</option><option value="s-2">1. Turn launch arguments into a calculation</option><option value="s-3">2. Read the result of a child process</option><option value="s-4">3. Build the links, then move a name through them</option><option value="s-5">4. Make the new tail the return value</option><option value="s-6">5. Predict the first operation that can fail</option><option value="s-7">6. Count elements, then test one slot</option><option value="s-8">7. Find the owner of the egg-price slot</option><option value="s-9">8. Test set membership independently of position</option><option value="s-10">9. Consolidated syntax reference and library of definitions</option><option value="s-11">Starting programs and reading results</option><option value="s-12">Classes, links, calls and debugging</option><option value="s-13">Containers, identity and membership</option><option value="s-14">10. Knowledge check</option><option value="s-15">Answer key</option><option value="s-16">Technical references</option></select><p>Source edition<br><b>Supplemental</b></p><a href="../search.html?session=16">Search session 16</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">Linked nodes, lists, tuples, and sets</h1>
+<p><strong>CSCS1240F26 · Session 16 | Compressed technical study companion · v1.2</strong></p>
+<p>Why can both <code>price[1] = 3.98</code> and <code>budget[1][1] = 0</code> change the price of eggs, while <code>budget[1] = None</code> raises an exception? Trace each target to the object that owns its final slot. The same question explains why a fruit node and a list can both offer <code>append</code> yet return different values.</p>
+<p><strong>Using the examples.</strong> Classroom actions and posted results below are reported by the supplied session Markdown. Python listings are annotated for study. Each listing is standalone unless a shared block or filename is specified. Output boxes show independent practice runs. A bare expression at the interactive prompt can display a value; use <code>print</code> to see that value in a script.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">1. Turn launch arguments into a calculation</h2>
+<p>In the student&#39;s posted command <code>py .\src\example.py yes</code>, <code>sys.argv[0]</code> identifies the script and <code>sys.argv[1]</code> is the string <code>&#39;yes&#39;</code>. The launcher contributes no entry. The length is the integer <code>2</code>, with just one argument available to the script beyond its name. Standard input is a separate stream for reading data while the program runs.</p>
+<p>The proposed <code>calc&lt;your initials&gt;</code> exercise starts with two numeric strings, adds an operator between them, then checks count, numbers and operator. Small working revisions make natural add/commit/push checkpoints. Square brackets around optional steps in the post were instructions to the reader. Another student proposed printing the definition matching a word. Neither proposal establishes a completed assignment or grading requirement.</p>
+<p><strong>Supplemental runnable calculator.</strong> Save as <code>calc.py</code>. Teaching inputs are <code>2</code> and <code>3</code>. Two operands imply addition; the infix form accepts <code>+</code> and <code>-</code> in this practice implementation. Infix <code>2 + 3</code>, prefix <code>+ 2 3</code> and postfix <code>2 3 +</code> express different arrangements. Only the infix layout is implemented for explicit operators.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import sys                         # Obtain the arguments of this script.
+
+def calculate(args):               # args includes the script name at slot 0.
+    if len(args) == 3:             # Script plus two operands: use addition.
+        left, right = args[1:]     # Unpack the two strings after the name.
+        op = &quot;+&quot;                   # Supply the implicit operation.
+    elif len(args) == 4:           # Script plus left, operator, right.
+        left, op, right = args[1:] # Slots 1, 2 and 3 retain launch order.
+    else:                          # Neither supported argument count fits.
+        raise ValueError(&quot;invalid argument count&quot;)  # Reject before unpacking.
+    a = float(left)                # &#39;2&#39; becomes 2.0; bad text raises ValueError.
+    b = float(right)               # Convert before adding: &#39;2&#39; + &#39;3&#39; is &#39;23&#39;.
+    if op == &quot;+&quot;:                  # Compare the supplied symbol with &#39;+&#39;.
+        return a + b               # Give 5.0 to the caller for 2 and 3.
+    if op == &quot;-&quot;:                  # First return was skipped; test subtraction.
+        return a - b               # Operand order matters: 2 minus 3 is -1.0.
+    raise ValueError(&quot;unsupported operator&quot;)  # Both operator tests failed.
+
+print(calculate(sys.argv))         # Calculate first; print only on success.</code></pre></div>
+<p><code>raise</code> interrupts the current call with an exception. The count-error line above constructs that exception with an explanatory message. Conversion errors arise inside <code>float</code>. With an uncaught error, the outer <code>print</code> never receives a result.</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Count including script</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>py calc.py 2 3</code></td>
+<td>3</td>
+<td>Prints <code>5.0</code></td>
+</tr>
+<tr>
+<td><code>py calc.py 2 + 3</code></td>
+<td>4</td>
+<td>Prints <code>5.0</code></td>
+</tr>
+<tr>
+<td><code>py calc.py 2 - 3</code></td>
+<td>4</td>
+<td>Prints <code>-1.0</code></td>
+</tr>
+<tr>
+<td><code>py calc.py 2</code></td>
+<td>2</td>
+<td>Count check raises <code>ValueError</code></td>
+</tr>
+<tr>
+<td><code>py calc.py two + 3</code></td>
+<td>4</td>
+<td>First numeric conversion raises <code>ValueError</code></td>
+</tr>
+<tr>
+<td><code>py calc.py 2 x 3</code></td>
+<td>4</td>
+<td>Both conversions succeed; unsupported operator raises <code>ValueError</code></td>
+</tr>
+</tbody></table>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>args[1:]</code> skips the script; unpacking assigns one remaining element to each name.</li>
+<li><code>return</code> supplies a numeric result to <code>print</code>. A validation failure takes a different path.</li>
+<li>Test one new decision at a time: input count, numeric conversion, then operation.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">2. Read the result of a child process</h2>
+<p>A posted single-host diagnostic illustrated a camera-support idea: accept an address at launch and eventually read authorized device addresses from a file. The posted script used a fixed host. Its <code>py .\subproc.py</code> output reported four replies, zero loss, 35 ms minimum, 43 ms maximum, 37 ms average, empty stderr and exit code 0. These figures belong to the posted run. The instructor encouraged the student to identify the unfamiliar call and explain it to peers.</p>
+<p><strong>Supplemental local equivalent.</strong> This child only prints <code>ready</code>. As in the posted example, the first list element identifies the program and the remaining elements are its arguments. The parent waits before inspecting the result.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import subprocess                       # Start a child and collect its result.
+import sys                              # Locate the current Python executable.
+result = subprocess.run(                # Wait, then bind the completed result.
+    [sys.executable, &quot;-c&quot;, &quot;print(&#39;ready&#39;)&quot;],  # -c runs this Python text.
+    capture_output=True,                # Keep the two output streams separately.
+    text=True,                          # Decode the captured bytes to strings.
+)
+print(&quot;stdout:&quot;, result.stdout.strip()) # Strip the child&#39;s trailing newline.
+print(&quot;stderr:&quot;, repr(result.stderr))   # repr makes the empty string visible.
+print(&quot;exit:&quot;, result.returncode)       # Zero is this child&#39;s exit status.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>stdout: ready
+stderr: &#39;&#39;
+exit: 0</code></pre></div>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>result.stdout</code> and <code>result.stderr</code> contain the child&#39;s text. Labels such as <code>stdout:</code> come from the parent.</li>
+<li><code>returncode</code> reports completion status for that invocation. Inspect it separately from either stream.</li>
+<li>A posted f-string such as <code>f&quot;Exit Code: {result.returncode}&quot;</code> inserts the field value into the label.</li>
+</ul>
+</section><section id="s-4" class="passage"><h2 class="source-heading">3. Build the links, then move a name through them</h2>
+<p>At constructor checkpoint <code>2499ca0</code> (<code>master~18</code>), <code>src\item.py</code> defined the node and <code>test\fruit.py</code> imported it with <code>from item import Item</code>. At the Python level, a link identifies another object. The payload <code>&quot;banana&quot;</code> identifies what a node stores. The bit patterns underlying both acquire meaning through the operations Python performs on them.</p>
+<p><strong>Runnable constructor revision.</strong> Save these three blocks in order as <code>fruit_manual.py</code> and run <code>py fruit_manual.py</code>. Combining module and driver removes the classroom import-path dependency. The third block is also reused for the next revision.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                        # Define the node type used for all three fruits.
+    object = None                  # Class default for the payload.
+    next = None                    # Default seen until this node gets a successor.
+    prev = None                    # Default seen until this node gets a predecessor.
+
+    def __init__(self, obj=None):  # self is the new instance; obj may be omitted.
+        self.object = obj          # Write a per-instance payload, even for None.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>fruit = Item()                     # Create the first node with payload None.
+fruit.object = &quot;apple&quot;             # Change its payload; keep the same node.
+fruit.next = Item(&quot;banana&quot;)        # Construct banana; write apple&#39;s forward link.
+fruit.next.prev = fruit            # Resolve apple.next; write banana&#39;s back link.
+fruit.next.next = Item(obj=&quot;peach&quot;)  # Keyword obj supplies the new node&#39;s payload.
+                                     # Store peach in banana.next.
+fruit.next.next.prev = fruit.next  # RHS reaches banana; target reaches peach.
+                                   # Write peach.prev. Apple.prev stays None.
+iter = fruit                       # Start the walk on apple. No node is copied.</code></pre></div>
+<p><strong>Shared walk.</strong> Append this block after either setup when <code>iter</code> refers to apple. The spelling <code>iter</code> is the classroom cursor variable. Binding it hides Python&#39;s built-in of the same name in this scope.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>print(iter.object)                 # Read apple&#39;s payload and display apple.
+iter = iter.next                   # Move the cursor from apple to banana.
+print(iter.object)                 # Display banana.
+iter = iter.next                   # Follow banana.next to peach.
+print(iter.object)                 # Display peach.
+iter = iter.prev                   # Follow peach.prev back to banana.
+print(iter.object)                 # Display banana again.
+iter = iter.prev                   # Return to the original apple node.
+print(iter.object)                 # Display apple again.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Cursor before</th>
+<th>Operation</th>
+<th>Cursor after</th>
+<th>Next print</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Unbound</td>
+<td><code>iter = fruit</code> in manual setup</td>
+<td>Apple</td>
+<td>apple</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td><code>iter = iter.next</code></td>
+<td>Banana</td>
+<td>banana</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td><code>iter = iter.next</code></td>
+<td>Peach</td>
+<td>peach</td>
+</tr>
+<tr>
+<td>Peach</td>
+<td><code>iter = iter.prev</code></td>
+<td>Banana</td>
+<td>banana</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td><code>iter = iter.prev</code></td>
+<td>Apple</td>
+<td>apple</td>
+</tr>
+</tbody></table>
+<p>The five entries in the last column are five separate output lines, reported for the classroom command <code>py .\test\fruit.py</code> and reproduced here. The driver stops explicitly after the final print. At the ends, apple&#39;s <code>prev</code> and peach&#39;s <code>next</code> are <code>None</code>. Another step outward would bind the cursor to <code>None</code>; reading its <code>object</code> would then fail.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>Item(&quot;banana&quot;)</code> and <code>Item(obj=&quot;peach&quot;)</code> show positional and keyword arguments to the initializer.</li>
+<li><code>self.object</code> belongs to one instance. Unassigned links read the class default; writing an instance link leaves the other nodes&#39; defaults alone.</li>
+<li>Draw the three nodes once. Move a marker for <code>iter</code> on each assignment. Five displays require only three nodes.</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">4. Make the new tail the return value</h2>
+<p>At <code>fc6c333</code> (<code>master~17</code>), the revised node class adds <code>append</code>. Start with the English contract: put this value <strong>at the end</strong>. The implementation assumes the receiver is already the tail. There is no loop to find it. In <code>fruit.append(&quot;banana&quot;)</code>, the bound method receives the current apple node as <code>self</code> and the explicit string as <code>obj</code>.</p>
+<p><strong>Runnable append revision.</strong> In a separate <code>fruit_append.py</code>, copy the <code>Item</code> definition from §3. Place this method <strong>inside the class</strong>, directly below <code>__init__</code> at the same indentation. Then add the driver below at the left margin and finish with the shared walk from §3. Run <code>py fruit_append.py</code>.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def append(self, obj):         # self is this call&#39;s tail; obj is the payload.
+        newItem = Item(obj)        # Allocate a different node and set its payload.
+        newItem.prev = self        # First write: new tail can reach the old tail.
+        self.next = newItem        # Second write: old tail can reach the new one.
+        return newItem             # Pass the new endpoint back to the caller.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>fruit = Item(&quot;apple&quot;)              # Begin a fresh chain with one node.
+fruit = fruit.append(&quot;banana&quot;)     # Call on apple; only then rebind fruit to banana.
+fruit = fruit.append(&quot;peach&quot;)      # Call on banana; rebind fruit to returned peach.
+iter = fruit.prev.prev             # Peach -&gt; banana -&gt; apple. fruit stays on peach.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Link or name changed</th>
+<th>Other relevant state</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Create banana</td>
+<td><code>newItem</code> refers to banana</td>
+<td><code>fruit</code> still names apple; both banana links are <code>None</code></td>
+</tr>
+<tr>
+<td><code>newItem.prev = self</code></td>
+<td>banana.prev → apple</td>
+<td>apple.next still <code>None</code></td>
+</tr>
+<tr>
+<td><code>self.next = newItem</code></td>
+<td>apple.next → banana</td>
+<td>banana.prev already points to apple</td>
+</tr>
+<tr>
+<td>Return and assign</td>
+<td><code>fruit</code> moves from apple to banana</td>
+<td>Both links survive the call</td>
+</tr>
+<tr>
+<td>Create peach</td>
+<td>New local <code>newItem</code> refers to peach</td>
+<td><code>self</code> is banana; banana.prev is apple</td>
+</tr>
+<tr>
+<td><code>newItem.prev = self</code></td>
+<td>peach.prev → banana</td>
+<td>banana.next still <code>None</code></td>
+</tr>
+<tr>
+<td><code>self.next = newItem</code></td>
+<td>banana.next → peach</td>
+<td>apple.next still points to banana</td>
+</tr>
+<tr>
+<td>Return and assign</td>
+<td><code>fruit</code> moves from banana to peach</td>
+<td>peach.next still <code>None</code></td>
+</tr>
+<tr>
+<td><code>iter = fruit.prev.prev</code></td>
+<td><code>iter</code> reaches apple</td>
+<td>The shared walk can now print the same five lines</td>
+</tr>
+</tbody></table>
+<p>The source shows the later files but associates the visible terminal output with the earlier revision. Both practice drivers independently printed apple, banana, peach, banana, apple. Historical <code>git checkout master~17</code> changed the checked-out revision; a detached HEAD means HEAD refers directly to a commit. A modified <code>script/path.ps1</code> indicator is file status. Launching bare <code>py</code> starts a prompt. To identify a run, match the saved driver, checkout and actual script invocation before reading the lines below it.</p>
+<p><strong>Supplemental boundary test.</strong> Run after the append-revision class in a fresh driver. Retain references so you can see what a second call on the same receiver does.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>head = Item(&quot;apple&quot;)               # Keep apple as a stable reference.
+old = head.append(&quot;banana&quot;)        # Save banana so it remains available to inspect.
+head.append(&quot;peach&quot;)               # Return discarded; apple.next still changes.
+print(head.next.object)            # Apple now leads directly to peach.
+print(old.prev is head)            # Banana&#39;s old back link still reaches apple.
+print(head.next is old)            # Apple no longer points forward to banana.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>peach
+True
+False</code></pre></div>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>return newItem</code> lets the caller keep the current tail. Ignoring the return leaves both link writes in effect.</li>
+<li>Appending again on a node with a successor overwrites its forward link. The old successor&#39;s backward link survives.</li>
+<li>Chaining <code>head.append(&quot;banana&quot;).append(&quot;peach&quot;)</code> can work because the intermediate result is an <code>Item</code>. Whether a second call works depends on the first call&#39;s return type.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">5. Predict the first operation that can fail</h2>
+<p>Before pressing Enter, identify the bare name, then the receiver, then the required arguments. Scope determines where Python can resolve a bare name. A name after a dot is sought on the receiver. Defining <code>Item.append</code> does not install a global <code>append</code> or change <code>list.append</code>. What the instructor called “overloading” here is the same method spelling on different types. The proposed integer examples exposed an ambiguity: appending to 7 could suggest arithmetic or joining digits.</p>
+<p><strong>Classroom progression, reported for Python 3.14.7.</strong> The entries were tried separately at the prompt.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>First decisive operation</th>
+<th>Classroom result or next state</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>append</code></td>
+<td>Look up bare name</td>
+<td><code>NameError: name &#39;append&#39; is not defined</code></td>
+</tr>
+<tr>
+<td><code>append()</code></td>
+<td>Look up bare name before call</td>
+<td>Same <code>NameError</code>; no call starts</td>
+</tr>
+<tr>
+<td><code>a = 7</code>, then <code>a.append()</code></td>
+<td>Resolve member on integer</td>
+<td><code>AttributeError: &#39;int&#39; object has no attribute &#39;append&#39;</code></td>
+</tr>
+<tr>
+<td><code>a.append(3)</code></td>
+<td>Resolve same missing member</td>
+<td>Same <code>AttributeError</code>; an argument cannot supply a method</td>
+</tr>
+<tr>
+<td><code>b = [7]</code>, then <code>b.append()</code></td>
+<td>Member found; check arguments</td>
+<td><code>TypeError: list.append() takes exactly one argument (0 given)</code></td>
+</tr>
+<tr>
+<td><code>b.append(3)</code></td>
+<td>Append integer to existing list</td>
+<td>Returns <code>None</code>; prompt displays nothing</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>Inspect list after mutation</td>
+<td>Displays <code>[7, 3]</code></td>
+</tr>
+</tbody></table>
+<p><strong>Runnable failure and repair.</strong> A script would stop on its first unhandled exception. Each <code>try</code> below narrows the experiment to one operation. In <code>except ... as err</code>, the handler binds the actual exception object to <code>err</code>. <code>type(err)</code> obtains its class; <code>.__name__</code> reads the class name string before <code>print</code> displays it.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>try:                              # Predict whether a bare name is available.
+    append()                      # Name lookup fails before the call begins.
+except NameError as err:          # Catch the failed bare-name lookup.
+    print(type(err).__name__)     # Display NameError.
+
+a = 7                             # The name resolves to an integer.
+try:                              # Next test concerns the integer&#39;s members.
+    a.append(3)                   # Fails at .append, before argument checking.
+except AttributeError as err:     # Report the missing attribute on this receiver.
+    print(err)                    # Display the integer-specific error message.
+
+b = [7]                           # A list supplies the append method.
+try:                              # Is the argument required?
+    b.append()                    # Found the method; supplied zero elements.
+except TypeError as err:          # The call signature rejects the argument count.
+    print(type(err).__name__)     # Display TypeError; b still holds only 7.
+result = b.append(3)              # Mutate b; save the method&#39;s None return.
+print(result, b)                  # Show the return and the mutated object.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>NameError
+&#39;int&#39; object has no attribute &#39;append&#39;
+TypeError
+None [7, 3]</code></pre></div>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li>A different exception reveals how far execution got. Changing arguments helps only after lookup succeeds.</li>
+<li><code>b = b.append(3)</code> would append first, then bind <code>b</code> to <code>None</code>. The fruit-node driver relies on a different return contract.</li>
+<li>Read back the receiver to see a mutation. The prompt suppresses the display of <code>None</code>.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">6. Count elements, then test one slot</h2>
+<p><code>list()</code> and <code>[]</code> each construct a fresh empty list. <code>[None]</code> constructs a list with a first element. A student predicting the type of <code>c[0]</code> must first decide whether element zero exists.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>c = list()                        # An empty list constructed by calling its class.
+d = []                            # A separate empty list made with a display.
+e = [None]                        # One occupied slot whose value is None.
+print(c, d, e)                    # Show [] [] [None].
+print(type(c), len(c), len(e))    # Inspect the container type and the two counts.
+try:                              # Check the empty-list prediction.
+    print(type(c[0]))             # c[0] fails; neither type nor print is called.
+except IndexError as err:         # Lists support indexing, but slot 0 is absent.
+    print(err)                    # Display list index out of range.
+print(type(e[0]).__name__)        # e[0] exists; its object&#39;s type is NoneType.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>[] [] [None]
+&lt;class &#39;list&#39;&gt; 0 1
+list index out of range
+NoneType</code></pre></div>
+<p>A coordinate groups related values that could otherwise be mixed up across separate names. With <code>(2, 3)</code> one value carries both coordinates. A tuple&#39;s fixed slots suit a latitude/longitude pair. A new address can still be associated with the same variable.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>f = 2                             # A single integer.
+g = (2)                           # Parentheses group the same integer expression.
+h = (2, 3)                        # A comma separates two coordinate slots.
+print(f, g, type(g), h, type(h))  # Compare the integer and the tuple directly.
+h = (2, 3, 4, 5)                  # Rebind h to a four-element tuple.
+h = (2, 3, 4, 5, 54)              # Rebind again; previous tuples did not grow.
+i = [2, 3, 4, 5, 54]              # Keep values fixed; change the container type.
+print(h[1], i[1])                 # Position 1 is the second element in each.
+i[1] = 73                         # Replace 3 in the existing list.
+print(i, h[1])                    # The independent tuple still contains 3.
+try:                              # Attempt the identical write on a tuple.
+    h[1] = 73                     # Valid position, unsupported assignment.
+except TypeError as err:          # The failed write leaves all five slots intact.
+    print(err)                    # Explain why the replacement failed.
+print((2,), ())                   # Supplemental: singleton comma and empty tuple.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>2 2 &lt;class &#39;int&#39;&gt; (2, 3) &lt;class &#39;tuple&#39;&gt;
+3 3
+[2, 73, 4, 5, 54] 3
+&#39;tuple&#39; object does not support item assignment
+(2,) ()</code></pre></div>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>len</code> counts elements. <code>None</code> counts when it occupies a slot. A missing slot raises <code>IndexError</code>.</li>
+<li><code>(2)</code> groups an expression, <code>(2,)</code> packs one element, and <code>()</code> constructs the empty tuple. Tuples can have more than two elements, subject to memory.</li>
+<li>Keep contents, index and replacement fixed. Changing the receiver from list to tuple isolates mutability as the reason the write fails.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">7. Find the owner of the egg-price slot</h2>
+<p><code>budget</code> groups two lists by reference. Index 1 of each list associates eggs with their price. The programmer maintains that correspondence. A tuple fixes its own slots and imposes no such constraint on the lists inside it.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>grocery = [&quot;milk&quot;, &quot;eggs&quot;, &quot;bread&quot;]  # Product order determines price alignment.
+price = [2.99, 4.99, 1.52]           # Eggs start at 4.99 in the second slot.
+budget = (grocery, price)            # Store references to both existing lists.
+print(budget[0], budget[1])          # Retrieve the whole lists independently.
+try:                                # Attempt to replace the entire price list.
+    budget[1] = None                # The target belongs to the outer tuple.
+except TypeError as err:            # Tuple refuses; prices are still intact.
+    print(err)                      # Display the reason execution enters here.
+print(budget[1])                    # Read back 4.99 in its original slot.
+price[1] = 3.98                     # Direct write: change the egg price to 3.98.
+print(budget)                       # The tuple sees the change via its list.
+budget[1][1] = 0                    # Evaluate 0, then obtain price via budget[1].
+                                    # Final [1] belongs to price; overwrite 3.98.
+print(budget)                       # The other prices, 2.99 and 1.52, survive.
+print(budget[1] is price)           # Supplemental identity test: the very same list.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>[&#39;milk&#39;, &#39;eggs&#39;, &#39;bread&#39;] [2.99, 4.99, 1.52]
+&#39;tuple&#39; object does not support item assignment
+[2.99, 4.99, 1.52]
+([&#39;milk&#39;, &#39;eggs&#39;, &#39;bread&#39;], [2.99, 3.98, 1.52])
+([&#39;milk&#39;, &#39;eggs&#39;, &#39;bread&#39;], [2.99, 0, 1.52])
+True</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Final destination</th>
+<th>Eggs before → after</th>
+<th>Tuple slot 1</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>budget = (grocery, price)</code></td>
+<td>Name <code>budget</code></td>
+<td>4.99 → 4.99</td>
+<td>References <code>price</code></td>
+</tr>
+<tr>
+<td><code>budget[1] = None</code></td>
+<td>Tuple slot 1</td>
+<td>4.99 → 4.99</td>
+<td>Refused; same list</td>
+</tr>
+<tr>
+<td><code>price[1] = 3.98</code></td>
+<td>Price list slot 1</td>
+<td>4.99 → 3.98</td>
+<td>Same list</td>
+</tr>
+<tr>
+<td><code>budget[1][1] = 0</code></td>
+<td>Price list slot 1</td>
+<td>3.98 → 0</td>
+<td>Same list</td>
+</tr>
+</tbody></table>
+<p><strong>Micro-learning.</strong> Read a chain one bracket pair at a time. After <code>budget[1][1]</code> reaches the integer <code>0</code>, another subscript would ask that integer to support indexing. For assignment, evaluate the right-hand value before resolving the target. For arithmetic, use operator precedence: in the spoken example <code>3 + 5 * 2</code>, multiplication yields <code>10</code> before addition yields <code>13</code>. The pending screen expression was <code>y = 3 + 5 + 2</code>; the source documents no classroom print of <code>13</code>.</p>
+<p><strong>Data versus management software.</strong> The two lists organize data in memory. A flat file could persist the values. A database management system (DBMS) supplies facilities to query, search and manage stored data; a flat-file program would have to supply or arrange those operations. The class discussion concerned that distinction.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>budget[1]</code> retrieves a list. The final <code>[1]</code> in <code>budget[1][1]</code> selects the egg-price slot <strong>on that list</strong>.</li>
+<li><code>is</code> checks identity. Independent paths to one object explain why reading through either name shows the new price.</li>
+<li>A readback immediately after a failed write checks preservation. Earlier values selected in terminal scrollback do not establish a later reset.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">8. Test set membership independently of position</h2>
+<p>An empty list understands an index and can reject it as out of range. A set supplies no positional lookup, even when populated. A separate experiment asks whether Python can construct a set from three positional arguments. That failure leaves the earlier binding intact.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>j = set()                         # Start with zero members.
+try:                              # Test whether a set has a slot zero.
+    print(j[0])                   # Subscription fails before print runs.
+except TypeError as err:          # Unsupported operation for this container type.
+    print(err)                    # Display the subscriptability error.
+try:                              # Test constructor arity independently.
+    j = set(2, 5, 7)              # RHS fails before assignment can replace j.
+except TypeError as err:          # Three separate arguments exceed the limit.
+    print(err)                    # Display the count mismatch.
+print(j, type(j))                 # j still names the original empty set.
+names = dir(j)                    # Discover attribute names available on j.
+print(&quot;append&quot; in names, &quot;add&quot; in names)  # Search those names: False, True.
+try:                              # Check the missing member directly.
+    j.append(2)                   # There is no sequence end to append to.
+except AttributeError as err:     # Method lookup fails before a call.
+    print(err)                    # Display the missing attribute.
+print(j.add(2), j)                # First argument adds 2, returns None; show j.
+print(j.add(2), j)                # Equal member already exists; show j again.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&#39;set&#39; object is not subscriptable
+set expected at most 1 argument, got 3
+set() &lt;class &#39;set&#39;&gt;
+False True
+&#39;set&#39; object has no attribute &#39;append&#39;
+None {2}
+None {2}</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Operation in the classroom</th>
+<th>Members before</th>
+<th>Result of operation</th>
+<th>Members after</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>j[0]</code></td>
+<td>Empty</td>
+<td><code>TypeError</code></td>
+<td>Empty</td>
+</tr>
+<tr>
+<td><code>j = set(2,5,7)</code></td>
+<td>Empty</td>
+<td><code>TypeError</code>; no rebinding</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td><code>j.append(2)</code></td>
+<td>Empty</td>
+<td><code>AttributeError</code></td>
+<td>Empty</td>
+</tr>
+<tr>
+<td><code>j.add(2)</code></td>
+<td>Empty</td>
+<td><code>None</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Inspect <code>j</code></td>
+<td>2</td>
+<td>Prompt displays <code>{2}</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>j.add(2)</code> again</td>
+<td>2</td>
+<td><code>None</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Inspect <code>j</code> again</td>
+<td>2</td>
+<td>Prompt again displays <code>{2}</code></td>
+<td>2</td>
+</tr>
+</tbody></table>
+<p><strong>Supplemental syntax correction.</strong> A failed three-argument call says nothing about the availability of a set display. Both constructions below work. The constructor consumes one iterable; the display lists elements directly. A hashable object has a hash that stays stable over its lifetime, and equal hashable values must have equal hashes. Hash collisions alone do not make two values equal.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>print({2, 5, 7} == set([2, 5, 7]))  # Compare members, independent of display order.
+print(type({}).__name__)            # Empty braces create a dictionary: dict.
+print(len({2, 2.0}))                # Equal integer and float make one member.
+try:                               # A set is mutable; each member must be hashable.
+    set().add([2])                  # New empty set; a mutable list cannot join it.
+except TypeError as err:           # Version-specific wording; the type is stable.
+    print(type(err).__name__)       # Report TypeError.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>True
+dict
+1
+TypeError</code></pre></div>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>set()</code> creates an empty set. <code>{}</code> creates an empty dictionary. <code>{2}</code> is a nonempty set display.</li>
+<li><code>dir(j)</code> also showed <code>discard</code>, <code>intersection</code>, <code>union</code> and <code>update</code>. Names suggest operations; documentation or a small run establishes a call&#39;s contract.</li>
+<li>Test uniqueness by repeating <code>add</code>. Test positional access separately with <code>j[0]</code>. Each experiment supports a different conclusion.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">9. Consolidated syntax reference and library of definitions</h2>
+</section><section id="s-11" class="passage"><h3 class="source-heading">Starting programs and reading results</h3>
+<table>
+<thead>
+<tr>
+<th>Syntax or concept</th>
+<th>Definition and purpose</th>
+<th>Lesson example</th>
+<th>Important consequence or distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>import</code></td>
+<td>Bind a module name for later attribute lookup.</td>
+<td><code>import sys</code></td>
+<td><code>sys.argv</code> then accesses that module&#39;s data.</td>
+</tr>
+<tr>
+<td><code>from … import</code></td>
+<td>Bind a member directly in the importing module.</td>
+<td><code>from item import Item</code></td>
+<td>Historical driver needs <code>item.py</code> on the import path.</td>
+</tr>
+<tr>
+<td><code>sys.argv</code></td>
+<td>List of launch arguments.</td>
+<td><code>sys.argv[1]</code></td>
+<td>Holds <code>&#39;yes&#39;</code> in the posted example; slot 0 identifies the script.</td>
+</tr>
+<tr>
+<td><code>len(x)</code></td>
+<td>Count elements.</td>
+<td><code>len(sys.argv)</code></td>
+<td>Two entries include the script itself.</td>
+</tr>
+<tr>
+<td><code>args[1:]</code></td>
+<td>Slice from position 1 through the end.</td>
+<td><code>left, right = args[1:]</code></td>
+<td>Unpacking requires exactly two elements here.</td>
+</tr>
+<tr>
+<td><code>float(x)</code></td>
+<td>Convert numeric text to a floating-point value.</td>
+<td><code>float(&quot;2&quot;)</code></td>
+<td>Returns <code>2.0</code>; invalid text raises <code>ValueError</code>.</td>
+</tr>
+<tr>
+<td><code>if / elif / else</code></td>
+<td>Choose a branch based on successive tests.</td>
+<td><code>if len(args) == 3</code></td>
+<td>At most one branch in a chain runs.</td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>Test equality of values.</td>
+<td><code>op == &quot;+&quot;</code></td>
+<td>For sets, equality compares membership.</td>
+</tr>
+<tr>
+<td><code>+ / - / *</code></td>
+<td>Add, subtract or multiply numbers.</td>
+<td><code>3 + 5 * 2</code></td>
+<td>Multiply first. On two strings, <code>+</code> concatenates.</td>
+</tr>
+<tr>
+<td><code>raise</code></td>
+<td>Signal an exception, stopping the current normal path.</td>
+<td><code>raise ValueError(...)</code></td>
+<td>Caller gets an error instead of a result.</td>
+</tr>
+<tr>
+<td><code>subprocess.run</code></td>
+<td>Execute a child and wait for its result.</td>
+<td><code>subprocess.run([...])</code></td>
+<td>Pass executable and arguments as separate list elements.</td>
+</tr>
+<tr>
+<td><code>sys.executable</code></td>
+<td>Path of the running Python interpreter.</td>
+<td><code>[sys.executable, &quot;-c&quot;, …]</code></td>
+<td><code>-c</code> passes code to that interpreter.</td>
+</tr>
+<tr>
+<td><code>capture_output=True</code></td>
+<td>Collect both output streams.</td>
+<td><code>result.stderr</code></td>
+<td>Inspect each stream after completion.</td>
+</tr>
+<tr>
+<td><code>text=True</code></td>
+<td>Request decoded text streams.</td>
+<td><code>result.stdout</code></td>
+<td>The child&#39;s line includes a final newline.</td>
+</tr>
+<tr>
+<td>stdin / stdout / stderr</td>
+<td>Input, ordinary output and diagnostic streams.</td>
+<td><code>result.stdout</code></td>
+<td>Launch arguments arrive separately from stdin.</td>
+</tr>
+<tr>
+<td><code>returncode</code></td>
+<td>Child process&#39;s numeric completion status.</td>
+<td><code>result.returncode</code></td>
+<td>Zero in the posted and local runs.</td>
+</tr>
+<tr>
+<td><code>.strip()</code></td>
+<td>Remove surrounding whitespace from text.</td>
+<td><code>result.stdout.strip()</code></td>
+<td>Produces <code>&#39;ready&#39;</code> for the local child.</td>
+</tr>
+<tr>
+<td><code>repr(x)</code></td>
+<td>Produce a representation of a value.</td>
+<td><code>repr(result.stderr)</code></td>
+<td>An empty string becomes visible as <code>&#39;&#39;</code>.</td>
+</tr>
+<tr>
+<td>f-string</td>
+<td>Evaluate a field inside formatted text.</td>
+<td><code>f&quot;{result.returncode}&quot;</code></td>
+<td>Inserts the number into a string.</td>
+</tr>
+<tr>
+<td><code>print(...)</code></td>
+<td>Display arguments, normally to stdout.</td>
+<td><code>print(result, b)</code></td>
+<td>A script requires an explicit display to show these values.</td>
+</tr>
+</tbody></table>
+</section><section id="s-12" class="passage"><h3 class="source-heading">Classes, links, calls and debugging</h3>
+<table>
+<thead>
+<tr>
+<th>Syntax or concept</th>
+<th>Definition and purpose</th>
+<th>Lesson example</th>
+<th>Important consequence or distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>class</code> / instance</td>
+<td>Define a type; create an individual object by calling it.</td>
+<td><code>Item(&quot;apple&quot;)</code></td>
+<td>Each class call here creates a distinct node.</td>
+</tr>
+<tr>
+<td><code>def</code> / parameter</td>
+<td>Define callable behavior and name its inputs.</td>
+<td><code>def append(self, obj):</code></td>
+<td>At the call, an argument supplies a parameter value.</td>
+</tr>
+<tr>
+<td><code>__init__</code></td>
+<td>Initialize a newly created instance.</td>
+<td><code>self.object = obj</code></td>
+<td>The class call yields the instance. The initializer writes its payload.</td>
+</tr>
+<tr>
+<td>Default argument</td>
+<td>Supply a value when the caller omits an argument.</td>
+<td><code>obj=None</code></td>
+<td><code>Item()</code> starts with a <code>None</code> payload.</td>
+</tr>
+<tr>
+<td>Keyword argument</td>
+<td>Associate an argument with a named parameter.</td>
+<td><code>Item(obj=&quot;peach&quot;)</code></td>
+<td>Positional <code>Item(&quot;peach&quot;)</code> supplies the same payload.</td>
+</tr>
+<tr>
+<td>Class attribute</td>
+<td>Value looked up on the class when an instance has no override here.</td>
+<td><code>next = None</code></td>
+<td>One node&#39;s <code>self.next</code> write creates an instance-specific link.</td>
+</tr>
+<tr>
+<td><code>self</code> / receiver</td>
+<td>Instance bound to a method call.</td>
+<td><code>fruit.append(&quot;banana&quot;)</code></td>
+<td>Apple is the first receiver; banana is the first new node.</td>
+</tr>
+<tr>
+<td>Attribute / method</td>
+<td>A named object member; a bound method can be called.</td>
+<td><code>fruit.next</code></td>
+<td>Reading a link follows it. Calling <code>append</code> executes behavior.</td>
+</tr>
+<tr>
+<td>Node / traversal</td>
+<td>A payload and links; walking follows a link per step.</td>
+<td><code>iter = iter.prev</code></td>
+<td>Rebinding the cursor preserves the node structure.</td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>End the call and send its value to the caller.</td>
+<td><code>return newItem</code></td>
+<td>Assignment can keep the returned tail; mutation survives a discarded return.</td>
+</tr>
+<tr>
+<td><code>=</code> / mutation</td>
+<td>Bind a name, set an attribute or write a slot according to the target.</td>
+<td><code>fruit = fruit.next</code></td>
+<td>Rebinding the name does not edit a link.</td>
+</tr>
+<tr>
+<td>Scope / lookup</td>
+<td>Resolve a bare name in visible namespaces.</td>
+<td><code>append()</code></td>
+<td>A dot lookup uses a receiver; a bare name has none.</td>
+</tr>
+<tr>
+<td><code>try / except</code></td>
+<td>Run a guarded block and handle a matching exception.</td>
+<td><code>except TypeError</code></td>
+<td>Continue after the handler; the failed statement is not retried.</td>
+</tr>
+<tr>
+<td><code>as</code></td>
+<td>Bind the caught exception inside the handler.</td>
+<td><code>except TypeError as err:</code></td>
+<td><code>print(err)</code> displays the error message.</td>
+</tr>
+<tr>
+<td><code>type(x)</code></td>
+<td>Retrieve the object&#39;s class.</td>
+<td><code>type(err)</code></td>
+<td>For a missing bare name this yields the <code>NameError</code> class.</td>
+</tr>
+<tr>
+<td><code>.__name__</code></td>
+<td>Read a class name as a string.</td>
+<td><code>type(err).__name__</code></td>
+<td>The outer print shows the name without the class wrapper.</td>
+</tr>
+<tr>
+<td><code>NameError</code></td>
+<td>A name cannot be resolved.</td>
+<td><code>append</code></td>
+<td>Parentheses do not fix the failed name lookup.</td>
+</tr>
+<tr>
+<td><code>AttributeError</code></td>
+<td>A requested member is unavailable.</td>
+<td><code>a.append(3)</code></td>
+<td>On integer 7, argument checking is never reached.</td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td>An operation or call is incompatible with its target or arguments.</td>
+<td><code>b.append()</code></td>
+<td>Found the list method; missing its required item.</td>
+</tr>
+<tr>
+<td><code>IndexError</code></td>
+<td>An indexed sequence has no such position.</td>
+<td><code>c[0]</code></td>
+<td>An empty list has no first element.</td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td>A value cannot be accepted for the requested operation.</td>
+<td><code>float(&quot;two&quot;)</code></td>
+<td>Supplemental calculator also raises it for invalid input.</td>
+</tr>
+<tr>
+<td><code>#</code> comment</td>
+<td>Annotate code without executing the annotation.</td>
+<td><code># Display banana.</code></td>
+<td>Commented payload writes in the source driver never ran.</td>
+</tr>
+<tr>
+<td>Detached HEAD</td>
+<td>Git HEAD identifies a commit directly.</td>
+<td><code>git checkout master~17</code></td>
+<td>Checkout selects code. A subsequent invocation produces new output.</td>
+</tr>
+</tbody></table>
+</section><section id="s-13" class="passage"><h3 class="source-heading">Containers, identity and membership</h3>
+<table>
+<thead>
+<tr>
+<th>Syntax or concept</th>
+<th>Definition and purpose</th>
+<th>Lesson example</th>
+<th>Important consequence or distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>List display / constructor</td>
+<td>Build a mutable ordered sequence.</td>
+<td><code>[]</code> or <code>list()</code></td>
+<td>Each creates a fresh empty list; <code>[7]</code> starts with one slot.</td>
+</tr>
+<tr>
+<td><code>None</code></td>
+<td>Singleton used here for absence of a neighbor or result.</td>
+<td><code>[None]</code></td>
+<td>As a stored element it counts toward length.</td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td>Retrieve an item using an index.</td>
+<td><code>h[1]</code></td>
+<td>Zero-based index 1 selects the second item.</td>
+</tr>
+<tr>
+<td>Item assignment</td>
+<td>Replace the object at an existing mutable slot.</td>
+<td><code>i[1] = 73</code></td>
+<td>The slot must exist and the receiver must support writing.</td>
+</tr>
+<tr>
+<td>Tuple / grouping</td>
+<td>Fixed ordered slots; a comma packs a singleton.</td>
+<td><code>(2,)</code></td>
+<td><code>(2)</code> is an integer expression; <code>()</code> is an empty tuple.</td>
+</tr>
+<tr>
+<td>Mutability</td>
+<td>Ability to change an existing object.</td>
+<td><code>price[1] = 3.98</code></td>
+<td>Tuple immutability constrains its own slots only.</td>
+</tr>
+<tr>
+<td>Chained indexing</td>
+<td>Use one lookup&#39;s result as the next receiver.</td>
+<td><code>budget[1][1]</code></td>
+<td>First lookup yields the list; the second identifies an egg price.</td>
+</tr>
+<tr>
+<td>Aliasing / <code>is</code></td>
+<td>More than one path identifies the same object; test identity.</td>
+<td><code>budget[1] is price</code></td>
+<td>A write through either path is visible through both.</td>
+</tr>
+<tr>
+<td><code>list.append</code></td>
+<td>Add one element at the end of a list.</td>
+<td><code>b.append(3)</code></td>
+<td>Mutates in place and returns <code>None</code>.</td>
+</tr>
+<tr>
+<td><code>set()</code> / set display</td>
+<td>Construct an unordered collection of distinct hashable members.</td>
+<td><code>{2, 5, 7}</code></td>
+<td><code>set()</code> is empty; <code>{}</code> constructs an empty dictionary.</td>
+</tr>
+<tr>
+<td>Iterable</td>
+<td>Supplies successive elements to a consumer.</td>
+<td><code>set([2, 5, 7])</code></td>
+<td>One iterable supplies three members in one argument.</td>
+</tr>
+<tr>
+<td>Hashable</td>
+<td>Stable hash, consistent with equality; required for set members.</td>
+<td><code>{2, 2.0}</code></td>
+<td>These equal numbers collapse to one member; a list cannot join.</td>
+</tr>
+<tr>
+<td><code>.add(x)</code></td>
+<td>Include a set member if absent.</td>
+<td><code>j.add(2)</code></td>
+<td>Repeating it returns <code>None</code> and preserves <code>{2}</code>.</td>
+</tr>
+<tr>
+<td><code>dir(x)</code></td>
+<td>Inspect available attribute names.</td>
+<td><code>dir(j)</code></td>
+<td>Use the names to choose what to investigate.</td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td>Test membership.</td>
+<td><code>&quot;add&quot; in names</code></td>
+<td>Tests a name in the listing; does not call the method.</td>
+</tr>
+<tr>
+<td>Flat file / DBMS</td>
+<td>A file can persist data; a DBMS manages stored data.</td>
+<td>Grocery records</td>
+<td>Grouping two Python lists creates an in-memory structure.</td>
+</tr>
+</tbody></table>
+</section><section id="s-14" class="passage"><h2 class="source-heading">10. Knowledge check</h2>
+<ol>
+<li>A script is launched as <code>py calc.py 2 - 3</code>. What are the operator&#39;s index, the argument-list length and the numeric result?</li>
+<li>From peach, which expression reaches apple? Which name still points to peach after the shared walk in the append driver?</li>
+<li>Why can <code>fruit = fruit.append(&quot;banana&quot;)</code> advance a node driver while <code>b = b.append(3)</code> loses the list binding?</li>
+<li>Predict the first error for <code>append()</code>, <code>(7).append(3)</code>, <code>[7].append()</code> and <code>type([][0])</code>.</li>
+<li>How would you construct a tuple holding only <code>2</code>? What happens when you try to assign <code>73</code> to slot 1 of the five-element classroom tuple?</li>
+<li>Starting with eggs at 4.99, predict the effect of <code>budget[1] = None</code>, then <code>price[1] = 3.98</code>, then <code>budget[1][1] = 0</code>. What stays fixed?</li>
+<li>After <code>j = set()</code> and a failed <code>j = set(2, 5, 7)</code>, what does <code>j</code> contain? What do two calls to <code>j.add(2)</code> return and what do two inspections display?</li>
+</ol>
+</section><section id="s-15" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>Slot <code>2</code> holds <code>&#39;-&#39;</code>. There are four entries including the script. Conversion and subtraction return <code>-1.0</code>.</li>
+<li><code>fruit.prev.prev</code> follows peach → banana → apple. <code>fruit</code> stays at peach; <code>iter</code> finishes on apple.</li>
+<li>The custom method returns the new node. The built-in list method appends in place and returns <code>None</code>, which assignment binds to <code>b</code>.</li>
+<li><code>NameError</code> at bare lookup; <code>AttributeError</code> at integer member lookup; <code>TypeError</code> at argument checking; <code>IndexError</code> at the inner subscription before <code>type</code> runs.</li>
+<li><code>(2,)</code>. Slot 1 exists, but assigning to the tuple raises <code>TypeError</code>. Its second value remains <code>3</code>.</li>
+<li>The first write raises <code>TypeError</code>; eggs still cost 4.99. The list writes change the price to 3.98 and then 0. The tuple keeps the same two list references; milk and bread keep their prices.</li>
+<li>The failed constructor leaves the empty set bound to <code>j</code>. Each <code>add</code> returns <code>None</code>. Each subsequent inspection displays <code>{2}</code>.</li>
+</ol>
+</section><section id="s-16" class="passage"><h2 class="source-heading">Technical references</h2>
+<p>These official references clarify language and tool behavior. Classroom coverage comes from the supplied Session 16 Markdown, including its historical listings and micro-learning appendix.</p>
+<ul>
+<li><a href="https://docs.python.org/3/library/sys.html#sys.argv">Python · Script arguments</a></li>
+<li><a href="https://docs.python.org/3/library/subprocess.html#subprocess.run">Python · Running a subprocess</a></li>
+<li><a href="https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables">Python · Class and instance variables</a></li>
+<li><a href="https://docs.python.org/3/reference/expressions.html#parenthesized-forms">Python · Grouped expressions and tuple displays</a></li>
+<li><a href="https://docs.python.org/3/reference/simple_stmts.html#assignment-statements">Python · Assignment statements and targets</a></li>
+<li><a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Python · Set types</a></li>
+<li><a href="https://git-scm.com/docs/git-checkout">Git · Checkout and detached HEAD</a></li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

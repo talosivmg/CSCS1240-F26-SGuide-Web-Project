@@ -1,0 +1,1790 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 35 · Object Identity Binary Floats and Square Roots · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 35</div><header class="reader-head"><span class="eyebrow">Session 35 · Comprehensive</span><h1>Object Identity Binary Floats and Square Roots</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_35_Object_Identity_Binary_Floats_and_Square_Roots_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_35_Object_Identity_Binary_Floats_and_Square_Roots_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> </div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">From bits to a usable answer</option><option value="s-2">Reading the progress report before Thanksgiving (0:00:35–0:06:31)</option><option value="s-3">Helping with a challenge: share the error, not just the milestone (0:06:31–0:12:27)</option><option value="s-4">Turning a technical notebook into something you can use (0:12:27–0:14:53)</option><option value="s-5">Why place two computing courses together? (0:15:08–0:19:45)</option><option value="s-6">Scheduling the campus: possible, preferable, or merely familiar? (0:20:02–0:25:40)</option><option value="s-7">0:26:00–0:30:35 · What did the program actually take apart?</option><option value="s-8">0:28:56–0:31:46 · Eight slots out, one integer back</option><option value="s-9">0:31:46–0:38:49 · Same value, or the very same object?</option><option value="s-10">0:38:49–0:47:52 · Which sense of “cast” fits?</option><option value="s-11">0:47:52–0:50:51 · Convert a number, or interpret its bits?</option><option value="s-12">0:51:01 — Five of something: the count, the width, and the measurement</option><option value="s-13">0:57:52 — Why the same three marks can mean 575, five, or two</option><option value="s-14">1:04:35 — Pick two symbols, then agree what they mean</option><option value="s-15">1:07:33 — Does a zero cost less? From electrical states to a possible CPU project</option><option value="s-16">1:15:46 — Return to lines 16 and 17: which food pattern is five?</option><option value="s-17">1:18:00 — From whole places to fractional places: what does 5.75 mean?</option><option value="s-18">1:21:32 — Build 5.75 in binary by testing one place at a time</option><option value="s-19">1:29:21 — Try 0.7: the next place is not necessarily the last</option><option value="s-20">1:31:12 — When a small representation error matters</option><option value="s-21">1:38:33 — Choose the measurement for the decision it must support</option><option value="s-22">1:45:01 — From a number in a text box to a calculation</option><option value="s-23">1:47:02 — Fail one input without losing the window</option><option value="s-24">1:50:19 — Write the integer digits; generate the fraction digits</option><option value="s-25">1:56:31 — Read the actual 32-bit word, not the preview string</option><option value="s-26">1:56:55 — How do you find a module you have never used?</option><option value="s-27">2:02:27 — Why .5 , .7 , .3 , and a third look different</option><option value="s-28">2:08:28 — Store the scale once: why .0075 has an exponent of 119 on screen</option><option value="s-29">2:15:17 — Measure the distance to the next number</option><option value="s-30">2:17:03 — What would you do without the square-root key?</option><option value="s-31">2:21:05 — Eight guesses for √69: keep what each square tells you</option><option value="s-32">2:24:41 — √10 in the terminal: bisect the root interval, not the squared error</option><option value="s-33">2:25:57 — How does a machine get the first bounds? The hidden 33</option><option value="s-34">2:38:21 — Use prior knowledge for a start; use interpolation for the next guess</option><option value="s-35">2:40:16 — Close enough for what? Residual, root error and float spacing</option><option value="s-36">2:42:41 — Why not round every intermediate result?</option><option value="s-37">2:45:24 — How many decimals of π does the measurement justify?</option><option value="s-38">2:48:23 — Numerical methods and a real manufacturing question</option><option value="s-39">Syntax to remember</option><option value="s-40">Knowledge check</option><option value="s-41">Answer key</option><option value="s-42">Library of definitions</option><option value="s-43">Appendix A · Historical screen record</option><option value="s-44">Historical screen record · Roadmap and the π detour (0:26:00–0:28:00)</option><option value="s-45">Historical screen record · jstruct.py : integer round trip, first footer (0:28:40–0:33:00)</option><option value="s-46">Historical screen record · The diagnostic was edited before it was run (0:34:00–0:49:00)</option><option value="s-47">Historical screen record · The next file, behind PowerShell (0:50:00)</option><option value="s-48">Historical scratchpad — widths, weights, and two possible keys (0:52:00–1:17:00)</option><option value="s-49">1:20:00–1:33:00 — Numbered scratchpad: from 575 to 5.75 to an unfinished 0.7</option><option value="s-50">Earlier editor states: why the chart changed</option><option value="s-51">1:46:28 — ieee754App.py : numbered visual reconstruction</option><option value="s-52">Layout, event wiring, and scrollable label — lines 1–57</option><option value="s-53">Callback entry, input error, zero guard and preview — lines 58–94</option><option value="s-54">Temporary edits to line 84 — do not splice these into the ordinary listing</option><option value="s-55">Four-byte encoding, decoding report and driver — lines 95–121</option><option value="s-56">A separate tool, not a second version of the encoder</option><option value="s-57">2:18:00 — Historical listing 6.1: numerical roadmap, not solver source</option><option value="s-58">2:21:30 — Historical listing 6.2: Square Root Guesser, recorded interface states</option><option value="s-59">2:25:00 — Historical listing 6.3: squareRoot.py command and completed trace</option><option value="s-60">Micro-Learning Insights</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=35">Search session 35</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">From bits to a usable answer</h1>
+<p><strong>CSCS1240F26 · Session 35 · Worked teaching companion</strong><br><a href="https://www.youtube.com/watch?v=n88OXtsO6ys">Watch the recording: JoesTA, <em>CSCS1240F26 35</em></a></p>
+<p>A float with the value <strong><code>123.45</code></strong> has an identity, but the bytes of its identity are not the bytes that encode the number. That distinction opens the central question of this class: <strong>what gives a pattern of bits its meaning?</strong> The instructor builds an answer with an integer, two food symbols, the fraction in <strong><code>5.75</code></strong>, and a floating-point display. The closing square-root puzzle asks a different question: even when you understand the representation, how close does your answer need to be?</p>
+<table>
+<thead>
+<tr>
+<th>Find your place</th>
+<th>Start watching here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Course progress, asking for help, and the scheduling problem</td>
+<td><a href="https://www.youtube.com/watch?v=n88OXtsO6ys&amp;t=0s">0:00:00</a></td>
+</tr>
+<tr>
+<td>Object identity, eight bytes, and what a cast does or does not change</td>
+<td><a href="https://www.youtube.com/watch?v=n88OXtsO6ys&amp;t=1686s">0:28:06</a></td>
+</tr>
+<tr>
+<td>Why five needs a base, a place, and an agreed meaning for each symbol</td>
+<td><a href="https://www.youtube.com/watch?v=n88OXtsO6ys&amp;t=3051s">0:50:51</a></td>
+</tr>
+<tr>
+<td>Taking the point seriously: five and three quarters; when more precision matters</td>
+<td><a href="https://www.youtube.com/watch?v=n88OXtsO6ys&amp;t=4730s">1:18:50</a></td>
+</tr>
+<tr>
+<td>Inside the IEEE 754 teaching app: fractional bits, normalization, and spacing</td>
+<td><a href="https://www.youtube.com/watch?v=n88OXtsO6ys&amp;t=6313s">1:45:13</a></td>
+</tr>
+<tr>
+<td>Square roots without a calculator; choosing guesses, tests, and tolerances</td>
+<td><a href="https://www.youtube.com/watch?v=n88OXtsO6ys&amp;t=8223s">2:17:03</a></td>
+</tr>
+</tbody></table>
+<p><strong>Evidence.</strong> The full published English auto-caption track has 3,915 cues, from the greeting through the sign-off at 2:51:46.200. The video ends at 2:51:47.083. Brief stretches have no caption; captions are not verbatim code. The visual record consists of all 172 whole-minute targets and 36 additional stills (208 total) at 1920 × 1080, including a closing frame. Times identify requested seeks, not every intervening keystroke. In this guide, <em>observed</em> means visible in the recording, <em>reported</em> means stated in class, and <em>independently verified</em> means a separate check, not a replay of the professor’s machine. Classroom policies are historical remarks. A second pass added 13 of the event stills for rapid edits and app results. The appendices keep original screen evidence separate from guide-added teaching comments.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">Reading the progress report before Thanksgiving (0:00:35–0:06:31)</h2>
+<p>The class had one week of classes and a Monday left after Thanksgiving break, followed by finals. The instructor had run a progress query because the time remaining was short and the class was spread across different challenges. A useful distinction was easy to miss: <strong>3030</strong> was a challenge identifier; <strong>21</strong> was the number of code challenges offered so far. To assess your own progress, the question was “How many of the 21 have I done?”, not “How close is my latest challenge number to 3030?”</p>
+<p>At 0:02:00, Sublime Text showed a record of the SQLite query <strong><code>select * from progress;</code></strong>. The query reads all columns from <strong><code>progress</code></strong>; it displays the counts already available there rather than calculating a count in this statement. The first result, <strong><code>3030|3</code></strong>, fit the instructor’s report that three people had finished challenge 3030. The screen showed a class distribution, not a personal checklist or a grade formula. The instructor wanted a better script so students could see their own completion information; that was a proposed improvement, not a tool demonstrated in class.</p>
+<p>The instructor made a decision for this offering: <strong>3030 was the last officially required challenge</strong>. More challenges could be offered to someone who wanted them, but would not be required. The spread in progress helped explain that decision; it did not explain <em>why</em> people were at different points. The instructor invited students to describe what had worked, what had held them up, and what they planned to do next. They could post to the class channel or send a private message. One student planned to use the break for catch-up. The caution was practical: a week that looks empty on a calendar can fill with family obligations, other courses, and all the work deferred until break. Start the plan from what can still be done, not what should already have happened.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>3030</strong> — last required challenge in the instructor’s announcement for this class; later work, if offered, would be optional.</li>
+<li><strong>21</strong> — count of challenges, the denominator for a personal completion check; not a grading percentage.</li>
+<li><strong><code>select * from progress;</code></strong> — query text visible in an editor. <strong><code>3030|3</code></strong> was an aggregate result; no live database execution or individualized report was shown.</li>
+<li><strong>Feedback</strong> — name the obstacle, what helped, and the next step. A direct message was an alternative to a public post.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">Helping with a challenge: share the error, not just the milestone (0:06:31–0:12:27)</h2>
+<p>Students who had met the requirement still had something useful to contribute: help someone through a particular challenge. A student raised the obvious difficulty: how do you ask someone who has solved it if you do not know who that is? Rather than identify classmates from the progress display, the instructor suggested giving people time to watch the recording and inviting each person to post where they were. That would make it possible to address a question to someone with relevant experience without asking the whole channel to guess who could help.</p>
+<p>The class described what a useful Discord post could contain: a GitHub note or a one-line way of viewing a structure, what the author thought was complete, where it stopped working, and the error that appeared. An invitation to ping the author gave the next person seeing that error somewhere to start. The value was not limited to getting one person unstuck. Two people can try different approaches to the same problem and get different messages. Comparing what each tried with what the machine reported gives both people practice interpreting errors they would not see by following only the instructor’s approach. No specific GitHub command or challenge error was demonstrated in this exchange.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Self-reported progress</strong> — a proposed way to find an experienced peer, not permission to publish someone else’s standing.</li>
+<li><strong>Discord help post</strong> — pair the particular challenge or attempted approach with the actual symptom; invite a follow-up from someone who encounters it later.</li>
+<li><strong>Error messages</strong> — evidence about what happened on a particular attempt. Comparing different attempts is part of learning to read that evidence.</li>
+</ul>
+</section><section id="s-4" class="passage"><h2 class="source-heading">Turning a technical notebook into something you can use (0:12:27–0:14:53)</h2>
+<p>Writing notes and using them later are different problems. The instructor asked what sort of notes would help not only here, but also in later programming, data structures, discrete mathematics, or other technical courses. A student described taking screenshots in a networking course, keeping them in OneNote, and typing key phrases alongside the pictures. That made a picture searchable later, but it did not make the whole collection coherent. Using AI to turn pictures and context into structured text was another experiment. A participant mentioned a tool as “Gemini notebook”; the class did not demonstrate it. The unresolved design question was what a useful technical resource should let its reader <em>do</em> before deciding what tool should produce it.</p>
+<p>An earlier post visible in the class channel at 0:04:00 illustrates the distinction. It repeats “type = the amount of memory and the organization of that memory.” The reply asks for the idea in the writer’s own words and for an example or two. This was a prompt in chat, not a complete technical definition taught during the note-taking discussion. It gives a concrete test of a note: can you use it to explain an example, rather than merely find and repeat the sentence?</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Screenshot + searchable phrase</strong> — captures the visual example and supplies words to find it again in OneNote; does not organize the examples by itself.</li>
+<li><strong>AI-assisted notes</strong> — discussed as a possible way to structure captured material, not a finished class tool or a substitute for deciding what the notes should explain.</li>
+<li><strong>Own words + example</strong> — the visible follow-up to a repeated definition asks the writer to show what the words mean in practice.</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">Why place two computing courses together? (0:15:08–0:19:45)</h2>
+<p>A student whose morning math course conflicted with a computing class preferred the Thursday arrangement. Two computing courses close together were easier to plan around, and ideas from the first remained fresh in the second. One suggestion was to keep Essentials at its time and go straight from Essentials into Problem Solving. That was a suggestion, <strong>not</strong> the Thursday order the instructor described: on Thursdays, roughly two hours of 1240 were followed, after a short break, by roughly two hours of 1200.</p>
+<p>The benefit of that block was avoiding an interruption just when students had settled into a problem. Its cost was nearly four consecutive hours on one subject: what helped one student concentrate might overwhelm someone else by the third hour. The instructor wanted more students’ experiences before drawing a general conclusion. Asked about combining the courses, the instructor described a personal ideal rather than a curriculum decision: one recurring computer science course in which the class could build on what it had just learned and follow the next natural question, rather than stopping at the boundaries between problem solving, C++, data structures, and Unix/Linux.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Thursday as described</strong> — 1240, a short break, then 1200; a real arrangement against which to compare proposed alternatives.</li>
+<li><strong>Contiguous time</strong> — less effort spent getting back into a problem, but a longer stretch that may not suit everyone.</li>
+<li><strong>One recurring course</strong> — the instructor’s hypothetical way to teach connected subjects, not an announced merger or timetable change.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">Scheduling the campus: possible, preferable, or merely familiar? (0:20:02–0:25:40)</h2>
+<p>“Put the computing classes together” sounds like a local change. But a student who needs both computing and English can lose access to English if one of those sections moves. Psychology and other liberal arts requirements matter for the same reason. Now add the sections to be offered, the instructors available to teach them, the limited time blocks in a week, and the clock time required by credit hours. A change that fixes one student’s conflict can create another elsewhere.</p>
+<p>The instructor posed two different questions. First, can we prove that there is a conflict-free schedule <strong>for everybody</strong> under those conditions? The instructor doubted it but offered no impossibility proof. Second, even if perfection is out of reach, could another combination work <em>better</em>? The existing approach was described as a <strong>heuristic</strong>: start from what worked reasonably well in the past and move a section when enough people report a conflict. That produces a timetable, not a guarantee that it is the best one. Programs and courses change between semesters, so even a good arrangement needs to be reconsidered. The instructor connected the challenge to scheduling and logistics beyond universities.</p>
+<p>A student pictured several three-dimensional cubes of requirements: time, people, and the objectives the schedule should serve. Some conditions determine whether a timetable works at all; others distinguish better and worse timetables that could work. Giving a preference a <strong>weight</strong> means making it count more or less when comparing alternatives. Putting computing courses together might score well for someone who wants continuity; separating them might better serve someone who needs a break. The class drew a brief analogy to matrices and weights in AI, not a working AI scheduler. At 0:25:00 the Discord image makes the scale of the puzzle visible: a small colored cube in one hand beside a much larger, more finely divided cube. The remark about solving the inside before the outside was a puzzle analogy, not a scheduling algorithm.</p>
+<p>The workplace parallel was having a large dataset and being asked to pivot it into one simple result. A useful first question is not “Which chart should I make?” but “What result does the recipient actually need?” Identify that deliverable, then break the work into smaller steps. In the timetable problem, “give every student access to required courses” and “keep related classes adjacent when possible” are different deliverables; keeping them distinct makes it possible to judge what a proposed change actually improves.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Conflict-free for everybody</strong> — a feasibility question about the whole campus, not just clashes between computing sections. No proof or implemented solver was shown.</li>
+<li><strong>Heuristic</strong> — reuse a historically workable timetable, then adjust for reported conflicts; a fix can displace the conflict elsewhere.</li>
+<li><strong>Weight</strong> — the relative importance of a preference such as adjacent classes versus time for a break; no numerical scoring rule was specified.</li>
+<li><strong>Cube comparison</strong> — the image shows the change in scale, while the discussion explains the interacting requirements.</li>
+<li><strong>Deliverable first</strong> — decide what the timetable or chart must show before breaking the data work into manageable pieces.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">0:26:00–0:30:35 · What did the program actually take apart?</h2>
+<p>The class now puts the earlier note about type to a test: can we use it to explain a real object, rather than just repeat the definition? The instructor hopes to return to the earlier “70% of math” discussion in the remaining weeks. A student spots π in the numerical work; the instructor postpones it. The roadmap lists <strong><code>jStruct.py</code></strong>, then <strong><code>floatBytes.py</code></strong>, the IEEE standard and the GUI. These are different demonstrations, not successive names for the same program. A visible roadmap note also distinguishes a single input <strong><code>a</code></strong> and its dependent output <strong><code>b = f(a)</code></strong> from giving the function a vector of inputs <strong><code>A</code></strong> and getting a vector <strong><code>B</code></strong> out. That is planning text on the screen, not a vector computation performed here.</p>
+<p>The first program starts with <strong><code>123.45</code></strong>. Does it take apart the bytes encoding that number, or the <em>number that identifies the object</em>? Follow the right-hand side of the assignment. <strong><code>id(obj)</code></strong> takes the float as its argument and returns an <strong>integer identity</strong>. All eight later masks operate on that integer. They never fetch the bytes encoding the float&#39;s numerical value. The float is still there, unchanged.</p>
+<p>Annotated teaching version — safe opening of the classroom script, guide-added comments. The results shown below the block are from the first classroom run, not predictions of your own object&#39;s ID.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import sys                                  # Supplies this build&#39;s sys.maxsize.
+idSize = (sys.maxsize.bit_length() + 1)     # Here 63 magnitude bits plus 1 gives 64.
+print(f&quot;Python ID size: {idSize} bits&quot;)     # Prints the program&#39;s width label.
+octet = bytearray(int(idSize/8))           # A new, mutable sequence of eight zero bytes.
+print(f&quot;Bytes: {octet}&quot;)                    # Print the initial contents, before any masks.
+obj = 123.45                               # Bind a name to the float; do not convert it.
+objId = id(obj)                            # A different quantity: an integer identifying obj.
+print(f&quot;obj id: {hex(objId)}&quot;)              # Format that integer in base 16, including 0x.</code></pre></div>
+<p>Observed in PowerShell (<strong>0:30:45</strong>; original command <strong><code>py .\src\jstruct.py</code></strong>):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Python ID size: 64 bits
+Bytes: bytearray(b&#39;\x00\x00\x00\x00\x00\x00\x00\x00&#39;)
+obj id: 0x1d9a06cadf0</code></pre></div>
+<p>The label is the program&#39;s shorthand, not a measurement of this particular ID&#39;s significant bits. <strong><code>sys.maxsize.bit_length() + 1</code></strong> uses the platform&#39;s signed-size limit as a width proxy. On this build it gives 64; the displayed ID needs only 41 significant bits when written without leading zeros. The program allocates room for eight bytes and then uses eight hard-coded indices; it is not a general platform-width detector or a portable serialization of Python identities. Likewise, <strong><code>bytearray</code></strong> is the particular built-in mutable byte sequence used here, not the only array facility available to Python (the standard library also provides <strong><code>array.array</code></strong>).</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>jStruct.py</code></strong> — roadmap spelling; the PowerShell invocation uses <strong><code>py .\src\jstruct.py</code></strong>. This is the identity experiment.</li>
+<li><strong><code>floatBytes.py</code></strong> — the later object-layout/value-bytes experiment. Seeing π in scrollback does not mean either byte experiment is computing π.</li>
+<li><strong><code>a</code></strong>, <strong><code>b = f(a)</code></strong> — one independent input and dependent scalar output in the roadmap; <strong><code>A</code></strong> and <strong><code>B</code></strong> are its input/output vectors.</li>
+<li><strong><code>123.45</code></strong> — float value. <strong><code>id(obj)</code></strong> — integer identity of the object; in classroom CPython this corresponds to its address, not its contents.</li>
+<li><strong><code>sys.maxsize.bit_length() + 1</code></strong> — yielded a working width of 64; <strong><code>idSize/8</code></strong> gives eight byte slots here.</li>
+<li><strong><code>bytearray</code></strong> — eight zero-initialized slots in this example; later assignments change these slots, not the float. <strong><code>array.array</code></strong> is a separate typed-array facility.</li>
+<li><strong><code>hex(objId)</code></strong> — makes an integer easier to read; converting it to hexadecimal is not what separates it into bytes.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">0:28:56–0:31:46 · Eight slots out, one integer back</h2>
+<p>To see why the byte display contains a letter, write the first run&#39;s integer as eight hex pairs, most significant first: <strong><code>00 00 01 d9 a0 6c ad f0</code></strong>. Slot zero gets the <em>rightmost</em> pair. In the classroom&#39;s unrolled code, <strong><code>objId &amp; 0xff</code></strong> keeps just that low byte. For slot one, the mask moves one byte left; after masking, the right shift returns the selected bits to the low end so the result fits in one slot. At the other end of the listing, a left shift and a bitwise OR put each piece back into place.</p>
+<p>Safe teaching version — guide-added comments; independently executed with the first displayed number as <strong>fixed integer data</strong>. The loop factors the eight classroom assignments into one pattern. It does not look up an object, read an address or change any float.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>n = 0x1d9a06cadf0                          # An ordinary integer copied from the screen.
+octet = bytearray(8)                       # Eight new, initially zero slots.
+mem = 0                                    # Start a separate integer at zero.
+for i in range(8):                         # Fill slots 0 through 7, low byte first.
+    shift = 8 * i                          # Place of this byte: 0, 8, ..., 56 bits.
+    octet[i] = (n &amp; (0xff &lt;&lt; shift)) &gt;&gt; shift  # Keep one byte and align it at bit 0.
+    mem |= octet[i] &lt;&lt; shift               # Restore that byte; preserve earlier bytes.
+print(f&quot;Bytes: {octet}&quot;)                    # Display all eight; one looks like a letter.
+print(hex(mem))                            # 0x1d9a06cadf0: the original integer.
+assert mem == int.from_bytes(octet, &#39;little&#39;) == n  # Check by an independent route.</code></pre></div>
+<p>Classroom order: finish all eight extractions, print the array, then rebuild, starting with <strong><code>mem = octet[0]</code></strong> rather than zero. The following trace pairs each extraction with the corresponding rebuild step for study. Values independently verified for that same fixed integer:</p>
+<table>
+<thead>
+<tr>
+<th align="right">Slot</th>
+<th align="right">Bit shift</th>
+<th>Byte, hex (decimal)</th>
+<th>Integer after restoring this slot</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0</td>
+<td align="right">0</td>
+<td><code>f0</code> (240)</td>
+<td><code>0xf0</code></td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td align="right">8</td>
+<td><code>ad</code> (173)</td>
+<td><code>0xadf0</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">16</td>
+<td><code>6c</code> (108)</td>
+<td><code>0x6cadf0</code></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">24</td>
+<td><code>a0</code> (160)</td>
+<td><code>0xa06cadf0</code></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">32</td>
+<td><code>d9</code> (217)</td>
+<td><code>0xd9a06cadf0</code></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">40</td>
+<td><code>01</code> (1)</td>
+<td><code>0x1d9a06cadf0</code></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right">48</td>
+<td><code>00</code> (0)</td>
+<td><code>0x1d9a06cadf0</code></td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="right">56</td>
+<td><code>00</code> (0)</td>
+<td><code>0x1d9a06cadf0</code></td>
+</tr>
+</tbody></table>
+<p>Observed during the first classroom run and reproduced with the fixed integer:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Bytes: bytearray(b&#39;\xf0\xadl\xa0\xd9\x01\x00\x00&#39;)
+0x1d9a06cadf0</code></pre></div>
+<p>Read <strong><code>\xadl</code></strong> as two bytes: the escape <strong><code>\xad</code></strong> ends after exactly two hex digits; the lowercase <strong><code>l</code></strong> is a separate byte, <strong><code>0x6c</code></strong>. Python shows printable ASCII characters directly when convenient in this representation and uses escapes for other bytes. It has not decoded the array as text or put an extra character in it. The two zero high bytes account for the difference between the short printed hex number and a full eight-byte encoding. The code&#39;s index choices establish <em>little-endian order</em> (least significant byte first); they do not measure the host&#39;s native byte order.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>00 00 01 d9 a0 6c ad f0</code></strong> — eight-byte, high-end-first way to write the first ID; the classroom bytearray displays them in reverse significance order.</li>
+<li><strong><code>objId &amp; 0xff</code></strong> — select the low byte, here <strong><code>0xf0</code></strong>; <strong><code>&gt;&gt;</code></strong> brings a selected higher byte down to slot-sized range.</li>
+<li><strong><code>mem = octet[0]</code></strong> — start the classroom rebuild with 240; <strong><code>&lt;&lt;</code></strong> restores place, <strong><code>|=</code></strong> combines disjoint bit positions into the integer.</li>
+<li><strong><code>\xadl</code></strong> — escape <strong><code>\xad</code></strong>, then printable <strong><code>l</code></strong> (<strong><code>0x6c</code></strong>). Count bytes, not characters in the printed representation.</li>
+<li><strong><code>int.from_bytes(octet, &#39;little&#39;)</code></strong> — safe numerical check; rebuilding an address-shaped integer is not retrieving an object or recreating its value.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">0:31:46–0:38:49 · Same value, or the very same object?</h2>
+<p>The first classroom run ends with <strong><code>123.45</code></strong> and <strong><code>&lt;class &#39;float&#39;&gt;</code></strong>. Those lines answer <em>what value?</em> and <em>what type?</em> They do not settle <em>which object?</em> At first, the instructor describes <strong><code>back</code></strong> as a copy at a different location. A student asks whether the addresses are the same and another points out that the program printed the value, not the second ID. The instructor&#39;s response at <strong>0:33:38</strong> is the debugging lesson: “make me prove it.” Comparing different runs or printing the same value twice would not prove it.</p>
+<p>Annotated teaching version — completed classroom diagnostic footer, with guide-added comments. Here <strong><code>obj</code></strong> and <strong><code>back</code></strong> already refer to live objects from the same run. The unsafe classroom operation that obtained the second reference is not needed to study this diagnostic.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>print(back)                             # Display the value: 123.45.
+print(type(back))                       # Display its type: &lt;class &#39;float&#39;&gt;.
+print(f&quot;id obj: {id(obj)}&quot;)             # Keep the literal label; insert the first ID.
+print(f&quot;id back: {id(back)}&quot;)           # Ask for the second ID independently, in this run.</code></pre></div>
+<p>A student&#39;s question about printing literal text matters here. With the <strong><code>f</code></strong> prefix, text outside braces is literal; inside <strong><code>{id(obj)}</code></strong>, Python calls <strong><code>id(obj)</code></strong> and substitutes its decimal rendering. The braces themselves don&#39;t print. Both the <em>label</em> and the <em>argument</em> must change on the second line. The editor briefly shows a second <code>id obj:</code> label with an empty call. The instructor reports saving; the terminal later shows a completed run, not an error from that intermediate edit.</p>
+<p>Observed second-run excerpt, visible by <strong>0:36:00</strong> and unobstructed in later scrollback at <strong>0:50:00</strong>:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>obj id: 0x1eb898cadf0
+Bytes: bytearray(b&#39;\xf0\xad\x8c\x89\xeb\x01\x00\x00&#39;)
+0x1eb898cadf0
+123.45
+&lt;class &#39;float&#39;&gt;
+id obj: 2111136640496
+id back: 2111136640496</code></pre></div>
+<p><strong><code>0x1eb898cadf0</code></strong> and <strong><code>2111136640496</code></strong> are two notations for the same integer. This ID differs from the first run&#39;s, but the two IDs <em>within</em> the second run match. The two names refer to one live float: the classroom code reconstructed its identifying number, not a second float with an independent location. The instructor acknowledges that copying the data was the original intent; the test distinguishes intent from behavior. A student suggests the final value explains the result. More precisely, equal values alone are not sufficient: it matters that the operation referred back to this particular live object.</p>
+<p>Safe comparison — independently executed, guide-added comments. This time ordinary Python assignment makes the alias; a text-to-float conversion supplies the equal-value comparison. No particular ID number is needed.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>obj = 123.45                            # First float, kept alive by this name.
+back = obj                              # Another name for it; no float is copied.
+print(back is obj, back == obj)         # True True: same object, equal value.
+other = float(&#39;123.45&#39;)                 # Separately obtain a float of equal value.
+print(obj == other, obj is other)       # True False in the independent run.</code></pre></div>
+<p>The instructor introduces <strong><code>ctypes</code></strong> as a Python bridge to C data types and explains that CPython is an interpreter program written in C, installed and maintained like other software. The classroom&#39;s low-level reinterpretation depended on that implementation and a still-live object. Python guarantees an ID unique among objects alive at the same time and constant over that object&#39;s lifetime; an ID is not a portable pointer, a permanent identifier or an instruction to retrieve arbitrary memory. An incorrect or expired address can crash a process. Use the fixed-integer round trip for the bits and ordinary assignment for the identity question.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>123.45</code></strong> and <strong><code>&lt;class &#39;float&#39;&gt;</code></strong> — the first run&#39;s value and type; neither distinguishes alias from copy.</li>
+<li><strong><code>obj</code></strong>, <strong><code>back</code></strong> — distinct names, one observed live float in the second run.</li>
+<li><strong><code>f</code></strong>, <strong><code>{id(obj)}</code></strong> — the prefix enables evaluation of the expression <strong><code>id(obj)</code></strong> in braces. <code>id obj:</code> is just a label.</li>
+<li><strong><code>0x1eb898cadf0</code></strong> = <strong><code>2111136640496</code></strong> — hex versus decimal, not two locations. Compare IDs <em>within the same run</em>.</li>
+<li><strong><code>is</code></strong> — same object; <strong><code>==</code></strong> — equal value. The separately created float can satisfy the latter without satisfying the former.</li>
+<li><strong><code>ctypes</code></strong> — C interoperability, not a promise that an ID is a safe address on any Python implementation.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">0:38:49–0:47:52 · Which sense of “cast” fits?</h2>
+<p>The class tries several meanings: casting a fishing lure (moving something), casting a spell (causing an effect), a cast around a broken arm (a framework), actors in a cast, and casting ceramics or iron. The instructor chooses a skillet: pour molten iron into a shaped mold, let it cool, then break the mold away. A student connects that to a circuit&#39;s source and destination. The useful part is choosing a form for something; the misleading part is imagining that <em>every</em> software cast pours data into a new block. The integer rebuild did copy bits into a separate integer, but the classroom reference operation did <strong>not</strong> manufacture a new float.</p>
+<p>At <strong>0:42:06</strong> the class returns to actual lines: line 15 takes the identity; line 18 takes the low byte of that identity. Slot 0 is not the whole object and slot 7 is not the number 56: <strong><code>56</code></strong> is the number of bit positions used to align the highest slot. This is where the two-part classroom meaning of <strong>type</strong> becomes useful: “How big is it?” and “How are those bits organized and interpreted?” For a specified fixed-width layout, equal widths let the same pattern fit in both representations. Size alone tells you neither what the represented value is nor whether it is safe or meaningful to treat it as another type. Python integers in general are not restricted to a fixed 64-bit layout.</p>
+<p>At <strong>0:44:57</strong> a student proposes file copying: a bit stream is transferred and new storage allocated. The instructor instead offers a shortcut or symbolic link: two routes to the same target, no second copy of the target&#39;s contents. A shortcut is not literally a Python name, but it gets the <em>number of targets</em> right. Similarly, the important part of <strong>aliasing</strong> is not that two name strings have the same spelling or occupy the same slot; it is that following either name reaches the same object. The next question is different again: if a <em>specified sequence of 64 bits</em> stays fixed, what number will two different formats assign to it?</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Cast-iron mold</strong> — helps explain a chosen form; it does not establish copying or new allocation by a software cast.</li>
+<li><strong><code>56</code></strong> — highest shift in an eight-byte word; slot 7 contributes bits beginning at position 56, not necessarily the value 56.</li>
+<li><strong>Type</strong> — for this fixed-width discussion, ask about both amount of storage and interpretation. Equal size does not imply equal meaning.</li>
+<li><strong>Aliasing</strong> — two names for one target, like the useful part of the shortcut analogy. Copying file contents to another file is a different operation.</li>
+</ul>
+</section><section id="s-11" class="passage"><h2 class="source-heading">0:47:52–0:50:51 · Convert a number, or interpret its bits?</h2>
+<p>Consider a 64-bit integer field and a 64-bit floating-point field. They occupy the same width, but one assigns powers of two directly to integer positions, while the other divides the bits into sign, exponent and fraction. A <em>bit reinterpretation</em> keeps the pattern and changes the rule for reading it. In contrast, <strong><code>int(obj)</code></strong> asks for a numerical conversion. The editor shows that bare expression on line 45 at <strong>0:49:00</strong>: no assignment, no <strong><code>print</code></strong>, and no observed run of that edit. In a script, it would compute 123 and discard the returned integer; it would not change <strong><code>obj</code></strong> or put <code>123</code> on the terminal.</p>
+<p>Safe teaching version — guide-added comments, independently verified. Encode only the numeric value into an explicitly ordered, eight-byte buffer; never inspect the memory surrounding a Python object.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import struct                              # Convert numbers to/from specified byte formats.
+obj = 123.45                               # Same value used in the identity experiment.
+print(int(obj), obj)                       # 123 123.45: truncate toward zero; obj unchanged.
+raw = struct.pack(&#39;&gt;d&#39;, obj)               # Eight binary64 value bytes, high end first.
+print(raw.hex())                           # 405edccccccccccd: NOT either classroom ID.
+print(int.from_bytes(raw, &#39;big&#39;))          # 4638387438405602509: same bits read unsigned.
+print(struct.unpack(&#39;&gt;d&#39;, raw)[0])         # 123.45: use the matching float format again.</code></pre></div>
+<p>So <strong><code>123</code></strong> is the number obtained by dropping the fractional part; <strong><code>4638387438405602509</code></strong> is a different number obtained by assigning integer place weights to the entire binary64 pattern. In the classroom&#39;s low-byte-first order the float payload is <strong><code>cd cc cc cc cc dc 5e 40</code></strong>, not the first ID&#39;s <strong><code>f0 ad 6c a0 d9 01 00 00</code></strong>. These sequences answer different questions even though both occupy eight slots.</p>
+<p>At <strong>0:49:28–0:50:18</strong> the instructor turns to <strong><code>floatBytes.py</code></strong> and proposes a more approachable graphical IEEE 754 view. A different file is visible behind the terminal at <strong>0:50:00</strong>. Its opening note has columns for offset, size, field and meaning: a reference-count field, a pointer-related row, and an “actual float value” row. These illustrate a particular object layout, not the portable definition of a Python float. For instance, the visible value-field notation decodes (independent little-endian binary64 check) to <strong><code>12.34</code></strong>, not the earlier <strong><code>123.45</code></strong>. The <code>floatBytes.py</code> command line is being prepared; the output still visible belongs to the earlier identity experiment, not this new script.</p>
+<p>A screen-only fragment on the right selects the upper half of byte 6. Here is what that visible term does, isolated from the obscured assignment. Safe teaching fixture, independently run; the byte source is the visible note, not a read of a Python object&#39;s memory:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import struct                                            # Decode only supplied bytes.
+floatBytes = bytes.fromhex(&#39;ae 47 e1 7a 14 ae 28 40&#39;)    # Fixed eight bytes from the note.
+print(struct.unpack(&#39;&lt;d&#39;, floatBytes)[0])                # 12.34, little-endian binary64.
+print(hex(floatBytes[6]))                                # 0x28: byte 6 (count from 0).
+print((floatBytes[6] &amp; 0xf0) &gt;&gt; 4)                       # 0x28 &amp; 0xf0 = 0x20; shifted, 2.</code></pre></div>
+<p>That final <strong><code>2</code></strong> is four selected bits, not the whole float or even the whole exponent. At <strong>0:50:51</strong> the instructor asks what pattern represents <strong><code>5.75</code></strong>. That is now a question about the <em>value</em>, with a floating-point format to specify, not about where its object lives.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>int(obj)</code></strong> — numeric conversion of the value to <strong><code>123</code></strong>; no rebinding of <strong><code>obj</code></strong>, no visible output without <strong><code>print</code></strong> in a script.</li>
+<li><strong><code>struct.pack(&#39;&gt;d&#39;, obj)</code></strong> — encode the numeric value as big-endian binary64; the matching unpack returns it. No object ID is involved.</li>
+<li><strong><code>4638387438405602509</code></strong> — the same binary64 bits interpreted as an unsigned integer, not the result of converting the float numerically.</li>
+<li><strong><code>cd cc cc cc cc dc 5e 40</code></strong> — little-endian bytes of <strong><code>123.45</code></strong>; <strong><code>f0 ad 6c a0 d9 01 00 00</code></strong> — bytes of the first run&#39;s identity number.</li>
+<li><strong><code>(floatBytes[6] &amp; 0xf0) &gt;&gt; 4</code></strong> — takes the upper four bits of the note&#39;s <code>0x28</code> byte; the integer returned is <strong><code>2</code></strong>.</li>
+<li><strong><code>floatBytes.py</code></strong> — new editor example; <strong><code>12.34</code></strong> is independently decoded from the visible note, not a terminal result. <strong><code>5.75</code></strong> is the spoken next example, not another identity test.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">0:51:01 — Five of something: the count, the width, and the measurement</h2>
+<p>What else must you know before you can write down “five” for a machine? At 0:51:00 the <strong>IEEE 754 Encoding &amp; Decoding</strong> window already shows <strong><code>5.75</code></strong>. Its first steps separate the positive sign (sign bit <strong><code>0</code></strong>), integer part (five written <strong><code>101</code></strong>), and fractional part (three quarters written <strong><code>0.11</code></strong> in binary). It shows the eight exponent bits <strong><code>10000001</code></strong>: the stored value is 129, and subtracting the bias of 127 gives an exponent of 2. The next heading is “Step 5: Mantissa / Fraction (23 bits)”; the field contents are not visible here. Instead of starting with that entire format, the instructor isolates the five. What exactly does even that part tell us?</p>
+<p>The first scratch comparison is <strong><code>00005</code></strong> against <strong><code>0000000101</code></strong> (0:52:00). Read the first as decimal and the second as binary: both count five. A student asks for the interpretive framework, much as the word <em>cast</em> could refer to molding or to fishing. The instructor had assumed, without saying so, that everyone would read the lone digit <strong><code>5</code></strong> as an ordinary decimal count. The student’s objection brings out a second unspoken assumption: are we describing only the value, or also how much space its representation occupies?</p>
+<table>
+<thead>
+<tr>
+<th>Scratch (0:54:30)</th>
+<th>Read it from right to left</th>
+<th>Width if each written place is stored</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>101</code></td>
+<td>Take 1, skip 2, take 4: total 5.</td>
+<td>3 bits</td>
+</tr>
+<tr>
+<td><code>0101</code></td>
+<td>Same total; the added 8&#39;s place contributes zero.</td>
+<td>4 bits</td>
+</tr>
+<tr>
+<td><code>00101</code></td>
+<td>Same total; the added 16&#39;s place also contributes zero.</td>
+<td>5 bits</td>
+</tr>
+</tbody></table>
+<p>As a number, five is unchanged by any number of leading zeros. As a fixed-width field, those positions still take space. The instructor calls these different <em>types</em> in the exercise: a type tells the reader how much memory to allow and how the contents are organized. This is not a claim that typing more leading zeros into a text editor changes the type of a Python integer. Counting place weights outward gives 1, 2, 4, 8, 16, 32, 64, 128, <strong>256</strong>; the caption&#39;s “266” does not fit the doubling rule.</p>
+<p>Now put the zeros on the other side of a decimal point. In the instructor&#39;s <em>measurement</em> example (0:55:57–0:57:22), <strong><code>5.00</code></strong> gives the same numerical value as <strong><code>5</code></strong> but reports a reading to the nearest hundredth of a unit rather than to the nearest unit. The zeros convey what the observer measured; they do not introduce a nonzero fraction or guarantee accuracy. In <strong><code>5.75</code></strong>, the fractional part really does change the amount. That brings the class back to a question it can answer without knowing an encoding standard: what does each place contribute?</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>IEEE 754 Encoding &amp; Decoding</strong> — the visible <code>5.75</code> example separates sign, integer/fraction conversion, and exponent; it is not an execution of the editor scratch.</li>
+<li><strong><code>0</code></strong>, <strong><code>101</code></strong>, <strong><code>0.11</code></strong> — respectively the positive sign bit, binary integer part, and binary fractional part in the displayed example.</li>
+<li><strong><code>10000001</code></strong> — stored exponent 129; the actual exponent here is 129 − 127 = 2.</li>
+<li><strong><code>00005</code></strong>, <strong><code>0000000101</code></strong> — padded spellings in different bases, both representing a count of five under the stated readings.</li>
+<li><strong><code>101</code></strong>, <strong><code>0101</code></strong>, <strong><code>00101</code></strong> — same unsigned binary value; three, four, or five positions if width is part of the declaration. Each new position has twice the weight; 128 is followed by <strong>256</strong>.</li>
+<li><strong><code>5</code></strong>, <strong><code>5.00</code></strong>, <strong><code>5.75</code></strong> — distinguish a count, reported precision, and an actual nonzero fractional part.</li>
+</ul>
+</section><section id="s-13" class="passage"><h2 class="source-heading">0:57:52 — Why the same three marks can mean 575, five, or two</h2>
+<p>The instructor asks the class to start with elementary-school arithmetic rather than memorize a new conversion rule. Addition still combines quantities and subtraction still takes them away. What changes in ordinary positional notation is the base: how many distinct digits are available, the weight of the next position, and therefore when a carry is needed. Decimal convention supplies ten symbols, zero through nine. Binary needs only two. Borrowing <strong><code>0</code></strong> and <strong><code>1</code></strong> from decimal is convenient for people; it is neither a requirement on the shapes nor evidence that a circuit reads printed numerals.</p>
+<p>The editor deliberately puts <strong><code>575</code></strong> on its own line below <strong><code>5.75</code></strong>. The first question is <em>not</em> how to convert the fraction. The instructor intended decimal <strong><code>575</code></strong> and asks what a passerby would probably see. The class says five hundreds, seven tens, five ones. When “70 times 10” slips into the conversation, the written line settles the coefficient: it is <strong><code>7*10</code></strong>, already seventy. Writing the weights as powers explains how to transfer the method. Here <strong><code>^</code></strong> means “raised to the power” in scratch mathematics, not an instruction to run in Python.</p>
+<table>
+<thead>
+<tr>
+<th>Scratch notation (0:59:00–1:03:00)</th>
+<th>Guide-added reading</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>5*100 + 7*10 + 5*1</code></td>
+<td>500 + 70 + 5 = 575.</td>
+</tr>
+<tr>
+<td><code>5*10^2 + 7*10^1 + 5*10^0</code></td>
+<td>Same sum; the weights are successive powers of ten. The rightmost weight is 1.</td>
+</tr>
+<tr>
+<td><code>5*2^2 + 7*2^1 + 5*2^0</code></td>
+<td>The weights are now 4, 2, 1. The marks <code>5</code> and <code>7</code> must be given new digit meanings if this is binary.</td>
+</tr>
+</tbody></table>
+<p>A student spots the trap: how can a binary digit have value seven? It can&#39;t. But the <em>mark</em> shaped like a seven need not mean seven. Suppose that <strong><code>5</code></strong> and <strong><code>7</code></strong> are the only two symbols allowed. The string alternates first mark, other mark, first mark. Agree which mark means “count this place” before doing any multiplication. Reading the answer back in familiar decimal does not force the input symbols to retain their decimal meaning.</p>
+<table>
+<thead>
+<tr>
+<th>Agreed binary key for <code>575</code></th>
+<th>Contributions at weights 4, 2, 1</th>
+<th>Decimal count, independently checked</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>5</code> stands for 1; <code>7</code> stands for 0</td>
+<td><code>1×4 + 0×2 + 1×1</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>5</code> stands for 0; <code>7</code> stands for 1</td>
+<td><code>0×4 + 1×2 + 0×1</code></td>
+<td>2</td>
+</tr>
+</tbody></table>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>0</code></strong>, <strong><code>1</code></strong> — the familiar binary digit names; exactly two distinct symbols are needed, not these particular glyphs.</li>
+<li><strong><code>5.75</code></strong> versus <strong><code>575</code></strong> — separate examples in the scratchpad; the latter makes the place weights and the assumed alphabet easier to isolate.</li>
+<li><strong><code>7*10</code></strong> — contributes seventy; multiplying seventy by ten again would count the tens place twice.</li>
+<li><strong><code>^</code></strong> — the scratchpad&#39;s power notation; changing the base changes the weights, not their left-to-right order.</li>
+<li><strong><code>5</code></strong>, <strong><code>7</code></strong> — in the invented binary alphabet either mark can count the place, but the same key must be used in every position.</li>
+</ul>
+</section><section id="s-14" class="passage"><h2 class="source-heading">1:04:35 — Pick two symbols, then agree what they mean</h2>
+<p>The class tries to break the habit of seeing a familiar numeral and immediately hearing its decimal name. The scratchpad lists <strong><code>0, 1</code></strong>, <strong><code>true, false</code></strong>, <strong><code>yes, no</code></strong>, <strong><code>rocks, potatoes</code></strong>, and <strong><code>on, off</code></strong>; Tom and Jerry are also suggested aloud. The deliberately odd pair is useful: nobody is tempted to multiply the actual weight of a potato by four. All the arithmetic needs is a rule saying whether that position contributes its weight or contributes nothing.</p>
+<p>The instructor calls the symbol that counts the place the <strong>preferred symbol</strong>. This is classroom terminology, not a ranking of the physical states. Students suggest that one of something seems better than none, that people favor truth or like to hear “yes,” and then challenge whether anyone necessarily prefers a device to be on. A student would choose pizza, but does not especially care about the relative merits of zero and one. Nor does choosing pizza make its bit the <em>most significant bit</em>: significance belongs to the position, not the digit. The very same pizza can occupy the fours place or the ones place.</p>
+<p>Why write the choice down? A programmer across the country who sees the two food names cannot recover the author&#39;s convention from the names alone. A short key such as <strong><code>pizza = 1</code></strong> lets that programmer read, reuse, or adapt the notation without silently reversing every decision. There need not be a deeper reason to pick pizza over lasagna. There does have to be agreement about which was picked.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>0, 1</code></strong>, <strong><code>true, false</code></strong>, <strong><code>yes, no</code></strong> — different alphabets for two alternatives; the list order is not itself a declaration of the active symbol.</li>
+<li><strong><code>rocks, potatoes</code></strong>, <strong><code>on, off</code></strong> — the first pair removes familiar arithmetic associations; even the apparently natural second pair needs an agreed interpretation.</li>
+<li><strong>Preferred symbol</strong> — the one that contributes the place weight. It does not designate the leftmost bit, a more expensive state, or the instructor&#39;s favorite food.</li>
+<li><strong><code>pizza = 1</code></strong> — a guide-written key for the class&#39;s proposed convention; a future reader then knows that the other food represents zero.</li>
+</ul>
+</section><section id="s-15" class="passage"><h2 class="source-heading">1:07:33 — Does a zero cost less? From electrical states to a possible CPU project</h2>
+<p>A student proposes a different reason to choose: what if the idle state uses less energy? Scale that up to a data center being switched on before an application is ready. Would every cell have to be activated? Would the idle choice change the electricity bill? The instructor separates two questions. For the logical exercise, assume the two alternatives have exactly the same cost; nothing in the arithmetic favors either. For a real circuit, <strong>current</strong> and <strong>voltage</strong> are physical quantities, not the names of digits. A designer can distinguish two ranges of an electrical quantity and assign meanings to them. The assignment of names is arbitrary; the power required by a particular implementation need not be. The class&#39;s proposed 50% saving is a question, not a measurement or a universal property of zero.</p>
+<p>At 1:12:27 this distinction suggests a possible connection to the <strong>1200 CPU project</strong>. In that class the processor is designed by connecting simple logic gates. No gate schematic is displayed here. The instructor imagines starting <em>after</em> the processor and its elementary instructions exist, then building the software tools to use it in problem solving. The proposal need not start by translating ordinary source code directly into a circuit. First ask what the existing processor can already do:</p>
+<table>
+<thead>
+<tr>
+<th>Layer in the instructor&#39;s proposed chain</th>
+<th>What it makes possible</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Interacting gates</td>
+<td>Arrange simple components so that bits move and combinations of inputs produce a useful result, such as a sum.</td>
+</tr>
+<tr>
+<td>CPU instruction set</td>
+<td>Select a small operation: move a value from here to there, add two values, or go to a different location.</td>
+</tr>
+<tr>
+<td>Machine code and assembly mnemonics</td>
+<td>The processor has encodings for its instructions; human-readable names let a programmer work with those same operations and write the first programs.</td>
+</tr>
+<tr>
+<td>Higher-level language</td>
+<td>Express a larger action in C or Python without spelling out every low-level step. One high-level action can require several lower-level operations; this is not a fixed one-to-one mapping.</td>
+</tr>
+</tbody></table>
+<p>The teacher uses Python&#39;s readability and lack of the usual statement-ending semicolon as examples of what a programmer no longer has to manage in the same way as in C. Types still matter, as the three-, four-, and five-bit examples showed. No CPU was built, assembled, or benchmarked during this discussion; the linked hardware/software project is an idea for the future.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Current</strong> and <strong>voltage</strong> — possible physical carriers of distinguishable states. The logical key alone cannot predict idle power.</li>
+<li><strong>1200 CPU project</strong> — the existing course design is the proposed starting point; building software tools around it is the suggested next step.</li>
+<li><strong>Instruction set</strong> — the CPU&#39;s available primitive operations, illustrated by moving, adding, and changing location.</li>
+<li><strong>Machine code / assembly mnemonic</strong> — the encoded operation versus the human-readable name for it; neither is a high-level statement.</li>
+<li><strong>C and Python</strong> — examples of languages that let a person specify larger actions; abstraction does not eliminate representation and type decisions.</li>
+</ul>
+</section><section id="s-16" class="passage"><h2 class="source-heading">1:15:46 — Return to lines 16 and 17: which food pattern is five?</h2>
+<p>The two editor rows are mirror choices: pizza–lasagna–pizza on line 16 and lasagna–pizza–lasagna on line 17. The instructor actually types <strong><code>lazanga</code></strong>, not the conventional English spelling. A student chooses the second row, then says pizza is preferred. Instead of deciding by which word sounds preferable, mark every occurrence of that word and check the places. Both rows can be decoded with the same key; the question is which yields which number.</p>
+<p>There is one more error to catch first. At 1:16:00 both selected rows still read <strong><code>10^2</code></strong>, <strong><code>10^1</code></strong>, <strong><code>10^0</code></strong>; the 1:17:00 frame still shows those tens. A student sees the hundreds place where a fours place ought to be. In the ensuing exchange the instructor acknowledges intending base two. The following is the <em>intended binary calculation</em>, independently verified, not a transcription of corrected rows at 1:17:00.</p>
+<table>
+<thead>
+<tr>
+<th>Editor row / order of the marks</th>
+<th>If pizza contributes the place</th>
+<th>If <code>lazanga</code> contributes the place</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>16: <code>pizza</code>, <code>lazanga</code>, <code>pizza</code></td>
+<td>4 + 0 + 1 = <strong>5</strong></td>
+<td>0 + 2 + 0 = <strong>2</strong></td>
+</tr>
+<tr>
+<td>17: <code>lazanga</code>, <code>pizza</code>, <code>lazanga</code></td>
+<td>0 + 2 + 0 = <strong>2</strong></td>
+<td>4 + 0 + 1 = <strong>5</strong></td>
+</tr>
+</tbody></table>
+<p>The teacher&#39;s “it could be either” applies <em>before</em> the key is specified. With two alternatives, saying which one counts completely determines the other one. With ten decimal digits that declaration would leave eight other digit values unaccounted for even after identifying zero and one. The positional method still works in decimal; it is the one-preferred-symbol shortcut that is specific to two alternatives.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>lazanga</code></strong> — the literal scratch spelling for the other food; its coefficient is zero if pizza is preferred, one if it is preferred instead.</li>
+<li><strong><code>10^2</code></strong>, <strong><code>10^1</code></strong>, <strong><code>10^0</code></strong> — stale decimal weights on the two visible food rows. Use binary weights 4, 2, 1 for the classroom question.</li>
+<li><strong>Line 16 versus line 17</strong> — pizza preferred gives five then two; reversing the key gives two then five. No terminal output is needed to decide.</li>
+</ul>
+</section><section id="s-17" class="passage"><h2 class="source-heading">1:18:00 — From whole places to fractional places: what does 5.75 mean?</h2>
+<p>Once the food-symbol key is agreed, read across the places. Changing the key swaps which row means five; it does not change the column weights. What does <em>not</em> change is the value of the column: in <strong><code>2^0</code></strong>, the base is two and the exponent zero identifies the ones place. The symbol in that place says whether to count it. This distinction matters even more when the instructor returns to <strong><code>5.75</code></strong>: “five point seven five” tells someone how to write it, but not yet why it means five and three quarters.</p>
+<table>
+<thead>
+<tr>
+<th>Decimal place</th>
+<th>Contribution in 5.75</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ones, 10⁰</td>
+<td>Five ones contribute 5.</td>
+</tr>
+<tr>
+<td>Tenths, 10⁻¹</td>
+<td>Seven tenths contribute 0.7.</td>
+</tr>
+<tr>
+<td>Hundredths, 10⁻²</td>
+<td>Five hundredths contribute 0.05.</td>
+</tr>
+</tbody></table>
+<p>The last two contributions total 75 hundredths. A <strong>negative exponent</strong> means take the reciprocal of the corresponding positive power: 10⁻² is 1/100, not a negative number. The <strong>radix point</strong> is the mark separating whole places from fractional places in any base; “decimal point” names the base-ten case. A student asks whether memory actually stores the point. The instructor distinguishes writing a string of symbols, where the dot is a character, from encoding a number in bits, where the format can tell the reader where the point belongs without storing a dot. Both can represent 5.75; reading the bits requires knowing which representation was used.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>2^0</code></strong> — the power labels the ones place; pizza, lasagna, 1 or 0 supplies the digit under an agreed convention.</li>
+<li><strong><code>5.75</code></strong> — five ones, seven tenths and five hundredths: five and 75/100, or five and 3/4.</li>
+<li><strong>Negative exponent</strong> — 10⁻¹ and 10⁻² give weights of 1/10 and 1/100.</li>
+<li><strong>Radix point</strong> — explicit in the text <code>5.75</code>; its position can be implied by a binary number format.</li>
+</ul>
+</section><section id="s-18" class="passage"><h2 class="source-heading">1:21:32 — Build 5.75 in binary by testing one place at a time</h2>
+<p>The whole part is already known: five is one four, no twos and one one, or <strong><code>101</code></strong> in binary. What goes to its right? Simply replacing every 10 with a 2 in the decimal expansion leaves coefficients 5, 7 and 5, none of which is a binary digit. The instructor starts that substitution in the editor, then backs up: write down the <em>place weights</em> first and decide which ones the number actually needs. Moving right, each weight is half the one before it. In class the instructor initially says two squared is two; a student questions it, and the corrected column is four. “Four” is the familiar decimal name for the weight, not a digit one can write in binary.</p>
+<table>
+<thead>
+<tr>
+<th>What the row means</th>
+<th align="right">Fours: 2²</th>
+<th align="right">Twos: 2¹</th>
+<th align="right">Ones: 2⁰</th>
+<th align="right">Halves: 2⁻¹</th>
+<th align="right">Quarters: 2⁻²</th>
+<th align="right">Eighths: 2⁻³</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Weight in familiar units</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">1/2</td>
+<td align="right">1/4</td>
+<td align="right">1/8</td>
+</tr>
+<tr>
+<td>0.5: take the half; nothing remains</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>0.25: skip the half; take the quarter</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>0.75: take a half, then the remaining quarter</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p>The radix point belongs between the ones and halves columns. Starting with 0.75, half fits, so write 1 and subtract 0.5. A quarter fits the 0.25 still due, so write another 1 and subtract 0.25. The remainder is zero: every subsequent bit can be zero. The two parts therefore join as <strong><code>101.11</code></strong> in base two (scratch line 37 at 1:29:00). Reading it back gives 4 + 0 + 1 + 1/2 + 1/4 = 5.75. A student describes the mental hurdle: you can <em>say</em> “four” or “one half” in familiar units while the <em>digits you enter</em> still come from an alphabet of only zero and one.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>101</code></strong> — count the four, skip the two, count the one; this is five before the binary point.</li>
+<li><strong>0.100₂ and 0.010₂</strong> — the leading fractional 1 has different weights: half in the first row, quarter in the second.</li>
+<li><strong>0.110₂</strong> — one half plus one quarter, no eighth; the final zero does not change the value.</li>
+<li><strong><code>101.11</code></strong> — exact binary representation of 5.75; a zero remainder, not a chosen precision limit, ends the calculation.</li>
+</ul>
+</section><section id="s-19" class="passage"><h2 class="source-heading">1:29:21 — Try 0.7: the next place is not necessarily the last</h2>
+<p>One decimal digit was enough to write <strong><code>0.7</code></strong>. How many binary digits will it take? When someone initially says there is no half in seven tenths, the instructor brings the question back to magnitude: 0.7 is at least 0.5. At each place, compare the weight with the <strong>remainder</strong> (the part not yet accounted for). If it fits, write 1 and subtract it. If it does not, write 0, leave the remainder alone, and try the next smaller weight. A zero is a digit to keep, not permission to skip a column.</p>
+<table>
+<thead>
+<tr>
+<th>Place tested</th>
+<th align="right">Remainder before</th>
+<th>Decision; binary prefix</th>
+<th align="right">Amount still due</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1/2 = 0.5</td>
+<td align="right">0.7</td>
+<td>Fits: write 1 → 0.1₂</td>
+<td align="right">0.2</td>
+</tr>
+<tr>
+<td>1/4 = 0.25</td>
+<td align="right">0.2</td>
+<td>Too big: write 0 → 0.10₂</td>
+<td align="right">0.2</td>
+</tr>
+<tr>
+<td>1/8 = 0.125</td>
+<td align="right">0.2</td>
+<td>Fits: write 1 → 0.101₂</td>
+<td align="right">0.075</td>
+</tr>
+</tbody></table>
+<p>These are the classroom steps, checked with exact fractions. At 1:31:00 the three scratch lines show <code>0.7</code>, <code>0.101</code>, and <code>.075</code>. The middle line is the <em>binary prefix</em>, worth 0.625 in decimal, not the finished conversion. The last line is the <em>decimal remainder</em>, not more digits to append. The class names the sixteenths place but does not finish the expansion; the instructor says they picked seven tenths without first checking whether it terminates.</p>
+<p><em>Independently derived continuation, not classroom output:</em> 1/16 = 0.0625 fits into 0.075, giving 0.1011₂ and leaving 0.0125. Neither 1/32 nor 1/64 fits; 1/128 and 1/256 both do. The eight-bit prefix is 0.10110011₂ = 0.69921875, still 0.00078125 short. In fact the exact expansion is <strong>0.1(0110)₂</strong>, where the parentheses mean repeat <code>0110</code> forever. A finite binary fraction with <em>n</em> places is an integer divided by 2ⁿ. Reducing it can only remove factors of two; it cannot leave the factor of five in the denominator of 7/10. That is why no finite extension can make the remainder zero here, whereas 3/4 fits in two places.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>0.7</code></strong> — seven tenths, not seven hundredths and not the 0.75 from the earlier example.</li>
+<li><strong>Remainder</strong> — 0.2 after taking the half; still 0.2 after rejecting the quarter; 0.075 after taking the eighth.</li>
+<li><strong>0.101₂</strong> — classroom stopping point on screen; it accounts for 0.625, not all of 0.7.</li>
+<li><strong>0.1(0110)₂</strong> — independently checked exact expansion of 7/10; any finite prefix leaves an error.</li>
+</ul>
+</section><section id="s-20" class="passage"><h2 class="source-heading">1:31:12 — When a small representation error matters</h2>
+<p>If writing 0.7 exactly takes infinitely many bits, what does the machine do when it runs out of room? A numeric type provides a finite representation. Its numerical <strong>precision</strong> is the amount of significant detail it can retain; its <strong>range</strong> is how large or small a magnitude it can represent. Extending a fraction from three bits to eight retains more detail about the same value. In the hand calculation, <strong>truncation</strong> means stopping and dropping all the places beyond the cutoff. <strong>Rounding</strong> is different: it selects a representable value according to a rule, so the result need not be the lower prefix we wrote on the board. The class uses truncation to explain lost precision; this is not a claim that every floating-point operation simply chops off the remaining bits.</p>
+<p>A student asks if Python has a configurable limit or an allocation default. The instructor answers at two levels: a machine has finite memory, and a floating-point format specifies how its available bits are interpreted. <strong>IEEE 754</strong> is not a Python-only convention. In the on-screen <em>IEEE 754 Encoding &amp; Decoding</em> example at 1:34:00, the input is still 5.75, <strong>not</strong> 0.7. It shows a positive sign bit of 0, integer part <code>101</code>, fractional part <code>0.11</code>, and the form ±1.fraction × 2ᴱ. The eight-bit stored exponent <code>10000001</code> means 129; subtracting the <strong>bias</strong> of 127 recovers E = 2. As a check on the point-position question, moving the point in 101.11₂ two columns left gives 1.0111₂; multiplying by 2² restores 101.11₂. The visible 23-bit fraction heading describes this example&#39;s format, not a measured limit for a Python installation.</p>
+<p>Why care about the last few bits? A student contrasts scaling a recipe with choosing a language for astronomical calculations. Doubling one recipe, halving another or converting units involves a few operations and then a fresh problem. A data analysis may instead combine millions of ordinary values to form an average; earlier approximations can affect later operations. Errors can accumulate, though not every error has the same sign or grows to a significant size. Very large astronomical quantities or very small quantities in quantum work are another reason to check whether the type covers the range and detail needed. The instructor advises learning which language, library and numerical procedure actually produce the result: agreeing on a representation does not make all algorithms or libraries identical.</p>
+<p>The banking analogy at 1:37:14 separates a displayed cent balance from an interest calculation that can carry more decimal places internally. Discarded fractions of a cent can matter across many accounts. The instructor presents this as an illustration and does not recall the precise historical details; the exchange establishes neither a bank&#39;s rounding policy nor the cause of a rocket failure mentioned in passing.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Precision</strong> — how closely a finite set of bits can distinguish nearby values; eight fractional places approximate 0.7 more closely here than three.</li>
+<li><strong>Range</strong> — whether the magnitude itself fits, a separate question for astronomical or quantum-scale values.</li>
+<li><strong>Truncation</strong> — retaining only 0.101₂ drops the positive 0.075 remainder in this hand calculation.</li>
+<li><strong>Rounding</strong> — choose a nearby representable value according to a rule; not necessarily the same as taking a prefix.</li>
+<li><strong>IEEE 754</strong> — shared conventions for floating-point representation and arithmetic; the app illustrates one format, not Python&#39;s memory allocation or a settings dialog.</li>
+<li><strong>Bias</strong> — the app&#39;s stored exponent 129 is offset by 127: the actual power of two is 2.</li>
+<li><strong>Recipe, average, interest</strong> — a few independent calculations, many combined values, and different displayed versus internal precision are three distinct error questions.</li>
+</ul>
+</section><section id="s-21" class="passage"><h2 class="source-heading">1:38:33 — Choose the measurement for the decision it must support</h2>
+<p>A student proposes a plant monitor: a camera supplies pictures, an Arduino supplies measurements, Python gathers them, and Hermes sends a package to a language model. The hoped-for answer is practical: does the plant need water, or might humidity or pH be wrong? If a picture is reduced to four squares, a blob might be enough to detect that a plant is present. The same picture may not distinguish a healthy leaf from a damaged one. The student connects this to the cost of model calls and the difference between a model used for recipes or a picture book and one used for scientific images. This is a project and analogy, not an on-screen model test: image detail, a model&#39;s specialization and numerical precision are different things. Price alone does not establish any of them.</p>
+<p>The instructor adds a question for anyone delegating the work to an agent: which language and libraries did it actually use, and what did those choices do to the result? A reassuring answer about a salad would not establish that a system can spot a tiny defect in a plate leaving a factory. Decide what change you must detect before judging whether the output is good enough.</p>
+<p>At 1:42:50 the discussion moves upstream of the software. An <strong>analog-to-digital converter (ADC)</strong> turns a sensor signal, such as a voltage corresponding to light, distance or temperature, into one of a finite set of digital codes. <strong>Resolution</strong> asks how small a step those codes can distinguish; <strong>accuracy</strong> asks how close the reading is to the actual quantity. A room-temperature reading for a hobby project need not distinguish the same small deviations as a laboratory or manufacturing-line measurement. If the sensor signal uses only part of the converter&#39;s input span, only part of the available code range is used. This is the point of the 3 V/5 V discussion, not a blanket wiring recommendation.</p>
+<p>A device could report the same wrong temperature on every trial. That would show <strong>repeatability</strong> (agreement under the same conditions) without accuracy. Extra displayed decimal places would not fix the error either. The instructor closes with a cost question: does the task require tenths or hundredths, and what precision, accuracy and repeatability are worth paying for? A more detailed computation downstream cannot recover detail the sensor never distinguished.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Plant monitor</strong> — a four-square blob may answer “present?” without answering “healthy?”; judge the data against the question.</li>
+<li><strong>Agent/library choice</strong> — find out what performed the calculation before relying on a scientific or inspection result.</li>
+<li><strong>Analog-to-digital converter (ADC)</strong> — maps the incoming signal to codes; the sensor&#39;s signal span determines how much of the available range gets used.</li>
+<li><strong>Resolution</strong> — a converter suited to tenths may miss a change that must be detected at hundredths.</li>
+<li><strong>Accuracy</strong> — closeness to the true temperature, not the number of digits displayed.</li>
+<li><strong>Repeatability</strong> — repeated readings can agree with one another while all are wrong by the same amount.</li>
+</ul>
+</section><section id="s-22" class="passage"><h2 class="source-heading">1:45:01 — From a number in a text box to a calculation</h2>
+<p>At <strong><code>5.75</code></strong>, the encoder shows two easy-to-check pieces: 5 is <strong><code>101</code></strong> in binary, and three quarters is <strong><code>0.11</code></strong>. A recipe might tolerate a small change in an ingredient; a numerical application in another domain may not. To tell whether an approximation matters, first find out <strong>what number the program actually stores</strong>. The instructor opens the Kivy program behind the display and offers to share these tools in a course repository on request. That is an offer, not confirmation of an upload.</p>
+<p>The window is assembled before it does any arithmetic. Its title and input row stay put while the long explanation below them scrolls. At 1:48:00 the input contains <code>5.75</code> above a blank output area: creating the field with default text does not itself create an explanation.</p>
+<p><strong>Annotated teaching version — guide-added comments; abridged Kivy layout, not a second classroom run.</strong> The miniature below echoes the input on a press so the wiring can be checked without running the encoder. The classroom callback calculates the report instead. The two sizing helpers are illustrated separately rather than guessing their clipped arguments.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from kivy.app import App                         # Supplies the application life cycle.
+from kivy.uix.boxlayout import BoxLayout         # Groups widgets into rows or columns.
+from kivy.uix.label import Label                 # Displays the title and the report.
+from kivy.uix.textinput import TextInput         # Holds the editable text, not a number yet.
+from kivy.uix.button import Button               # Emits the press event.
+from kivy.uix.scrollview import ScrollView       # Shows a movable window into a long report.
+
+class IEEE754(App):
+    def build(self):                             # Kivy asks for the widget tree at startup.
+        rootLayout = BoxLayout(orientation=&#39;vertical&#39;, padding=15)
+        title = Label(text=&#39;[b]IEEE 754 Encoding &amp; Decoding[/b]&#39;,
+                      markup=True, size_hint_y=None, height=40)
+        rootLayout.add_widget(title)              # Keep a fixed-height heading above the input.
+        inputLayout = BoxLayout(size_hint_y=None, height=50, spacing=10)
+        self.input_text = TextInput(text=&#39;5.75&#39;, multiline=False,
+                                    hint_text=&#39;Enter a decimal number&#39;)
+        encodeBtn = Button(text=&#39;Encode&#39;)         # Creating it alone does not convert anything.
+        encodeBtn.bind(on_press=self.calculate)   # Pass the method itself; do not call it now.
+        inputLayout.add_widget(self.input_text)   # The entry and button share one row.
+        inputLayout.add_widget(encodeBtn)
+        rootLayout.add_widget(inputLayout)
+        scroll = ScrollView()                     # Only the report needs to scroll.
+        self.output = Label(markup=True, size_hint_y=None, halign=&#39;left&#39;, valign=&#39;top&#39;)
+        # The original binds label width and texture-size changes here (below).
+        scroll.add_widget(self.output)            # Keep a reference so calculate can replace text.
+        rootLayout.add_widget(scroll)
+        return rootLayout                         # Give the assembled tree to Kivy, not to print().
+    def calculate(self, instance):                # Guide-only wiring check, not the original calculation:
+        self.output.text = self.input_text.text   # Press Encode: echo &#39;5.75&#39; into the label.
+
+if __name__ == &#39;__main__&#39;:                       # Only launch when this module is the entry point.
+    IEEE754().run()                               # Create one app and enter Kivy&#39;s event loop.</code></pre></div>
+<p>A long label needs both a wrap width and enough height to expose later lines to the scroll view. In the visible <strong><code>self.output.bind(...)</code></strong> fragment, a width change calls a <strong><code>lambda *x</code></strong> that sets <code>text_size</code>; a <code>texture_size</code> change calls another that sets <code>height</code>. The texture is Kivy&#39;s rendered text surface. The callbacks accept event arguments without needing names for each one. <strong>Guide illustration, not recovered suffixes:</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code># In build(), after creating the label; sample right-hand values supplied by the guide.
+self.output.bind(width=lambda label, w: setattr(label, &#39;text_size&#39;, (w, None)))
+# On a width change, wrap at that width without prescribing the text&#39;s height.
+self.output.bind(texture_size=lambda label, size: setattr(label, &#39;height&#39;, size[1]))
+# When the rendered text grows, make the label tall enough to scroll to the bottom.</code></pre></div>
+<p>The instructor describes pressing Enter or Encode. The code shown explicitly binds <strong><code>on_press</code></strong> on the button; the single-line text input has no corresponding Enter binding in the recovered layout. Treat the two statements differently: the button path is established by code; Enter-triggered calculation is not independently established.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>IEEE754(App)</code></strong> — the class supplies the screen; inherited <code>run()</code> starts the event loop.</li>
+<li><strong><code>build()</code></strong> — returns the root layout, with a title, an input row and a scrollable report.</li>
+<li><strong><code>TextInput(text=&#39;5.75&#39;, multiline=False)</code></strong> — starts with the characters <code>5.75</code> on one line.</li>
+<li><strong><code>encodeBtn.bind(on_press=self.calculate)</code></strong> — schedule the callback for a press; parentheses after <code>calculate</code> would call it during setup instead.</li>
+<li><strong><code>self.output.bind(...)</code></strong> — relates rendered report size to label dimensions; changes presentation, not the encoded bits.</li>
+<li><strong><code>lambda *x</code></strong> — small unnamed event handler accepting the arguments Kivy supplies.</li>
+</ul>
+</section><section id="s-23" class="passage"><h2 class="source-heading">1:47:02 — Fail one input without losing the window</h2>
+<p>Enter <strong><code>5.75w</code></strong> and the output turns red: <strong><code>Error: Please enter a valid floating-point number.</code></strong> (1:48:12). The right side of the assignment must finish before Python can give <code>val</code> its new value. Converting those characters with <strong><code>float(...)</code></strong> raises <strong><code>ValueError</code></strong> at the trailing <code>w</code>; it does not return a partial <code>5.75</code>. The handler changes the existing label and returns control to the event loop. At 1:49:00 the screen again shows <code>5.75</code> with sign bit 0. By 1:50:00 it shows <code>-5.75</code>, sign bit 1, but the <em>same</em> magnitude pieces <code>101</code> and <code>.11</code>.</p>
+<p><strong>Annotated teaching version — guide-added comments; callback opening with display strings shortened except the observed error.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def calculate(self, instance):                    # Kivy supplies the widget that fired the event.
+    try:
+        val = float(self.input_text.text)          # &#39;5.75&#39; -&gt; 5.75; &#39;5.75w&#39; raises instead.
+    except ValueError:
+        self.output.text = &#39;[color=ff0000]Error: Please enter a valid floating-point number.[/color]&#39;
+        return                                    # No sign calculation, packing, or crash on this input.
+    steps = []                                    # A NEW report for this press, not last time&#39;s list.
+    steps.append(&#39;Encoding process&#39;)              # Collect text; append does not display it yet.
+    sign = 1 if val &lt; 0 else 0                    # -5.75 -&gt; 1; +5.75 -&gt; 0.
+    steps.append(f&#39;sign = {sign}&#39;)                # Preserve sign before working on the magnitude.
+    absoluteValue = abs(val)                      # Either signed input now gives 5.75.
+    if absoluteValue == 0:
+        steps.append(&#39;Value is zero.&#39;)            # Handle zero before trying to normalize it.
+        self.output.text = &#39;\n\n&#39;.join(steps)      # One label update, with blank lines between steps.
+        return                                    # Zero does not reach the ordinary packing path here.
+    integerPart = int(absoluteValue)              # 5.75 -&gt; 5; discard, do not round, the fraction.
+    fractionPart = absoluteValue - integerPart    # 5.75 - 5 -&gt; 0.75; use it in the next loop.</code></pre></div>
+<p>The handler catches a particular conversion error, not every conceivable numeric input. For example, the guide&#39;s separate check shows <code>-0.0 &lt; 0</code> is false, although packed negative zero has a sign bit of 1: the early report is not an inspector for signed zero. The historical listing also shows the output label is eventually replaced on the ordinary path. None of these assignments prints a terminal result.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>float(self.input_text.text)</code></strong> — interpret characters as a numeric value; don&#39;t silently drop a suffix.</li>
+<li><strong><code>except ValueError</code></strong> — respond to the failed conversion at the point where it can be handled.</li>
+<li><strong><code>steps = []</code></strong> — reset the explanation on each successful conversion; <strong><code>&#39;\n\n&#39;.join(steps)</code></strong> turns its parts into one report.</li>
+<li><strong><code>abs(-5.75)</code></strong> — returns <code>5.75</code> without changing the signed <code>val</code> later passed to the packer.</li>
+<li><strong><code>int(5.75)</code></strong> — returns <code>5</code>; subtraction retrieves <code>.75</code> for the fraction loop.</li>
+</ul>
+</section><section id="s-24" class="passage"><h2 class="source-heading">1:50:19 — Write the integer digits; generate the fraction digits</h2>
+<p><strong><code>bin(5)</code></strong> gives the string <strong><code>&#39;0b101&#39;</code></strong>. Character 2 is only the first <code>1</code>; the slice <strong><code>[2:]</code></strong> keeps that character <em>and everything after it</em>, producing <code>&#39;101&#39;</code>. Indexes start at zero. An explicit end is excluded and a slice can stop beyond the available text: <code>&#39;abcd&#39;[2:5]</code> gives <code>&#39;cd&#39;</code>, not an error.</p>
+<p>The right side of the radix point needs another operation. Doubling <code>.75</code> moves the next binary digit to the units position. Record that digit, subtract it, and repeat with <strong>only the remainder</strong>. This is what line 88 does: <code>f -= bit</code>, not “subtract one from bit.”</p>
+<p><strong>Annotated teaching version — guide-added comments; numeric core independently checked.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>integerBinary = bin(5)[2:]                # &#39;0b101&#39; -&gt; &#39;101&#39;; slicing does not change the integer 5.
+fractionBinary = []                        # Begin a fresh sequence of digit strings.
+f = 0.75                                   # Copy the fraction into a working remainder.
+for _ in range(24):                        # Allow at most 24 fractional places; ignore the counter.
+    f *= 2                                # First: 1.5; second: 1.0.
+    bit = int(f)                          # Each doubled remainder is below 2, so this is 0 or 1.
+    fractionBinary.append(str(bit))       # Save &#39;1&#39;, then another &#39;1&#39;; join needs strings.
+    f -= bit                              # Remove the whole unit: 0.5, then 0.0.
+    if f == 0:
+        break                             # No remaining fraction; trailing zeros add no value here.
+frac_str = &#39;&#39;.join(fractionBinary)         # &#39;11&#39;; the report puts &#39;0.&#39; in front to display 0.11.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Pass</th>
+<th align="right">Remainder in</th>
+<th align="right">Doubled</th>
+<th>Digit (weight)</th>
+<th align="right">Remainder out</th>
+<th>Preview so far</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">0.75</td>
+<td align="right">1.5</td>
+<td>1 (one half)</td>
+<td align="right">0.5</td>
+<td><code>0.1</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">0.5</td>
+<td align="right">1.0</td>
+<td>1 (one quarter)</td>
+<td align="right">0.0; break</td>
+<td><code>0.11</code></td>
+</tr>
+</tbody></table>
+<p>The ordinary loop uses <strong><code>range(24)</code></strong>: 24 opportunities, with counter values 0 through 23, not 1 through 24. <strong><code>_</code></strong> is an ordinary name used by convention for a value that is not needed. In response to a question about specifying a start or an increment, the editor temporarily shows <code>range(24:48)</code> and <code>range(24:48:2)</code>. Those colon forms are <strong>not executable Python</strong>; no classroom run of either edit is shown. Colons belong in slices; commas separate arguments to <code>range</code>. The original one-argument header is back at 1:54:30.</p>
+<p><strong>Annotated teaching version — corrected alternatives; independently checked, not classroom runs.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>list(range(24, 48))        # 24 through 47 inclusive: 24 counters, just like range(24).
+list(range(24, 48, 2))     # 24, 26, 28, ..., 46: only 12 counters; 48 is excluded.</code></pre></div>
+<p>With the digit loop the counter itself is unused: changing the start does not skip fractional places. Changing the number of passes changes the <em>cap</em>. For <code>.75</code>, both alternatives still stop after two digits; for <code>.3</code>, a 12-pass cap gives <code>010011001100</code>, versus <code>010011001100110011001100</code> after 24. The invalid colon forms each raised <code>SyntaxError</code> in a separate compile check; they were not needed to produce any app output.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>bin(5)[2:]</code></strong> — cut off <code>0b</code>, not the first two significant binary digits.</li>
+<li><strong><code>range(24)</code></strong> — bounded work even when an exact mathematical expansion never terminates.</li>
+<li><strong><code>f *= 2</code></strong> — bring the next fractional digit across the point; <strong><code>int(f)</code></strong> reads that digit.</li>
+<li><strong><code>f -= bit</code></strong> — keep what is left after the digit has been accounted for.</li>
+<li><strong><code>break</code></strong> — <code>.75</code> is done after two passes; a shorter preview is not a shorter IEEE storage word.</li>
+<li><strong><code>&#39;&#39;.join(fractionBinary)</code></strong> — assemble the collected strings in their original order, without separators.</li>
+</ul>
+</section><section id="s-25" class="passage"><h2 class="source-heading">1:56:31 — Read the actual 32-bit word, not the preview string</h2>
+<p>The program takes <strong>two different paths</strong> from the decimal input. One explains place values by repeated doubling. The other hands the original signed value to <strong><code>struct.pack(&#39;!f&#39;, val)</code></strong>, which produces a four-byte IEEE binary32 encoding. The displayed preview is not padded, normalized and fed into this call. It can end because the remainder vanished or because the loop reached its cap; the packed field always has a fixed width and can reflect <strong>rounding</strong>, not simple truncation.</p>
+<p><strong>Annotated teaching version — guide-added comments; encoding lines follow the screen, normal-value decode is a separately verified teaching reconstruction.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import struct
+val = -5.75                                # Keep the sign: do not pack absoluteValue.
+packed = struct.pack(&#39;!f&#39;, val)            # Four bytes in network (big-endian) order: c0 b8 00 00.
+integerField = struct.unpack(&#39;!I&#39;, packed)[0]  # Same bytes, read as unsigned integer 3233284096.
+binaryValue = f&#39;{integerField:032b}&#39;        # Format as binary, padding with zeros to 32 places.
+signBit = binaryValue[0]                   # &#39;1&#39; -&gt; negative. This indexes text, not the float.
+exponentBits = binaryValue[1:9]            # &#39;10000001&#39;: eight places, excluding position 9.
+mantissaBits = binaryValue[9:]             # &#39;01110000000000000000000&#39;: 23 stored places.
+biasedExponent = int(exponentBits, 2)      # Read the text in base 2 -&gt; integer 129.
+E = biasedExponent - 127                   # Remove the bias -&gt; actual power of two is 2.
+sig = 1 + int(mantissaBits, 2) / 2**23    # For this normal value: 1 + .25 + .125 + .0625.
+recovered = (-1)**int(signBit) * sig * 2**E  # -1 × 1.4375 × 4 = -5.75; no printing implied.</code></pre></div>
+<p><strong>Independent result:</strong> <code>5.75</code> packs to <code>40b80000</code>; <code>-5.75</code> to <code>c0b80000</code>. Only the highest bit changes. Reading <code>!I</code> does <strong>not</strong> numerically convert <code>-5.75</code> into an integer by dropping <code>.75</code>. It gives a convenient integer view of exactly the four bytes the encoder just chose. <code>unpack</code> returns a tuple; <code>[0]</code> takes its only member. The report names the 32-bit binary and hex forms and then describes decoding: extract sign, extract exponent, restore the leading digit, combine. The visible code collects these steps as text; the reconstruction above independently calculates the value rather than assuming what an off-screen string expression did.</p>
+<p>Python&#39;s ordinary <code>float</code> on the checked interpreter has 53 binary digits of significand precision (usual IEEE binary64). This does not give the Kivy encoder 53 stored fraction bits. For binary32, its <strong>1 sign + 8 exponent + 23 stored fraction bits = 32 total bits</strong>. A normal significand has 24 significant binary digits including the unstored leading <code>1</code>. See the supplemental <a href="https://docs.python.org/3/library/struct.html#format-characters">Python <code>struct</code> reference</a> and <a href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html">IEEE single-format field table</a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>&#39;!f&#39;</code></strong> — choose a binary32 floating-point payload with its most significant byte first.</li>
+<li><strong><code>&#39;!I&#39;</code></strong> — view those same four bytes as an unsigned integer; byte order stays the same.</li>
+<li><strong><code>:032b</code></strong> — keep leading zeros so a positive sign bit does not disappear from position 0.</li>
+<li><strong><code>[0]</code>, <code>[1:9]</code>, <code>[9:]</code></strong> — take one sign digit, eight exponent digits, then the 23-digit fraction from the fixed-width string.</li>
+<li><strong><code>int(exponentBits, 2)</code></strong> — determines the stored exponent number, not the exponent after bias removal.</li>
+</ul>
+</section><section id="s-26" class="passage"><h2 class="source-heading">1:56:55 — How do you find a module you have never used?</h2>
+<p>A student asks how programmers would even know a module like <code>struct</code> exists, or find a module for analyzing features of a picture. The instructor enjoys browsing technical manuals but notes that even a standard library is too large to learn in one sitting. Start with the operation you need, find the relevant part of the API, and read outward as time permits. Here the useful question is “How do I pack a floating-point value into bytes of a specified width?”, not “What does the entire library contain?”</p>
+<p>The instructor suggests using AI to <strong>locate the official documentation</strong>, not as the authority for the answer. A class participant describes confidently proposed fixes for door-reader/access-control systems and a supposedly quick Microsoft app setup whose practical work was understated. Their point is about verification: a generated instruction set can sound plausible without matching a real system, its prerequisites, or the work required. The editor stays on the callback during much of this exchange; a live visit to the docs is not shown.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>API</strong> — the documented operation, its inputs and result; here, verify what <code>pack</code> and <code>unpack</code> do with <code>!f</code> and <code>!I</code>.</li>
+<li><strong>First-party documentation</strong> — check the publisher&#39;s format table rather than treating a tutorial&#39;s interpretation or an AI assertion as the specification.</li>
+<li><strong>Small reproducible check</strong> — use <code>5.75</code> with known binary digits before trusting the same operation on a value that is hard to inspect.</li>
+</ul>
+</section><section id="s-27" class="passage"><h2 class="source-heading">2:02:27 — Why <code>.5</code>, <code>.7</code>, <code>.3</code>, and a third look different</h2>
+<p>The student asks how the encoder finds the digits <em>after</em> the first useful place. A single fractional digit is not a decimal digit relabeled in base two. It says whether to include one particular weight: one half, one quarter, one eighth, and so on. The question leads from a half and a quarter to a decimal that needs many binary places. Read the input <strong>and</strong> the output label: at 2:03:00 <code>.7</code> has been typed, but the report below it still describes <code>-5.75</code>. The later <code>.7</code> report names <code>0.7</code> itself. Likewise <code>.33</code> appears at 2:06:00 above the earlier <code>.3</code> report.</p>
+<table>
+<thead>
+<tr>
+<th>Confirmed screen state</th>
+<th>Binary fraction preview in Step 2</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.5</code>, 2:03:16</td>
+<td><code>0.1</code></td>
+<td>The half uses just one digit, then the remainder is zero. Stored exponent 126 means −1.</td>
+</tr>
+<tr>
+<td><code>.7</code>, 2:04:00</td>
+<td><code>0.101100110011001100110011</code></td>
+<td>A half fits, a quarter does not; the loop continues to its cap. Stored exponent still 126.</td>
+</tr>
+<tr>
+<td><code>.3</code>, 2:04:30</td>
+<td><code>0.010011001100110011001100</code></td>
+<td>A half does not fit, a quarter does; the first <code>1</code> is one place farther right. Stored exponent 125 means −2.</td>
+</tr>
+<tr>
+<td>A finite string of threes, 2:07:00</td>
+<td><code>0.010101010101010101010101</code></td>
+<td>The preview alternates. A finite decimal input is near, but is not, the exact fraction one third.</td>
+</tr>
+</tbody></table>
+<p>For <code>.7</code>, work with exact tenths to see <em>why</em> a pattern comes back. Doubling <code>7/10</code> gives <code>1 + 2/5</code>; the first digit is <code>1</code>. The following remainders are <code>4/5</code>, <code>3/5</code>, <code>1/5</code>, then <code>2/5</code> again. Those four passes emitted <code>0, 1, 1, 0</code>; the same remainder means the next four exact digits must repeat. For <code>.3</code>, the first doubled value is <code>3/5</code>, too small to emit <code>1</code>. Double again: <code>6/5</code> emits <code>1</code> and leaves <code>1/5</code>. This is how the missing fractional components are found, not guessed. <strong>Independent binary32 check:</strong> decoding the stored <code>.7</code> gives <code>0.699999988079071</code>; decoding <code>.3</code> gives <code>0.30000001192092896</code>. One rounded down and the other up.</p>
+<p>The instructor suggests a trailing-zero display option; the frames do not show it implemented. Seeing only <code>0.1</code> for <code>.5</code> tells you nothing about the allocated word length. Nor does seeing 24 preview digits tell you that any subsequent mathematical digits would be zero. The preview stops; the number system doesn&#39;t.</p>
+<p><strong>What changes with the base?</strong> In decimal, no <em>finite</em> string of threes equals one third. In binary its exact expansion is <code>0.010101…</code>: multiplying <code>1/3</code> by two gives <code>2/3</code> (write <code>0</code>), then doubling that gives <code>4/3</code> (write <code>1</code>, leave <code>1/3</code>). In base three, the first place after the point is worth a third all by itself, so <code>(0.1)₃</code> is exact. One third is <strong>rational in every base</strong>: it is the ratio of integers 1 and 3. The classroom wording about becoming “irrational” describes a change in whether the digits <em>terminate</em>, not a change of number type. In lowest terms a fraction terminates in base two exactly when its denominator is a power of two; 3, 5 and 10 are not. Supplemental comparison: <a href="https://docs.python.org/3/tutorial/floatingpoint.html">Python&#39;s floating-point tutorial</a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>0.1</code> in binary</strong> — one half exactly; not decimal one tenth.</li>
+<li><strong><code>.7</code> versus <code>.3</code></strong> — the leading binary one is in the half place for <code>.7</code>, the quarter place for <code>.3</code>.</li>
+<li><strong>Repeated remainder</strong> — in exact arithmetic it guarantees the subsequent digits repeat.</li>
+<li><strong><code>1/3</code></strong> — an exact rational number; <code>0.333…</code> is an infinite decimal expansion, while any finite run of threes falls short.</li>
+<li><strong><code>0.1</code> in base three</strong> — the same exact third written with one fractional digit.</li>
+</ul>
+</section><section id="s-28" class="passage"><h2 class="source-heading">2:08:28 — Store the scale once: why <code>.0075</code> has an exponent of 119 on screen</h2>
+<p>At 2:09:00 the input is <strong><code>.0075</code></strong>, not <code>.75</code>. Step 2 starts <code>0.000000011110101110000101</code> in binary. The first one is in the <strong>eighth</strong> fractional place. Dropping the seven zeros without recording their effect would change the value. Instead move the binary point to put that first one just before it and remember the scale: a significand near <code>1.92</code> in decimal units, multiplied by <strong><code>2**-8</code></strong>. In the field the instructor types <code>.0075</code> alongside <code>7.5 x 10^-3</code> as a scratchpad. That is its decimal scientific notation, not a calculation the GUI accepted or a binary exponent of −3.</p>
+<table>
+<thead>
+<tr>
+<th>Encoding question</th>
+<th><code>.0075</code> in the normal binary32 case</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Where does the first <code>1</code> have to go?</td>
+<td>Between <code>2⁻⁸ = 0.00390625</code> and <code>2⁻⁷ = 0.0078125</code>, so the binary exponent is −8.</td>
+</tr>
+<tr>
+<td>Why not store that <code>1</code>?</td>
+<td>Every nonzero normal binary significand begins <code>1.</code>; restore the known digit on decode and use 23 physical places for the following bits.</td>
+</tr>
+<tr>
+<td>What does an eight-bit unsigned field store?</td>
+<td>Add 127 to −8: 119. Written in binary that is <code>01110111</code>. No separate exponent-sign bit is needed.</td>
+</tr>
+<tr>
+<td>What did the report actually show?</td>
+<td>Step 4: <code>119 - 127 = -8</code>. Step 5: normalized fraction <code>11101011100001010001111</code>. These are not the leading-zero digits of Step 2.</td>
+</tr>
+<tr>
+<td>What value do the stored bits recover?</td>
+<td>Independent check: word <code>3bf5c28f</code> decodes to <code>0.007499999832361937</code>, near the input, not exactly the decimal fraction.</td>
+</tr>
+</tbody></table>
+<p>The <strong>exponent</strong> sets the <em>range</em> by moving the point. The <strong>significand</strong> sets the <em>precision</em> by keeping a limited number of significant binary digits at that scale. The app calls the 23 stored digits “Mantissa / Fraction”; for a normal value the whole significand is <code>1.</code> followed by those digits. Shifting the point does not buy arbitrary accuracy; it avoids using significant places to store predictable leading zeros.</p>
+<p><strong>Supplemental boundary of the rule, not additional classroom runs.</strong> An eight-bit exponent field can hold 0 through 255, but only codes 1 through 254 mean ordinary normal exponents (−126 through +127). A zero exponent field with a zero fraction encodes signed zero; with a nonzero fraction it describes a <em>subnormal</em>, whose leading digit is 0 and scale is <code>2⁻¹²⁶</code>. An all-ones exponent with a zero fraction represents infinity, and with a nonzero fraction represents NaN. Thus “put the one back” and “subtract 127” are not a complete decoder for arbitrary 32-bit patterns. The teaching app specifically short-circuits zero; no general special-value handler is established by the inspected callback. See the supplemental <a href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html">IEEE arithmetic format table</a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>.0075 = 7.5 × 10⁻³</code></strong> — decimal scientific notation; a different base gives a different exponent.</li>
+<li><strong>Normalization</strong> — express the magnitude as a significand starting with one times a power of two, when the value is normal.</li>
+<li><strong><code>01110111</code></strong> — unsigned field 119; removing the bias gives the binary exponent −8.</li>
+<li><strong>Implicit leading bit</strong> — one useful digit not physically stored for a normal value; it is not always one for special encodings.</li>
+<li><strong>Range versus precision</strong> — the exponent chooses a scale; the fraction sets how closely spaced the values are on that scale.</li>
+</ul>
+</section><section id="s-29" class="passage"><h2 class="source-heading">2:15:17 — Measure the distance to the next number</h2>
+<p>“How small is the last place?” needs a <strong>value and a format</strong>. The roadmap points to <code>ulp.py</code>; a separate window, <strong>Advanced ULP Demonstrator &amp; Magnitude Comparator</strong>, offers presets, a magnitude slider, and a custom number field with <strong>Update</strong>. Its analysis uses Python <code>math.ulp(x)</code>, not the previous app&#39;s <code>!f</code> packer. For these positive examples, one <strong>ULP</strong> (unit in the last place) is the upward spacing between the chosen number and the next representable float. A bit in its spelling can be zero; what is nonzero is the <em>weight</em> of that place.</p>
+<table>
+<thead>
+<tr>
+<th>Comparator output (observed and independently matched)</th>
+<th>At <code>1.0</code> (2:16:18)</th>
+<th>At <code>1000000000.0</code> (2:16:49)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Previous float</td>
+<td><code>0.9999999999999999</code></td>
+<td><code>999999999.9999999</code></td>
+</tr>
+<tr>
+<td>Next float</td>
+<td><code>1.0000000000000002</code></td>
+<td><code>1000000000.0000001</code></td>
+</tr>
+<tr>
+<td><code>math.ulp(x)</code> = next − x</td>
+<td><code>2.220446049250313e-16</code></td>
+<td><code>1.1920928955078125e-07</code></td>
+</tr>
+<tr>
+<td>Relative spacing, ULP / x</td>
+<td>about <code>2.22e-16</code></td>
+<td>about <code>1.19e-16</code></td>
+</tr>
+</tbody></table>
+<p><strong>Annotated teaching version — independently run Python check, not source code recovered from <code>ulp.py</code>.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import math
+for x in (1.0, 1_000_000_000.0):              # Use the two confirmed GUI states.
+    after = math.nextafter(x, math.inf)       # Move exactly one representable float upward.
+    gap = after - x                           # Subtract x, not the previous-to-next distance.
+    assert gap == math.ulp(x)                 # The two gaps match for these positive examples.
+    print(x, gap, gap / x)                    # Absolute spacing versus a fraction of x.</code></pre></div>
+<p>At one, <code>2.220446049250313e-16</code> is <strong>2⁻⁵²</strong>, not 2⁻¹⁶. The <code>e-16</code> means a power of <strong>ten</strong>. In binary32 the next number above one is instead <code>1 + 2⁻²³</code>. In ordinary binary64 the absolute gap doubles when the binary exponent goes up by one; it is constant <em>within</em> each interval between successive powers of two. The relative gap stays of similar order, not exactly constant. That is why adding a tiny term at a large magnitude can leave the stored value unchanged even while the same term matters at a smaller magnitude. Independent example: <code>1_000_000_000.0 + 1e-8 == 1_000_000_000.0</code> is <code>True</code> on the checked interpreter. Supplemental reference: <a href="https://docs.python.org/3/library/math.html#math.ulp">Python <code>math.ulp</code></a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>math.ulp(1.0)</code></strong> — spacing above a binary64 one is <code>2.220446049250313e-16</code>; it is small, not zero.</li>
+<li><strong><code>math.nextafter(x, math.inf)</code></strong> — fetch the actual neighbor rather than guessing a decimal digit to add.</li>
+<li><strong><code>gap / x</code></strong> — compare precision across magnitudes without confusing a larger absolute gap with a proportionally larger error.</li>
+<li><strong><code>ulp.py</code> versus <code>ieee754App.py</code></strong> — the comparator&#39;s binary64 numbers do not describe the earlier encoder&#39;s binary32 word.</li>
+</ul>
+</section><section id="s-30" class="passage"><h2 class="source-heading">2:17:03 — What would you do without the square-root key?</h2>
+<p>The instructor takes away the calculator and Python’s <strong><code>math.sqrt</code></strong>. A student offers 3 as the first target. “What do you square?” identifies the operation but uses the word being defined. The class’s second attempt gives a test you can actually perform: find a number which, multiplied by itself, gives 3. For the principal square root, look for the nonnegative number. Writing a fractional exponent names the answer, but doesn’t tell someone with only multiplication how to find it. Even perfect recall of √3 would not be a method for the next input.</p>
+<p>So the instructor changes the target to <strong>70</strong>. Eight times eight is 64; nine times nine is 81. On the nonnegative numbers, increasing the number increases its square. Thus 64 &lt; 70 &lt; 81 proves that 8 &lt; √70 &lt; 9. This is a <strong>bracket</strong>: two endpoints known to be on opposite sides of the answer, even though neither is the answer. One student proposes 8.1 and reasons that 70 is nearer 64 than 81. That suggests where to look; it does not determine the tenths digit. Test the halfway guess, 8.5: its square is 72.25, not the predicted 73 or 74. Now the upper bound is 8.5. A separate arithmetic check gives 8.1² = 65.61 (too low) and √70 ≈ 8.3666002653. Those are checks of the discussion, not outputs from the guessing app.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>math.sqrt</code></strong> — the library operation set aside so that “multiply the guess by itself and compare” has to do the work.</li>
+<li><strong>70</strong> — the spoken target here; it is not the random target displayed in the next example.</li>
+<li><strong>Bracket</strong> — 8 and 9 bound √70 because their squares straddle 70; testing 8.5 cuts that interval to (8, 8.5).</li>
+</ul>
+</section><section id="s-31" class="passage"><h2 class="source-heading">2:21:05 — Eight guesses for √69: keep what each square tells you</h2>
+<p>The Square Root Guesser now shows <strong><code>Target Random Number: 69</code></strong>. The number the student enters is a candidate <em>root</em>, not a candidate target. <strong><code>Submit</code></strong> records the guess and displays its square; a small square means to move the <em>guess</em> upward. “It’s not a number” would be misleading: √69 is a real number, just not a whole number or a terminating decimal. And although 69 is close to 64, its root is <strong>above</strong> 8, not below 8 as one later remark suggests.</p>
+<p>At 2:21:30 the game has one row. At 2:22:00 it already has 8 and 9; the input field contains 8.2, but the latest square is still 81 and the counter is still 2. At 2:23:00 there are four submissions; at 2:24:00 there are eight. The first two columns below transcribe that eight-row history; the last column is the reasoning the game leaves to the player. Each interval is open because neither endpoint squares to exactly 69.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Guess</th>
+<th align="right">Square shown</th>
+<th>What can still contain √69?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">8</td>
+<td align="right">64</td>
+<td>Above 8. A lower bound alone doesn’t yet give an upper bound.</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td align="right">81</td>
+<td>(8, 9). An upper bound is now established.</td>
+</tr>
+<tr>
+<td align="right">8.2</td>
+<td align="right">67.24</td>
+<td>(8.2, 9). Raise the lower bound.</td>
+</tr>
+<tr>
+<td align="right">8.3</td>
+<td align="right">68.89</td>
+<td>(8.3, 9). The square is only 0.11 low.</td>
+</tr>
+<tr>
+<td align="right">8.4</td>
+<td align="right">70.56</td>
+<td>(8.3, 8.4). The root lies above 8.3 and below 8.4, so its tenths digit is 3.</td>
+</tr>
+<tr>
+<td align="right">8.32</td>
+<td align="right">69.2224</td>
+<td>(8.3, 8.32). Too high despite being close.</td>
+</tr>
+<tr>
+<td align="right">8.31</td>
+<td align="right">69.0561</td>
+<td>(8.3, 8.31). Lower the upper endpoint again.</td>
+</tr>
+<tr>
+<td align="right">8.301</td>
+<td align="right">68.9066</td>
+<td>(8.301, 8.31). Raise the lower endpoint; its exact square is 68.906601.</td>
+</tr>
+</tbody></table>
+<p>One student starts from the remainder above 64. That is useful if you account for what happens to <em>both</em> factors: (8 + h)² = 64 + 16h + h². The missing 5 is therefore 16h + h², not just h². For example, h = 0.3 adds 4.8 + 0.09 to 64, exactly the 68.89 in the history. This is a guide explanation of the suggestion, not a formula the student finished on screen.</p>
+<p>Students also float 8.302 and roughly 8.305. Neither appears in the captured eight submissions. Independently squared, they give 68.923204 and 68.973025 respectively: both would narrow the interval from below. The independent reference value is √69 ≈ 8.3066238629. A student can keep naming finer digits indefinitely; a useful program needs a rule for picking the next value and a reason to stop.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Target Random Number: 69</code></strong> — compare every square with this fixed target, not with the last guess.</li>
+<li><strong><code>Submit</code></strong> — typed 8.2 is not yet the third trial until the history and counter change.</li>
+<li><strong><code>Guess</code></strong> and <strong><code>Square</code></strong> — 8.31 is a root candidate; 69.0561 is the value that proves it too high.</li>
+<li><strong><code>Total Guesses: 8</code></strong> — the last certified row is 8.301 → 68.9066, not the later spoken suggestions.</li>
+</ul>
+</section><section id="s-32" class="passage"><h2 class="source-heading">2:24:41 — √10 in the terminal: bisect the root interval, not the squared error</h2>
+<p>The screen changes from the guessing game to a completed PowerShell command, <strong><code>py .\src\squareRoot.py</code></strong>. At 2:25:00 the output begins <strong><code>guess: 2.5, diff: 3.75</code></strong> and finishes <strong><code>x: 10, sqrt: 3.1622314453125</code></strong>. Here <strong><code>diff</code></strong> is 10 minus the <em>square</em> of the guess: 10 − 2.5² = 3.75. It is not the distance from 2.5 to √10. Positive means keep the guess as a lower bound; negative means keep it as an upper bound. This sign convention explains every change of direction in the output.</p>
+<p>A student proposes “divide by two.” Once there are two bounds, halve the distance <em>between them</em>: the midpoint of 2.5 and 3.75 is 3.125. Dividing 3.75 itself by two would take you below the already established lower bound. The method is <strong>bisection</strong>. Its guarantee is that the <em>interval width</em> halves, not that each successive square is closer to 10. Compare trials 7 and 8 below: the square at trial 8 is farther away, yet the retained interval is narrower.</p>
+<p><strong>Teaching reconstruction — guide-added comments, independently run.</strong> One bracket and stopping rule that reproduce all 13 printed pairs are shown below. The instructor did not open the solver source; these initial bounds, variable names, and tolerance are not recovered classroom code. The setup is for this target and bracket, not a general-purpose square-root routine.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>lo, hi = 0.0, 5.0                # 0² &lt; 10 &lt; 5²; the first midpoint is 2.5.
+target, tol = 10, 0.001          # Compare squared guesses with 10, allowing this residual.
+while True:                     # Each pass tests one candidate root.
+    guess = (lo + hi) / 2       # Halfway between the current ROOT bounds.
+    diff = target - guess*guess # First residual: 10 − 6.25 = +3.75.
+    if abs(diff) &lt;= tol:        # A small miss in either direction is acceptable.
+        break                   # Stop at guess 3.1622314453125 for this fixture.
+    if diff &gt; 0:                # The square is too small.
+        lo = guess              # Raise only the lower endpoint; keep the upper one.
+    else:                       # Outside tolerance and the square is too large.
+        hi = guess              # Lower only the upper endpoint; keep the lower one.
+print(guess)                    # This teaching print displays 3.1622314453125.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Trial(s)</th>
+<th>Printed guess(es), in order</th>
+<th>Effect on the bracket (guide analysis)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1–3</td>
+<td>2.5 → 3.75 → 3.125</td>
+<td>Low, high, low. Now (3.125, 3.75); trial 3 leaves a positive residual of 0.234375.</td>
+</tr>
+<tr>
+<td>4–7</td>
+<td>3.4375 → 3.28125 → 3.203125 → 3.1640625</td>
+<td>Four upper endpoints in succession. The lower endpoint stays 3.125.</td>
+</tr>
+<tr>
+<td>8–11</td>
+<td>3.14453125 → 3.154296875 → 3.1591796875 → 3.16162109375</td>
+<td>Four lower endpoints in succession. The upper endpoint stays 3.1640625.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>3.162841796875</td>
+<td>High: residual −0.0035682320594787598. Keep the preceding lower bound.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>3.1622314453125</td>
+<td>Low, but residual +0.0002922862768173218 is small enough for the reconstructed test.</td>
+</tr>
+</tbody></table>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>py .\src\squareRoot.py</code></strong> — observed command for the <em>10</em> run, not the GUI for 69 or a run for 33.</li>
+<li><strong><code>guess: 2.5, diff: 3.75</code></strong> — 2.5 is low because its square is 3.75 short of 10.</li>
+<li><strong><code>diff</code></strong> — the signed residual; its sign directs the next bracket update, while its magnitude can be used for a separate stopping test.</li>
+<li><strong>Bisection</strong> — use (lower + upper)/2; retain the side that still contains the root.</li>
+<li><strong><code>x: 10, sqrt: 3.1622314453125</code></strong> — the program’s final report, not an assertion that the displayed number squared is exactly 10.</li>
+</ul>
+</section><section id="s-33" class="passage"><h2 class="source-heading">2:25:57 — How does a machine get the first bounds? The hidden 33</h2>
+<p>A student knows immediately that √69 lies between 8 and 9. Where would a program get that knowledge? The instructor makes the question harder: suppose a person plays the machine, and will tell the class only “high” or “low.” Students suggest 0, 3 and 9; one asks whether they are guessing the original number or its square root. That is the central distinction. For a proposed root of 3, the comparison is <strong>3² against the target</strong>, not 3 against the target. Seeing the instructor apparently draw a 3, or recalling a list of perfect squares, is information the program does not have unless someone supplies it.</p>
+<p>A second student asks how an application could compare anything if its input variable had no value. It couldn’t. In the game the <em>guesser</em> does not know the target, but the person giving feedback does. A real solver can be passed the target and calculate the feedback itself. The jelly-bean raffle analogy makes the narrower point that a first guess gives you something to test; a random guess by itself carries no promise of success.</p>
+<p>Once the instructor identifies the hidden target as 33, guessing 3 gives 9, so it is low. Halving 3 moves the wrong way. Double it to 6: 36 is <strong>high</strong>, as the instructor immediately corrects. From <em>these two tests</em> the bracket is (3, 6), not yet (5, 6). To establish the latter, add the fact that 5² = 25 &lt; 33. √33 ≈ 5.7445626465 is an independent check, not a terminal result. Hearing “low by 24” gives more information than hearing “low”: it tells you how far the <em>square</em> missed, not that the root guess should be raised by 24.</p>
+<p>What if 6 were still low for a different target? From a positive starting value, repeated doubling gives 3, 6, 12, … until a square crosses the target. If a first positive guess is too high for a positive target, repeated halving can find the other side. The zero suggestion deserves care: zero is a valid lower bound, but doubling it never moves it. A student proposes a random start followed by powers, or escalating after a trial counter reaches a limit. Those are strategies to compare, not timed results from this class. Repeated unrelated draws may never cross the target if the generator’s range is too small. Once a bracket exists, bisection offers predictable progress instead of hoping for a lucky draw.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>3² against the target</strong> — 9 is below 33 even though the guess being revised is 3.</li>
+<li><strong>High/low feedback</strong> — enough to pick a direction; it requires a real target or a comparison service that knows it.</li>
+<li><strong>3 → 6</strong> — doubling tests a larger root candidate; 36 &gt; 33 changes the response to “high.”</li>
+<li><strong>0 as a seed</strong> — legitimate lower bound for positive inputs, but a bad starting point for repeated doubling.</li>
+<li><strong>24</strong> — the residual 33 − 9, not a root correction of 24.</li>
+</ul>
+</section><section id="s-34" class="passage"><h2 class="source-heading">2:38:21 — Use prior knowledge for a start; use interpolation for the next guess</h2>
+<p>The instructor restores access to the target and separates two design decisions: how to <em>start</em>, and how to <em>correct</em> the estimate. A student suggests a table of perfect squares. Find 69 between the tabulated 64 and 81, then read their roots 8 and 9. The table supplies the bracket; it does not supply √69. You could then bisect, or ask the student’s next question: if 69 is nearer one end, can the next guess reflect that?</p>
+<p><strong>Interpolation</strong> uses how far the target lies between the two <em>squares</em>, rather than placing every guess halfway between the two <em>roots</em>. The instructor names this alternative without working the formula on screen. Here is an independently checked continuation of the class’s values:</p>
+<table>
+<thead>
+<tr>
+<th>Calculation</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>(69 − 64)/(81 − 64) = 5/17</td>
+<td>Measure the fraction of the squared-value interval needed to reach 69.</td>
+</tr>
+<tr>
+<td>8 + (5/17)(9 − 8) ≈ 8.2941176471</td>
+<td>Move the same fraction of the way from root 8 to root 9. Its square is about 68.79239, so this guess is low.</td>
+</tr>
+<tr>
+<td>8.3 + (69 − 68.89)(8.31 − 8.3)/(69.0561 − 68.89) ≈ 8.3066225166</td>
+<td>Reuse the same idea with the narrower pair already supplied by the game. Its square is about 68.99997763, still low but much closer.</td>
+</tr>
+</tbody></table>
+<p>The pairs (8, 64) and (9, 81) lie on a curve, not on a straight line. Interpolation treats the small piece between the points as straight when selecting a trial; squaring that trial tests the approximation instead of assuming it worked. The instructor invites students to try writing their thinking as a program after other work, not to submit a particular unseen implementation.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Perfect-square table</strong> — 64 and 81 provide an initial root interval without a long search from zero.</li>
+<li><strong>Interpolation</strong> — use 5/17 of the distance from 8 to 9 for target 69; unlike bisection, the next trial need not be centered.</li>
+<li><strong>Error correction</strong> — square the interpolated guess and recheck which bound can be replaced; a better prediction is still a prediction.</li>
+</ul>
+</section><section id="s-35" class="passage"><h2 class="source-heading">2:40:16 — Close enough for what? Residual, root error and float spacing</h2>
+<p>The class adds a second input to the proposed program: besides the target, specify a <strong>tolerance</strong>, or permitted miss. A student recalls the earlier rocket example: the consequences of being wrong determine how large a miss is acceptable. The instructor thinks the program stopped at something like a thousandth but does not show the code. The screen does show the last residual. For target 10, the last square misses by about 0.0002922863; the root guess misses √10 by only about 0.00004621486. Why two numbers? Factoring the difference of squares gives |10 − g²| = |√10 − g| × (√10 + g) for a nonnegative guess g. The two measures have different units. Say whether your tolerance applies to the squared result, the root value, or a bound on that value. A requirement to report to the nearest tenth is a requirement on the <em>reported root</em>, not a prescription that the squared residual must be at most 0.1.</p>
+<p>Demanding more digits eventually meets a different limit. The <strong>ULP</strong> (unit in the last place) measures a step between nearby representable values at a particular magnitude. Recall the comparator at 2:17:00: it showed <strong><code>math.ulp(x)</code></strong> = 1.1920928955078125e-07 for x = 1000000000.0, with next float 1000000000.0000001. That absolute step is 2⁻²³; divided by a billion, the relative step is about 1.19 × 10⁻¹⁶. The later spoken “2 to the minus 16” is not the displayed absolute step, and neither that expression nor 10⁻¹⁶ is a universal absolute accuracy for square roots. Independently checked for Python’s binary64 float near √10, the spacing is 2⁻⁵¹ ≈ 4.44 × 10⁻¹⁶. An exactly representable result such as √9 = 3 needs no rounding error at all.</p>
+<p>A tighter tolerance can require more iterations, but it cannot create a float between adjacent floats. Eventually rounding may make a calculated midpoint equal to an endpoint: the computed interval stops shrinking. In production, detect lack of progress or limit iterations, and distinguish that outcome from meeting the user’s tolerance. The classroom result was still far from that floating-point limit; its <em>stopping decision</em> explains the missing digits, not exhaustion of all representable guesses.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Tolerance</strong> — specify which quantity must be close and by how much. The last displayed residual is consistent with a 0.001 threshold; it does not prove that threshold.</li>
+<li><strong>Root error</strong> — about 0.00004621486 for the printed √10 estimate, different from the residual of about 0.0002922863.</li>
+<li><strong>ULP</strong> — local spacing, not the maximum error a particular application may accept.</li>
+<li><strong><code>math.ulp(x)</code></strong> — at one billion the absolute upward gap is about 0.0000001192; the relative gap is about 1.19 × 10⁻¹⁶.</li>
+</ul>
+</section><section id="s-36" class="passage"><h2 class="source-heading">2:42:41 — Why not round every intermediate result?</h2>
+<p>A student connects the question to trigonometry: in a chain of calculations with arc lengths, angles and angular velocity, rounding one value before multiplying can change the final answer. The calculator’s own finite precision does not make early <em>extra</em> rounding harmless. Carry the available digits through the calculation, then round the result for its intended use. Conversely, the fact that some numerical error is possible does not by itself make an answer unusable. Ask whether that error is large enough to matter in the final quantity.</p>
+<p>The instructor contrasts the angular velocity of a bicycle wheel with a planetary calculation. It is the decision the number will support—not simply that one object is larger—that determines the needed precision. A classroom rounding rule, an engineering acceptance limit, and a processor’s representable spacing answer three different questions. The instructor frames choosing a useful margin as a matter of human judgment: a program can enforce the chosen test, but the test has to fit the application.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Intermediate rounding</strong> — discarding digits in an angle <em>before</em> multiplying can carry that error into the velocity.</li>
+<li><strong>Application tolerance</strong> — a bicycle estimate and an orbital calculation need not have the same acceptable error, even for the same kind of quantity.</li>
+</ul>
+</section><section id="s-37" class="passage"><h2 class="source-heading">2:45:24 — How many decimals of π does the measurement justify?</h2>
+<p>The instructor opens a saved copy of <strong>How Many Decimals of Pi Do We Really Need?</strong> The screen at 2:46:00 identifies NASA/JPL Edu and <strong>Oct. 24, 2022</strong>. That is the displayed article date, not the observation date for the distance. <strong>Supplemental source check:</strong> the <a href="https://www.jpl.nasa.gov/edu/news/how-many-decimals-of-pi-do-we-really-need/">official JPL article</a> says the Voyager figures were updated March 4, 2026, and identifies 3.141592653589793 as the value used for JPL’s high-accuracy interplanetary navigation calculations. Neither the article header nor the saved copy establishes Voyager’s current position. The instructor mentions doing a related calculation in a later class. Here the class reads examples; it does not run a π-calculation program.</p>
+<p>In the first example (2:47:00), Voyager 1 was about 16 billion miles away <em>at the time of writing</em>. The article imagines a circle with a deliberately generous <strong>radius</strong> of 20 billion miles, a distance it says Voyager would not reach until the <strong>late 2030s</strong>. The <strong>diameter</strong> is therefore 40 billion miles, not the circumference. Multiply diameter by π rounded to 15 places after the decimal and the circumference is a little over 125 billion miles. The useful question is how much length those missing digits of π could have changed, not whether π itself ever terminates.</p>
+<p><strong>Independent check, not quoted article text:</strong> holding that hypothetical diameter exact, 40,000,000,000 × 3.141592653589793 = 125,663,706,143.59172 miles. Comparing with a higher-precision calculation changes the result by about 0.00000954 mile, or 0.60 inch. This isolates the rounding of π; it does not assign sub-inch accuracy to a measured spacecraft distance.</p>
+<p>Page 4, visible at 2:48:00, poses a <em>different</em> question. Take a circle of radius about 46 billion light-years; require the circumference to be accurate to the diameter of a hydrogen atom. The article says <strong>37 decimal places</strong>, or <strong>38 total digits including the leading 3</strong>, would suffice. This is an illustration of the enormous span of length scales that a finite precision can cover. It is not a claim that all NASA calculations use 37 places, that Voyager’s example required 37, or that this precision is a telescope manufacturing specification.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>How Many Decimals of Pi Do We Really Need?</strong> — NASA/JPL Edu article used in class; cover dated <strong>Oct. 24, 2022</strong>.</li>
+<li><strong>Radius / diameter</strong> — the Voyager-scale illustration uses 20 billion miles / 40 billion miles; it is hypothetical, not an exact measurement.</li>
+<li><strong>Late 2030s</strong> — the timing in the article for reaching the hypothetical distance, rather than the spoken shorthand “2030.”</li>
+<li><strong>15 decimal places</strong> — enough for the article’s Voyager-scale example; the numerical check isolates only π rounding.</li>
+<li><strong>37 decimal places / 38 total digits</strong> — the separate 46-billion-light-year radius and hydrogen-atom diameter criterion, counting the leading 3 only in the total.</li>
+</ul>
+</section><section id="s-38" class="passage"><h2 class="source-heading">2:48:23 — Numerical methods and a real manufacturing question</h2>
+<p>The instructor contrasts neat symbolic textbook problems with problems he wanted to answer about a mechanical project or motorcycle. A symbolic formula would describe the result exactly <em>for its model</em>, but he could not always fit the actual problem to a convenient model with a useful closed-form solution. In his own airborne-industry work he recalls using numerical analysis, Monte Carlo analysis and finite element analysis regularly. That is a report about his work and an argument for teaching numerical reasoning earlier, not a claim that calculus is unnecessary. Today’s repeated square-and-compare method illustrates the distinction: you can get a defensible answer without first finding a new symbolic formula for the root.</p>
+<p>The methods he names address different difficulties. <strong>Numerical analysis</strong> asks how to compute and assess approximations, including whether this root search converges and when it should stop. <strong>Monte Carlo analysis</strong> uses repeated random samples to study a quantity or the range of outcomes; it is not the same thing as randomly guessing a root and hoping to be right. <strong>Finite element analysis</strong> approximates behavior across a shape by dividing it into smaller pieces and relating their behavior. These brief definitions explain the names; neither Monte Carlo nor a finite element model is demonstrated here.</p>
+<p>A student notices the <strong>James Webb Space Telescope</strong> reference on the NASA page and asks about allowable deviation. A small angular error in reflected light can translate into a large positional error over a distance, so polishing a surface to look smooth is not enough: what range of deviation would still allow it to do its job? The class discusses finding shareable, non-proprietary documentation, but supplies no numerical mirror specification or inspection result. The closing point is that even exceptionally precise manufacturing has <strong>tolerances</strong>: a part can be acceptable without being mathematically exact.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Numerical analysis</strong> — the √10 example tests an approximation and measures the miss rather than demanding an exact finite decimal.</li>
+<li><strong>Monte Carlo analysis</strong> — repeated random sampling, named from the instructor’s practice; not the bisection algorithm.</li>
+<li><strong>Finite element analysis</strong> — approximate a larger structure through connected smaller pieces; cited as experience, not run on screen.</li>
+<li><strong>James Webb Space Telescope</strong> — the visible NASA link prompts the optical-deviation question; the article passage does not provide a mirror tolerance.</li>
+<li><strong>Tolerances</strong> — manufacturing acceptance means within the required limits, not a claim of an exactly perfect surface.</li>
+</ul>
+</section><section id="s-39" class="passage"><h2 class="source-heading">Syntax to remember</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What to predict before you run it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id(obj)</code> vs. <code>int(obj)</code></td>
+<td>For the live float <code>123.45</code>, the first gives its identity; the second returns the integer <code>123</code>. Neither changes the float.</td>
+</tr>
+<tr>
+<td><code>n &amp; 0xff</code></td>
+<td>Keep the lowest eight bits. To extract a different byte, move the mask and shift the selected bits back down.</td>
+</tr>
+<tr>
+<td><code>bin(5)[2:]</code></td>
+<td><code>bin(5)</code> gives <code>&#39;0b101&#39;</code>; the slice removes the prefix and keeps <code>&#39;101&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>range(24, 48, 2)</code></td>
+<td>The step is 2; it starts at 24 and ends at 46. Commas separate arguments. Colons in a slice have a different job.</td>
+</tr>
+<tr>
+<td><code>struct.pack(&#39;!f&#39;, val)</code></td>
+<td>Encode the signed value as four bytes of binary32, most significant byte first. This is not a dump of the Python object.</td>
+</tr>
+<tr>
+<td><code>struct.unpack(&#39;!I&#39;, packed)[0]</code></td>
+<td>Read the same four bytes as an unsigned integer, then take that value out of the one-element tuple.</td>
+</tr>
+<tr>
+<td><code>math.nextafter(x, math.inf)</code></td>
+<td>Move from the current float to the next one upward. Subtracting the starting value gives the upward gap.</td>
+</tr>
+<tr>
+<td><code>target - guess*guess</code></td>
+<td>For the √10 run, a positive residual means the guess is low. It does not say to add that amount to the guess.</td>
+</tr>
+</tbody></table>
+</section><section id="s-40" class="passage"><h2 class="source-heading">Knowledge check</h2>
+<ol>
+<li>A program splits an object&#39;s <strong><code>id()</code></strong> into eight bytes, rejoins them, and gets the starting integer. What has that test established? What has it <em>not</em> established about <strong><code>123.45</code></strong>?</li>
+<li>Suppose pizza means 1, lasagna means 0, and the left-to-right weights are 4, 2, 1. Read <em>pizza, lasagna, pizza</em>. Now exchange only the meanings of the two foods. Why does the result change even though the symbols stayed put?</li>
+<li>Start with the fractional part of <strong><code>5.75</code></strong>. Take two steps of the multiply-by-two procedure. What does each step keep, and why can the loop stop? Would the same stopping argument work for exact decimal <strong><code>0.3</code></strong>?</li>
+<li>Normalize binary <strong><code>101.11</code></strong>. For a normal binary32 value with bias 127, what should the stored exponent be? Which field changes if you enter <strong><code>-5.75</code></strong> instead?</li>
+<li>You know the square root of 70 lies between 8 and 9. Could you tell from that alone that 8.3 is good enough? What would you check before spending time on a better estimate?</li>
+<li>The NASA example mentions 37 decimal places. Is that the number of places JPL says it uses to navigate spacecraft? Explain the difference.</li>
+</ol>
+</section><section id="s-41" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>The chosen byte order, splitting operation, and rebuilding operation preserved an <strong>integer identity token</strong>. A round trip would also work on a made-up integer. It neither encodes the float’s numerical value nor makes the token a portable way to retrieve an object after its lifetime.</li>
+<li>With pizza as 1 the occupied places contribute 4 + 1 = <strong>5</strong>. With lasagna as 1 only the middle place contributes: <strong>2</strong>. Reversing the codebook is not the same as reversing the order of the bits.</li>
+<li>Doubling 0.75 gives 1.5: record <strong>1</strong>, retain <strong>0.5</strong>. Doubling 0.5 gives 1.0: record <strong>1</strong>, retain <strong>0</strong>. Nothing remains, so <strong><code>.11</code></strong> is exact. In lowest terms 0.3 is 3/10; the denominator includes a factor of 5. No finite string of halves, quarters, eighths, and so on has that exact value. Stopping after a fixed number of bits there is a precision decision.</li>
+<li><strong><code>101.11₂ = 1.0111₂ × 2²</code></strong>. The true exponent is 2; the stored field contains 129, or <strong><code>10000001</code></strong>. The leading 1 of a normal binary significand is implicit. Negating this particular nonzero value changes the sign bit, not the exponent or the fraction.</li>
+<li>No. Squaring 8.3 gives <strong>68.89</strong> in exact decimal arithmetic, so 8.3 is low. A bracket or residual tells you about error; the application&#39;s tolerance tells you whether that error matters. A bound on squared-value error is not automatically the same numerical bound on root error. Improving the guess is worthwhile only if the result can be represented and the application needs the improvement.</li>
+<li>No. JPL gives <strong>3.141592653589793</strong> for its highest-accuracy interplanetary navigation calculations. The <strong>37 places</strong> (<em>38 total digits</em>, counting the leading 3) belong to a different thought experiment: computing a universe-sized circle&#39;s circumference to the diameter of a hydrogen atom. The physical scale and the error allowance determine the needed precision.[3]</li>
+</ol>
+</section><section id="s-42" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this lesson</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Object identity</td>
+<td>What distinguishes this particular live Python object from another. Its identity integer is not a serialized copy of the object&#39;s value.</td>
+</tr>
+<tr>
+<td>Byte order</td>
+<td>Which end of an integer is stored first when it is split into bytes. Reconstruction must use the same choice.</td>
+</tr>
+<tr>
+<td>Conversion vs. reinterpretation</td>
+<td>A conversion computes a value in another type, as <strong><code>int(123.45)</code></strong> does; reinterpretation reads a fixed pattern under another format.</td>
+</tr>
+<tr>
+<td>Base (radix); place value</td>
+<td>The base gives the ratio between neighboring place weights. In binary the first two places right of the point are one half and one quarter.</td>
+</tr>
+<tr>
+<td>Bit; codebook</td>
+<td>A bit distinguishes two states. A codebook says which symbol or physical state represents each choice.</td>
+</tr>
+<tr>
+<td>Binary point</td>
+<td>The boundary between whole-number and fractional places in base two. Moving it changes scale unless an exponent compensates.</td>
+</tr>
+<tr>
+<td>Rational vs. irrational</td>
+<td>A rational number is a ratio of integers. Its digits may repeat forever in a particular base. An irrational number, such as π, is not such a ratio.</td>
+</tr>
+<tr>
+<td>Normalization; significand</td>
+<td>Rewrite a nonzero normal binary value as <strong><code>1.fraction × 2^exponent</code></strong>. The significand includes the leading 1; the normal format need not store that 1.</td>
+</tr>
+<tr>
+<td>Exponent bias</td>
+<td>The offset between the exponent used to scale the number and the unsigned value stored in the exponent field. For a normal binary32 value, subtract 127 to recover the exponent.</td>
+</tr>
+<tr>
+<td>Unit in the last place (ULP)</td>
+<td>The place value of the least significant stored significand bit at a given scale. It is not one universal error allowance for all magnitudes.</td>
+</tr>
+<tr>
+<td>Precision, accuracy, repeatability</td>
+<td>Precision can mean available significant digits in a numerical format, or closeness among repeated measurements. Accuracy concerns closeness to the target; repeatability asks whether measurements agree under the same conditions. Extra displayed digits alone prove neither.</td>
+</tr>
+<tr>
+<td>Resolution and dynamic range</td>
+<td>Resolution distinguishes neighboring measurable levels; dynamic range concerns the span the instrument can use. A sensor that uses only part of a converter&#39;s input span leaves some levels unused.</td>
+</tr>
+<tr>
+<td>Bracket, residual, tolerance</td>
+<td>A bracket encloses the sought value. For a square-root guess, the residual compares its square with the input. A tolerance states the error the application will accept.</td>
+</tr>
+<tr>
+<td>Heuristic; weight</td>
+<td>A heuristic is a workable rule without an optimality guarantee. A weight says how strongly one preference counts when comparing possible schedules.</td>
+</tr>
+<tr>
+<td>Alias; equality</td>
+<td>Aliases reach the same live object. Two separately created objects may instead have equal values.</td>
+</tr>
+<tr>
+<td>Callback</td>
+<td>A function or method registered to run on an event. Binding the Encode button does not perform the conversion during window construction.</td>
+</tr>
+<tr>
+<td>Bisection vs. interpolation</td>
+<td>Bisection tries the middle of the root bracket. Interpolation uses the target’s position between measured squares to choose a different trial.</td>
+</tr>
+</tbody></table>
+<p><strong>Source notes.</strong> Timestamps throughout point to <a href="https://www.youtube.com/watch?v=n88OXtsO6ys">the class recording</a>.[1] For the distinction between an exact fraction and its stored approximation, see the supplemental <a href="https://docs.python.org/3/tutorial/floatingpoint.html">Python floating-point tutorial</a>.[2] The publisher&#39;s version of <a href="https://www.jpl.nasa.gov/edu/news/how-many-decimals-of-pi-do-we-really-need/"><em>How Many Decimals of Pi Do We Really Need?</em></a> independently confirms the two different π examples; the current page is not a substitute for the document visible in class.[3] For the lifetime guarantee and CPython-specific note on <strong><code>id()</code></strong>, see <a href="https://docs.python.org/3/library/functions.html#id">Python’s built-in functions reference</a>.[4]</p>
+</section><section id="s-43" class="passage"><h2 class="source-heading">Appendix A · Historical screen record</h2>
+<p>These are transcriptions from stills, not runnable files. Gutter numbers identify editor lines; bracketed notes mark material not visible or deliberately omitted. Terminal and interface histories are labeled separately.</p>
+</section><section id="s-44" class="passage"><h3 class="source-heading">Historical screen record · Roadmap and the π detour (0:26:00–0:28:00)</h3>
+<p>Observed editor notes, not a list of completed exercises. <strong><code>Roadmap.md</code></strong> at <strong>0:27:00</strong> (<code>t_01620s.png</code>) puts the identity program, a value-bytes program, the IEEE document and GUI next to one another. Lines 27–29 use a scalar input/output example and then a vector input/output example; they do not specify what function to implement. Gutter numbers below are not part of the text. Soft wraps are joined within their original numbered lines.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1  * kivySteps
+ 2  * binOp.py
+ 3  * truthTableWIP.py
+ 4  * byteOrder.py
+ 5  * base64, utf-8
+ 6  * jStruct.py
+ 7  * floatBytes.py
+ 8  * doc/IEEE Standard 754-2019.pdf
+ 9  ieee754App.py
+10  ulp.py
+11  doc/Accuracy of Mathematical Functions.pdf
+12  doc/How Many Decimals of Pi Do We Really Need.pdf
+13  &lt; squareRootGuesser.py
+14  - squareRoot.py
+15  &lt; zodiac.py piPolygon.py, 360 c/d .py,
+16  - piCalc.py
+17  &lt; see below
+18  poly2.py
+19  ellipseScale.py
+20  expScale.py
+21  expSlopeAtOne.py
+22  expSlope.py
+23  poly.py
+24
+25  triangleScaler.py
+26
+27  Start simply with an independent variable &quot;a&quot; and a dependent variable &quot;b&quot;.
+28  We can think of b as a function of a: b = f(a).
+29  We can think of putting a vector &quot;A&quot; of values into f and getting a vector &quot;B&quot; out.</code></pre></div>
+<p>At <strong>0:28:00</strong> (<code>t_01680s.png</code>), a PowerShell window shows an older numeric table above the line <strong><code>.\src\piCalc.py</code></strong>. It helps explain the π recognition; this is <em>not</em> output of the identity script. The column headings and the invocation that produced the table are not in this view. Selected first and last visible rows (spacing normalized):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>24     | 3.1326286133 | 3.1596599421 | 0.2610523844401031
+196608 | 3.1415926453 | 3.1415926539 | 3.195793299683854e-05
+393216 | 3.1415936698 | 3.1415926537 | 1.5978971709439223e-05</code></pre></div>
+</section><section id="s-45" class="passage"><h3 class="source-heading">Historical screen record · <code>jstruct.py</code>: integer round trip, first footer (0:28:40–0:33:00)</h3>
+<p>Assembled visual reconstruction, not one photographed file or a polished substitute. The Sublime tab reads <strong><code>jstruct.py</code></strong>, lower-case. In <code>t_01720s.png</code> (<strong>0:28:40</strong>), lines 1–30 are on screen, but line 2 extends beyond the editor&#39;s right edge. <code>t_01740s.png</code> (<strong>0:29:00</strong>) independently shows lines 4–33; <code>t_01800s.png</code> (<strong>0:30:00</strong>) supplies the overlapping lines 19–42. Their shared statements agree; this does not prove that every character outside the sampled views was unchanged. The longer note visible later is quoted separately.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1  &quot;&quot;&quot;
+ 2  Note: The Python language specification only guarantees that id() returns[remainder not visible]
+ 3  &quot;&quot;&quot;
+ 4
+ 5  import sys
+ 6  import ctypes
+ 7
+ 8  idSize = (sys.maxsize.bit_length() + 1)
+ 9  print(f&quot;Python ID size: {idSize} bits&quot;)
+10
+11  octet = bytearray(int(idSize/8))
+12  print(f&quot;Bytes: {octet}&quot;)
+13
+14  obj = 123.45
+15  objId = id(obj)
+16  print(f&quot;obj id: {hex(objId)}&quot;)
+17
+18  octet[0] = objId &amp; 0xff
+19  octet[1] = (objId &amp; 0xff00) &gt;&gt; 8
+20  octet[2] = (objId &amp; 0xff0000) &gt;&gt; 16
+21  octet[3] = (objId &amp; 0xff000000) &gt;&gt; 24
+22  octet[4] = (objId &amp; 0xff00000000) &gt;&gt; 32
+23  octet[5] = (objId &amp; 0xff0000000000) &gt;&gt; 40
+24  octet[6] = (objId &amp; 0xff000000000000) &gt;&gt; 48
+25  octet[7] = (objId &amp; 0xff00000000000000) &gt;&gt; 56
+26
+27  print(f&quot;Bytes: {octet}&quot;)
+28
+29  mem = octet[0]
+30  mem |= octet[1] &lt;&lt; 8
+31  mem |= octet[2] &lt;&lt; 16
+32  mem |= octet[3] &lt;&lt; 24
+33  mem |= octet[4] &lt;&lt; 32
+34  mem |= octet[5] &lt;&lt; 40
+35  mem |= octet[6] &lt;&lt; 48
+36  mem |= octet[7] &lt;&lt; 56
+37  print(hex(mem))
+38
+39  [low-level address-to-object operation deliberately not reproduced]
+40
+41  print(back)
+42  print(type(back))</code></pre></div>
+<p>Lines 14–16 select the <strong>identity</strong>, not the float&#39;s internal data. Lines 18–27 write one byte per slot; lines 29–37 reassemble exactly that integer. Line 39 is readable in the original, not cropped: it uses C interoperability to treat the rebuilt number as identifying an existing Python object and assigns the resulting object to <strong><code>back</code></strong>. Lines 41–42 ask only for its value and type. Nothing in this first footer checks whether the two names refer to different objects.</p>
+<p>Observed PowerShell run, fully readable at <strong>0:30:45</strong> (<code>t_01845s.png</code>); also visible at <strong>0:31:00</strong>. Note the printable lowercase <code>l</code> after <code>\xad</code>. The bare script path below the output is a separate command, followed by a prompt with no intervening result text; it is not the invocation above the seven result lines.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>(Numerical) PS C:\com\joesta\Numerical&gt; py .\src\jstruct.py
+Python ID size: 64 bits
+Bytes: bytearray(b&#39;\x00\x00\x00\x00\x00\x00\x00\x00&#39;)
+obj id: 0x1d9a06cadf0
+Bytes: bytearray(b&#39;\xf0\xadl\xa0\xd9\x01\x00\x00&#39;)
+0x1d9a06cadf0
+123.45
+&lt;class &#39;float&#39;&gt;
+(Numerical) PS C:\com\joesta\Numerical&gt; .\src\jstruct.py
+(Numerical) PS C:\com\joesta\Numerical&gt;</code></pre></div>
+</section><section id="s-46" class="passage"><h3 class="source-heading">Historical screen record · The diagnostic was edited before it was run (0:34:00–0:49:00)</h3>
+<p>Separate observations of the same editor footer, not one combined file. At <strong>0:34:00</strong>, line 43 is blank. At <strong>0:34:40</strong> (<code>t_02080s.png</code>) the text reaches the closing brace and parenthesis but lacks the closing string quote. The still does not show that draft being run:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>43  print(f&quot;id obj: {id(obj)})</code></pre></div>
+<p>At <strong>0:35:00</strong> (<code>t_02100s.png</code>), line 43 is complete. At this moment line 44 still repeats the label <code>id obj:</code> and has an empty call. No error from this state is on screen.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>43  print(f&quot;id obj: {id(obj)}&quot;)
+44  print(f&quot;id obj: {id()}&quot;)</code></pre></div>
+<p>At <strong>0:36:00</strong> (<code>t_02160s.png</code>), the second label <em>and</em> the argument are different. The earlier value and type prints remain above the new comparison; <strong>0:37:00</strong> and <strong>0:38:00</strong> confirm the same footer:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>41  print(back)
+42  print(type(back))
+43  print(f&quot;id obj: {id(obj)}&quot;)
+44  print(f&quot;id back: {id(back)}&quot;)</code></pre></div>
+<p>The later terminal run is partly visible beside this footer and fully readable in older scrollback at <strong>0:50:00</strong>, <code>t_03000s.png</code>. It answers the test directly. Its identity and bytes differ from the first run; do not put these new decimal identity lines below the <em>first</em> run&#39;s hex number.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>(Numerical) PS C:\com\joesta\Numerical&gt; py .\src\jstruct.py
+Python ID size: 64 bits
+Bytes: bytearray(b&#39;\x00\x00\x00\x00\x00\x00\x00\x00&#39;)
+obj id: 0x1eb898cadf0
+Bytes: bytearray(b&#39;\xf0\xad\x8c\x89\xeb\x01\x00\x00&#39;)
+0x1eb898cadf0
+123.45
+&lt;class &#39;float&#39;&gt;
+id obj: 2111136640496
+id back: 2111136640496</code></pre></div>
+<p>At <strong>0:43:00</strong> (<code>t_02580s.png</code>) the source note is readable with wrapping. The full text below belongs to this view; it recovers the subject of the earlier clipped line but does not prove that its off-screen suffix was identical earlier. Line 2 is one editor line, not five separate Python comments:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1  &quot;&quot;&quot;
+ 2  Note: The Python language specification only guarantees that id() returns a unique and constant integer for the lifetime of the object. While CPython uses memory addresses, other implementations (like PyPy or Jython) may use arbitrary integer counters or garbage collector handles.
+ 3  &quot;&quot;&quot;</code></pre></div>
+<p>At <strong>0:48:45</strong> (<code>t_02925s.png</code>), line 45 is blank; at <strong>0:49:00</strong> (<code>t_02940s.png</code>) its complete visible text is:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>45  int(obj)</code></pre></div>
+<p>This expression returns an integer; it neither assigns it nor prints it in a script. The existing terminal output ends in the identity comparison and does not demonstrate a run of line 45.</p>
+</section><section id="s-47" class="passage"><h3 class="source-heading">Historical screen record · The next file, behind PowerShell (0:50:00)</h3>
+<p>In <code>t_03000s.png</code> a different editor document is behind the terminal. The opening triple quote and the next three gutter numbers are visible. The first field is named <strong><code>ob_refcnt</code></strong>; the byte sequence in that row is note text, not a fresh object dump in the foreground. Prefix transcribed through the last visible character at the right edge:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1  &quot;&quot;&quot;
+ 2  Python Object:
+ 3  Offset Size Field Meaning
+ 4  0-7 8 bytes ob_refcnt (Reference Count)\x01\x00\x00\x00\x00\x00\x00\x00 -[remainder not visible]</code></pre></div>
+<p>The next two rows have hidden left sides and clipped right sides. Their field labels cannot be recovered here in full. These excerpts start at the first byte of each readable sequence and continue to the cropped right edge; no offset, field name or missing sentence ending has been supplied:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>[left portion omitted/obscured]`c\x0f#\xf9\x7f\x00\x00 -&gt; Memory addr[remainder not visible]
+[left portion omitted/obscured]\xaeG\xe1z\x14\xae(@ -&gt; IEE[remainder not visible]</code></pre></div>
+<p>The last sequence contains eight bytes: <strong><code>ae 47 e1 7a 14 ae 28 40</code></strong>. Read as little-endian binary64, it gives <strong><code>12.34</code></strong> in a separate safe calculation. That verifies the interpretation of the <em>note&#39;s bytes</em>, not the identity, value or output of a new classroom run. Farther down are visible pieces of a size display, byte printing with an empty <code>end</code> string and masks involving <code>floatBytes[6]</code>. For example, the unobscured term <strong><code>((floatBytes[6] &amp; 0xf0) &gt;&gt; 4)</code></strong> selects the high four bits of that byte and shifts them to the low end. The missing left sides conceal the full expressions and their assignment targets; this still is not a source for a reconstructed runnable program.</p>
+<p>The completed prompt line is <strong><code>.\src\floatBytes.py</code></strong>. On the next line <strong><code>py</code></strong> is followed by the cursor and the visible path <strong><code>.\src\floatBytes.py</code></strong>. This still does not establish how much was typed versus suggested or show any result beneath it. The captioned proposal to run the GUI is later than this still. The visible identity run above the new prompt belongs to <strong><code>jstruct.py</code></strong>, not either float-value tool.</p>
+</section><section id="s-48" class="passage"><h3 class="source-heading">Historical scratchpad — widths, weights, and two possible keys (0:52:00–1:17:00)</h3>
+<p>These are observed Sublime Text scratch states, not Python, a saved source file, or terminal output. Numbers left of the bar reproduce the editor gutter; the bars are editorial separators, not text to type. An empty numbered line was visibly blank. The open PowerShell window contains application startup messages (including Kivy), not an evaluation of the expressions. The caret, selection shading, and matching-text highlights are not characters. Source filenames below are requested-time PNGs.</p>
+<p><strong>Padded then unpadded.</strong> At 0:52:00 (<code>t_03120s.png</code>) only the first two lines below are present. At 0:53:00 (<code>t_03180s.png</code>) the editor shows this four-line state. Read the first numeral as decimal and the second as binary; the appended decimal example asks a different question about precision.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>1 | 00005
+2 | 0000000101
+3 |
+4 | 5.00</code></pre></div>
+<p>At 0:54:00 (<code>t_03240s.png</code>) the numbered text is just <code>1 | 5</code> and <code>2 | 101</code>. At 0:54:30 (<code>t_03270s.png</code>) the successive widths are present:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>1 | 5
+2 | 101
+3 | 0101
+4 | 00101</code></pre></div>
+<p>The later <code>5.00</code> appears on line 6 at 0:57:00 (<code>t_03420s.png</code>), not on line 4 of the width comparison. Line 8 reads <code>5.75</code> at 0:58:00 (<code>t_03480s.png</code>) and line 10 reads <code>575</code> at 0:59:00 (<code>t_03540s.png</code>). Neither one overwrites the other. By 1:01:00 (<code>t_03660s.png</code>) line 12 expands <code>575</code>; line 13 is still blank there.</p>
+<p><strong>A change of base in progress.</strong> At 1:02:00 (<code>t_03720s.png</code>) the final term on line 15 still has a ten. Carets here mean powers in arithmetic notation.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>12 | 5*100 + 7*10 + 5*1
+13 | 5*10^2 + 7*10^1 + 5*10^0
+14 |
+15 | 5*2^2 + 7*2^1 + 5*10^0
+16 |</code></pre></div>
+<p>At 1:03:00 (<code>t_03780s.png</code>), line 15 instead reads:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>15 | 5*2^2 + 7*2^1 + 5*2^0</code></pre></div>
+<p>Changing the weights alone does not assign binary values to the marks <code>5</code> and <code>7</code>. The class considers both assignments rather than evaluating them as the decimal coefficients five and seven.</p>
+<p><strong>Two-state alphabets.</strong> At 1:05:00 (<code>t_03900s.png</code>) the in-progress line 17 shows <code>0 1</code>, with the caret after <code>0</code>. At 1:06:00 (<code>t_03960s.png</code>), the comma-separated list reads:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>16 |
+17 | 0, 1
+18 | true, false
+19 | yes, no
+20 | rocks, potatoes
+21 | on, off
+22 |</code></pre></div>
+<p><strong>Food-labelled place values in progress.</strong> At 1:08:00 (<code>t_04080s.png</code>), line 15 once again uses tens; the last coefficient on line 16 is still absent, not clipped. The five symbol pairs now occupy lines 18–22.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>15 | 5*10^2 + 7*10^1 + 5*10^0
+16 | pizza*10^2 + lazanga*10^1 + *10^0
+17 |</code></pre></div>
+<p><strong>Full later scratch state, 1:16:00 (<code>t_04560s.png</code>).</strong> All 24 gutter lines below are from one original. Both food rows are already legible by 1:09:00 (<code>t_04140s.png</code>); their selection at 1:16:00 does not alter the text. <code>lazanga</code> is the editor&#39;s spelling throughout these rows.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | 5
+ 2 | 101
+ 3 | 0101
+ 4 | 00101
+ 5 |
+ 6 | 5.00
+ 7 |
+ 8 | 5.75
+ 9 |
+10 | 575
+11 |
+12 | 5*100 + 7*10 + 5*1
+13 | 5*10^2 + 7*10^1 + 5*10^0
+14 |
+15 | 5*10^2 + 7*10^1 + 5*10^0
+16 | pizza*10^2 + lazanga*10^1 + pizza*10^0
+17 | lazanga*10^2 + pizza*10^1 + lazanga*10^0
+18 |
+19 | 0, 1
+20 | true, false
+21 | yes, no
+22 | rocks, potatoes
+23 | on, off
+24 |</code></pre></div>
+<p>Lines 1–10 keep count, width and measured fraction distinct. Lines 12–15 show ordinary decimal weights in this particular revision. Lines 16–17 exchange the two labels in every position; lines 19–23 give additional possible alphabets. At 1:17:00 (<code>t_04620s.png</code>) the cursor is back on line 16, but both food rows <strong>still show powers of ten</strong>. The class acknowledges the need for powers of two during the following discussion; the verified binary totals in the teaching section use that intended correction, not the literal tens in this frame.</p>
+</section><section id="s-49" class="passage"><h3 class="source-heading">1:20:00–1:33:00 — Numbered scratchpad: from 575 to 5.75 to an unfinished 0.7</h3>
+<p>The active Sublime Text plain-text tab is titled <strong><code>5</code></strong>. This is the instructor&#39;s handwritten-in-the-editor working, not an executable file, printed output or evidence of a save. The numbers left of the vertical bars reproduce the editor gutter; neither the bars nor those numbers are part of the text. The caret <code>^</code> denotes a power here. The spelling <code>lazanga</code> is on screen.</p>
+<p><em>Assembled visual reconstruction:</em> lines 1–15 come from <code>t_04800s.png</code> (1:20:00); lines 16–44 from <code>t_05580s.png</code> (1:33:00). The overlap at lines 16–26 agrees. The later frame does not establish whether off-screen lines 1–15 remained unchanged. Spaces in the column diagram represent visible alignment, not a claim about tabs or trailing spaces.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | 5
+ 2 | 101
+ 3 | 0101
+ 4 | 00101
+ 5 |
+ 6 | 5.00
+ 7 |
+ 8 | 5.75
+ 9 |
+10 | 575
+11 |
+12 | 5*100 + 7*10 + 5*1
+13 | 5*10^2 + 7*10^1 + 5*10^0
+14 |
+15 | 5*10^2 + 7*10^1 + 5*10^0
+16 | pizza*2^2 + lazanga*2^1 + pizza*2^0
+17 | lazanga*2^2 + pizza*2^1 + lazanga*2^0
+18 |
+19 | 0, 1
+20 | true, false
+21 | yes, no
+22 | rocks, potatoes
+23 | on, off
+24 |
+25 | 5.75
+26 | 5*10^0 + 7*10^-1 + 5*10^-2
+27 |
+28 |
+29 | 5*2^0 + 7*2^-1 + 5*2^-2
+30 |
+31 | 2^2 + 2^1 + 2^0 . 2^-1  2^-2  2^-3
+32 | 4   + 2   + 1  .  1/2   1/4   1/8
+33 | 0   + 0   +  0 .  1     0     0
+34 | 0   + 0   +  0 .  0     1     0
+35 | 0   + 0   +  0 .  1     1     0
+36 |
+37 | 101.11
+38 |
+39 | 0.7
+40 | 0.101
+41 | .075
+42 |
+43 |
+44 |</code></pre></div>
+<ul>
+<li>Lines 1–23 link leading zeros, decimal place values and alternative names for binary digits. Lines 25–26 move the decimal point relative to the same digits 5, 7 and 5. Line 29 preserves an abandoned setup; it is not the binary expansion of 5.75.</li>
+<li>Lines 31–35 are a chart, not equations to execute. Read each digit under its weight: the three rows select a half, a quarter, then both. Line 37 joins the earlier whole part to the fractional part.</li>
+<li>Lines 39–41 change bases <em>between</em> lines: decimal input, partial binary answer, decimal amount left. They do not show a completed expansion or a program result.</li>
+</ul>
+</section><section id="s-50" class="passage"><h4 class="source-heading">Earlier editor states: why the chart changed</h4>
+<p>These are separate observations of lines that changed while the instructor built the final chart. Blank lines and unchanged context are omitted here; line numbers refer to that particular frame, not the final listing above.</p>
+<table>
+<thead>
+<tr>
+<th>Requested frame</th>
+<th>Observed editor state</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1:22:00 · <code>t_04920s.png</code></td>
+<td>L29 <code>5*10^0 + 7*10^-1 + 5*10^-2</code></td>
+<td>A second copy of the decimal expansion; <code>10</code> selected.</td>
+</tr>
+<tr>
+<td>1:22:30 · <code>t_04950s.png</code></td>
+<td>L29 <code>5*2^0 + 7*2^-1 + 5*2^-2</code>; L33 <code>101.</code></td>
+<td>The base has changed but the coefficients have not. The separate whole-part prefix has no fractional digits yet.</td>
+</tr>
+<tr>
+<td>1:23:00 · <code>t_04980s.png</code></td>
+<td>L31 <code>2^2 + 2^1 + 5*2^0</code></td>
+<td>Mid-edit: an extra coefficient 5 remains in what becomes a row of place weights.</td>
+</tr>
+<tr>
+<td>1:24:00 · <code>t_05040s.png</code></td>
+<td>L32 <code>2   +</code>; L34 <code>101.</code></td>
+<td>Initial 2 under 2²; the spoken correction follows.</td>
+</tr>
+<tr>
+<td>1:24:35 · <code>t_05075s.png</code></td>
+<td>L32 <code>4   +  2   +  1  .</code></td>
+<td>Correct whole place values; the alignment is adjusted in the next minute frame.</td>
+</tr>
+<tr>
+<td>1:26:00 · <code>t_05160s.png</code></td>
+<td>L32 ends <code>1/2   1/4   1/8</code></td>
+<td>The chart now gives the values on both sides of the point.</td>
+</tr>
+<tr>
+<td>1:27:00, 1:27:30, 1:28:00 · <code>t_05220s.png</code>, <code>t_05250s.png</code>, <code>t_05280s.png</code></td>
+<td>L33, then L34, then L35 populated</td>
+<td>The half, quarter and three-quarters rows appear in sequence; at 1:28:00 L37 still reads <code>101.</code>.</td>
+</tr>
+<tr>
+<td>1:29:00 · <code>t_05340s.png</code></td>
+<td>L37 <code>101.11</code></td>
+<td>Whole and fractional parts finally appear together.</td>
+</tr>
+<tr>
+<td>1:30:00 → 1:31:00 · <code>t_05400s.png</code>, <code>t_05460s.png</code></td>
+<td>L39 <code>0.7</code>; L40 <code>0.</code> becomes <code>0.101</code>; L41 <code>.075</code></td>
+<td>New input, partial answer and remainder. No repeating tail is typed here.</td>
+</tr>
+</tbody></table>
+</section><section id="s-51" class="passage"><h3 class="source-heading">1:46:28 — <code>ieee754App.py</code>: numbered visual reconstruction</h3>
+<p>Sublime Text shows <code>C:\com\joesta\Numerical\src\ieee754App.py</code>. The numbers before the bars are the editor gutter, <strong>not Python to type</strong>. The display is assembled from overlapping views of the same filename, not recovered from a source repository. The code below follows the ordinary <code>range(24)</code> state; the temporary edits are recorded separately. A bracketed marker starts exactly where readable text stops. A literal <code>[</code> can therefore appear immediately before the marker. The editor is too narrow to establish the endings of some settings and explanatory strings; the rendered GUI message cannot establish the exact syntax used to produce it.</p>
+</section><section id="s-52" class="passage"><h4 class="source-heading">Layout, event wiring, and scrollable label — lines 1–57</h4>
+<p>The top is visible at 1:46:28 and 1:46:55 and confirmed at 1:56:47. Lines 30–59 come from 1:46:47; lines 49–78 also appear at 1:47:00. Line 30 and the overlapping widget/return lines anchor the assembly. The <code>sp</code> font-size strings are UI settings; they do not assign numeric precision.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>  1 | from kivy.app import App
+  2 | from kivy.uix.boxlayout import BoxLayout
+  3 | from kivy.uix.label import Label
+  4 | from kivy.uix.textinput import TextInput
+  5 | from kivy.uix.button import Button
+  6 | from kivy.uix.scrollview import ScrollView
+  7 | import struct
+  8 |
+  9 | class IEEE754(App):
+ 10 |     def build(self):
+ 11 |         rootLayout = BoxLayout(orientation=&#39;vertical&#39;, padding=15, spaci[remainder not visible]
+ 12 |
+ 13 |         title = Label(
+ 14 |             text=&#39;[b]IEEE 754 Encoding &amp; Decoding[/b]&#39;,
+ 15 |             markup=True,
+ 16 |             size_hint_y=None,
+ 17 |             height=40,
+ 18 |             font_size=&#39;28sp&#39;
+ 19 |         )
+ 20 |         rootLayout.add_widget(title)
+ 21 |
+ 22 |         inputLayout = BoxLayout(size_hint_y=None, height=50, spacing=10)
+ 23 |         self.input_text = TextInput(
+ 24 |             text=&#39;5.75&#39;,
+ 25 |             multiline=False,
+ 26 |             font_size=&#39;26sp&#39;,
+ 27 |             hint_text=&#39;Enter a decimal number&#39;
+ 28 |         )
+ 29 |         encodeBtn = Button(
+ 30 |             text=&#39;Encode&#39;,
+ 31 |             background_color=(0.1, 0.6, 0.8, 1),
+ 32 |             font_size=&#39;26sp&#39;
+ 33 |         )
+ 34 |         encodeBtn.bind(on_press=self.calculate)
+ 35 |
+ 36 |         inputLayout.add_widget(self.input_text)
+ 37 |         inputLayout.add_widget(encodeBtn)
+ 38 |         rootLayout.add_widget(inputLayout)
+ 39 |
+ 40 |         scroll = ScrollView()
+ 41 |         self.output = Label(
+ 42 |             size_hint_y=None,
+ 43 |             markup=True,
+ 44 |             font_size=&#39;24sp&#39;,
+ 45 |             halign=&#39;left&#39;,
+ 46 |             valign=&#39;top&#39;
+ 47 |         )
+ 48 |
+ 49 |         self.output.bind(
+ 50 |             width=lambda *x: setattr(self.output, &#39;text_size&#39;, (self.out[remainder not visible]
+ 51 |             texture_size=lambda *x: setattr(self.output, &#39;height&#39;, self.[remainder not visible]
+ 52 |         )
+ 53 |         scroll.add_widget(self.output)
+ 54 |         rootLayout.add_widget(scroll)
+ 55 |
+ 56 |         return rootLayout
+ 57 |</code></pre></div>
+<p>Lines 13–20 place a bold title using Kivy markup. Lines 22–38 store the entry on the app object, bind the button press to the calculation, then put both widgets into the root. Lines 40–56 configure a left/top-aligned report, attach property-change helpers, put it in a scroll view and return the entire layout. The input constructor, the press binding and the intervening code are visible; an Enter-to-calculate binding is not.</p>
+</section><section id="s-53" class="passage"><h4 class="source-heading">Callback entry, input error, zero guard and preview — lines 58–94</h4>
+<p>The opening is visible at 1:47:00 and 1:48:30; the broader viewport at 2:02:00 supplies the readable right-edge prefixes of lines 62, 66, 69 and 73. Lines 73–102 appear at 1:50:00 and 1:51:00. Their overlap fixes the indentation and the separation between the zero return and the ordinary conversion.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 58 |     def calculate(self, instance):
+ 59 |         try:
+ 60 |             val = float(self.input_text.text)
+ 61 |         except ValueError:
+ 62 |             self.output.text = &#39;[color=ff0000]Error: Please enter a vali[remainder not visible]
+ 63 |             return
+ 64 |
+ 65 |         steps = []
+ 66 |         steps.append(&quot;[b]=== ENCODING PROCESS (Base 10 -&gt; IEEE 754) ===[[remainder not visible]
+ 67 |
+ 68 |         sign = 1 if val &lt; 0 else 0
+ 69 |         steps.append(f&quot;[b]Step 1: Sign Bit (S)[/b]\n- Value is {&#39;negativ[remainder not visible]
+ 70 |
+ 71 |         absoluteValue = abs(val)
+ 72 |         if absoluteValue == 0:
+ 73 |             steps.append(&quot;Value is zero. IEEE 754 representation consist[remainder not visible]
+ 74 |             self.output.text = &quot;\n\n&quot;.join(steps)
+ 75 |             return
+ 76 |
+ 77 |         integerPart = int(absoluteValue)
+ 78 |         fractionPart = absoluteValue - integerPart
+ 79 |
+ 80 |         integerBinary = bin(integerPart)[2:]
+ 81 |
+ 82 |         fractionBinary = []
+ 83 |         f = fractionPart
+ 84 |         for _ in range(24):
+ 85 |             f *= 2
+ 86 |             bit = int(f)
+ 87 |             fractionBinary.append(str(bit))
+ 88 |             f -= bit
+ 89 |             if f == 0:
+ 90 |                 break
+ 91 |         frac_str = &quot;&quot;.join(fractionBinary)
+ 92 |
+ 93 |         steps.append(f&quot;[b]Step 2: Binary Conversion[/b]\n- Integer part[remainder not visible]
+ 94 |</code></pre></div>
+<p>At 1:48:12 the foreground app displays the entire <strong>rendered</strong> error, <code>Error: Please enter a valid floating-point number.</code>, for <code>5.75w</code> (lowercase <code>w</code>). The later editor partly covers this message. On the ordinary path the preview is built from the magnitude; the sign is handled separately. At 1:50:00 <code>-5.75</code> produces sign 1 with integer <code>101</code> and fractional <code>0.11</code>. Line 88 subtracts the extracted integer from the doubled remainder. Line 91 joins the collected character digits without separators.</p>
+</section><section id="s-54" class="passage"><h4 class="source-heading">Temporary edits to line 84 — do not splice these into the ordinary listing</h4>
+<table>
+<thead>
+<tr>
+<th>Requested frame</th>
+<th>Exact visible editor line (ignoring indentation here)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1:53:00</td>
+<td><code>84  for _ in range(24):</code></td>
+</tr>
+<tr>
+<td>1:54:00</td>
+<td><code>84  for _ in range(24:48):</code></td>
+</tr>
+<tr>
+<td>1:54:14</td>
+<td><code>84  for _ in range(24:48:2):</code></td>
+</tr>
+<tr>
+<td>1:54:30</td>
+<td><code>84  for _ in range(24):</code></td>
+</tr>
+</tbody></table>
+<p>The two colon forms appear during an explanation of start, stop and increment. They are edit states, not runs or syntax-error tracebacks. The guide&#39;s separate compile check rejects them; the intended comma-separated ranges and their different iteration counts are illustrated in the lesson.</p>
+</section><section id="s-55" class="passage"><h4 class="source-heading">Four-byte encoding, decoding report and driver — lines 95–121</h4>
+<p>Lines 95–104 are visible across 1:50:00, 1:52:00 and 1:57:00; the upper lines of the decoding report are visible at 1:57:00. Crucially, the earlier 1:46:37 event shows the bottom of this file, including lines 118–121; the bottom is <strong>not</strong> inferred from a generic Kivy template. The overlapping format, slice and exponent lines support the assembly, not an assertion that a later buffer was saved or rerun.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 95 |         packed = struct.pack(&#39;!f&#39;, val)
+ 96 |         integerField = struct.unpack(&#39;!I&#39;, packed)[0]
+ 97 |         binaryValue = f&quot;{integerField:032b}&quot;
+ 98 |
+ 99 |         signBit = binaryValue[0]
+100 |         exponentBits = binaryValue[1:9]
+101 |         mantissaBits = binaryValue[9:]
+102 |
+103 |         biasedExponent = int(exponentBits, 2)
+104 |         unbiasedExponent = biasedExponent - 127
+105 |
+106 |         steps.append(f&quot;[b]Step 3: Normalization &amp; Scientific Notation[/b[remainder not visible]
+107 |         steps.append(f&quot;[b]Step 4: Unbiased Exponent[/b]\n- Exponent E =[remainder not visible]
+108 |         steps.append(f&quot;[b]Step 5: Mantissa / Fraction (23 bits)[/b]\n- N[remainder not visible]
+109 |
+110 |         steps.append(f&quot;[b]Step 6: Final 32-bit Binary &amp; Hex Representati[remainder not visible]
+111 |
+112 |         steps.append(&quot;[b]=== DECODING PROCESS (IEEE 754 -&gt; Base 10) ===[[remainder not visible]
+113 |         steps.append(f&quot;1. [b]Extract Sign Bit:[/b] {signBit} -&gt;multiplie[remainder not visible]
+114 |         steps.append(f&quot;2. [b]Extract Exponent Bits:[/b] {exponentBits} =[remainder not visible]
+115 |         steps.append(f&quot;3. [b]Reconstruct Mantissa:[/b] Implicit leading[remainder not visible]
+116 |         steps.append(f&quot;4. [b]Compute Final Value:[/b] (-1)^{signBit} × 1[remainder not visible]
+117 |
+118 |         self.output.text = &quot;\n\n&quot;.join(steps)
+119 |
+120 | if __name__ == &#39;__main__&#39;:
+121 |     IEEE754().run()</code></pre></div>
+<p>Lines 95–97 use <code>val</code>, not <code>frac_str</code>. They yield and then format the unsigned integer view of the packed four bytes. Lines 99–104 divide the 32-character word into fields and remove the ordinary exponent bias. Lines 106–116 build explanatory output strings: normalization, unbiased exponent, fraction, final binary and hex, then the reverse interpretation. No independent binary-input widget is visible here. Line 118 replaces the existing label in one operation. Lines 120–121 launch an instance only when the file is run as the main module. No terminal invocation is inferred from that guard.</p>
+</section><section id="s-56" class="passage"><h4 class="source-heading">A separate tool, not a second version of the encoder</h4>
+<p>At 2:16:00 the open <code>Roadmap.md</code> identifies the lesson&#39;s standard, encoder and upcoming tool; these are <strong>roadmap entries</strong>, not executable statements or evidence that the listed documents were opened at this point.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>  8 | * doc/IEEE Standard 754-2019.pdf
+  9 | ieee754App.py
+ 10 | ulp.py
+ 11 | doc/Accuracy of Mathematical Functions.pdf
+ 12 | doc/How Many Decimals of Pi Do We Really Need.pdf</code></pre></div>
+<p>At 2:16:18 the separate ULP comparator reports <code>0x1.0000000000000p+0</code> for one. At 2:16:49 it reports <code>0x1.dcd6500000000p+29</code> for one billion, next-minus-current <code>1.1920928955078125e-07</code>. These are observations of the running comparator, not a recovered listing of <code>ulp.py</code> or output from <code>ieee754App.py</code>.</p>
+</section><section id="s-57" class="passage"><h3 class="source-heading">2:18:00 — Historical listing 6.1: numerical roadmap, not solver source</h3>
+<p>Sublime Text shows <strong><code>C:\com\joesta\Numerical\doc\Roadmap.md</code></strong>. The file is an agenda and scratch note. Lines 1–12 name tools and readings; lines 13–25 place the guessing game and the numerical solver among other examples. Lines 27–29 distinguish an independently supplied value <strong><code>a</code></strong> from a result <strong><code>b = f(a)</code></strong> and suggest passing a vector of inputs to obtain a vector of outputs. The note does not establish that any of the listed future examples ran during this discussion.</p>
+<p>Observed numbered editor lines, <code>t_08280s.png</code> through <code>t_08460s.png</code>; right edge of the wrapped sentences checked in <code>t_08340s.png</code>. The gutter is not text to enter. Lines 27 and 29 each occupy two display rows; they are rendered below as single logical lines. At 2:18:00 the caret is at the end of line 13. At 2:43:00 it is on line 25; this is not evidence that the file on that line was executed.</p>
+<p>The visible 29 agenda lines match the earlier roadmap listing in this appendix. In particular, lines 13–14 name the guessing game and solver; neither line contains their implementation.</p>
+</section><section id="s-58" class="passage"><h3 class="source-heading">2:21:30 — Historical listing 6.2: Square Root Guesser, recorded interface states</h3>
+<p>This is GUI history, not Python or terminal output. The fixed target is 69; the latest-square field and count change as guesses are submitted. Alignment below is editorial. The interface also shows <strong><code>Enter Guess:</code></strong>, <strong><code>Submit</code></strong> and <strong><code>Reset Game</code></strong>; no reset is supported by these frames.</p>
+<table>
+<thead>
+<tr>
+<th>Target time / source</th>
+<th>Input and history state</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2:21:30 / <code>t_08490s.png</code></td>
+<td>Blank entry; <code>Square of Guess: 64</code>; <code>Total Guesses: 1</code>.</td>
+</tr>
+<tr>
+<td>2:22:00 / <code>t_08520s.png</code></td>
+<td><code>8.2</code> in entry; <code>Square of Guess: 81</code>; <code>Total Guesses: 2</code>. Only 8 and 9 are in the history.</td>
+</tr>
+<tr>
+<td>2:23:00 / <code>t_08580s.png</code></td>
+<td>Entry blank; <code>Square of Guess: 68.89</code>; <code>Total Guesses: 4</code>.</td>
+</tr>
+<tr>
+<td>2:24:00 / <code>t_08640s.png</code></td>
+<td>Entry blank; latest square 68.9066, eight recorded guesses, as transcribed below.</td>
+</tr>
+</tbody></table>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Target Random Number: 69
+Square of Guess: 68.9066
+Total Guesses: 8
+
+Guess     Square
+8         64
+9         81
+8.2       67.24
+8.3       68.89
+8.4       70.56
+8.32      69.2224
+8.31      69.0561
+8.301     68.9066</code></pre></div>
+</section><section id="s-59" class="passage"><h3 class="source-heading">2:25:00 — Historical listing 6.3: squareRoot.py command and completed trace</h3>
+<p>Observed PowerShell, <code>t_08700s.png</code>, checked against <code>t_08730s.png</code>. The environment and path are part of the prompt; the command begins at <strong><code>py</code></strong>. Thirteen guess/difference lines follow, then the reported root and a new prompt. Previous Kivy/OpenGL initialization and shutdown messages sit <em>above</em> this command and are not output from the calculation below. No source listing, function signature, tolerance literal, or alternative run for 33 is visible.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>(Numerical) PS C:\com\joesta\Numerical&gt; py .\src\squareRoot.py
+guess: 2.5, diff: 3.75
+guess: 3.75, diff: -4.0625
+guess: 3.125, diff: 0.234375
+guess: 3.4375, diff: -1.81640625
+guess: 3.28125, diff: -0.7666015625
+guess: 3.203125, diff: -0.260009765625
+guess: 3.1640625, diff: -0.01129150390625
+guess: 3.14453125, diff: 0.1119232177734375
+guess: 3.154296875, diff: 0.050411224365234375
+guess: 3.1591796875, diff: 0.019583702087402344
+guess: 3.16162109375, diff: 0.004152059555053711
+guess: 3.162841796875, diff: -0.0035682320594787598
+guess: 3.1622314453125, diff: 0.0002922862768173218
+x: 10, sqrt: 3.1622314453125
+(Numerical) PS C:\com\joesta\Numerical&gt;</code></pre></div>
+<p>Read each row by squaring <strong><code>guess</code></strong> and subtracting that square from 10. The last two rows straddle √10; the last, positive residual says the final guess is a little low. At 2:25:30 the screen highlights the 10 in the summary line. At 2:42:00 part of the last difference is highlighted instead. Neither selection is another execution.</p>
+</section><section id="s-60" class="passage"><h2 class="source-heading">Micro-Learning Insights</h2>
+<p><em>Removable review sheet · CSCS1240F26, Session 35</em></p>
+<ul>
+<li><strong>Make a help request findable.</strong> In the opening discussion, posting where you are on a challenge was meant to help someone recognize a shared sticking point. “Here’s the challenge and the error I see” invites a more useful reply than a public ranking.</li>
+<li><strong>Ask what a byte array is a byte array <em>of</em>.</strong> Eight bytes taken from an object’s identity describe that integer in a chosen order. Eight bytes encoding a numerical value would answer a different question. A successful round trip proves only the transformation you tested.</li>
+<li><strong>State the codebook before reading the bits.</strong> The pizza–lasagna pattern can mean 5 or 2 without moving a single symbol. Ask separately which state means 1 and which column is worth 4.</li>
+<li><strong>Say the fraction aloud.</strong> “Five plus a half plus a quarter” explains why decimal <strong><code>5.75</code></strong> and binary <strong><code>101.11</code></strong> agree. Saying just “point one one” leaves the place weights hidden.</li>
+<li><strong>Watch the remainder, not just the digits.</strong> In the fraction loop, a remainder of zero is evidence of an exact finish. Reaching the loop limit with a nonzero remainder means only that the display stopped producing bits.</li>
+<li><strong>Undo the point shift.</strong> Moving the point in <strong><code>101.11₂</code></strong> two places left gives <strong><code>1.0111₂</code></strong>; the factor <strong><code>2²</code></strong> restores the scale. The exponent field records that scale with a bias, not the number of bits after the point.</li>
+<li><strong>Ask which format made the display.</strong> The app’s 32-bit field breakdown has a sign, eight exponent bits, and 23 stored fraction bits. A Python float and the app’s binary32 representation are not interchangeable measurements of spacing.</li>
+<li><strong>Check the application’s units.</strong> A converter may have many levels while a sensor uses only some of them. In the square-root puzzle, an error measured in the square and an error measured in the root are likewise different quantities.</li>
+<li><strong>Separate the first guess from the stopping rule.</strong> Knowing that 64 and 81 are neighboring squares gives you a starting bracket for 70. It does not tell you how many decimals a caller needs.</li>
+<li><strong>Ask who produced the error.</strong> Entering <code>5.75w</code> reaches the callback and produces a red error label. By contrast, <code>range(24:48:2)</code> was a temporary editor draft; the class did not show a traceback from running it.</li>
+<li><strong>Use the docs to check the format.</strong> The instructor’s suggestion was to use AI to find the official documentation, then verify the operation there. In <code>struct</code>, the difference between <code>!f</code> and <code>!I</code> is exactly the distinction this example needs.</li>
+<li><strong>Read the scale and the tolerance together.</strong> In JPL’s <em>How Many Decimals of Pi Do We Really Need?</em>, 15 decimal places for navigation and 37 for a universe-sized circle describe different tasks. Neither is a rule to “always keep this many digits.”[3]</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

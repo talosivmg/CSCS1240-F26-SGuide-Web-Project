@@ -1,0 +1,1660 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 32 · Reading Grammars and Encoding UTF8 · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 32</div><header class="reader-head"><span class="eyebrow">Session 32 · Comprehensive</span><h1>Reading Grammars and Encoding UTF8</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_32_Reading_Grammars_and_Encoding_UTF8_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_32_Reading_Grammars_and_Encoding_UTF8_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> </div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">CSCS1240F26 · Session 32 | From grammar rules to UTF-8 bytes</option><option value="s-2">From text in a box to a question about bytes (0:00:01–0:03:29)</option><option value="s-3">The opening experiment: why do 16 characters need 23 bytes? (0:02:09–0:02:30)</option><option value="s-4">Two different events in the same window (0:02:49–0:03:05)</option><option value="s-5">Follow the document trail: RFC → character set → standards body (0:03:29–0:08:30)</option><option value="s-6">Find the working group, then check which C document you opened (0:08:30–0:13:43)</option><option value="s-7">Read a grammar without mistaking the notation for source code (0:13:43–0:18:25)</option><option value="s-8">Build a C identifier one character at a time (0:18:05–0:23:59)</option><option value="s-9">How did the language get its rules? (0:24:00–0:31:12)</option><option value="s-10">A name you can build, character by character (0:31:12–0:36:56)</option><option value="s-11">Read the grammar from the largest unit down (0:37:00–0:42:00)</option><option value="s-12">Why a UTF-8 document defines words like SHALL (0:42:15–0:45:56)</option><option value="s-13">What was the stakeholder actually promised? (0:45:56–0:48:59)</option><option value="s-14">Read the two sides of the UTF-8 table | 0:49:00</option><option value="s-15">Why hex fits binary | 0:51:11</option><option value="s-16">A symbol, its number, and its appearance | 0:54:19</option><option value="s-17">Work the cross one hex digit at a time | 0:58:17</option><option value="s-18">A five-digit code point | 1:01:42</option><option value="s-19">Why UTF-8 keeps ASCII intact | 1:05:36</option><option value="s-20">Where the next range begins and ends | 1:12:14</option><option value="s-21">How eleven bits travel in two bytes (1:15:00–1:18:50)</option><option value="s-22">Reading three and four octets in order (1:18:50–1:24:03)</option><option value="s-23">Reading the RFC as a grammar (1:24:03–1:31:39)</option><option value="s-24">From the byte patterns to Python: what an encoder returns (1:31:40–1:35:38)</option><option value="s-25">The hand calculation: make two bytes from one unchanged number (1:35:06–1:47:16)</option><option value="s-26">Reading the bytes back: decoding is not validation</option><option value="s-27">Why practice doing this by hand? (1:47:21–1:49:33)</option><option value="s-28">Syntax to remember</option><option value="s-29">Knowledge check</option><option value="s-30">Answer key</option><option value="s-31">Library of definitions</option><option value="s-32">Historical appendix · Numbered screen code, grammar and scratch work</option><option value="s-33">utf8.py : from input text to bytes and back to the window</option><option value="s-34">N3998 Annex A: tokens and keywords (0:14:00; 0:18:22)</option><option value="s-35">N3998: the recursive identifier rule and its terminal characters (0:18:22–0:23:35)</option><option value="s-36">C working draft: the grammar as displayed</option><option value="s-37">2. A.2.4: spelling a universal character name</option><option value="s-38">3. A.4: the preprocessor has grammar, too</option><option value="s-39">4. A.3.4: a translation unit is a nonempty sequence</option><option value="s-40">Historical scratch: RFC table, code-point digits and ASCII boundaries</option><option value="s-41">1. Reference pasted above the calculations | 0:50:40, t03040.png</option><option value="s-42">2. The cross: a correct label above incorrect bits | 0:58:35–1:02:00</option><option value="s-43">3. The emoji: five nibbles regrouped | 1:02:00–1:05:00</option><option value="s-44">4. First-row endpoint, next value, and second-row endpoint | 1:08:00–1:14:20</option><option value="s-45">Historical worksheet: the UTF-8 range table and RFC scratchpad</option><option value="s-46">Historical scratchpad: two-byte mask worksheet (1:36:00–1:49:00)</option><option value="s-47">Micro-Learning Insights</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=32">Search session 32</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">CSCS1240F26 · Session 32 | From grammar rules to UTF-8 bytes</h1>
+<p><strong>Worked teaching companion</strong> · <a href="https://www.youtube.com/watch?v=5aVtm-oPRzQ">Class recording: CSCS1240F26 32, JoesTA</a></p>
+<p>The app’s opening result makes a useful puzzle: <strong>16 characters, 23 bytes</strong>. If a character is a number, why doesn’t each character take one byte? The instructor takes a deliberate detour through a C language standard to teach a reading skill: follow a named rule down to the symbols it actually permits. The same skill unlocks the UTF-8 rule table. By the end, you can take the bits of one character number, predict the exact bytes Python will build, and read the number back from those bytes.</p>
+<p><strong>How to use the companion.</strong> Follow the classroom sequence on a first read. To work the encoding by hand, jump to the four byte patterns, then the two-octet scratch trace. Use the knowledge check before consulting the answer key. The historical appendix preserves screen states and their limits separately from the explanations; its gutter numbers are not part of any program. The last appendix can be removed without losing any worked example.</p>
+<p><strong>Source coverage.</strong> The public recording title, channel, and video ID match this session. The full retrieved English auto-caption track has 2,197 ordered cues, from 0:00:01.120 to the final sign-off at 1:49:33.560. The video stream is 1:49:34.083 long. There are brief intervals without captions; that does not establish silence. Visual evidence comprises 158 verified frames, including every whole-minute target from 0:00:00 through 1:49:00 and additional event frames, including the opening app result and rapid editor scroll. Timestamps identify requested seeks, not exact decoded-frame timestamps. Displayed code, speech, guide reconstructions, and independent Python results are labeled separately. No earlier AI guide supplies lesson evidence.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">From text in a box to a question about bytes (0:00:01–0:03:29)</h2>
+<p>At the opening, Kat&#39;s Discord post is a link to <em>How I released a game that has no assets</em>. The instructor raises the distinction between writing code and supplying assets, but postpones interpreting the video rather than assuming how the game works. An earlier post on the same screen names <strong><code>binOp.py</code></strong>, <strong><code>base64App.py</code></strong> and <a href="https://github.com/joes-ta/F26Demo">the F26Demo repository</a>; it reports that the Base64 app had been committed in its broken state. That is a report about a previous session, not a failure of today&#39;s UTF-8 app.</p>
+<p>At 0:01:07 the instructor proposes reversing the order of the previous topics: before using Base64 to represent bytes, find out how text became bytes.</p>
+</section><section id="s-3" class="passage"><h3 class="source-heading">The opening experiment: why do 16 characters need 23 bytes? (0:02:09–0:02:30)</h3>
+<p>The instructor returns to an app seen at the end of the previous class and asks how the bits and bytes on its screen got there. Start with its actual input: <strong><code>Hello, 🌍! Café 🚀</code></strong>. Before the breakdown, the window already says <strong><code>Characters: 16 | UTF-8 Bytes: 23</code></strong>. Its result area still reads <strong><code>Results will appear here...</code></strong> (0:02:18, <code>t00138.png</code>). At 0:02:24 (<code>t00144.png</code>), the same field and counter appear above four populated sections. These are before-and-after observations, not evidence that the instructor typed this particular string. It is also the default in the editor.</p>
+<table>
+<thead>
+<tr>
+<th>Observed result heading</th>
+<th>What appears under it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Original Text:</td>
+<td>The text from the field. Both emoji positions render as small missing-glyph boxes in the GUI, rather than as recognizable pictures.</td>
+</tr>
+<tr>
+<td>Hexadecimal Byte Stream:</td>
+<td>The 23 bytes below, with a literal <code>0x</code> before each.</td>
+</tr>
+<tr>
+<td>Binary Byte Stream:</td>
+<td>The <strong>same</strong> bytes, in the same order, each written with eight binary digits.</td>
+</tr>
+<tr>
+<td>Decoded Result:</td>
+<td>Visibly matches Original Text, including the two glyph boxes. The editor default and the reported bytes independently identify the underlying symbols.</td>
+</tr>
+</tbody></table>
+<p><strong>Observed GUI streams</strong> (display wrapping reflowed only; groups are individual bytes):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x48 0x65 0x6C 0x6C 0x6F 0x2C 0x20
+0xF0 0x9F 0x8C 0x8D 0x21 0x20 0x43 0x61 0x66
+0xC3 0xA9 0x20 0xF0 0x9F 0x9A 0x80
+
+01001000 01100101 01101100 01101100 01101111 00101100 00100000
+11110000 10011111 10001100 10001101 00100001 00100000 01000011 01100001 01100110
+11000011 10101001 00100000 11110000 10011111 10011010 10000000</code></pre></div>
+<p>The first byte, <strong><code>0x48</code></strong>, and the first binary group, <strong><code>01001000</code></strong>, are two ways to write the same number for <strong><code>H</code></strong>. The 13 ASCII characters each take one byte. The single precomposed <strong><code>é</code></strong> takes two; <strong><code>🌍</code></strong> and <strong><code>🚀</code></strong> take four apiece. That accounts for all 23 bytes without treating any space or punctuation as invisible. A missing picture in the font is not, by itself, a missing character in the data. <em>Independent check:</em> Python&#39;s UTF-8 codec applied to the editor literal reproduced the 16/23 counts and both complete displayed streams using the screen&#39;s formatting expressions. This was not a second classroom GUI run.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>binOp.py</code></strong>, <strong><code>base64App.py</code></strong>, <strong>F26Demo</strong> — the Discord post identifies the previous committed work, not an error from the UTF-8 run.</li>
+<li><strong><code>Hello, 🌍! Café 🚀</code></strong> — the prefilled example, including the exclamation mark immediately after the globe.</li>
+<li><strong><code>Characters: 16 | UTF-8 Bytes: 23</code></strong> — two different measurements; Python string length counts code points here, not encoded bytes.</li>
+<li><strong><code>Results will appear here...</code></strong> — the counts are initialized before the full report exists.</li>
+<li><strong><code>0x48</code></strong>, <strong><code>01001000</code></strong> — the same first byte in hexadecimal and binary, not two successive transformations of the text.</li>
+<li><strong><code>é</code></strong> → <code>C3 A9</code>; <strong><code>🌍</code></strong> → <code>F0 9F 8C 8D</code>; <strong><code>🚀</code></strong> → <code>F0 9F 9A 80</code> — the three characters that make the byte count exceed the character count.</li>
+</ul>
+</section><section id="s-4" class="passage"><h3 class="source-heading">Two different events in the same window (0:02:49–0:03:05)</h3>
+<p>The instructor locates <strong><code>utf8.py</code></strong> and recalls going through the Kivy interface last time. The editor shows a useful design distinction the narration does not spell out: editing the text recalculates the counts; pressing <strong><code>Process Full UTF-8 Breakdown</code></strong> builds the detailed report. The app does not need a button press to tell you the starting length. Conversely, the text-change handler shown here does not clear or rebuild an old report. If the user edits after processing, the counts can describe the new text while the report still describes the previous press. That last point follows from the callbacks, not an observed on-screen edit.</p>
+<p><strong>Annotated teaching version — guide-added comments; selected controls in execution order; the layout is abbreviated, not a complete Kivy file.</strong> The root is a vertical box; the heading and prompt sit above a single-line field, followed by a count label, button and scroll container. <strong><code>build</code></strong> creates the controls; binding a method registers it for a future event rather than calling it now.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code># Inside build(self); selected layout arguments only. The source&#39;s line 68 is clipped.
+rootLayout = BoxLayout(orientation=&#39;vertical&#39;, padding=15)  # Stack the controls vertically.
+# Two labels above the field supply the title and prompt; see the numbered listing.
+self.messageText = TextInput(text=&quot;Hello, 🌍! Café 🚀&quot;, multiline=False,
+                             size_hint_y=None, height=45)  # One line, initially the 16-character sample.
+self.messageText.bind(text=self.messageChange)            # Subscribe to future text changes.
+rootLayout.add_widget(self.messageText)                   # Place this field beneath the prompt.
+self.statisticLabel = Label(text=&quot;&quot;, markup=True,
+                            size_hint_y=None, height=30)  # Start with a new, empty count label.
+rootLayout.add_widget(self.statisticLabel)                # Place it beneath the input.
+processButton = Button(text=&quot;Process Full UTF-8 Breakdown&quot;, size_hint_y=None,
+                       height=50, background_color=(0.1, 0.5, 0.8, 1))  # New button for the report.
+processButton.bind(on_press=self.process)                 # A press requests a report; no call yet.
+rootLayout.add_widget(processButton)                      # Place the button after the counts.
+self.resultLabel = Label(text=&quot;Results will appear here...&quot;, halign=&#39;left&#39;,
+                         valign=&#39;top&#39;, markup=True)       # New report label, initially a placeholder.
+# Line 116 also binds the result label&#39;s size; only its prefix survives in the screen record.
+scroll = ScrollView(size_hint=(1, 1))                     # New container for the result label.
+scroll.add_widget(self.resultLabel)                       # Put the report inside the container.
+rootLayout.add_widget(scroll)                             # Add the container, not a second report.
+self.updateStats(self.messageText.text)                   # Set counts to 16 and 23 before any edits.
+return rootLayout                                         # Return the assembled layout to the app.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def messageChange(self, instance, value):  # Kivy supplies the field and its new text.
+    self.updateStats(value)               # Forward the new text, not the widget, for counting.
+
+def updateStats(self, text):              # Same operation at startup and after an edit.
+    charCount = len(text)                 # 16 code points for the default text.
+    encoded = encode(text)                # Obtain its encoded bytes.
+    octetCount = len(encoded)             # 23 bytes; the existing count label is updated next.
+    # The historical label assignment is right-clipped; its rendered values appear above.</code></pre></div>
+<p>On a press, <strong><code>process</code></strong> reads the current value of the text field and encodes it once for this report. Each list comprehension works through that one byte sequence; it does not create a different encoding. The decoder receives the bytes themselves, not the space-separated hex or binary <em>display strings</em>.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code># Normal path inside process(self, instance); guide-added comments.
+text = self.messageText.text                          # Read the current field, not a hard-coded example.
+encoded = encode(text)                                # The demo text yields 23 bytes.
+hexDisplay = &quot; &quot;.join([f&quot;0x{b:02X}&quot; for b in encoded])  # e.g. byte 72 → 0x48.
+binaryDisplay = &quot; &quot;.join([f&quot;{b:08b}&quot; for b in encoded]) # Same byte → 01001000.
+decoded = decode(encoded)                             # Recover text from these bytes.
+result = (                                            # Adjacent strings make one report.
+    f&quot;[b]Original Text:[/b]\n{text}\n\n&quot;                 # Source text below a bold heading.
+    f&quot;[b]Hexadecimal Byte Stream:[/b]\n{hexDisplay}\n\n&quot; # Two uppercase hex digits per byte.
+    f&quot;[b]Binary Byte Stream:[/b]\n{binaryDisplay}\n\n&quot;   # Eight bits per byte.
+    f&quot;[b]Decoded Result:[/b]\n{decoded}&quot;                 # Recovered text comes last.
+)
+self.resultLabel.text = result                         # Change the on-screen label; no print call.</code></pre></div>
+<p>The result label aligns its text at the top left and interprets markup, so <strong><code>[b]</code></strong> marks headings rather than becoming part of the report. The visible <strong><code>except</code></strong> branch instead constructs a red <strong><code>Error:</code></strong> message from an exception; no error is shown in the opening breakdown. The direct-execution guard calls <strong><code>Utf8().run()</code></strong>. At 0:02:35 <strong>PowerShell 7 (x64)</strong> shows Kivy 2.3.1, Python 3.12.7 and <strong><code>Start application main loop</code></strong>—startup messages, not the breakdown. Exception handling does not mean every malformed byte input raises an exception.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><p><strong><code>TextInput</code></strong>, <strong><code>Button</code></strong>, <strong><code>Label</code></strong> — supply the input, action and display widgets. <strong><code>BoxLayout</code></strong> arranges them; <strong><code>ScrollView</code></strong> holds the report.</p>
+</li>
+<li><p><strong><code>Utf8().run()</code></strong>, <strong>PowerShell 7 (x64)</strong> — the guarded call starts the app; the console shows startup information while the GUI shows the byte stream.</p>
+</li>
+<li><p><strong><code>utf8.py</code></strong> — the source file shown beside the Explorer listing; the screen is a scroll through code, not a sequence of edits.</p>
+</li>
+<li><p><strong><code>build</code></strong>, <strong><code>rootLayout</code></strong> — create the window contents and return the assembled vertical layout.</p>
+</li>
+<li><p><strong><code>self.messageText.bind(text=self.messageChange)</code></strong> — rerun the count calculation when the field&#39;s text changes.</p>
+</li>
+<li><p><strong><code>self.updateStats(self.messageText.text)</code></strong> — initialize the counts before any user edit; <code>len(text)</code> and <code>len(encoded)</code> measure different objects.</p>
+</li>
+<li><p><strong><code>Process Full UTF-8 Breakdown</code></strong>, <strong><code>process</code></strong> — the button is bound to the method that rereads the field and prepares a full report.</p>
+</li>
+<li><p><strong><code>0x{b:02X}</code></strong>, <strong><code>{b:08b}</code></strong> — render one byte with leading zeros as needed; the space passed to <code>join</code> separates neighboring byte representations.</p>
+</li>
+<li><p><strong><code>self.resultLabel.text</code></strong> — assigning the completed string changes the GUI, whereas <code>decode</code> returns a string to its caller.</p>
+</li>
+<li><p><strong><code>ScrollView</code></strong> — holds the result label, not the input or counts. <strong><code>except Exception as e</code></strong> — handles a raised exception in the guarded processing code, not every potentially invalid input.</p>
+</li>
+</ul>
+<p>The opening scroll also shows the two conversion functions. At 0:03:05–0:03:29 the instructor singles out their shifts and masks: why do these operations produce UTF-8 rather than an arbitrary arrangement of bits? The class turns to the standard before working through the arithmetic.</p>
+</section><section id="s-5" class="passage"><h2 class="source-heading">Follow the document trail: RFC → character set → standards body (0:03:29–0:08:30)</h2>
+<p>Searching the RFC Editor for UTF-8 leads to <strong>RFC 3629</strong>, <em>UTF-8, a transformation format of ISO 10646</em> (0:04:00). The header identifies F. Yergeau, November 2003, <strong>STD 63</strong>, and <strong><code>Obsoletes: 2279</code></strong>. The page actually labels this RFC an <strong>Internet Standard</strong>. Its title distinguishes two jobs: the coded character set supplies numbered positions for characters; the transformation format tells you how to represent those numbers as bytes. To understand the dependency, the instructor follows the number in the title instead of trying to infer the rules from the Python masks alone.</p>
+<p>The class asks: what makes a specification a <strong>formal standard</strong>? One participant describes a shared reference everyone can return to. The instructor adds the approval step: Microsoft can publish a specification others implement, but that act alone is not adoption as an ISO standard. The contrast is about who approved <em>this document</em>, not whether corporate work is useful or whether a widely adopted convention exists. The instructor connects this to seven-bit ASCII and ANSI (the American National Standards Institute), and to the economics of distributing documents: sales and membership can help support the work; some standards cost money, others or their working drafts are freely available.</p>
+<p>At 0:05:00–0:07:00 the screen is a search overview for <strong><code>ISO 10646</code></strong>, not a standards text. At 0:08:00 the <a href="https://www.iso.org/standard/69119.html">ISO catalogue entry</a> itself calls the subject <strong>Universal Coded Character Set (UCS)</strong>, identifies the 2017 publication as edition 5, and marks it <strong>Withdrawn</strong>. The listing shows 2,693 pages and JTC 1/SC 2. Its abstract mentions the structure of the codespace, the Basic Multilingual Plane and supplementary planes. A historical catalogue entry can explain what a document covers without being the edition to implement today.</p>
+<p><strong>Supplemental clarification.</strong> ISO&#39;s English name is <strong>International Organization for Standardization</strong>, not “International Standards Organization.” ISO describes national members nominating experts and voting on drafts, and document sales funding development and maintenance (<a href="https://www.iso.org/about">ISO: About us</a>). The <strong>International Electrotechnical Commission (IEC)</strong> is global, not Europe&#39;s counterpart to ANSI (<a href="https://www.iec.ch/about-us">IEC: About us</a>). Likewise, an RFC number identifies a document; here the <em>status label</em> is what establishes that RFC 3629 is an Internet Standard.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>RFC 3629 / STD 63</strong> — the UTF-8 standard on screen; RFC 2279 is its predecessor.</li>
+<li><strong>UCS</strong> — the character set referred to by ISO/IEC 10646, distinct from the UTF-8 byte format.</li>
+<li><strong>Formal standard</strong> — look for the approving organization, publication and edition, not just a familiar company or document title.</li>
+<li><strong>Withdrawn</strong> — the status of the particular 2017 edition shown, not withdrawal of the UCS itself.</li>
+<li><strong>ISO</strong> and <strong>IEC</strong> — distinct international bodies; a joint publication can carry both names.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">Find the working group, then check which C document you opened (0:08:30–0:13:43)</h2>
+<p>The plain <a href="https://www.open-std.org/">Open Standards directory</a> at 0:09:00 is useful precisely because its links expose the organization. Read <strong><code>ISO/IEC JTC1/SC22/WG14</code></strong> from left to right: joint technical committee → subcommittee → working group. <strong>SC 2</strong> lists character sets; <strong>SC 22</strong> lists programming languages and operating systems, including <strong>WG 9</strong> for Ada and <strong>WG 14</strong> for C. <strong>SC 34</strong> covers document description and processing languages; <strong>SC 35</strong> covers user interfaces. The numbers are addresses, not versions or steps in an approval vote. The instructor&#39;s aside about whether there was another JTC was tentative; this directory is not a census of committees.</p>
+<p>Who actually writes the document? In the instructor&#39;s account, people with different backgrounds work together, often with employers supporting their participation. The <strong>WG14</strong> home page at 0:11:00 points separately to projects, a document register, meetings, defect reports and older rationales. It says C23, ISO/IEC 9899, was adopted by ISO and IEC in 2024. A firm can contribute expertise or fund a participant without unilaterally deciding what all implementations must do.</p>
+<p>The <a href="https://www.open-std.org/JTC1/SC22/WG14/www/docs/n3998.pdf">next PDF, N3998</a>, is a different object. The viewer shows <strong>793 pages</strong> at 0:12:00. At 0:13:00 the cover explicitly reads <strong><code>ISO/IEC 9899:202y (en) — N3998 working draft</code></strong> (<em>Information technology — Programming languages — C</em>). The placeholder year and “working draft” matter more than the template words “INTERNATIONAL STANDARD.” The captions&#39; “3938” is not the number on the cover. The instructor&#39;s “one bite at a time” strategy is practical: use the outline to look up <strong>Language</strong>, <strong>Library</strong>, then the syntax annex. The language provides the building blocks; the standard library specifies facilities a programmer would otherwise have to write or obtain. The instructor compares Python&#39;s relatively small keyword set with all the programs and library facilities one can build using it. The spoken “30 or so” estimates are not definitive keyword counts.</p>
+<p><strong>Supplemental clarification.</strong> ISO lists <strong>ISO/IEC 9899:2024</strong> as the published fifth edition. Its scope includes syntax, constraints and semantic rules, not just the list of patterns in an annex (<a href="https://www.iso.org/standard/82075.html">ISO/IEC 9899:2024</a>). Cite the publication for the adopted edition; cite N3998 when reporting this screen.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>JTC 1 → SC 22 → WG 14</strong> — the actual route to C; <strong>SC 2</strong> leads toward character sets instead.</li>
+<li><strong>WG 9</strong>, <strong>SC 34</strong>, <strong>SC 35</strong> — Ada working group, documents subcommittee and user-interfaces subcommittee, respectively.</li>
+<li><strong>C23 / ISO/IEC 9899:2024</strong> — adopted C edition named on the WG14 site; the year in the nickname need not be the publication year.</li>
+<li><strong>N3998</strong> — separately opened C working draft with a 793-page viewer count and a placeholder date, not the published C23 PDF.</li>
+<li><strong>Language</strong>, <strong>Library</strong>, <strong>Annex A</strong> — look for language rules, supplied facilities, and a compact syntax summary in different places.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">Read a grammar without mistaking the notation for source code (0:13:43–0:18:25)</h2>
+<p>The instructor goes to <strong>Annex A</strong>, an appendix. The outline labels it informative; the page is a <em>summary</em>, with references back to the clauses. <strong>A.2.1 Lexical elements</strong> gives five possibilities for a token: <em>keyword, identifier, constant, string-literal, punctuator</em>. It also lists <strong>preprocessing-token</strong> separately, with alternatives such as <em>header-name</em> and <em>pp-number</em>. A keyword table is therefore not the entire vocabulary a C compiler encounters. <strong><code>return</code></strong> is literally on that table; a name a programmer chooses belongs to a different category. The visible N3998 table (transcribed in the historical appendix) has <strong>54 entries</strong>, not “30 or so.” That is a count of <em>this draft table</em>, not of all C editions or of Python.</p>
+<p>At 0:14:43 the instructor names <strong>Backus–Naur form (BNF)</strong>: a notation for saying exactly which arrangements of symbols are possible. Wikipedia is suggested for background on BNF and its variants. The class looks for <strong>Extended BNF (EBNF)</strong> and <strong>Augmented BNF (ABNF)</strong>, using a duplicate browser tab to keep its place. The document actually shown at 0:17:00 is the ABNF RFC: §2.1 explains that a rule name begins with a letter and can continue with letters, digits and hyphens. For example, <strong><code>&lt;rulename&gt;</code></strong> and <strong><code>&lt;RULENAME&gt;</code></strong> refer to the same rule; angle brackets are not required in that notation. This says nothing about whether two different capitalizations of a <em>C variable</em> are interchangeable.</p>
+<p><strong>Supplemental clarification.</strong> <a href="https://www.rfc-editor.org/rfc/rfc5234#section-2.1">RFC 5234 §2.1</a> defines ABNF rule names; <a href="https://www.iso.org/standard/26153.html">ISO/IEC 14977:1996</a> defines an Extended BNF notation. The search for both does not make RFC 5234 the EBNF standard. Read the notation conventions in the document you are actually using.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Annex A / A.2.1</strong> — summary of lexical rules, including <em>token</em> and <em>preprocessing-token</em>; the clause numbers point back to their definitions.</li>
+<li><strong>A.2.2 Keywords</strong> — literal C spellings such as <code>return</code>, <code>int</code>, <code>nullptr</code>, <code>_Countof</code>; these are N3998 examples, not a list of what every C compiler accepts.</li>
+<li><strong>BNF</strong> — uses named rules to define possible symbol sequences. <strong>EBNF</strong> and <strong>ABNF</strong> are related notations, not interchangeable standards.</li>
+<li><strong>RFC 5234 §2.1</strong> — changing the case of an ABNF rule name does not create a different rule.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">Build a C identifier one character at a time (0:18:05–0:23:59)</h2>
+<p>On the C draft page, the colon means “is defined as”; indented <strong>separate lines</strong> below it give alternatives. Items <strong>on the same line</strong> must appear in sequence. Italics mark names of categories to expand (<em>nonterminals</em>); bold literal spellings such as <strong><code>while</code></strong> are things one can type (<em>terminals</em>). Roman prose such as “XID_Start character” describes a class of characters. It does <strong>not</strong> tell you to type the literal words <strong><code>XID_Start character</code></strong> into your program.</p>
+<p><strong>Annotated teaching version — guide-added notes beside the two observed productions; this is notation, not runnable C.</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>identifier:                          ← name of the category being defined
+    identifier-start                 ← choose this line to get the first character
+    identifier identifier-continue   ← OR take an existing identifier and extend it once</code></pre></div>
+<p>At 0:18:46 the instructor asks what looks circular. If the <em>only</em> rule referred to <strong><code>identifier</code></strong> again, there would be no way to get started. But the <strong>first production supplies a base case</strong>: one permissible start already is an identifier. The second production is <strong>recursive</strong>: it uses that whole existing identifier, adds one allowable continuation, and yields another complete identifier. Nothing requires another continuation; nothing in this production fixes the number of repetitions.</p>
+<p><strong>Worked derivation — guide example, not text typed in class.</strong> Borrow <strong><code>b2</code></strong> from the earlier Python listing and test that <em>spelling</em> against the C rule. Extend it once more to see why the result can be fed back into the rule.</p>
+<table>
+<thead>
+<tr>
+<th>Candidate so far</th>
+<th>Rule applied</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Empty</td>
+<td>Choose <code>nondigit</code> → <code>b</code> for <code>identifier-start</code>.</td>
+<td><code>b</code> is already a complete identifier.</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>Choose <code>digit</code> → <code>2</code> for <code>identifier-continue</code>.</td>
+<td><code>b2</code> is one identifier, not two tokens in this spelling.</td>
+</tr>
+<tr>
+<td><code>b2</code></td>
+<td>Choose <code>nondigit</code> → <code>_</code> for another continuation.</td>
+<td><code>b2_</code> is a complete identifier; we can stop.</td>
+</tr>
+<tr>
+<td>Try <code>2</code> first</td>
+<td><code>digit</code> is listed under continue, not start.</td>
+<td>This route cannot produce <code>2b</code> as an identifier.</td>
+</tr>
+</tbody></table>
+<p>The search for actual characters is the next useful move. <strong><code>identifier-start</code></strong> offers <em>nondigit</em>, an XID_Start character, or a universal character name of that class. <strong><code>identifier-continue</code></strong> also allows <em>digit</em>, and has XID_Continue alternatives. At 0:22:20 the instructor asks which starter to skip if trying first to investigate something <em>other than another italicized rule</em>. The class defers <em>nondigit</em> and searches the PDF for <strong><code>XID_Start character</code></strong> instead. The 0:23:35 screen makes both routes useful: it lists <strong><code>_</code></strong> and the upper- and lowercase basic Latin letters under <em>nondigit</em>, <strong><code>0</code></strong> through <strong><code>9</code></strong> under <em>digit</em>, and has a green find match on the XID phrase. “Nondigit” here names that defined production, not literally anything that isn&#39;t a digit; a space or <strong><code>!</code></strong> does not qualify through it.</p>
+<p>The very same page has separate <strong>Constraints</strong> and <strong>Semantics</strong> headings. It requires an identifier to conform to <strong>Normalization Form C</strong> as specified in ISO/IEC 10646 and relates XID characters to properties of code points. A name can match the broad shape and still have to meet another requirement; the syntax summary alone is not a promise that an entire program is valid. At 0:23:49 the instructor pivots from the heading <em>Semantics</em> to a new question: what is grammar, and how does it relate to syntax?</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>identifier-start</code></strong> — the base case: a single <code>b</code> suffices. <strong><code>identifier identifier-continue</code></strong> — one extension such as <code>b</code> → <code>b2</code>; the result can be extended again.</li>
+<li><strong><code>nondigit</code></strong> — the displayed rule enumerates <code>_</code> and basic Latin letters; it does not mean arbitrary punctuation.</li>
+<li><strong><code>digit</code></strong> — one of <code>0</code> through <code>9</code>; it can extend <code>b</code> to <code>b2</code> but cannot start this name.</li>
+<li><strong><code>XID_Start</code></strong>, <strong><code>XID_Continue</code></strong> — property names used by the draft to describe eligible characters; not literal source spellings to append.</li>
+<li><strong>Constraints / Normalization Form C</strong> — a separate condition beyond choosing grammar alternatives. <strong>Semantics</strong> — the adjacent prose explains how terms are interpreted.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">How did the language get its rules? (0:24:00–0:31:12)</h2>
+<p>English speakers did not wait for someone to publish a rulebook before they could talk to each other. That was the class&#39;s way into <strong>grammar</strong>: the rules according to which smaller units combine, not merely a collection of words. A Google AI Overview on screen defined grammar in terms of a <em>natural</em> language (0:25:00). The instructor questioned that restriction: C has a grammar, too. When “human language” didn&#39;t settle what <em>natural</em> meant, the instructor asked the class to split the phrase and explain <em>natural</em>. A student&#39;s answer, “organic,” gave them a useful test: did speakers develop the language in use over time, or did someone deliberately design it?</p>
+<p>English, French, German and Spanish were the instructor&#39;s examples of <strong>natural languages</strong>. A student pointed out that writing systems can be planned. That raises a different question: <em>How is the message conveyed?</em> The language search on screen (0:28:00) mentioned grammar and vocabulary conveying meaning through speech, signs or writing. Writing down English does not by itself turn it into a designed language. A student&#39;s Internet analogy also separated the history of a whole system from the authorship of a rule: no single person planned the whole Internet, yet particular protocols have deliberately written specifications.</p>
+<p>Klingon in <em>Star Trek</em> supplied a <strong>constructed language</strong>: its fictional setting did not prevent people from deliberately designing a language for expression. A student proposed <em>Star Wars</em>; the instructor explicitly declined to decide that example. C and Python are also deliberately designed, but for them the lesson emphasized another property: a <strong>formal language</strong> has precisely specified rules for which symbol sequences belong to it. The C draft actually gives rules you can follow. The instructor&#39;s conjecture about whether a Klingon BNF exists was not the test. <em>Constructed</em> answers a question about origin; <em>formal</em> answers one about specification. A formal grammar describes structure, not the entire meaning of a program.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Grammar</strong> — rules for combining units; C&#39;s identifier rules are as much an example of structure as a rule for combining English words.</li>
+<li><strong>Natural languages</strong> — English and the other classroom examples developed through use; speaking, signing and writing are ways of conveying meaning, not tests of origin.</li>
+<li><strong>Constructed language</strong> — Klingon was the class&#39;s deliberately designed example; C and Python were designed too.</li>
+<li><strong>Formal language</strong> — the C draft specifies permitted symbol sequences with explicit rules; deliberate design alone was not the distinction being illustrated.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">A name you can build, character by character (0:31:12–0:36:56)</h2>
+<p>“Can these symbols be arranged this way?” is a question of <strong>syntax</strong>. “What does this arrangement designate?” is a question of <strong>semantics</strong>. The instructor connected the first to familiar syntax errors and the second to a person being identified by the name Joe. The semantics search shown at 0:32:00 emphasized meaning in language, signs and symbols. Applied to C, an <strong>identifier</strong> names an entity; its spelling alone does not say which entity it denotes in a particular use. The PDF&#39;s <em>Constraints</em> and <em>Semantics</em> headings matter: the displayed identifier rule is not the whole specification.</p>
+<p>At 0:32:24 the instructor previewed <strong>context-free grammar</strong> and warned against concluding that printing a grammar in BNF settles every question about C. A precise way to read <em>context-free</em> here: a production can expand its named category without testing what symbols surround that category. It does <strong>not</strong> mean each character can be interpreted in isolation. The same digit can be accepted <em>after</em> an initial letter and rejected <em>as</em> the initial character because those are different grammar categories. Nor does matching a spelling rule establish the meaning or validity of a whole program. Language and type theory were signposts for later study, not a proof about C&#39;s classification.</p>
+<p>The instructor briefly identified a <strong>token</strong> as a keyword, identifier, constant, string literal or punctuator, then returned to the identifier example. In the draft&#39;s A.2.2 keyword table, <strong><code>int</code></strong> and <strong><code>return</code></strong> are actual words, not categories that must be expanded. By contrast, the italic category <strong><code>nondigit</code></strong> has its own rule. A spoken slip calls it terminal, but the visible <em>nondigit: one of</em> list settles the issue: <em>nondigit</em> is the nonterminal; the literal <strong><code>C</code></strong> chosen from its list is a terminal. The name <em>nondigit</em> is not permission to choose anything that isn&#39;t a number: a space does not appear on that list.</p>
+<p><strong>Worked teaching trace — classroom pair, guide-added explanation</strong> (0:35:51–0:36:49; rules visible at 0:35:50 and 0:36:00). No compiler was run in class here.</p>
+<table>
+<thead>
+<tr>
+<th>Input and position</th>
+<th>Rule to follow</th>
+<th>What you have afterward</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>C3</code></strong>, first character <strong><code>C</code></strong></td>
+<td>Choose <strong><code>identifier-start</code></strong>, then <strong><code>nondigit</code></strong>, then the literal capital letter.</td>
+<td><strong><code>C</code></strong> already counts as an identifier; no continuation is required.</td>
+</tr>
+<tr>
+<td><strong><code>C3</code></strong>, next character <strong><code>3</code></strong></td>
+<td>Choose <strong><code>identifier identifier-continue</code></strong>. Keep <strong><code>C</code></strong> as the identifier already built; the continuation may be a <strong><code>digit</code></strong>.</td>
+<td><strong><code>C3</code></strong> is a permitted identifier spelling. Nothing is declared just by checking its spelling.</td>
+</tr>
+<tr>
+<td><strong><code>3C</code></strong>, first character <strong><code>3</code></strong></td>
+<td>Starting over requires a fresh <strong><code>identifier-start</code></strong>. A decimal digit is not a start alternative.</td>
+<td>The attempt fails at the first character. A legal letter later cannot repair it.</td>
+</tr>
+</tbody></table>
+<p>For familiar basic characters, the draft lists underscore and both cases of the alphabet as nondigits; its digits are 0 through 9. <strong><code>C3</code></strong> and <strong><code>c3</code></strong> have different spellings and case matters. The instructor used the basic subset for the example. The fuller text on screen (0:24:00; 0:31:00; 0:33:00) also admits <strong><code>XID_Start</code></strong> and <strong><code>XID_Continue</code></strong> branches and corresponding universal character names. It requires Unicode Normalization Form C, notes that whether <strong><code>$</code></strong> may act as a nondigit is implementation-defined, and says some names are reserved. Thus neither “only ASCII ever works” nor “anything except a digit can start a name” follows from the example. Even a keyword whose letters fit the pattern is not thereby available as an ordinary variable name.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Syntax</strong> — tests whether the order and spelling fit the rules; <strong>semantics</strong> — asks what a valid form means or designates.</li>
+<li><strong>Context-free grammar</strong> — expands a named category by its production; it need not decide what an identifier refers to.</li>
+<li><strong>Token</strong> — a lexical unit; <strong><code>int</code></strong> and <strong><code>return</code></strong> are keywords, whereas <strong><code>C3</code></strong> can be an identifier.</li>
+<li><strong>Identifier</strong> — a name. <strong><code>identifier-start</code></strong> is required once; <strong><code>identifier identifier-continue</code></strong> extends a name already formed by one character.</li>
+<li><strong><code>nondigit</code></strong> — a category with its own list; <strong><code>C</code></strong> and underscore are concrete choices. <strong><code>digit</code></strong> — a category including <strong><code>3</code></strong>, usable in a continuation.</li>
+<li><strong><code>C3</code></strong>, <strong><code>3C</code></strong>, <strong><code>c3</code></strong> — start with a letter and append a digit; reverse them and the start fails; change letter case and the name differs.</li>
+<li><strong><code>XID_Start</code></strong> and <strong><code>XID_Continue</code></strong> — the draft&#39;s additional character-property branches; the basic letter/underscore example does not exhaust the rule. <strong><code>$</code></strong> — the draft explicitly leaves this nondigit choice to the implementation.</li>
+</ul>
+</section><section id="s-11" class="passage"><h2 class="source-heading">Read the grammar from the largest unit down (0:37:00–0:42:00)</h2>
+<p>The draft starts with small pieces. The instructor deliberately worked backward from near the library summary to see what the small pieces ultimately make. Annex A.4 first turned up the <strong>preprocessor</strong>, the stage that handles directives before the resulting C unit is compiled. At 0:38:00 its own grammar is on screen: the <strong><code># include</code></strong> rule takes preprocessing tokens and a newline; the <strong><code># define</code></strong> and <strong><code># undef</code></strong> rules show how the same notation can describe giving a macro name a replacement and removing a definition. Those are reference rules, not commands the class executed. The instructor briefly flagged IEEE 754 and floating-point numbers as a topic to return to, not something completed here.</p>
+<p>Back in A.3.4, “External definitions,” the question was: <em>What must the first item be?</em> The answer is one <strong><code>external-declaration</code></strong>. That one item is already a <strong><code>translation-unit</code></strong>. A second alternative allows a unit already built to be followed by one more external declaration. Each use of the second alternative makes a longer unit; the first is what lets you start. Here <em>external</em> refers to a top-level item, not to a requirement to write the C keyword <strong><code>extern</code></strong>. Follow the next rule and the item can be either a <strong><code>function-definition</code></strong> or a <strong><code>declaration</code></strong>. The instructor&#39;s point was that a complex program can be understood in terms of a small number of repeated forms. More precisely, this rule describes one translation unit; a complete program need not consist of a single translation unit.</p>
+<p><strong>Annotated teaching example — guide-created C fragment, not a classroom file or run.</strong> Read these two successive top-level items as an application of the displayed grammar:</p>
+<div class="listing"><div class="listing-bar"><span>c</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>int C3;                          /* One declaration; it alone forms a unit. */
+int answer(void) { return 3; }   /* Append one function definition to that unit. */</code></pre></div>
+<p>The second line counts as one top-level item even though its body contains a return statement. The statement belongs <em>inside</em> the function body, not alongside the two external declarations. Reading the fragment predicts no printed result; the grammar exercise neither calls the function nor specifies an entire executable. For a new production with this shape, find the shortest complete alternative first, then identify exactly one item that the other alternative appends. It is the same reasoning that grew <strong><code>C</code></strong> into <strong><code>C3</code></strong>, now applied to a larger unit.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Preprocessor</strong> — handles directives before compilation; <strong><code># include</code></strong>, <strong><code># define</code></strong> and <strong><code># undef</code></strong> are directive forms visible in A.4, not top-level declarations in A.3.4.</li>
+<li><strong><code>translation-unit</code></strong> — one external declaration to start, then zero or more appended declarations of the same top-level category.</li>
+<li><strong><code>external-declaration</code></strong> — one item in that sequence, not necessarily a declaration containing <strong><code>extern</code></strong>.</li>
+<li><strong><code>declaration</code></strong> — <strong><code>int C3;</code></strong> supplies the first item in the teaching fragment. <strong><code>function-definition</code></strong> — the complete <strong><code>answer</code></strong> function supplies the second.</li>
+<li><strong><code>C</code></strong> → <strong><code>C3</code></strong> — grow by one continuation character. The top-level grammar has the same base-and-extension pattern but appends a whole declaration instead.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">Why a UTF-8 document defines words like SHALL (0:42:15–0:45:56)</h2>
+<p>The detour into C had a purpose: return to a real document that uses formal notation. The instructor reopened the UTF-8 RFC and asked the class to unpack <em>transformation format</em> just as it had unpacked <em>natural language</em>. <em>Transform</em> means change; <em>format</em> describes how something is structured. UTF-8 changes the <strong>representation</strong> of a character number into an octet sequence, not the character&#39;s meaning. At 0:43:00 the title is visible: <em>UTF-8, a transformation format of ISO 10646</em>. The participant who noticed the dim, unplugged laptop offered a practical aside: an apparent software slowdown may have a physical cause. The class did not establish its cause by a test.</p>
+<p>The next reading tool was not a new encoding calculation but a reference inside the specification. RFC 3629 §2 says that its requirement words take their meanings from RFC 2119. The same section uses <strong><code>U+HHHH</code></strong> for a UCS character number written with four to six hexadecimal digits. <a href="https://www.rfc-editor.org/rfc/rfc3629">RFC 3629</a> At 0:45:00 the reference&#39;s hover card names RFC 2119, BCP 14, <em>Key words for use in RFCs to Indicate Requirement Levels</em>; this is a reference preview, not evidence that the class read the full document. The instructor encouraged students to read it.</p>
+<p>The class tried to rank <em>must</em>, <em>shall</em>, <em>should</em> and <em>may</em> by how strong each sounded in conversation. That is exactly the ambiguity the RFC removes. <strong>Standards clarification:</strong> the suggestion that <em>shall</em> is slightly weaker than <em>must</em> is understandable in ordinary conversation, but <strong><code>SHALL</code></strong> is <strong>not</strong> weaker than <strong><code>MUST</code></strong> under RFC 2119. And a recommendation is more than a wish. The following is the cited standard&#39;s meaning, not a transcript of the speculative ranking. <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a></p>
+<table>
+<thead>
+<tr>
+<th>Words in RFC 2119</th>
+<th>What an implementer can decide</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>MUST</code></strong>, <strong><code>REQUIRED</code></strong>, <strong><code>SHALL</code></strong></td>
+<td>An absolute requirement; failing it violates the specification, whether or not the implementation seems to work.</td>
+</tr>
+<tr>
+<td><strong><code>MUST NOT</code></strong>, <strong><code>SHALL NOT</code></strong></td>
+<td>An absolute prohibition; no choice to perform the prohibited behavior.</td>
+</tr>
+<tr>
+<td><strong><code>SHOULD</code></strong>, <strong><code>RECOMMENDED</code></strong></td>
+<td>Follow the recommendation unless a particular circumstance supplies a valid reason; understand and weigh the implications before departing.</td>
+</tr>
+<tr>
+<td><strong><code>SHOULD NOT</code></strong>, <strong><code>NOT RECOMMENDED</code></strong></td>
+<td>Normally avoid it. A particular reason can justify doing it after the consequences are weighed.</td>
+</tr>
+<tr>
+<td><strong><code>MAY</code></strong>, <strong><code>OPTIONAL</code></strong></td>
+<td>Truly optional. RFC 2119 also calls for interoperability between implementations that include the option and those that omit it, apart from the option&#39;s own functionality.</td>
+</tr>
+</tbody></table>
+<p><strong>Worked reading — actual standard, not a classroom execution.</strong> RFC 3629 §3 says UTF-8 implementations <strong><code>MUST</code></strong> protect against decoding invalid sequences. <a href="https://www.rfc-editor.org/rfc/rfc3629">RFC 3629</a> If an implementation interprets an invalid sequence as though it were valid, that is not just a missed recommendation. Under RFC 2119, replacing <strong><code>MUST</code></strong> with <strong><code>SHALL</code></strong> would leave the obligation unchanged; replacing it with <strong><code>SHOULD</code></strong> would change it. <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a> The lowercase English word <em>may</em> in a student&#39;s question is not by itself a declaration that any feature is optional. First find the governing document and its conventions.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Transformation format</strong> — change the representation while retaining the character being represented; <strong><code>U+HHHH</code></strong> names a character number rather than its UTF-8 byte sequence.</li>
+<li><strong>RFC 3629 §2</strong> — the UTF-8 specification tells the reader where to find its keyword definitions. <a href="https://www.rfc-editor.org/rfc/rfc3629">RFC 3629</a></li>
+<li><strong><code>MUST</code></strong>, <strong><code>REQUIRED</code></strong>, <strong><code>SHALL</code></strong> — equally binding. <strong><code>MUST NOT</code></strong> and <strong><code>SHALL NOT</code></strong> — equally prohibitive. <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a></li>
+<li><strong><code>SHOULD</code></strong> / <strong><code>RECOMMENDED</code></strong>, <strong><code>SHOULD NOT</code></strong> / <strong><code>NOT RECOMMENDED</code></strong> — recommendations in opposite directions; neither licenses an unexamined exception. <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a></li>
+<li><strong><code>MAY</code></strong> / <strong><code>OPTIONAL</code></strong> — the implementer really can choose, with the interoperability qualification in RFC 2119 §5. <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a></li>
+</ul>
+</section><section id="s-13" class="passage"><h2 class="source-heading">What was the stakeholder actually promised? (0:45:56–0:48:59)</h2>
+<p>A student suggested assigning numbers to obligation levels. The instructor asked what <em>level one</em> would mean. A number is a symbol just as a word is: without a shared definition it does not tell a developer whether an omitted feature is a defect. This matters when somebody is paying for the result. The instructor contrasted writing a personal tool with delivering software after hours of work and hearing, “that&#39;s not what I asked for.” The buyer, end user or other party with an interest in the outcome is a <strong>stakeholder</strong>.</p>
+<p>A <strong>software requirements specification (SRS)</strong> records the behavior the parties expect and gives them something to review before that mismatch becomes expensive. The instructor called requirements commitments between the parties, like a contract; the point was agreement on delivery, not that every SRS necessarily has a particular legal status. The search at 0:48:00 used <strong><code>srs software requirements specification</code></strong>. Its result distinguished <em>what</em> the system must do from <em>how</em> it is internally built, tied the document to estimating, scheduling, testing and quality assurance, and showed purpose, scope, definitions and product perspective in an example structure. The result mentioned ISO/IEC/IEEE 29148; the class did not inspect that standard or prescribe this particular template.</p>
+<p><strong>Transfer example — hypothetical agreement, not a class assignment or an RFC requirement.</strong> Suppose the parties agree to use RFC 2119 terms. “The exporter SHALL save a UTF-8 text file” gives a reviewer an acceptance check: request an export and check the actual file and its encoding. “The exporter MAY also display a preview” leaves the preview optional; its absence alone does not fail the first requirement. Neither sentence dictates a particular library or internal design. Agreeing on those tests before implementation addresses the instructor&#39;s example of a stakeholder rejecting a completed delivery. By 0:48:50 the discussion returns to the UTF-8 definition and the symbols in its encoding description.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Stakeholder</strong> — the person or group whose need the delivery has to meet; a working program can still be the wrong program for that person.</li>
+<li><strong>Software requirements specification (SRS)</strong> — agreed, reviewable behavior and scope; serves as a baseline for implementation and testing.</li>
+<li><strong><code>srs software requirements specification</code></strong> — the on-screen search illustrated <em>what, not how</em>; its overview is not itself an adopted standard.</li>
+<li><strong>Numeric level</strong> — no more self-explanatory than a word. State what the symbol obligates someone to do and how a reviewer can tell whether it was done.</li>
+</ul>
+</section><section id="s-14" class="passage"><h2 class="source-heading">Read the two sides of the UTF-8 table | <a href="https://www.youtube.com/watch?v=5aVtm-oPRzQ&amp;t=2940s">0:49:00</a></h2>
+<p>Look at the first row of the <a href="https://www.rfc-editor.org/info/rfc3629/">RFC 3629 page used in class</a>. On the left, <code>0000 0000-0000 007F</code> tells you <strong>which character numbers</strong> the row covers. On the right, <code>0xxxxxxx</code> tells you <strong>how one of those numbers is written in UTF-8</strong>. The left is in hexadecimal (base 16); the right shows individual binary digits. The hyphen separates two inclusive endpoints, not two terms to subtract. The space <em>within</em> each endpoint groups digits of the same number.</p>
+<table>
+<thead>
+<tr>
+<th>Character number (hex), as displayed</th>
+<th>UTF-8 octet sequence (binary), as displayed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0000 0000-0000 007F</code></td>
+<td><code>0xxxxxxx</code></td>
+</tr>
+<tr>
+<td><code>0000 0080-0000 07FF</code></td>
+<td><code>110xxxxx 10xxxxxx</code></td>
+</tr>
+<tr>
+<td><code>0000 0800-0000 FFFF</code></td>
+<td><code>1110xxxx 10xxxxxx 10xxxxxx</code></td>
+</tr>
+<tr>
+<td><code>0001 0000-0010 FFFF</code></td>
+<td><code>11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</code></td>
+</tr>
+</tbody></table>
+<p>The directions visible below the table give it a reading order: choose the one applicable row, set its fixed high-order bits, and fill the <code>x</code> positions with bits of the character number, starting with the rightmost bit in the last octet. An <strong>octet</strong> is exactly eight bits. The table shows the shapes; it is not by itself a complete validity test. For example, RFC 3629 excludes the surrogate code points U+D800 through U+DFFF from UTF-8 even though those numbers fall inside the third printed interval.</p>
+<p>At <a href="https://www.youtube.com/watch?v=5aVtm-oPRzQ&amp;t=3000s">0:50:00</a> the browser shows the RFC&#39;s formal byte-sequence rules across a page break. The instructor describes copying the material and removing the intervening page furniture. At 0:50:40 the table and the rules are together in a Sublime Text scratch tab, not in the neighboring <code>utf8.py</code> tab. The rules offer another way to read the table: <code>UTF8-1 = %x00-7F</code> permits a single byte from hex <code>00</code> to <code>7F</code>; the two-byte rule requires a lead byte and then a <code>UTF8-tail</code>. They are rules describing valid bytes, not Python to run. The RFC itself says the authoritative definition is in Unicode, not in its ABNF grammar.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Char. number range</code></strong> — find the input number between the two hex endpoints.</li>
+<li><strong><code>UTF-8 octet sequence</code></strong> — read each space-separated group on the right as one eight-bit output unit.</li>
+<li><strong><code>x</code></strong> — fill this position with a bit of the character number; a printed <code>0</code> or <code>1</code> is fixed.</li>
+<li><strong><code>UTF8-1</code></strong> — the grammar&#39;s single-octet alternative, <code>%x00-7F</code>.</li>
+<li><strong><code>UTF8-tail</code></strong> — a continuation byte allowed after a lead byte; the grammar gives its range as <code>%x80-BF</code>.</li>
+</ul>
+</section><section id="s-15" class="passage"><h3 class="source-heading">Why hex fits binary | <a href="https://www.youtube.com/watch?v=5aVtm-oPRzQ&amp;t=3071s">0:51:11</a></h3>
+<p>A student observes that hex is used often. The instructor asks <em>why it is convenient here</em>. Start at the right-hand end of a binary number. One place to the left doubles the weight: <code>1 → 2 → 4 → 8 → 16</code>. The instructor initially skips eight, then restores it. Starting at the right of a hex number, the weights are <code>1 → 16 → 256</code>. It takes <strong>four</strong> moves left in binary to do what <strong>one</strong> move left does in hex.</p>
+<p>That makes conversion a local operation: replace each hex digit with its four binary digits, keeping the order. Four bits have 16 different settings, not four possibilities. The symbols <code>0</code> through <code>9</code> supply the first ten hex digits; <code>A</code> through <code>F</code> supply the six remaining values, 10 through 15. Leading zeros within each four-bit group keep the next digit in the correct position.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Place weight</strong> — the rightmost place weighs one in either base (<code>2⁰ = 16⁰ = 1</code>); the next weighs two in binary but sixteen in hex.</li>
+<li><strong><code>8, 4, 2, 1</code></strong> — weights from left to right <em>inside</em> one group of four bits.</li>
+<li><strong>Four bits ↔ one hex digit</strong> — <code>0000</code> through <code>1111</code> give the same sixteen choices as <code>0</code> through <code>F</code>.</li>
+</ul>
+</section><section id="s-16" class="passage"><h2 class="source-heading">A symbol, its number, and its appearance | <a href="https://www.youtube.com/watch?v=5aVtm-oPRzQ&amp;t=3259s">0:54:19</a></h2>
+<p>Asked what Unicode looks like, a student recalls color changes on Minecraft servers and describes apparently random symbols. The instructor opens <a href="https://www.unicode.org/">unicode.org</a>. At 0:56:00 the page places a kiss-face emoji above <code>U+1F618</code> and a cross above <code>U+271E</code>. The assignments aren&#39;t random to a reader of the standard: a <strong>code point</strong> is a number, and these assigned numbers identify particular characters. <code>U+</code> introduces a hexadecimal code point; writing the same number in decimal or binary doesn&#39;t change which character it identifies. UTF-8 answers a different question: <em>which bytes represent that character?</em></p>
+<p>A colored emoji is not the same thing as a color value. The class contrasts a colored shape in the character repertoire with specifying a color using <strong>RGB</strong> or <strong>HSL</strong>. An application can attach its own formatting meaning to text; the numbered symbol alone is not a universal command to recolor subsequent text. A <code>unicode colors</code> search leads to a <a href="https://www.researchgate.net/figure/Sample-mapping-of-Char-symbol-digit-UNICODE-and-Color_fig1_50418049">ResearchGate figure page</a> at 0:58:00. Its visible “Context 2” mentions a mapping table used to decrypt a message, not a Unicode-wide color rule. The instructor leaves the specific color question open; no Minecraft formatting scheme is demonstrated.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Code point</strong> — the number associated with a character; <code>U+1F618</code> identifies the pictured kiss-face emoji.</li>
+<li><strong><code>U+271E</code></strong> — the cross tile supplies a second, shorter hexadecimal example.</li>
+<li><strong>RGB / HSL</strong> — ways of specifying color, unlike naming a Unicode character that happens to appear colored.</li>
+</ul>
+</section><section id="s-17" class="passage"><h2 class="source-heading">Work the cross one hex digit at a time | <a href="https://www.youtube.com/watch?v=5aVtm-oPRzQ&amp;t=3497s">0:58:17</a></h2>
+<p>The first three digits of <code>271E</code> are straightforward. The last digit exposes a useful arithmetic slip. The middle column below shows the subtraction test: starting at eight, put a <code>1</code> wherever the weight fits, subtract that weight, then try the next one. These are <strong>guide-checked results</strong>, not a corrected transcription of the editor.</p>
+<table>
+<thead>
+<tr>
+<th>Hex digit</th>
+<th>Weights that fit</th>
+<th>Four-bit result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>2</code></td>
+<td>Only the two&#39;s place is needed.</td>
+<td><code>0010</code></td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td>Eight is too large; take four, then two, then one.</td>
+<td><code>0111</code></td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>No eight, four or two; take one.</td>
+<td><code>0001</code></td>
+</tr>
+<tr>
+<td><code>E</code> = 14</td>
+<td>Take eight: <strong>six remain</strong>. Take four: <strong>two remain</strong>. Take two: zero remain.</td>
+<td><code>1110</code></td>
+</tr>
+</tbody></table>
+<p>The class correctly identifies <code>E</code> as 14, but the spoken subtraction leaves four after taking eight. The scratchpad consequently shows <strong><code>0010 0111 0001 1100</code></strong>, not the correct <code>0010 0111 0001 1110</code>. Check the symptom by reading back the final group: <code>1100</code> is eight plus four, or 12, which is hex <code>C</code>. The displayed bits spell <code>271C</code>, a different code point. No repair is visible in the later scratch states in this interval.</p>
+<p>The grouping demonstration still works. The same <em>displayed</em> bits occur as <code>00100111 00011100</code> and <code>0010011100011100</code>. A four-bit group is a <strong>nibble</strong>, half an octet: four nibbles, two octets&#39; worth of bits, or sixteen written bits describe the same width. Spaces help human eyes; they aren&#39;t extra data bits. Nor are these two groups of eight already the UTF-8 encoding of the cross. They are a way to <em>write its number</em> (and in this particular scratch line, the wrong number).</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>E = 14 = 1110</code></strong> — include the two&#39;s place after eight and four.</li>
+<li><strong><code>1100</code></strong> — exactly what was written; it means 12, so it cannot be the final nibble of <code>271E</code>.</li>
+<li><strong>Nibble</strong> — four bits, one hex digit. Two nibbles form one octet.</li>
+<li><strong><code>00100111 00011100</code></strong> — regrouping the observed bits doesn&#39;t change their value or fix an incorrect bit.</li>
+</ul>
+</section><section id="s-18" class="passage"><h2 class="source-heading">A five-digit code point | <a href="https://www.youtube.com/watch?v=5aVtm-oPRzQ&amp;t=3702s">1:01:42</a></h2>
+<p>The emoji&#39;s number <strong><code>U+1F618</code></strong> needs a fifth hex place. Read its digits left to right: <code>1 → 0001</code>, <code>F → 1111</code>, <code>6 → 0110</code>, <code>1 → 0001</code>, <code>8 → 1000</code>. A student suggests four remains after taking eight from fifteen; the class checks and gets <strong>seven</strong>, which still needs four, two, and one. Hence every bit is set in <code>F</code>. By contrast, six uses four and two but not one, and eight uses just the highest place.</p>
+<table>
+<thead>
+<tr>
+<th>Ways to read the same number (observed, 1:05:00)</th>
+<th>What the spaces show</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0001 1111 0110 0001 1000</code></td>
+<td>Five hex digits, each expanded into a nibble.</td>
+</tr>
+<tr>
+<td><code>0001 11110110 00011000</code></td>
+<td>Group from the right in eights: two full octets&#39; worth of bits and a nibble left over at the high end.</td>
+</tr>
+<tr>
+<td><code>00011111011000011000</code></td>
+<td>All twenty written positions in one string. The first three zeros add width but no value.</td>
+</tr>
+</tbody></table>
+<p>Read the high end first, but line up octet boundaries from the low end. Only 17 bits are significant here: the emoji does not fit in 16 bits, even though the previous number fit on a 16-bit line. A wider written field (the RFC even prints 32-bit-wide endpoints) is not a promise that 32 data bits are required, nor that a character has a fractional-byte UTF-8 encoding. The instructor compares the spaces here with colons used to visually separate parts of some network addresses. Such separators belong to the written notation, not to the underlying bits.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>1F618</code></strong> — maps to <code>0001 1111 0110 0001 1000</code> digit for digit.</li>
+<li><strong><code>F = 1111</code></strong> — <code>15 − 8 = 7</code>, so all three lower weights are needed.</li>
+<li><strong>20 written / 17 significant</strong> — dropping only the three leading zeros changes the field width, not the number.</li>
+<li><strong>Most significant</strong> — leftmost/highest-weight positions; the extra half-group is on this end when the low-order bits are paired into octets.</li>
+</ul>
+</section><section id="s-19" class="passage"><h2 class="source-heading">Why UTF-8 keeps ASCII intact | <a href="https://www.youtube.com/watch?v=5aVtm-oPRzQ&amp;t=3936s">1:05:36</a></h2>
+<p>Return to <code>0000 0000-0000 007F</code>. Asked how many bits are represented, it is tempting to count eight visible digits in one endpoint and answer “eight.” But those are <strong>hex digits</strong>: a group of four can display 16 bits; two such groups can display 32. That is the table&#39;s writing convention. To find the largest <em>value</em> in its first row, ignore the leading zero digits and evaluate <code>7F</code> (<code>f</code> and <code>F</code> denote the same hex digit).</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Manual calculation</th>
+<th>Result or reason</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Expand the last four hex digits</td>
+<td><code>007F → 0000 0000 0111 1111</code></td>
+<td>One nibble per hex digit.</td>
+</tr>
+<tr>
+<td>Drop the leading zero octet</td>
+<td><code>0111 1111</code></td>
+<td>Eight positions remain; the 128&#39;s bit is off.</td>
+</tr>
+<tr>
+<td>Add the set places</td>
+<td><code>64 + 32 + 16 + 8 + 4 + 2 + 1</code></td>
+<td>The maximum is <strong>127</strong>, not 128.</td>
+</tr>
+<tr>
+<td>Check against the next number</td>
+<td><code>1000 0000</code></td>
+<td>Exactly 128. The previous pattern is one less.</td>
+</tr>
+</tbody></table>
+<p>The scratchpad eventually pairs the two patterns with <code>127</code> and <code>128</code> (1:10:00). <strong>ASCII</strong>, the American Standard Code for Information Interchange, is a seven-bit code: 128 values <strong>including zero</strong>, numbered 0 through 127. The instructor names ANSI, the American National Standards Institute, and distinguishes standard ASCII from what is often called “extended ASCII.” Eight-bit extensions are not the definition of standard ASCII.</p>
+<p>A global character repertoire needs more than 128 values, but much existing text and software already uses ASCII. Unicode preserves the ASCII assignments at its beginning; UTF-8 also preserves their byte values. Its first-row template <strong><code>0xxxxxxx</code></strong> has one fixed leading zero and seven bits copied from the number. It is the <em>octet representation</em> that has the extra leading zero; the ASCII number itself has only seven available bit positions. When reading at the start of a UTF-8 character, a leading zero means this character ends in that very octet.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>007F</code></strong> — hex endpoint, decimal 127; leading zeros and letter case don&#39;t change it.</li>
+<li><strong><code>0111 1111</code> vs. <code>1000 0000</code></strong> — the first is the maximum seven-bit value; the second is the next value, 128.</li>
+<li><strong>ASCII</strong> — 128 seven-bit codes, not an eight-bit set of 256 codes.</li>
+<li><strong><code>0xxxxxxx</code></strong> — one complete UTF-8 byte, with the seven ASCII bits unchanged.</li>
+</ul>
+</section><section id="s-20" class="passage"><h3 class="source-heading">Where the next range begins and ends | <a href="https://www.youtube.com/watch?v=5aVtm-oPRzQ&amp;t=4334s">1:12:14</a></h3>
+<p>The instructor asks for a <em>relative</em> interpretation of <code>80</code> hex. The useful answer is <strong>one more than <code>7F</code></strong>: the second row picks up exactly where ASCII ran out. For the high end, the scratchpad shows lowercase <code>07ff</code>, then <code>0000 0111 1111 1111</code> (1:14:20). The last eight ones already allow 256 different low-octet patterns, but there are <strong>three more</strong> usable positions to their left: 256, 512 and 1024. The next unused place is 2048. Eleven ones therefore mean <strong>2047</strong>, one less than 2048.</p>
+<p>Keep the count distinct from the endpoint. Eleven bits can represent 2048 numbers from 0 through 2047. The first 128 of them already belong to the one-octet form. Only 128 through 2047 belong to this second row: 1920 values. The question at 1:14:55 is now precise: <em>how do those eleven character bits fit in an octet sequence?</em> The table has the spaces ready: five <code>x</code> positions in the first byte, six in the second.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>0080</code></strong> — hex for 128; the second row starts immediately after <code>007F</code>.</li>
+<li><strong><code>07ff</code></strong> — the editor&#39;s spelling of the upper bound; eleven set bits give decimal 2047.</li>
+<li><strong><code>110xxxxx 10xxxxxx</code></strong> — two octets with eleven free positions; the printed prefix bits aren&#39;t part of the character number.</li>
+<li><strong>2048 vs. 1920</strong> — all values possible with eleven bits vs. values in this row after removing the 128 single-octet cases.</li>
+</ul>
+<p><em>Verification note:</em> The guide&#39;s corrected conversions, bit lengths, counts and decimal endpoints were checked separately in Python. The classroom evidence here is the RFC page, Unicode tiles, captions and manual editor arithmetic—not program output.</p>
+</section><section id="s-21" class="passage"><h2 class="source-heading">How eleven bits travel in two bytes (1:15:00–1:18:50)</h2>
+<p>At <strong>1:15:45</strong>, the class has a number that can need eleven bits. An eight-bit byte cannot hold them all. But sending two unrestricted bytes would leave the receiving machine with a question: is this one character or two? The instructor asks what is “11-ish” about the two-byte row of the UTF-8 table. The useful answer is <strong>eleven <code>x</code> positions</strong>, not “eleven bits are on.” An <code>x</code> can hold either a zero or a one. The other positions have fixed values that tell the reader how to interpret the bytes.</p>
+<p><strong>Observed table, explained:</strong> read <strong><code>110xxxxx 10xxxxxx</code></strong> from left to right. Put the five most significant bits of the character number after <code>110</code> in the first octet (eight-bit byte); put the six least significant bits <strong>after</strong> <code>10</code> in the second. The visible mask resolves an ambiguity in the spoken word order. At 1:16:25 the selection isolates the six variable positions; at 1:17:00 it isolates the two fixed bits. Only the eleven variable positions carry the number.</p>
+<p><strong>Guide-worked boundary example, independently checked with Python&#39;s UTF-8 codec; not a classroom run.</strong> Take <strong><code>U+0080</code></strong>, decimal 128, the first value that does not fit the one-byte row. Put the same number in eleven payload positions, split it, and insert the prefixes:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Actual bits</th>
+<th>What the step does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Write 128 in eleven positions</td>
+<td><code>00010 000000</code></td>
+<td>The space separates five high bits from six low bits; it is not transmitted.</td>
+</tr>
+<tr>
+<td>Form the first byte</td>
+<td><code>110</code> + <code>00010</code> = <code>11000010</code> = <code>C2</code></td>
+<td>The fixed prefix announces a candidate two-byte sequence.</td>
+</tr>
+<tr>
+<td>Form the second byte</td>
+<td><code>10</code> + <code>000000</code> = <code>10000000</code> = <code>80</code></td>
+<td>The second byte is a continuation, not a new character.</td>
+</tr>
+<tr>
+<td>Read the two bytes back</td>
+<td><code>C2 80</code> → <code>00010</code> + <code>000000</code> → <code>U+0080</code></td>
+<td>Check the allowed lead and tail; discard their prefixes; join the data, high part first.</td>
+</tr>
+</tbody></table>
+<p><strong>The wire question (1:17:06).</strong> Imagine receiving the octets in order and inspecting each from its high bit downward. At a character boundary, a leading <code>0</code> identifies a complete one-byte character once its remaining seven bits arrive: its value is 0–127, and the next byte begins a new character. Seeing only <code>1</code> is not enough to know a length. Even <code>11</code> is shared by several lead shapes; <code>110</code> distinguishes the two-byte shape. A byte starting <code>10</code> is a continuation and cannot begin a valid character. This is a way to read a byte stream, not a requirement about which bit a particular physical network sends first. Nor does recognizing a lead shape prove the remaining bytes are valid.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>x</code></strong> — a position that carries a zero or one from the character number, not a literal one.</li>
+<li><strong><code>0xxxxxxx</code></strong> — one octet, seven data bits, values 0–127.</li>
+<li><strong><code>110xxxxx 10xxxxxx</code></strong> — five high bits and six low bits; together they carry eleven bits.</li>
+<li><strong><code>U+0080</code> → <code>C2 80</code></strong> — <code>80</code> is the character number in the first notation and the second byte in the second notation; the entire encoding is two bytes.</li>
+<li><strong><code>10xxxxxx</code></strong> — a continuation byte; the <code>10</code> comes before the six data bits.</li>
+</ul>
+</section><section id="s-22" class="passage"><h2 class="source-heading">Reading three and four octets in order (1:18:50–1:24:03)</h2>
+<p><strong><code>U+07FF</code></strong> is 2047; add one and the hexadecimal number becomes <strong><code>U+0800</code></strong>, decimal 2048. That carry is why the next row starts at <code>0800</code>, not <code>0080</code>. The upper endpoint in the third row is <strong><code>FFFF</code></strong>: four hexadecimal digits, four bits per digit, sixteen ones, decimal 65,535. The class corrects the count aloud to <strong>65,536 possibilities for a whole sixteen-bit field</strong>, from zero through 65,535. That is not the number of legal three-byte characters: the row starts above zero and surrogate code points are excluded. The scratchpad briefly contains part of the range rather than just the upper endpoint (1:20:20); by 1:28:00 it shows <code>0000 FFFF</code> and its full binary expansion. Neither state is transmitted data.</p>
+<p><strong>Observed RFC table in the editor; notes and bit counts added by the guide.</strong> The left column is a <em>character number in hex</em>. The right column is the layout of the <em>octets sent</em>. Do not read the digits on the left as the bytes on the right.</p>
+<table>
+<thead>
+<tr>
+<th>Number to represent</th>
+<th>Octets in transmission order</th>
+<th>Payload positions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>U+0000</code>–<code>U+007F</code></td>
+<td><code>0xxxxxxx</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>U+0080</code>–<code>U+07FF</code></td>
+<td><code>110xxxxx 10xxxxxx</code></td>
+<td>5 + 6 = 11</td>
+</tr>
+<tr>
+<td><code>U+0800</code>–<code>U+FFFF</code>, excluding <code>U+D800</code>–<code>U+DFFF</code></td>
+<td><code>1110xxxx 10xxxxxx 10xxxxxx</code></td>
+<td>4 + 6 + 6 = 16</td>
+</tr>
+<tr>
+<td><code>U+10000</code>–<code>U+10FFFF</code></td>
+<td><code>11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</code></td>
+<td>3 + 6 + 6 + 6 = 21</td>
+</tr>
+</tbody></table>
+<p>At <strong>1:21:31</strong>, the class reasons from the receiving end again. With <code>111</code> as the first three bits, the one- and two-byte forms are out, but both longer forms are still possible. A fourth bit of zero gives <strong><code>1110</code></strong>: take the low four bits of this octet, then the low six bits of each of the next two. Joining them in that order recovers the original sixteen-bit field. The instructor suggests shifts and bitwise OR: shift the high group left to make room, then place the next group in the newly empty low positions. The fixed prefixes are not part of the recovered number.</p>
+<p>At <strong>1:22:38</strong>, the instructor leaves working out the fourth range&#39;s endpoints to the class but does explain how to read its bytes: <strong><code>11110</code></strong> leaves three data bits in its lead, followed by three groups of six. Use the shortest form belonging to the number&#39;s range. <strong>Guide verification:</strong> <code>U+07FF</code> encodes as <code>DF BF</code>; its immediate successor <code>U+0800</code> encodes as <code>E0 A0 80</code>. Likewise <code>U+FFFF</code> is <code>EF BF BF</code>, and <code>U+10000</code> requires <code>F0 90 80 80</code>. The four-byte mask has twenty-one slots; the largest permitted value is <code>U+10FFFF</code>, not the largest arbitrary twenty-one-bit integer. <a href="https://www.rfc-editor.org/rfc/rfc3629#section-3">RFC 3629 §3, UTF-8 definition</a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>07FF</code> → <code>0800</code></strong> — from 2047 to 2048: one more in value, one more byte in the encoding.</li>
+<li><strong><code>FFFF</code></strong> — four hex <code>F</code>s represent sixteen ones; the value is 65,535, not 65,536.</li>
+<li><strong><code>1110xxxx</code></strong> — three-byte lead shape; join <strong>4, 6, 6</strong> data bits in order.</li>
+<li><strong><code>11110xxx</code></strong> — four-byte lead shape; join <strong>3, 6, 6, 6</strong> data bits in order.</li>
+<li><strong>Shortest form</strong> — each encodable character number belongs to one row; a longer spelling is not another valid choice.</li>
+</ul>
+</section><section id="s-23" class="passage"><h2 class="source-heading">Reading the RFC as a grammar (1:24:03–1:31:39)</h2>
+<p>At <strong>1:24:11</strong>, the instructor returns to the RFC&#39;s <em>Augmented Backus–Naur Form</em> (ABNF). The table answered “Where do I put each bit?” The grammar answers “Which byte sequences are legal?” Start with three rules rather than trying to parse the whole page at once:</p>
+<table>
+<thead>
+<tr>
+<th>Observed RFC rule</th>
+<th>How to read it — guide-added notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>UTF8-octets = *( UTF8-char )</code></td>
+<td>A UTF-8 string is zero or more encoded characters in order. The empty byte string qualifies. The instructor connects this prefix repetition operator with the idea of a <strong>Kleene star</strong>.</td>
+</tr>
+<tr>
+<td><code>UTF8-char = UTF8-1 / UTF8-2 / UTF8-3 / UTF8-4</code></td>
+<td>Choose one alternative for a single encoded character. This grammar uses <code>/</code> for “or”; other notations may use a vertical bar. It does not mean divide.</td>
+</tr>
+<tr>
+<td><code>UTF8-1 = %x00-7F</code></td>
+<td>One byte whose hex value is anywhere from <code>00</code> through <code>7F</code>, inclusive. <code>%x</code> introduces a hexadecimal value in ABNF; the instructor contrasts the familiar programming prefix <code>0x</code>.</td>
+</tr>
+</tbody></table>
+<p><strong>At 1:26:46–1:27:43</strong>, the instructor treats <strong><code>UTF8-tail</code></strong> as a named rule rather than literal text to send: look it up, even though the plain-text RFC does not italicize it. Read <strong><code>UTF8-2 = %xC2-DF UTF8-tail</code></strong> as two things <em>in sequence</em>: one byte in <code>C2</code>–<code>DF</code>, then one instance of <code>UTF8-tail</code>, defined as <strong><code>%x80-BF</code></strong>. The two ranges are <strong>not</strong> alternative spellings for the same byte. The instructor moves these two definitions together in the scratchpad to work on one dependency at a time.</p>
+<p><strong>At 1:28:02–1:31:19</strong>, turn each hex digit into a four-bit group (a <strong>nibble</strong>) to see how byte ranges and bit patterns relate. <code>C</code> is 12 (<code>1100</code>); <code>D</code> is 13 (<code>1101</code>); <code>F</code> is <code>1111</code>. A tab did not lay out the scratch columns as intended, so the instructor says they will use spaces. These are worksheet columns, not characters in UTF-8 data.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Hex endpoints</th>
+<th>Binary endpoints (guide-verified)</th>
+<th>What stays fixed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Two-byte lead</td>
+<td><code>C2</code> through <code>DF</code></td>
+<td><code>1100 0010</code> through <code>1101 1111</code></td>
+<td>Every allowed lead starts <code>110</code>; not every byte starting <code>110</code> is allowed.</td>
+</tr>
+<tr>
+<td>Continuation</td>
+<td><code>80</code> through <code>BF</code></td>
+<td><code>1000 0000</code> through <code>1011 1111</code></td>
+<td>Every byte in this entire interval starts <code>10</code>; its other six bits vary.</td>
+</tr>
+</tbody></table>
+<p>At 1:30:00 the screen shows only <code>1011</code> beneath <code>BF</code>; the complete <code>1011 1111</code> above is a verified conversion, not a claim that the complete worksheet entry was captured. Conversely, at 1:31:00 the selected first four positions of the <em>mask</em> read <code>110x</code>. The discussion supplies <code>0</code> for that <code>x</code> to make the nibble <code>1100</code>, hence <code>C</code>. It could also be <code>1</code>, giving <code>1101</code>, hence <code>D</code>.</p>
+<p><strong>Why the exact RFC ranges matter — guide clarification, not an additional class exercise.</strong> If the two-byte lead rule said merely <code>110xxxxx</code>, it would admit <code>C0</code> and <code>C1</code>. Those leads with ordinary tails would spell numbers below 128 using two bytes. For example, discarding the prefixes of <code>C0 80</code> leaves eleven zeros, but <code>U+0000</code> has the one-byte spelling <code>00</code>; <code>C0 80</code> is invalid. <code>C2 80</code> is the first legal pair because its payload reaches 128. The three- and four-byte branches in the displayed grammar make analogous checks that a shape-only test would miss:</p>
+<table>
+<thead>
+<tr>
+<th>Lead(s), hex</th>
+<th>Second byte, hex</th>
+<th>Remaining bytes</th>
+<th>What the rule prevents or allows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>E0</code></td>
+<td><code>A0</code>–<code>BF</code></td>
+<td>one tail</td>
+<td>Excludes three-byte spellings of values below <code>U+0800</code>.</td>
+</tr>
+<tr>
+<td><code>E1</code>–<code>EC</code> or <code>EE</code>–<code>EF</code></td>
+<td><code>80</code>–<code>BF</code></td>
+<td>one tail</td>
+<td>Both trailing bytes use the ordinary tail range.</td>
+</tr>
+<tr>
+<td><code>ED</code></td>
+<td><code>80</code>–<code>9F</code></td>
+<td>one tail</td>
+<td>Excludes <code>U+D800</code>–<code>U+DFFF</code>, the UTF-16 surrogate code points, which are not Unicode scalar values.</td>
+</tr>
+<tr>
+<td><code>F0</code></td>
+<td><code>90</code>–<code>BF</code></td>
+<td>two tails</td>
+<td>Excludes four-byte spellings of values below <code>U+10000</code>.</td>
+</tr>
+<tr>
+<td><code>F1</code>–<code>F3</code></td>
+<td><code>80</code>–<code>BF</code></td>
+<td>two tails</td>
+<td>All three following bytes are ordinary tails.</td>
+</tr>
+<tr>
+<td><code>F4</code></td>
+<td><code>80</code>–<code>8F</code></td>
+<td>two tails</td>
+<td>Caps the result at <code>U+10FFFF</code>; higher lead bytes are not legal four-byte starters.</td>
+</tr>
+</tbody></table>
+<p>A <strong>Unicode scalar value</strong> is a code point in <code>U+0000</code>–<code>U+10FFFF</code> other than a surrogate. Recognizing the prefix gives a <em>candidate length</em>; validating the whole sequence means checking the lead value, the number of remaining bytes, and their allowed ranges. In the RFC&#39;s shorthand, <code>2( UTF8-tail )</code> means <strong>exactly two</strong> tails, unlike <code>*( UTF8-char )</code>, which may repeat zero or more times. By 1:31:37 the instructor is ready to carry this picture back to the implementation. <a href="https://www.rfc-editor.org/rfc/rfc3629#section-4">RFC 3629 §4, exact grammar and Unicode authority note</a>; <a href="https://www.rfc-editor.org/rfc/rfc5234#section-3">RFC 5234 §3, ABNF operators</a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>*( UTF8-char )</code></strong> — zero or more complete encoded characters; <code>*</code> is prefix repetition here.</li>
+<li><strong><code>/</code></strong> — pick one alternative; adjacent rule elements instead mean “then.”</li>
+<li><strong><code>%x00-7F</code></strong> — ABNF hexadecimal range, both endpoints included; <code>0x</code> is the programming-notation comparison, not the RFC&#39;s spelling.</li>
+<li><strong><code>%xC2-DF UTF8-tail</code></strong> — a permitted two-byte starter followed by exactly one permitted continuation.</li>
+<li><strong><code>%x80-BF</code></strong> — the reusable tail range; <code>80</code> and <code>BF</code> are the lowest and highest bytes with prefix <code>10</code>.</li>
+<li><strong><code>2( UTF8-tail )</code></strong> — exactly two ordinary tails, not an arbitrary repetition.</li>
+<li><strong><code>E0</code>, <code>ED</code>, <code>F0</code>, <code>F4</code></strong> — even a well-shaped <code>10</code> second byte must meet a narrower range after these leads.</li>
+<li><strong>Scalar value</strong> — excludes the surrogate interval; a prefix alone cannot establish one.</li>
+</ul>
+</section><section id="s-24" class="passage"><h2 class="source-heading">From the byte patterns to Python: what an encoder returns (1:31:40–1:35:38)</h2>
+<p>The instructor comes back from the RFC to <strong><code>utf8.py</code></strong> and considers looking at the decoder first, then chooses to send text to <strong><code>encode(text)</code></strong>. Start with the <strong><code>H</code></strong> in the opening app: its number is 72, so it already fits in one byte. The <strong><code>é</code></strong> in <strong><code>Café</code></strong> is one character but its number is 233, so it takes two bytes. <strong><code>ord(char)</code></strong> gives the Unicode code point, not a position in an ASCII-only table; the distinction matters as soon as the letter is not ASCII. The six Kivy imports above the function serve the app; the conversion itself uses ordinary Python integers, a list and bytes. (Source: encoder at 1:31:50 and 1:32:25; range highlighted at 1:34:00.)</p>
+<p>Annotated teaching version — guide-added comments. The four branches below are all visible; the instructor works the two-byte one by hand. The three- and four-byte comments use code points already written on the lesson scratchpad, not new classroom runs.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def encode(text):  # One call converts a whole string; it does not print it.
+    encodedOctets = []  # Create a fresh list for this call, not for each character.
+    for char in text:  # Visit the characters in text order, including spaces.
+        codePoint = ord(char)  # Get the Unicode number: H → 0x48, é → 0xE9.
+        if codePoint &lt;= 0x7F:  # Through 127 inclusive, all data fits below the leading zero.
+            encodedOctets.append(codePoint)  # Add one integer; H contributes 0x48.
+        elif codePoint &lt;= 0x7FF:  # The earlier test failed: 0x80 through 0x7FF need two bytes.
+            b1 = 0xC0 | (codePoint &gt;&gt; 6)  # Move the upper five data bits down and set the 110 prefix.
+            b2 = 0x80 | (codePoint &amp; 0x3F)  # Keep six low bits and set the 10 prefix.
+            encodedOctets.extend([b1, b2])  # Add two integers in order, not a nested two-item list.
+        elif codePoint &lt;= 0xFFFF:  # Up to 0xFFFF, this branch uses three bytes.
+            b1 = 0xE0 | (codePoint &gt;&gt; 12)  # For U+271E, 0x02 with the 1110 prefix gives E2.
+            b2 = 0x80 | ((codePoint &gt;&gt; 6) &amp; 0x3F)  # Middle six bits: 0x1C with the 10 prefix gives 9C.
+            b3 = 0x80 | (codePoint &amp; 0x3F)  # Low six bits: 0x1E with the 10 prefix gives 9E.
+            encodedOctets.extend([b1, b2, b3])  # Append E2, 9C, 9E for this example.
+        elif codePoint &lt;= 0x10FFFF:  # The remaining range through U+10FFFF takes four bytes.
+            b1 = 0xF0 | (codePoint &gt;&gt; 18)  # For U+1F618, the top group is 0; the lead byte is F0.
+            b2 = 0x80 | ((codePoint &gt;&gt; 12) &amp; 0x3F)  # Next group 0x1F: the second byte is 9F.
+            b3 = 0x80 | ((codePoint &gt;&gt; 6) &amp; 0x3F)  # Next group 0x18: the third byte is 98.
+            b4 = 0x80 | (codePoint &amp; 0x3F)  # Last group 0x18: the fourth byte is also 98.
+            encodedOctets.extend([b1, b2, b3, b4])  # Append all four; previously encoded characters stay in place.
+    return bytes(encodedOctets)  # After the loop, return an immutable byte sequence.</code></pre></div>
+<p>Read the comparisons in order: <strong><code>&lt;=</code></strong> includes each endpoint, and reaching an <strong><code>elif</code></strong> means every smaller case has already failed. That is why the two-byte case starts at 128 without writing a second comparison. Moving a number six places right leaves the next group in the low positions; masking with <strong><code>0x3F</code></strong> then discards everything except those six positions. The lead byte has a different fixed prefix for each length. All following bytes begin with <strong><code>10</code></strong>. Nothing in the function displays the bytes or changes the input text.</p>
+<p><strong>Independent check, not a classroom run.</strong> The following driver supplied the default text from editor line 85 to the recovered encoder without starting Kivy. It reproduced the opening GUI’s 23 bytes, including the last <strong><code>80</code></strong>; the driver prints numbers and hex, whereas the app sets a label.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>text = &quot;Hello, 🌍! Café 🚀&quot;           # 16 code points; editor default, confirmed by the observed bytes.
+data = encode(text)                 # Return 23 bytes; leave text unchanged.
+print(len(text), len(data))         # Verification print, not a line in the class encoder.
+print(data.hex(&quot; &quot;).upper())        # Make each returned byte visible as two hex digits.</code></pre></div>
+<p>Independently verified display:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>16 23
+48 65 6C 6C 6F 2C 20 F0 9F 8C 8D 21 20 43 61 66 C3 A9 20 F0 9F 9A 80</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>What determines the width?</th>
+<th>Independently verified result (hex)</th>
+<th>What to notice</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>U+007F → U+0080</td>
+<td><code>7F</code> → <code>C2 80</code></td>
+<td>One more in the input requires a second output byte.</td>
+</tr>
+<tr>
+<td>U+07FF → U+0800</td>
+<td><code>DF BF</code> → <code>E0 A0 80</code></td>
+<td>The last 11-bit value and the first value requiring three bytes.</td>
+</tr>
+<tr>
+<td>U+271E</td>
+<td><code>E2 9C 9E</code></td>
+<td>Uses the named code point, not a mistyped binary copy on the scratchpad.</td>
+</tr>
+<tr>
+<td>U+D7FF; U+E000</td>
+<td><code>ED 9F BF</code>; <code>EE 80 80</code></td>
+<td>The two valid scalar values immediately outside the surrogate interval.</td>
+</tr>
+<tr>
+<td>U+FFFF → U+10000</td>
+<td><code>EF BF BF</code> → <code>F0 90 80 80</code></td>
+<td>Crossing this boundary needs a fourth byte.</td>
+</tr>
+<tr>
+<td>U+1F618; U+10FFFF</td>
+<td><code>F0 9F 98 98</code>; <code>F4 8F BF BF</code></td>
+<td>A lesson example and the upper endpoint.</td>
+</tr>
+</tbody></table>
+<p>A limit of this implementation: the <strong><code>&lt;= 0xFFFF</code></strong> branch also admits surrogate code points. In a separate check, giving it a Python string containing U+D800 returned <strong><code>ED A0 80</code></strong>; Python&#39;s strict UTF-8 decoder rejected those bytes. <a href="https://www.rfc-editor.org/rfc/rfc3629#section-3">RFC 3629 §3</a> explicitly excludes U+D800–U+DFFF. Correct bytes on the lesson fixture do not make the function a complete validator.</p>
+<p>Two smaller guide fixtures isolate what the GUI is formatting. For <strong><code>Aé</code></strong>, the encoder returned <strong><code>41 C3 A9</code></strong>; the GUI’s format expressions gave <strong><code>0x41 0xC3 0xA9</code></strong> or <strong><code>01000001 11000011 10101001</code></strong>. Python’s standard UTF-8 decoder returned <strong><code>Aé</code></strong> from those bytes. Adding <strong><code>€</code></strong> and <strong><code>😀</code></strong> exercises all four branches in one call: <strong><code>Aé€😀</code></strong> gave <strong><code>0x41 0xC3 0xA9 0xE2 0x82 0xAC 0xF0 0x9F 0x98 0x80</code></strong>. The encoder returns bytes; the spaces and <strong><code>0x</code></strong> prefixes are added only for display.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>utf8.py</code></strong>, <strong><code>encode(text)</code></strong> — classroom file and text-to-bytes function; no <code>print</code> inside it.</li>
+<li><strong><code>ord(char)</code></strong>, <strong><code>H</code></strong>, <strong><code>é</code></strong>, <strong><code>Café</code></strong> — Unicode numbers 72 and 233 for the two example letters; character count is not byte count.</li>
+<li><strong><code>encodedOctets</code></strong> — one fresh list per input string; encoding the next character adds to the same list.</li>
+<li><strong><code>&lt;=</code></strong>, <strong><code>elif</code></strong> — test inclusive upper limits <code>0x7F</code>, <code>0x7FF</code>, <code>0xFFFF</code>, <code>0x10FFFF</code> in ascending order.</li>
+<li><strong><code>append</code></strong> adds one integer; <strong><code>extend</code></strong> adds each integer from a two-, three- or four-byte group in order.</li>
+<li><strong><code>&gt;&gt;</code></strong> moves higher bits into position; <strong><code>0x3F</code></strong> keeps the low six bits after a shift or directly from the original.</li>
+<li><strong><code>bytes(encodedOctets)</code></strong> — returns the accumulated immutable bytes; the GUI and the separate verification prints are different ways to display them.</li>
+<li><strong>U+D800–U+DFFF</strong> — forbidden UTF-8 inputs that this encoder&#39;s range checks do not exclude.</li>
+<li><strong><code>Aé</code></strong>, <strong><code>€</code></strong>, <strong><code>😀</code></strong> — the small fixtures show that a new character appends to the same list: three bytes for <code>Aé</code>, ten for <code>Aé€😀</code>.</li>
+</ul>
+</section><section id="s-25" class="passage"><h2 class="source-heading">The hand calculation: make two bytes from one unchanged number (1:35:06–1:47:16)</h2>
+<p>The two-byte rule, <strong><code>110xxxxx 10xxxxxx</code></strong>, leaves five data positions in the lead byte and six in the continuation byte. The instructor chooses an 11-bit pattern rather than a particular glyph. Grouping into two columns of eight and adding a missing leading zero makes the input easier to check: <strong><code>00000101 00101010</code></strong>. The leftmost five zeros are display padding. The eleven significant bits split as <strong><code>10100 | 101010</code></strong>. In hex the starting number is <strong><code>0x052A</code></strong> (1322 decimal). The two output bytes are not the two halves of that padded input.</p>
+<p>First move the upper five bits down. In <strong><code>codePoint &gt;&gt; 6</code></strong>, six low bits fall off the right of the <em>result</em>; <strong><code>codePoint</code></strong> itself has not been reassigned. Align the shifted result with <strong><code>0xC0</code></strong> by their right edges. Bitwise OR sets a position if either input has a one, so <strong><code>11000000</code></strong> supplies the prefix without disturbing the five data positions. In the handwritten row the instructor briefly uses a bit from the wrong row, then notices the lower five positions of the prefix are all zeros. At 1:40:03 the typed result is <strong><code>11010110</code></strong>; at 1:40:50 it is <strong><code>11010100</code></strong>. The change corrects the worksheet, not the Python encoder.</p>
+<p>For the tail, start <em>again</em> from the original 1322, not the shifted 20 or the first byte. In <strong><code>0x80 | (codePoint &amp; 0x3F)</code></strong>, the parentheses isolate the six data bits first. A zero in an AND mask clears that position unconditionally; a one preserves what was there, including a zero. At 1:43:15 the handwritten AND result is <strong><code>00101011</code></strong>. The instructor catches the last-column slip: zero AND one gives zero, not one. At 1:44:00 the row reads <strong><code>00101010</code></strong>; that is the payload before the final OR, not the finished byte. With the six low bits retained, OR with <strong><code>0x80</code></strong> sets the leading one, while the next bit stays zero. (1:41:00–1:46:05.)</p>
+<p>Annotated teaching version — guide-added comments. These expressions isolate the exact lesson input; the prints were run separately, not seen in the editor.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>codePoint = 0x052A                      # Binary 00000101 00101010; unchanged throughout.
+b1 = 0xC0 | (codePoint &gt;&gt; 6)            # 11000000 OR 00010100 → 11010100.
+b2 = 0x80 | (codePoint &amp; 0x3F)          # Keep 00101010; add 10000000 → 10101010.
+encodedOctets = []                      # Start this separate one-character fixture empty.
+encodedOctets.extend([b1, b2])          # Append 212, then 170, producing [212, 170].
+print(bytes(encodedOctets).hex(&quot; &quot;).upper())  # Display D4 AA, not the original 05 2A.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Current input or operation</th>
+<th>Result</th>
+<th>Why these columns matter</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>00000101 00101010 &gt;&gt; 6</code></td>
+<td><code>00010100</code> = 20</td>
+<td>The lower six fall away; retain <code>10100</code> for the lead.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>11000000</code> OR <code>00010100</code></td>
+<td><code>11010100</code> = <code>D4</code></td>
+<td>The set prefix bits come from C0; the other ones come from the shifted value.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>original <code>00000101 00101010</code> AND <code>00000000 00111111</code></td>
+<td><code>00101010</code> = 42</td>
+<td>Align at the least significant end; only the last six positions can survive.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>10000000</code> OR <code>00101010</code></td>
+<td><code>10101010</code> = <code>AA</code></td>
+<td>Add the <code>10</code> continuation prefix without changing those six bits.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>write the lead, then the continuation</td>
+<td><code>11010100 10101010</code></td>
+<td>Strip <code>110</code> and <code>10</code> and the surviving groups read <code>10100 101010</code> again.</td>
+</tr>
+</tbody></table>
+<p>The final two rows of the editor place the bytes directly above the pattern (1:46:55–1:47:00). The learner can now check positions rather than trust the appearance of a long string of ones and zeros: the lead is in the allowed <strong><code>C2</code></strong>–<strong><code>DF</code></strong> range, the tail in <strong><code>80</code></strong>–<strong><code>BF</code></strong>, and the eleven recovered bits match the starting number. The independent Python result was <strong><code>D4 AA</code></strong>; the classroom evidence is typed binary scratch, not a terminal run or a character printed by Python.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>110xxxxx 10xxxxxx</code></strong> — reserve three lead prefix bits and two continuation prefix bits; the <code>x</code> positions carry the number.</li>
+<li><strong><code>00000101 00101010</code></strong>, <strong><code>0x052A</code></strong>, <strong><code>10100 | 101010</code></strong> — one input shown in padded binary, hex and its five-plus-six split; the vertical bar here marks a visual division.</li>
+<li><strong><code>codePoint &gt;&gt; 6</code></strong> — yields 20 and does not change <strong><code>codePoint</code></strong>; zeros can pad that positive result on the left.</li>
+<li><strong><code>0xC0</code></strong>, <strong><code>11010100</code></strong> — the lead marker ORed with 20 gives <code>D4</code>, the corrected first byte.</li>
+<li><strong><code>0x80 | (codePoint &amp; 0x3F)</code></strong> — keep the low six (42), then OR with <strong><code>0x80</code></strong> for the second byte, <code>AA</code>.</li>
+<li><strong>Bitwise AND / OR</strong> — use <code>&amp;</code> to pass or clear each input bit, <code>|</code> to set prefix bits; do not substitute Python&#39;s Boolean <code>and</code>/<code>or</code>.</li>
+</ul>
+</section><section id="s-26" class="passage"><h2 class="source-heading">Reading the bytes back: decoding is not validation</h2>
+<p>At 1:32:11 the instructor considers starting with the decoder, then works the encoder instead. The opening editor scroll (0:02:56–0:03:12) shows the reverse path. In <strong><code>Café</code></strong>, <strong><code>C3 A9</code></strong> occupies two byte positions but supplies one <strong><code>é</code></strong>. Similarly, to reverse the hand calculation, keep <strong><code>10100</code></strong> from <strong><code>D4</code></strong> and <strong><code>101010</code></strong> from <strong><code>AA</code></strong>; shifting the first group left six positions makes room for the second. Together they recover <strong><code>0x052A</code></strong>.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> This executable excerpt is restricted to one- and two-byte candidates and unrecognized leads. Do not pass three- or four-byte leads to it: the source handles them in distinct branches shown immediately below. <strong><code>decode</code></strong> returns text; it does not display it.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def decode(octetStream):                 # A sequence of byte values, not a string of hex digits.
+    chars = []                           # New output list for this call.
+    i = 0                                # Start at byte index zero.
+    while i &lt; len(octetStream):           # Stop after the last consumed byte.
+        b = octetStream[i]                # Inspect the first byte at the current position.
+        if (b &amp; 0x80) == 0:               # Leading bit 0: e.g. 0x41 already gives the number for A.
+            codePoint = b                # For 0x41 the code point is already 65.
+            i += 1                       # One byte consumed.
+        elif (b &amp; 0xE0) == 0xC0:          # Leading bits 110 select the two-byte path.
+            if i + 1 &gt;= len(octetStream): # No second byte available?
+                break                    # Stop; keep characters completed earlier.
+            b2 = octetStream[i+1]         # For é this is 0xA9.
+            codePoint = ((b &amp; 0x1F) &lt;&lt; 6) | (b2 &amp; 0x3F)  # Combine the high five and low six data bits.
+            i += 2                       # Move past both bytes.
+        # Historical three- and four-byte branches omitted here, not replaced by guesses.
+        else:
+            i += 1                       # Unrecognized lead, e.g. a stray 0x80: skip it.
+            continue                     # Do not append a character on this pass.
+        chars.append(chr(codePoint))      # e.g. chr(0xE9) appends é.
+    return &quot;&quot;.join(chars)                 # Return text; displaying it is a separate action.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Step within the screen&#39;s 23-byte stream (zero-based indices)</th>
+<th>What happens to <code>C3 A9</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>At index 16</td>
+<td><code>C3 &amp; E0</code> gives <code>C0</code> (hex): there must be another byte for this branch. Index 17 exists.</td>
+</tr>
+<tr>
+<td>Separate the parts</td>
+<td><code>C3 &amp; 1F</code> gives <code>03</code>; shifting left six gives <code>C0</code>. <code>A9 &amp; 3F</code> gives <code>29</code>.</td>
+</tr>
+<tr>
+<td>Combine</td>
+<td><code>C0</code> bitwise-OR <code>29</code> gives <code>E9</code>. Converting that number to a character produces <code>é</code>.</td>
+</tr>
+<tr>
+<td>Next pass</td>
+<td>Advance to index 18, the space before the rocket. Neither <code>C3</code> nor <code>A9</code> is processed again as a separate character.</td>
+</tr>
+</tbody></table>
+<p>For longer sequences, the visible code checks that two or three more bytes exist before indexing them. Here are the relevant complete lines as two <strong>partial teaching fragments</strong>; the numbered listing preserves the visible characters of each bit-assembly expression.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code># Inside the three-byte branch selected by (b &amp; 0xF0) == 0xE0:
+if i + 2 &gt;= len(octetStream):  # Missing final byte? Avoid reading outside the sequence.
+    break                      # Keep the characters completed so far.
+b2 = octetStream[i+1]          # Read the middle byte.
+b3 = octetStream[i+2]          # Read the final byte. The formula starts by shifting lead data 12 bits.
+# Line 50 shifts lead data by 12 and masked middle data by 6, then starts masking b3.
+i += 3                         # The next pass starts after all three bytes.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code># Inside the four-byte branch selected by (b &amp; 0xF8) == 0xF0:
+if i + 3 &gt;= len(octetStream):  # Missing any required byte? Stop before indexing it.
+    break                      # Keep the characters completed so far.
+b2 = octetStream[i+1]          # Read the first following byte.
+b3 = octetStream[i+2]          # Read the second.
+b4 = octetStream[i+3]          # Read the third. The formula starts by shifting lead data 18 bits.
+# Line 58 shifts lead data by 18 and masked second-byte data by 12; its third term is clipped.
+i += 4                         # The next pass starts after this entire character.</code></pre></div>
+<p><strong>Independent test — not classroom output.</strong> The restricted decoder excerpt above was run on these small fixtures; none enters an omitted branch. The comparator was Python&#39;s strict UTF-8 decoder. In the classroom the button instead passes freshly <em>encoded text</em> into the decoder: that round trip does not test how it handles unrelated or malformed bytes.</p>
+<table>
+<thead>
+<tr>
+<th>Hex bytes supplied</th>
+<th>Restricted source-path return</th>
+<th>Strict UTF-8 result</th>
+<th>Why the outcomes agree or differ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>41 C3 A9</code></td>
+<td><code>&#39;Aé&#39;</code></td>
+<td><code>&#39;Aé&#39;</code></td>
+<td><code>41</code> gives <code>A</code>; the two-byte sequence gives <code>é</code>.</td>
+</tr>
+<tr>
+<td><code>C3 41</code></td>
+<td><code>&#39;Á&#39;</code></td>
+<td><code>UnicodeDecodeError</code></td>
+<td>The second byte is not a continuation, but masking it with <code>3F</code> still extracts a number.</td>
+</tr>
+<tr>
+<td><code>41 80 42</code></td>
+<td><code>&#39;AB&#39;</code></td>
+<td><code>UnicodeDecodeError</code></td>
+<td><code>80</code> cannot start a character; the classroom path skips it between <code>A</code> and <code>B</code>.</td>
+</tr>
+<tr>
+<td><code>41 C3</code></td>
+<td><code>&#39;A&#39;</code></td>
+<td><code>UnicodeDecodeError</code></td>
+<td>The final lead needs another byte: <code>break</code> preserves the prefix instead of reporting the truncation.</td>
+</tr>
+<tr>
+<td><code>C0 80</code></td>
+<td><code>&#39;\x00&#39;</code> (one NUL)</td>
+<td><code>UnicodeDecodeError</code></td>
+<td>Two zero-valued payloads combine to zero, but this is not a legal encoding of that number.</td>
+</tr>
+<tr>
+<td><code>41 D4 AA</code></td>
+<td><code>A</code> followed by U+052A</td>
+<td>same text</td>
+<td>Advance one byte past <code>41</code>, two past <code>D4 AA</code>; index 3 ends this three-byte input.</td>
+</tr>
+<tr>
+<td><code>41 C2</code></td>
+<td><code>&#39;A&#39;</code></td>
+<td><code>UnicodeDecodeError</code></td>
+<td>As with a final <code>C3</code>, a lone <code>C2</code> stops the loop before appending another character.</td>
+</tr>
+<tr>
+<td><code>C2 41</code></td>
+<td>U+0081</td>
+<td><code>UnicodeDecodeError</code></td>
+<td>Masking the ASCII <code>41</code> as though it were a continuation gives low bits <code>01</code>.</td>
+</tr>
+</tbody></table>
+<p><strong>Supplemental standard.</strong> <a href="https://www.rfc-editor.org/rfc/rfc3629#section-3">RFC 3629 §3</a> says a decoder <strong>MUST</strong> protect against decoding invalid sequences; <a href="https://www.rfc-editor.org/rfc/rfc2119#section-1">RFC 2119 §1</a> makes that an absolute requirement. In <a href="https://www.rfc-editor.org/rfc/rfc3629#section-4">RFC 3629 §4</a>, only <strong><code>C2</code></strong>–<strong><code>DF</code></strong> may lead a two-byte sequence, and every continuation byte must be in <strong><code>80</code></strong>–<strong><code>BF</code></strong>. The source checks how many bytes remain but not whether these two ranges hold. A successful round trip of freshly encoded text does not test these cases.</p>
+<p>For valid longer inputs, §3 describes filling the code point from the payload groups. The three-byte groups occupy bit positions starting at 12, 6 and 0; the four-byte groups start at 18, 12, 6 and 0. The following are <strong>supplemental, independently tested expressions</strong>, not transcriptions of the clipped lines. Each group comes from the low data bits of one byte:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>b, b2, b3 = bytes.fromhex(&quot;E2 9C 9E&quot;)              # The three bytes encoded for U+271E.
+cp3 = ((b &amp; 0x0F) &lt;&lt; 12) | ((b2 &amp; 0x3F) &lt;&lt; 6) | (b3 &amp; 0x3F)  # Recover 0x271E.
+b, b2, b3, b4 = bytes.fromhex(&quot;F0 9F 98 98&quot;)       # A new group: the four bytes for U+1F618.
+cp4 = (((b &amp; 0x07) &lt;&lt; 18) | ((b2 &amp; 0x3F) &lt;&lt; 12)   # Position the first two groups.
+       | ((b3 &amp; 0x3F) &lt;&lt; 6) | (b4 &amp; 0x3F))         # Add the last two; recover 0x1F618.</code></pre></div>
+<p>A separate teaching decoder using these completions returned the original <strong><code>Hello, 🌍! Café 🚀</code></strong> from the 23 observed bytes. That verifies the construction, not the unreadable source suffixes or a late GUI run.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>encode</code></strong>, <strong><code>decode</code></strong> — opposite directions here: text to bytes, then bytes to returned text. The app&#39;s own round trip is not a validity test for arbitrary bytes.</li>
+<li><strong><code>i</code></strong>, <strong><code>octetStream[i]</code></strong> — the index advances by bytes consumed, not characters produced.</li>
+<li><strong><code>(b &amp; 0xE0) == 0xC0</code></strong> — recognize the leading <code>110</code> pattern; alone it also admits forbidden leads such as <code>C0</code>.</li>
+<li><strong><code>((b &amp; 0x1F) &lt;&lt; 6) | (b2 &amp; 0x3F)</code></strong> — combine the data parts of <code>C3 A9</code> to obtain <code>E9</code>, the number for <code>é</code>.</li>
+<li><strong><code>break</code></strong> — stop on a truncated candidate and return completed text. <strong><code>continue</code></strong> — skip an unrecognized lead without appending.</li>
+<li><strong><code>chr(codePoint)</code></strong>, <strong><code>&quot;&quot;.join(chars)</code></strong> — turn one recovered number into a character, then return the accumulated characters as a single string.</li>
+<li><strong><code>UnicodeDecodeError</code></strong> — the strict comparator rejects malformed sequences even where the screen&#39;s readable paths return plausible-looking text.</li>
+<li><strong>MUST</strong> — the standard requires protection against decoding invalid sequences; a length check alone is insufficient.</li>
+</ul>
+</section><section id="s-27" class="passage"><h2 class="source-heading">Why practice doing this by hand? (1:47:21–1:49:33)</h2>
+<p>A participant remarks that it looks like a lot of ones and zeros. The instructor&#39;s answer is practical: once the columns, mask and operation are fixed, the calculation becomes methodical. The class could revisit <strong>Base64</strong> with this new understanding, but does not do so in this closing discussion. The instructor also mentions <strong>microcontroller registers</strong>, including possible Arduino hardware work, as another place to use bitwise operations. No Arduino, register program or new Base64 demo is shown. The invitation to try the calculation at home is followed by the class sign-off; the last capture shows recording controls, not another program result.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Base64</strong> — a proposed return to an earlier bit-grouping example, not a second walkthrough here.</li>
+<li><strong>Microcontroller registers</strong> — the instructor&#39;s prospective hardware application of setting or isolating selected bits; no hardware demonstration followed.</li>
+<li><strong>Try it at home</strong> — take a two-byte code point, predict both groups, then check both the fixed prefixes and the recovered input bits.</li>
+</ul>
+</section><section id="s-28" class="passage"><h2 class="source-heading">Syntax to remember</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>How to read it here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>identifier identifier-continue</code></td>
+<td>In the C production, extend one already formed name by one permitted continuation. Do not insert a space into the actual name.</td>
+</tr>
+<tr>
+<td><code>%xC2-DF UTF8-tail</code></td>
+<td>In ABNF, match one lead in that inclusive hex range <strong>then</strong> one legal continuation byte.</td>
+</tr>
+<tr>
+<td><code>*( UTF8-char )</code></td>
+<td>Repeat a whole encoded character zero or more times; this is not one or more arbitrary bytes.</td>
+</tr>
+<tr>
+<td><code>codePoint &gt;&gt; 6</code></td>
+<td>Divide the nonnegative number into groups: drop the low six bits to obtain the high part for the two-byte lead.</td>
+</tr>
+<tr>
+<td><code>codePoint &amp; 0x3F</code></td>
+<td>Retain exactly the six least significant positions. For the worksheet input the retained value is 42.</td>
+</tr>
+<tr>
+<td><code>0x80 | (codePoint &amp; 0x3F)</code></td>
+<td>Set the continuation prefix without disturbing those low six bits: the example yields <code>AA</code>.</td>
+</tr>
+<tr>
+<td><code>ord(char)</code> / <code>chr(codePoint)</code></td>
+<td>Move between a one-character Python string and its number; neither operation by itself produces a UTF-8 byte stream.</td>
+</tr>
+<tr>
+<td><code>bytes(encodedOctets)</code></td>
+<td>Return the accumulated octet values as a bytes object. Hex pairs, binary strings and the Kivy label are separate display choices.</td>
+</tr>
+</tbody></table>
+</section><section id="s-29" class="passage"><h2 class="source-heading">Knowledge check</h2>
+<ol>
+<li>A student writes an identifier starting with the digit <code>7</code> and argues that digits appear in <em>identifier-continue</em>. What step of the grammar did the student skip? How does the same recursive pattern show up at the scale of a C translation unit?</li>
+<li>A software requirement changes from <strong>SHOULD</strong> to <strong>SHALL</strong>. Under RFC 2119, is this just a change of tone? What if <strong>MUST</strong> is replaced by <strong>SHALL</strong> instead?</li>
+<li>The class wrote the cross’s number as <code>271E</code> in hexadecimal. A classmate wants to transmit the two bytes <code>27 1E</code> and call them UTF-8. What has the classmate represented correctly, and what step is missing?</li>
+<li>Why is <code>007F</code> the end of the one-octet range rather than <code>0080</code>? Predict the UTF-8 bytes on either side of that boundary. Which of these numbers is a count, and which is a largest value?</li>
+<li>In the final scratch example, the upper group is <code>10100</code> and the lower group is <code>101010</code>. Restore the two UTF-8 octets. Could you substitute the lower six bits for the shift in the first-octet expression?</li>
+<li>A reader sees an octet beginning with <code>10</code> at the position where a new character should start. What can the reader conclude? Is counting leading bits in each first octet enough to establish that a whole byte string is valid?</li>
+</ol>
+</section><section id="s-30" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>The base case supplies a legal start <em>before</em> any continuation can extend it. A digit may extend an already formed identifier; it cannot establish the first one on this path. At the larger scale, an external declaration can form a translation unit; adding another external declaration to an existing translation unit produces a larger one. Recursion extends a structure that can already exist.</li>
+<li><strong>SHOULD</strong> allows a justified exception after weighing its implications. <strong>SHALL</strong> is an absolute requirement in this vocabulary, synonymous with <strong>MUST</strong>. Changing SHOULD to SHALL changes what an implementation may omit; swapping MUST and SHALL does not. A project needs to agree on its vocabulary rather than rely on how forceful a word sounds. <a href="https://www.rfc-editor.org/rfc/rfc2119#section-1">RFC 2119, §§1, 3</a>.</li>
+<li><code>27 1E</code> does spell the number <code>271E</code> as two big-endian octets, but the RFC table calls for three UTF-8 octets at this code point. Write <code>0010 011100 011110</code> in groups of four, six and six payload bits. Insert the groups into <code>1110xxxx 10xxxxxx 10xxxxxx</code>: the result is <code>11100010 10011100 10011110</code>, or <code>E2 9C 9E</code>. Grouping the number for human reading did not encode it.</li>
+<li><code>0xxxxxxx</code> leaves seven places for the value: 128 possibilities, numbered 0 through 127 inclusive. <code>U+007F</code> fits and gives <code>7F</code>. <code>U+0080</code> needs two octets. The value groups are <code>00010</code> and <code>000000</code>; after prefixing them the bytes are <code>11000010 10000000</code>, or <code>C2 80</code>.</li>
+<li>Attach <code>110</code> to <code>10100</code>, then <code>10</code> to <code>101010</code>: <code>11010100 10101010</code>, or <code>D4 AA</code>. The shift moves the <strong>upper</strong> five bits into position; the mask keeps the <strong>lower</strong> six. Using the lower group twice would drop information and could overwrite a prefix bit. The scratch result is visible near 1:46:55; the separate Python test reproduced it.</li>
+<li><code>10</code> marks a continuation, not a start. A valid decoder needs context: a preceding legal lead must call for that continuation, and enough valid continuation bytes must follow. Some leads restrict the <em>next</em> byte more tightly than <code>80</code>–<code>BF</code>, so width alone cannot prove validity. <a href="https://www.rfc-editor.org/rfc/rfc3629#section-4">RFC 3629, §§3–4</a>.</li>
+</ol>
+</section><section id="s-31" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this lesson</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Specification; standard</td>
+<td>A specification describes required behavior. Formal standardization adds adoption through an established standards process; a useful specification is not automatically a formal standard.</td>
+</tr>
+<tr>
+<td>Requirements specification</td>
+<td>An agreement about what software is expected to do. Its wording helps a developer and a customer test whether they asked for and built the same thing.</td>
+</tr>
+<tr>
+<td>Grammar; production</td>
+<td>A grammar describes allowable structure. A production gives a way to form one named structure from smaller pieces.</td>
+</tr>
+<tr>
+<td>Terminal; nonterminal</td>
+<td>A terminal is a literal symbol or token at the level described. A nonterminal names a category that another rule can expand. Typography is a clue, not a universal convention.</td>
+</tr>
+<tr>
+<td>Base case; recursive alternative</td>
+<td>One rule can finish without referring back to itself; another builds a larger structure from an instance already formed. Compare an identifier start with the addition of another continuation.</td>
+</tr>
+<tr>
+<td>Syntax; semantics</td>
+<td>Syntax asks whether the parts fit an allowed arrangement. Semantics asks what that arrangement means; being well formed does not guarantee that a program does what was intended.</td>
+</tr>
+<tr>
+<td>BNF; ABNF</td>
+<td>Backus–Naur Form and Augmented BNF describe grammars. In the RFC notation a slash separates alternatives, a leading asterisk allows repetition, and <code>%x</code> introduces hexadecimal numeric values.</td>
+</tr>
+<tr>
+<td>Identifier; translation unit</td>
+<td>An identifier is a name formed according to the language’s rules. A C translation unit is a top-level unit presented for translation after preprocessing, not necessarily an entire application.</td>
+</tr>
+<tr>
+<td>Code point; scalar value</td>
+<td>A code point is a numbered position in Unicode. A scalar value is a code point other than a surrogate (<code>U+D800</code>–<code>U+DFFF</code>); UTF-8 encodes scalar values.</td>
+</tr>
+<tr>
+<td>Nibble; octet</td>
+<td>A nibble is four bits, exactly one hexadecimal digit. An octet is eight bits, exactly two hex digits. Leading zeros can make this grouping visible without changing the value.</td>
+</tr>
+<tr>
+<td>UTF-8; ASCII</td>
+<td>UTF-8 represents a scalar value in one to four octets. ASCII is a seven-bit code; UTF-8 uses the same one-octet values for its entire range.</td>
+</tr>
+<tr>
+<td>Prefix; payload; continuation</td>
+<td>A prefix marks the octet’s role. Payload bits carry pieces of the original number. A continuation begins with <code>10</code> and carries six payload bits.</td>
+</tr>
+<tr>
+<td>Shift; mask; bitwise OR</td>
+<td>A right shift brings higher bits down. An AND mask keeps selected positions and clears others. OR combines the prepared group with fixed prefix bits.</td>
+</tr>
+</tbody></table>
+</section><section id="s-32" class="passage"><h2 class="source-heading">Historical appendix · Numbered screen code, grammar and scratch work</h2>
+<p>These listings preserve what was readable. A line number before source text is a reference, not a character to enter. The editor, the RFC, and the C draft use different numbering; each listing identifies its source.</p>
+</section><section id="s-33" class="passage"><h3 class="source-heading"><code>utf8.py</code>: from input text to bytes and back to the window</h3>
+<p>Assembled visual reconstruction of the editor buffer titled <code>C:\com\joesta\Numerical\src\utf8.py</code>. Line numbers are the editor gutter, <strong>not Python to type</strong>. These overlapping views show a scroll through the same named buffer; they do not establish a saved revision, a new edit, or a particular launch command. All frame times here are requested seeks. The missing-suffix markers are editorial, not executable code.</p>
+<p><strong>Imports and encoder (0:03:05–0:03:25; revisited at 1:31:50–1:32:25).</strong> The six imports provide the Kivy widgets and application base. The full encoder is legible at <code>t00205.png</code> and <code>t05545.png</code>; <code>t05510.png</code> confirms the return and blank line before the decoder. The highlighted occurrences of <code>encodedOctets</code> are editor selections. Indentation reproduces the visible columns, not the underlying tab characters.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>  1 | from kivy.app import App
+  2 | from kivy.uix.boxlayout import BoxLayout
+  3 | from kivy.uix.textinput import TextInput
+  4 | from kivy.uix.button import Button
+  5 | from kivy.uix.label import Label
+  6 | from kivy.uix.scrollview import ScrollView
+  7 |
+  8 | def encode(text):
+  9 |     encodedOctets = []
+ 10 |     for char in text:
+ 11 |         codePoint = ord(char)
+ 12 |         if codePoint &lt;= 0x7F:
+ 13 |             encodedOctets.append(codePoint)
+ 14 |         elif codePoint &lt;= 0x7FF:
+ 15 |             b1 = 0xC0 | (codePoint &gt;&gt; 6)
+ 16 |             b2 = 0x80 | (codePoint &amp; 0x3F)
+ 17 |             encodedOctets.extend([b1, b2])
+ 18 |         elif codePoint &lt;= 0xFFFF:
+ 19 |             b1 = 0xE0 | (codePoint &gt;&gt; 12)
+ 20 |             b2 = 0x80 | ((codePoint &gt;&gt; 6) &amp; 0x3F)
+ 21 |             b3 = 0x80 | (codePoint &amp; 0x3F)
+ 22 |             encodedOctets.extend([b1, b2, b3])
+ 23 |         elif codePoint &lt;= 0x10FFFF:
+ 24 |             b1 = 0xF0 | (codePoint &gt;&gt; 18)
+ 25 |             b2 = 0x80 | ((codePoint &gt;&gt; 12) &amp; 0x3F)
+ 26 |             b3 = 0x80 | ((codePoint &gt;&gt; 6) &amp; 0x3F)
+ 27 |             b4 = 0x80 | (codePoint &amp; 0x3F)
+ 28 |             encodedOctets.extend([b1, b2, b3, b4])
+ 29 |     return bytes(encodedOctets)
+ 30 |</code></pre></div>
+<p>Lines 1–6 load UI components. Lines 8–13 set up the conversion and accept the one-byte case. Lines 14–28 build larger groups in transmission order: form a prefixed lead, form continuation bytes, then extend the existing list. Line 29 returns bytes after all characters, not after the first pass. There is no invocation or print beneath that return in this view.</p>
+<p><strong>Decoder (0:02:56–0:03:12).</strong> The late view (<code>t05520.png</code>, 1:32:00) confirms only the opening lines. <code>t00177.png</code> supplies lines 31–49 and most lines through 59; <code>t00183.png</code> supplies 46–64, including longer prefixes for 50 and 58 previously obscured by the webcam. Their ends still run beyond the editor viewport. <code>t00176.png</code>, <code>t00184.png</code> and <code>t00192.png</code> corroborate the opening; <code>t00182.png</code> corroborates the exit. Lines 36–44 handle one- and two-byte candidates; 45–59 handle longer candidates; 60–64 show what is skipped and what is returned. The length guards protect indexing, not sequence validity.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 31 | def decode(octetStream):
+ 32 |     chars = []
+ 33 |     i = 0
+ 34 |     while i &lt; len(octetStream):
+ 35 |         b = octetStream[i]
+ 36 |         if (b &amp; 0x80) == 0:
+ 37 |             codePoint = b
+ 38 |             i += 1
+ 39 |         elif (b &amp; 0xE0) == 0xC0:
+ 40 |             if i + 1 &gt;= len(octetStream):
+ 41 |                 break
+ 42 |             b2 = octetStream[i+1]
+ 43 |             codePoint = ((b &amp; 0x1F) &lt;&lt; 6) | (b2 &amp; 0x3F)
+ 44 |             i += 2
+ 45 |         elif (b &amp; 0xF0) == 0xE0:
+ 46 |             if i + 2 &gt;= len(octetStream):
+ 47 |                 break
+ 48 |             b2 = octetStream[i+1]
+ 49 |             b3 = octetStream[i+2]
+ 50 |             codePoint = ((b &amp; 0x0F) &lt;&lt; 12) | ((b2 &amp; 0x3F) &lt;&lt; 6) | (b3 &amp;[remainder not visible]
+ 51 |             i += 3
+ 52 |         elif (b &amp; 0xF8) == 0xF0:
+ 53 |             if i + 3 &gt;= len(octetStream):
+ 54 |                 break
+ 55 |             b2 = octetStream[i+1]
+ 56 |             b3 = octetStream[i+2]
+ 57 |             b4 = octetStream[i+3]
+ 58 |             codePoint = ((b &amp; 0x07) &lt;&lt; 18) | ((b2 &amp; 0x3F) &lt;&lt; 12) | ((b3[remainder not visible]
+ 59 |             i += 4
+ 60 |         else:
+ 61 |             i += 1
+ 62 |             continue
+ 63 |         chars.append(chr(codePoint))
+ 64 |     return &quot;&quot;.join(chars)
+ 65 |</code></pre></div>
+<p><strong>Kivy construction (0:02:58–0:03:03).</strong> Sources: <code>t00182.png</code> lines 66–89, <code>t00178.png</code> lines 78–105, <code>t00181.png</code> lines 94–122. Fractional frames <code>t0017865cs.png</code> (0:02:58.65) and <code>t0018065cs.png</code> (0:03:00.65) extend line 116 past the webcam and recover the continuation of the class after line 122. Neither shows the end of 116. Line 68 is clipped at the right edge. The input literal on line 85 is also corroborated by the displayed hex bytes at 0:02:24; the GUI alone does not render the emoji clearly.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 66 | class Utf8(App):
+ 67 |     def build(self):
+ 68 |         rootLayout = BoxLayout(orientation=&#39;vertical&#39;, padding=15, spac[remainder not visible]
+ 69 |
+ 70 |         rootLayout.add_widget(Label(
+ 71 |             text=&quot;[b]UTF-8 Encoding &amp; Decoding[/b]&quot;,
+ 72 |             markup=True,
+ 73 |             font_size=20,
+ 74 |             size_hint_y=None,
+ 75 |             height=40
+ 76 |         ))
+ 77 |
+ 78 |         rootLayout.add_widget(Label(
+ 79 |             text=&quot;Enter text (try emojis, accents, or symbols):&quot;,
+ 80 |             size_hint_y=None,
+ 81 |             height=25
+ 82 |         ))
+ 83 |
+ 84 |         self.messageText = TextInput(
+ 85 |             text=&quot;Hello, 🌍! Café 🚀&quot;,
+ 86 |             multiline=False,
+ 87 |             size_hint_y=None,
+ 88 |             height=45
+ 89 |         )
+ 90 |         self.messageText.bind(text=self.messageChange)
+ 91 |         rootLayout.add_widget(self.messageText)
+ 92 |
+ 93 |         self.statisticLabel = Label(
+ 94 |             text=&quot;&quot;,
+ 95 |             markup=True,
+ 96 |             size_hint_y=None,
+ 97 |             height=30
+ 98 |         )
+ 99 |         rootLayout.add_widget(self.statisticLabel)
+100 |
+101 |         processButton = Button(
+102 |             text=&quot;Process Full UTF-8 Breakdown&quot;,
+103 |             size_hint_y=None,
+104 |             height=50,
+105 |             background_color=(0.1, 0.5, 0.8, 1)
+106 |         )
+107 |         processButton.bind(on_press=self.process)
+108 |         rootLayout.add_widget(processButton)
+109 |
+110 |         self.resultLabel = Label(
+111 |             text=&quot;Results will appear here...&quot;,
+112 |             halign=&#39;left&#39;,
+113 |             valign=&#39;top&#39;,
+114 |             markup=True
+115 |         )
+116 |         self.resultLabel.bind(size=self.resultLabel.setter(&#39;text_size&#39;)[remainder not visible]
+117 |
+118 |         scroll = ScrollView(size_hint=(1, 1))
+119 |         scroll.add_widget(self.resultLabel)
+120 |         rootLayout.add_widget(scroll)
+121 |
+122 |         self.updateStats(self.messageText.text)
+123 |
+124 |         return rootLayout
+125 |</code></pre></div>
+<p><strong>Callbacks and entry point (0:02:58.65–0:03:00.65).</strong> The two fractional frames expose 124–133; <code>t00179.png</code> supplies 135–150 and 153–154. The base minute frame <code>5aVtm-oPRzQ_v2/t00180.png</code> shows lines 136–154 with a longer legible error-message prefix on line 151 than <code>t00179.png</code>; it still does not expose the closing markup or end of the assignment. Lines 133 and 151 below are not completed from likely Kivy syntax. The automatic callback updates counts, whereas the button callback formats four sections in one result; the visible GUI result is a normal result, not this exception path.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>126 |     def messageChange(self, instance, value):
+127 |         self.updateStats(value)
+128 |
+129 |     def updateStats(self, text):
+130 |         charCount = len(text)
+131 |         encoded = encode(text)
+132 |         octetCount = len(encoded)
+133 |         self.statisticLabel.text = f&quot;[i]Characters:[/i] [b]{charCount}[[remainder not visible]
+134 |
+135 |     def process(self, instance):
+136 |         text = self.messageText.text
+137 |         try:
+138 |             encoded = encode(text)
+139 |             hexDisplay = &quot; &quot;.join([f&quot;0x{b:02X}&quot; for b in encoded])
+140 |             binaryDisplay = &quot; &quot;.join([f&quot;{b:08b}&quot; for b in encoded])
+141 |             decoded = decode(encoded)
+142 |
+143 |             result = (
+144 |                 f&quot;[b]Original Text:[/b]\n{text}\n\n&quot;
+145 |                 f&quot;[b]Hexadecimal Byte Stream:[/b]\n{hexDisplay}\n\n&quot;
+146 |                 f&quot;[b]Binary Byte Stream:[/b]\n{binaryDisplay}\n\n&quot;
+147 |                 f&quot;[b]Decoded Result:[/b]\n{decoded}&quot;
+148 |             )
+149 |             self.resultLabel.text = result
+150 |         except Exception as e:
+151 |             self.resultLabel.text = f&quot;[color=ff0000]Error: {str(e)}[/co[remainder not visible]
+152 |
+153 | if __name__ == &#39;__main__&#39;:
+154 |     Utf8().run()</code></pre></div>
+<p>The literal <code>[</code> immediately before the editorial marker on line 133 is visible. <code>\n</code> in lines 144–147 denotes a Python newline escape, not two printed characters. The parenthesized strings are adjacent; their text is combined before the label is changed. On direct execution the guard at 153–154 creates the application object and calls its <code>run</code> method; the frames do not show an invocation to transcribe.</p>
+</section><section id="s-34" class="passage"><h3 class="source-heading">N3998 Annex A: tokens and keywords (0:14:00; 0:18:22)</h3>
+<p><strong>Observed PDF notation, not C to compile.</strong> <code>t00840.png</code>, then <code>t01102.png</code> for the entire unobscured keyword grid. Printed page 499 (viewer 516 of 793); the PDF outline identifies Annex A as <em>informative</em>. The following transcriptions use spaces to represent indentation and columns; ordinary code-block type does not reproduce the source&#39;s italic nonterminals or bold literals. Section numbers are the document&#39;s, not invented line numbers.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>A.1   Notation
+The notation is described in 6.1.
+A.2   Lexical grammar
+A.2.1 Lexical elements
+(6.4.1) token:
+    keyword
+    identifier
+    constant
+    string-literal
+    punctuator
+
+(6.4.1) preprocessing-token:
+    header-name
+    identifier
+    pp-number
+    character-literal
+    string-literal
+    punctuator
+    each universal character name that cannot be one of the above
+    each non-white-space character that cannot be one of the above</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>A.2.2 Keywords
+(6.4.2) keyword: one of
+alignas   do      int           struct        while
+alignof   double  long          switch        _Atomic
+auto      else    nullptr       thread_local  _BitInt
+bool      enum    register      true          _Complex
+break     extern  restrict      typedef       _Countof
+case      false   return        typeof        _Decimal128
+char      float   short         typeof_unqual _Decimal32
+const     for     signed        union         _Decimal64
+constexpr goto    sizeof        unsigned      _Generic
+continue  if      static        void          _Noreturn
+default   inline  static_assert volatile</code></pre></div>
+<p>The token rule offers alternatives; <em>keyword</em> is just one of the five. The keyword grid supplies literal alternatives for that category, not a required sequence of words. Its spelling is tied to the working draft visible on the cover at 0:13:00, not retroactively to C23.</p>
+</section><section id="s-35" class="passage"><h3 class="source-heading">N3998: the recursive identifier rule and its terminal characters (0:18:22–0:23:35)</h3>
+<p><strong>Observed PDF notation.</strong> <code>t01102.png</code> and <code>t01140.png</code> show Annex A.2.3. The two lines under <code>identifier:</code> are distinct alternatives; the space between category names in the second is notation for a sequence, not a space in the C name.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>A.2.3 Identifiers
+(6.4.3.1) identifier:
+    identifier-start
+    identifier identifier-continue
+
+(6.4.3.1) identifier-start:
+    nondigit
+    XID_Start character
+    universal character name of class XID_Start
+
+(6.4.3.1) identifier-continue:
+    digit
+    nondigit
+    XID_Continue character
+    universal character name of class XID_Continue</code></pre></div>
+<p><strong>Separate location after PDF Find.</strong> At 0:23:35 (<code>t01415.png</code>), the viewer is on printed page 54 (71 of 793), at 140%, with <code>XID_Start character</code> in the find field and <code>1 of 3 matches</code>. In addition to the start/continue alternatives, this page shows the actual characters and a constraint:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>nondigit: one of
+    _ a b c d e f g h i j k l m
+      n o p q r s t u v w x y z
+      A B C D E F G H I J K L M
+      N O P Q R S T U V W X Y Z
+
+digit: one of
+    0 1 2 3 4 5 6 7 8 9
+
+Constraints
+An identifier shall conform to Normalization Form C as specified in ISO/IEC 10646.</code></pre></div>
+<p>The following <em>Semantics</em> paragraph discusses an implementation-defined character and the XID_Start property; portions are obscured, so it is not supplied as a continuous quotation. Unlike a literal <code>a</code> in the nondigit table, the phrase <code>XID_Start character</code> names a class whose meaning the reader must look up.</p>
+</section><section id="s-36" class="passage"><h3 class="source-heading">C working draft: the grammar as displayed</h3>
+<p><strong>Historical screen record.</strong> These are printed productions, not program source, editor edits, commands or output. The visible URL was <a href="https://open-std.org/JTC1/SC22/WG14/www/docs/n3998.pdf">open-std.org/JTC1/SC22/WG14/www/docs/n3998.pdf</a>, and the page header identifies <em>ISO/IEC 9899:202y (en) — N3998 working draft</em>. The PDF has section numbers, not editor line numbers. Left-hand line numbers below are editorial; do not type them. Indentation distinguishes alternatives under a rule. In the PDF, italic text denotes grammar categories and bold text denotes literal tokens; the character-property descriptions are in roman type. In the plain-text listings, <code>[opt]</code> represents the draft&#39;s subscript <em>opt</em> (optional), not literal square brackets. Spaces separate symbols in a production; they do not prescribe spaces between characters in an identifier.</p>
+<p><strong>Later checks of the earlier keyword and identifier listings.</strong> At 0:34:00 the A.2.2 keyword table again shows <code>_Countof</code>; at 0:35:50 and 0:36:00 the A.2.3 summary spans a page boundary. These are the same productions transcribed above. At 0:24:00 the body text also discusses case sensitivity, reservation of some names, normalization and the implementation-defined status of the dollar sign. Selection and search highlights do not change a production.</p>
+</section><section id="s-37" class="passage"><h4 class="source-heading">2. A.2.4: spelling a universal character name</h4>
+<p>At 0:37:00 (<code>t02220.png</code>) the subsequent section was visible even though the class was verbally moving on to the other end of Annex A. The backslashes, lowercase and uppercase letters, and braces below are part of the printed alternatives; <em>hex-quad</em> and <em>simple-hexadecimal-digit-sequence</em> are category names. This is notation shown in the C draft, not the <strong><code>U+HHHH</code></strong> convention printed in the UTF-8 RFC.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>01  (6.4.4) universal-character-name:
+02      \u hex-quad
+03      \U hex-quad hex-quad
+04      \u{ simple-hexadecimal-digit-sequence }
+05      \U{ simple-hexadecimal-digit-sequence }
+06  (6.4.4) hex-quad:
+07      hexadecimal-digit hexadecimal-digit hexadecimal-digit hexadecimal-digit
+08  (6.4.4) simple-hexadecimal-digit-sequence:
+09      hexadecimal-digit
+10      simple-hexadecimal-digit-sequence hexadecimal-digit</code></pre></div>
+<p>Line 7 fixes the width of a quad. Lines 9–10 instead give a base choice of one hexadecimal digit and permit appending another. Thus lines 4–5 use delimiters around a variable-length sequence. The notation is not evidence that every number one could spell is an allowable identifier character.</p>
+</section><section id="s-38" class="passage"><h4 class="source-heading">3. A.4: the preprocessor has grammar, too</h4>
+<p>At 0:38:00 (<code>t02280.png</code>; printed p. 513) the page shows these directive rules while the instructor explains preprocessing. The two initial alternatives have their heading off-screen. The last portion of the long macro rule is behind the webcam. The visibly short label <strong><code>has-c-attribute-express:</code></strong> is retained, not normalized to another word.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>01      __has_include ( header-name )
+02      __has_include ( header-name-tokens )
+03  has-embed-expression:
+04      __has_embed ( header-name embed-parameter-sequence[opt] )
+05      __has_embed ( header-name-tokens pp-balanced-token-sequence[opt] )
+06  has-c-attribute-express:
+07      __has_c_attribute ( pp-tokens )
+08  (6.10.3) include-directive:
+09      # include pp-tokens new-line
+10  (6.10.4.1) embed-directive:
+11      # embed pp-tokens new-line
+12  (6.10.4.1) embed-parameter-sequence:
+13      pp-parameter
+14      embed-parameter-sequence pp-parameter
+15  (6.10.5.1) define-directive:
+16      # define identifier replacement-list new-line
+17      # define identifier lparen macro-parameter-list ) replacement-list new-[remainder not visible]
+18  (6.10.5.1) undef-directive:
+19      # undef identifier new-line</code></pre></div>
+<p>The words <em>pp-tokens</em> stand for preprocessing tokens, not the literal letters one would place after a directive. Compare lines 12–14 with the identifier rule: one parameter forms a sequence; an existing sequence can take another. Lines 15–19 distinguish a named replacement from undefining a name. No macro expansion or output was demonstrated here.</p>
+</section><section id="s-39" class="passage"><h4 class="source-heading">4. A.3.4: a translation unit is a nonempty sequence</h4>
+<p>The page that follows in the instructor&#39;s navigation is <em>earlier</em> in the PDF: printed p. 511. At 0:39:00 (<code>t02340.png</code>) a selection and annotation control obscure part of the recursive alternative. The same line is independently legible without the control at 0:39:40 (<code>t02380.png</code>), the source for the listing below. At 0:40:00 (<code>t02400.png</code>) part of the second alternative is selected; at 0:41:00 (<code>t02460.png</code>) the selection is gone. Those are selection states of a reference page, not edits. The camera inset starts at the right edge of <em>function-body</em> on line 8; no text beyond that boundary is asserted.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>01  (6.9.1) translation-unit:
+02      external-declaration
+03      translation-unit external-declaration
+04  (6.9.1) external-declaration:
+05      function-definition
+06      declaration
+07  (6.9.2) function-definition:
+08      attribute-specifier-sequence[opt] declaration-specifiers declarator function-body[remainder not visible]
+09  (6.9.2) function-body:
+10      compound-statement</code></pre></div>
+<p>Line 2 gets the construction started; line 3 appends exactly one more external declaration. Following lines 4–6 explains what is allowed in either position. Lines 7–10 then narrow just the function-definition branch; the function body is a compound statement, not another top-level external declaration.</p>
+<p><strong>Adjacent screen-only syntax.</strong> Directly above A.3.4 at 0:39:00 (<code>t02340.png</code>), the end of a production (heading outside the crop) and the jump-statement alternatives make the contrast with top-level items concrete. They are preserved as this draft displays them; the instructor did not run or teach each loop and jump in this interval.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>01      while ( expression ) secondary-block
+02      do secondary-block while ( expression ) ;
+03      for ( expression[opt] ; expression[opt] ; expression[opt] ) secondary-block
+04      for ( declaration expression[opt] ; expression[opt] ) secondary-block
+05  (6.8.7.1) jump-statement:
+06      goto identifier ;
+07      continue identifier[opt] ;
+08      break identifier[opt] ;
+09      return expression[opt] ;</code></pre></div>
+<p>Notice the role of the punctuation. Line 4&#39;s declaration occupies the first part of the loop header; the printed production does not place an additional literal semicolon immediately after the word <em>declaration</em>. Line 9 permits a return statement with or without an expression in the syntax; that alone does not determine which form is appropriate for a particular function.</p>
+</section><section id="s-40" class="passage"><h3 class="source-heading">Historical scratch: RFC table, code-point digits and ASCII boundaries</h3>
+<p>These are numbered <strong>Sublime Text scratchpad states</strong>, not runnable code or terminal output. The gutter numbers and the following <code>│</code> are not part of the text. The active tab is identified by its first line (<code>Char. number range … UTF-8 octet sequence</code>); <code>utf8.py</code> is a different, inactive tab. The frames establish the visible text, not a saved filename, continuous typing history or execution. Times refer to requested frame targets. The automatic caption track has short uncovered intervals, including about 0:57:43–0:57:57 during the color detour and 1:07:36–1:07:48 during the first-row conversion. Those gaps establish neither speech nor silence. The listings below report discrete sampled states, not inferred keystrokes during the gaps.</p>
+</section><section id="s-41" class="passage"><h4 class="source-heading">1. Reference pasted above the calculations | 0:50:40, <code>t03040.png</code></h4>
+<p>The first block assigns a byte pattern to each range of character numbers. The block starting at line 10 expresses byte-sequence validity as grammar rules. In the RFC browser view at 0:50:00 (<code>t03000.png</code>), the page footer/header splits the grammar after <code>UTF8-2</code>; those page labels are not in the editor version. Line 1 starts farther left than the data rows, as displayed.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1│Char. number range  |        UTF-8 octet sequence
+ 2│      (hexadecimal)    |              (binary)
+ 3│   --------------------+---------------------------------------------
+ 4│   0000 0000-0000 007F | 0xxxxxxx
+ 5│   0000 0080-0000 07FF | 110xxxxx 10xxxxxx
+ 6│   0000 0800-0000 FFFF | 1110xxxx 10xxxxxx 10xxxxxx
+ 7│   0001 0000-0010 FFFF | 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
+ 8│
+ 9│
+10│   UTF8-octets = *( UTF8-char )
+11│   UTF8-char   = UTF8-1 / UTF8-2 / UTF8-3 / UTF8-4
+12│   UTF8-1      = %x00-7F
+13│   UTF8-2      = %xC2-DF UTF8-tail
+14│   UTF8-3      = %xE0 %xA0-BF UTF8-tail / %xE1-EC 2( UTF8-tail ) /
+15│                 %xED %x80-9F UTF8-tail / %xEE-EF 2( UTF8-tail )
+16│   UTF8-4      = %xF0 %x90-BF 2( UTF8-tail ) / %xF1-F3 3( UTF8-tail ) /
+17│                 %xF4 %x80-8F 2( UTF8-tail )
+18│   UTF8-tail   = %x80-BF
+19│</code></pre></div>
+<p>Read lines 4–7 from the left column to the right. Lines 10–11 describe a sequence of encoded characters and the alternatives for one character. Lines 12–18 restrict individual bytes; for instance, line 13 requires a lead byte from <code>C2</code> to <code>DF</code> followed by one byte matching line 18. The constraints in the grammar are more specific than merely counting octets in the picture. This material is already visible here; its presence does not establish that every alternative was explained at this point.</p>
+</section><section id="s-42" class="passage"><h4 class="source-heading">2. The cross: a correct label above incorrect bits | 0:58:35–1:02:00</h4>
+<p>At 0:58:35 (<code>t03515.png</code>) the caret is on blank line 21; at 0:59:00 (<code>t03540.png</code>) line 21 reads <code>U+271E</code> and line 22 is blank. At 1:00:00 (<code>t03600.png</code>) line 22 is mid-entry:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>21│U+271E
+22│0010 0111 0001</code></pre></div>
+<p><strong>Observed at 1:00:30, <code>t03630.png</code>:</strong> line 24 uses two groups of eight; line 26 at this instant still repeats the groups of four.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>21│U+271E
+22│0010 0111 0001 1100
+23│
+24│00100111 00011100
+25│
+26│0010 0111 0001 1100
+27│</code></pre></div>
+<p><strong>Changed line at 1:01:00, <code>t03660.png</code>:</strong> line 22 is selected and lines 22 and 24 retain their prior text. The third version now has no spaces:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>26│0010011100011100</code></pre></div>
+<p>By 1:02:00 (<code>t03720.png</code>) line 26 is blank. These displays all retained <code>1100</code> for the last nibble. The checked conversion of the <em>label</em> ends in <code>1110</code>; that repair is <strong>not</strong> in the historical listings. No screenshot here shows UTF-8 bytes for the cross.</p>
+</section><section id="s-43" class="passage"><h4 class="source-heading">3. The emoji: five nibbles regrouped | 1:02:00–1:05:00</h4>
+<p>At 1:02:00 (<code>t03720.png</code>) the new example consists of <code>U+1F618</code> on line 28 with line 29 blank. At 1:03:00 (<code>t03780.png</code>) the first three nibbles are present:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>28│U+1F618
+29│0001 1111 0110</code></pre></div>
+<p><strong>Observed at 1:03:50, <code>t03830.png</code>:</strong> lines 29 and 30 are complete, and line 31 is blank. <strong>At 1:04:00, <code>t03840.png</code>,</strong> line 31 has a second copy of the nibble grouping; the following block is that later frame only:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>28│U+1F618
+29│0001 1111 0110 0001 1000
+30│0001 11110110 00011000
+31│0001 1111 0110 0001 1000
+32│</code></pre></div>
+<p><strong>Changed line at 1:05:00, <code>t03900.png</code>:</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>31│00011111011000011000</code></pre></div>
+<p>The three completed lines now represent the same number with different separators. On line 30 the left group is only four bits; the other two groups are eight bits apiece. Nothing on the screen encodes the emoji by emitting two and a half bytes.</p>
+</section><section id="s-44" class="passage"><h4 class="source-heading">4. First-row endpoint, next value, and second-row endpoint | 1:08:00–1:14:20</h4>
+<p>At 1:08:00 (<code>t04080.png</code>), lines 34–36 introduce <code>007F</code>; line 36 has no decimal annotation yet. At 1:08:10 and 1:09:00 (<code>t04090.png</code>, <code>t04140.png</code>), line 37 is present but blank:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>34│007F
+35│0000 0000 0111 1111
+36│0111 1111</code></pre></div>
+<p>By 1:10:00 (<code>t04200.png</code>) the last two lines directly compare adjacent numbers:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>36│0111 1111  127
+37│1000 0000  128</code></pre></div>
+<p>At 1:11:00 (<code>t04260.png</code>) the selected <code>0xxxxxxx</code> is back on line 4, <strong>not</strong> a newly calculated result below line 37. At 1:13:00 (<code>t04380.png</code>) the selected <code>7F</code> is the end of that first row. The next row begins at <code>0080</code> and ends at <code>07FF</code>. At 1:14:00 (<code>t04440.png</code>) its upper endpoint is being expanded; note the lowercase <code>ff</code> on line 39:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>39│07ff
+40│0000 0111 11</code></pre></div>
+<p><strong>Longest observed lower pane, 1:14:20, <code>t04460.png</code>, lines 19–40.</strong> This is one later frame with the completed line 40. It is not a composite with the earlier nonblank version of line 26 or the earlier grouped version of line 31.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>19│
+20│
+21│U+271E
+22│0010 0111 0001 1100
+23│
+24│00100111 00011100
+25│
+26│
+27│
+28│U+1F618
+29│0001 1111 0110 0001 1000
+30│0001 11110110 00011000
+31│00011111011000011000
+32│
+33│
+34│007F
+35│0000 0000 0111 1111
+36│0111 1111  127
+37│1000 0000  128
+38│
+39│07ff
+40│0000 0111 1111 1111</code></pre></div>
+<p>Lines 34–37 compare 127 with 128; lines 39–40 express a different upper bound, 2047. The latter decimal result is supported by the discussion around 1:14:40 and by independent arithmetic; it is <strong>not</strong> printed next to line 40 in this frame. The caret and mouse pointer overlap the third nibble; they are interface marks, not added data characters. No terminal run accompanies any of these listings.</p>
+</section><section id="s-45" class="passage"><h3 class="source-heading">Historical worksheet: the UTF-8 range table and RFC scratchpad</h3>
+<p><strong>Source:</strong> Sublime Text, plain-text buffer whose title begins <code>Char. number range</code> and includes <code>UTF-8 octet sequence</code>; an RFC 3629 browser page is visible behind it at <code>www.rfc-editor.org/info/rfc3629/</code>. These are observed worksheet states, not a Python source file or program output. Numbers before <code>│</code> reproduce editor gutter numbers; do not type them. Spacing represents visible alignment, not a determination of tab versus space for each column. The times are requested frame targets. Separate observations do not establish every intervening keystroke, save, or execution.</p>
+<p>At 1:15:00 (<code>t04500.png</code>) lines 21–40 match the preceding completed scratch listing, including the uncorrected <code>271C</code> bit pattern beneath the <code>U+271E</code> label. At 1:16:00 (<code>t04560.png</code>) the earlier table and RFC grammar (lines 1–18) are again visible in full. The changed selections and later edits are recorded below.</p>
+<p>The selection moves through the same table: both bytes of line 5 at 1:16:00, the six <code>x</code>s in the tail at 1:16:25, and the fixed <code>10</code> at 1:17:00. At 1:19:00, <code>0800</code> is selected; at 1:20:00 it is the longer substring <code>0800-0000 FFFF</code>, <strong>not</strong> just the number <code>FFFF</code>. At 1:22:00 the third <code>1</code> in <code>1110</code> is selected; at 1:23:00 the four <code>1</code>s in <code>11110</code> are selected. The class reasons about these shapes without showing a decoder run.</p>
+<p><strong>1. Alternate endpoint drafts — 1:20:20 (<code>t04820.png</code>), then 1:21:00 (<code>t04860.png</code>), then 1:28:00 (<code>t05280.png</code>).</strong> These are <strong>three separate views</strong> of the same line numbers. First the selected range fragment and a partial expansion are present. Then only the upper endpoint remains, with the last group of ones still being written. A later frame confirms the completed expansion. The partially typed forms are not alternative encodings.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>41 │0800-0000 FFFF
+42 │0000 1000 0000</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>41 │0000 FFFF
+42 │0000 0000 0000 0000 1111 1111 1111 11</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>41 │0000 FFFF
+42 │0000 0000 0000 0000 1111 1111 1111 1111</code></pre></div>
+<p><strong>2. A transient ABNF edit — 1:26:00 (<code>t05160.png</code>), compared with 1:27:00 (<code>t05220.png</code>).</strong> The earlier 1:25:00 frame still has the percentage sign. The 1:26:00 caret is immediately before the <code>x</code>; the <code>%</code> is absent in that editor state. At 1:27:00 <code>%</code> is again present and line 18 is selected. The instructor&#39;s distinction was between <code>0x</code> in other contexts and the RFC&#39;s <code>%x</code>; the incomplete editor line is not a third valid spelling of the ABNF.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>12 │   UTF8-1      = x00-7F</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>12 │   UTF8-1      = %x00-7F</code></pre></div>
+<p><strong>3. Two rules copied together, followed by four endpoint columns — 1:28:00 to 1:30:00.</strong> This is a manual comparison of <em>lead range</em> and <em>tail range</em>. The following is the longest visible lower block at 1:30:00 (<code>t05400.png</code>); lines 34–40 match the preceding 1:15:00 state. The blank beneath the missing half of <code>BF</code> is not an unreadable crop: the caret is immediately after <code>1011</code> (line 49, column 39).</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>41 │0000 FFFF
+42 │0000 0000 0000 0000 1111 1111 1111 1111
+43 │
+44 │
+45 │   UTF8-2      = %xC2-DF UTF8-tail
+46 │   UTF8-tail   = %x80-BF
+47 │
+48 │C2          DF         80         BF
+49 │1100 0010   1101 1111  1000 0000  1011</code></pre></div>
+<p><strong>Distinct earlier states of lines 48–49, not back-filled from 1:30:00:</strong></p>
+<ul>
+<li><strong>1:28:00 (<code>t05280.png</code>):</strong> lines 45–46 already contain both rules; line 48 is blank, and there is no line 49 shown.</li>
+<li><strong>1:28:25 (<code>t05305.png</code>):</strong> first nibble only, caret on line 49, column 6:</li>
+</ul>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>48 │C2
+49 │1100</code></pre></div>
+<ul>
+<li><strong>1:29:00 (<code>t05340.png</code>):</strong> the second heading is present, but the binary beneath it has not appeared; the caret is in its column:</li>
+</ul>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>48 │C2          DF
+49 │1100 0010</code></pre></div>
+<p>At <strong>1:30:45 (<code>t05445.png</code>)</strong> the top table is back, with the first <code>1</code> of line 5 selected. At <strong>1:31:00 (<code>t05460.png</code>)</strong> the selection spans <code>110x</code>, not the literal <code>1100</code>; the spoken nibble <code>1100</code> is one possible filling of the <code>x</code>. A completed <code>BF</code> binary cell is not visible in these later top-of-buffer views. Guide verification gives <code>BF = 1011 1111</code>; it does not establish the instructor&#39;s later worksheet contents.</p>
+</section><section id="s-46" class="passage"><h3 class="source-heading">Historical scratchpad: two-byte mask worksheet (1:36:00–1:49:00)</h3>
+<p>The right pane is plain text, not a Python file, calculator output or saved test fixture. It shares the screen with the encoder on the left. At 1:34:35 the range table has the five <code>x</code> positions of the first byte selected; by 1:36:00 the <code>110</code> prefix is selected instead. A later scroll at 1:46:00 (<code>t06360.png</code>) briefly revisits the earlier notes on U+271E and U+1F618; it is not a change of the eleven-bit input. The following completed scratch is from <code>t06480.png</code> (1:48:00), corroborated by <code>t06415.png</code> (1:46:55), <code>t06420.png</code> (1:47:00) and <code>t06540.png</code> (1:49:00). Column spacing is represented in character cells; <code>and</code> and <code>or</code> label operations in the handwritten layout rather than execute Python Boolean operators.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>45 |    UTF8-2      = %xC2-DF UTF8-tail
+46 |    UTF8-tail   = %x80-BF
+47 |
+48 | C2          DF         80         BF
+49 | 1100 0010   1101 1111  1000 0000  1011 1111
+50 |
+51 |
+52 | 00000101 00101010
+53 |        0000010100
+54 |          11000000 or
+55 |          --------
+56 |          11010100
+57 |
+58 | 00000101 00101010
+59 | 00000000 00111111
+60 | ----------------- and
+61 |          00101010
+62 |          10000000
+63 |          --------- or
+64 |          10101010
+65 |
+66 | 11010100 10101010
+67 | 110xxxxx 10xxxxxx
+68 |</code></pre></div>
+<p>Lines 45–49 retain the allowable hex ranges and their four endpoints. Lines 52–56 form the lead. Notice the ten-character, zero-padded shifted row <strong><code>0000010100</code></strong> as actually typed on line 53; the extra leading zeros do not change its value of 20. Lines 58–64 start again from the original value and form the continuation. Lines 66–67 put the two calculated bytes above their template. Neither the original nor the resulting bytes were displayed here by a <code>print()</code> call.</p>
+<p>Distinct scratch states, in order (individual lines are snapshots, <strong>not</strong> a second contiguous listing):</p>
+<table>
+<thead>
+<tr>
+<th>Requested target</th>
+<th align="right">Gutter</th>
+<th>Text / action visible at that point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1:37:00 (<code>t05820.png</code>)</td>
+<td align="right">52</td>
+<td><code>000010100101010</code> without a space; the last eight positions are selected during the count.</td>
+</tr>
+<tr>
+<td>1:37:30 (<code>t05850.png</code>)</td>
+<td align="right">52</td>
+<td><code>00000101 00101010</code> after adding the leading zero and separating the octets.</td>
+</tr>
+<tr>
+<td>1:38:00 (<code>t05880.png</code>)</td>
+<td align="right">53</td>
+<td>A copy of <code>00000101 00101010</code> is offset beneath line 52; its last six bits are selected to be dropped, not deleted from the original.</td>
+</tr>
+<tr>
+<td>1:39:00 (<code>t05940.png</code>)</td>
+<td align="right">53–54</td>
+<td><code>0000010100</code> above <code>11000000</code>; the low ends align.</td>
+</tr>
+<tr>
+<td>1:39:35 (<code>t05975.png</code>)</td>
+<td align="right">56</td>
+<td><code>110</code> is the first part of the lead under the OR row.</td>
+</tr>
+<tr>
+<td>1:40:00 (<code>t06000.png</code>)</td>
+<td align="right">56</td>
+<td><code>1101011</code> is a seven-digit work in progress, not the completed lead byte.</td>
+</tr>
+<tr>
+<td>1:40:03 (<code>t06003.png</code>)</td>
+<td align="right">56</td>
+<td><code>11010110</code> is the completed <strong>incorrect scratch</strong>. With the OR mask&#39;s low bits all zero, the shifted input&#39;s lower bits must pass through unchanged.</td>
+</tr>
+<tr>
+<td>1:40:50 (<code>t06050.png</code>)</td>
+<td align="right">56</td>
+<td><code>11010100</code> is the corrected first octet.</td>
+</tr>
+<tr>
+<td>1:41:00 (<code>t06060.png</code>)</td>
+<td align="right">58</td>
+<td><code>00000101 00101010</code> reappears unchanged below the first result.</td>
+</tr>
+<tr>
+<td>1:42:00 (<code>t06120.png</code>)</td>
+<td align="right">59</td>
+<td><code>000000000011 1111</code> during regrouping of the mask; the display space is not a binary digit.</td>
+</tr>
+<tr>
+<td>1:42:35 (<code>t06155.png</code>)</td>
+<td align="right">59–61</td>
+<td>Regrouped as <code>00000000 00111111</code>; <code>and</code> on the separator, then an empty result row.</td>
+</tr>
+<tr>
+<td>1:43:00 (<code>t06180.png</code>)</td>
+<td align="right">61</td>
+<td><code>001</code> so far, not an octet.</td>
+</tr>
+<tr>
+<td>1:43:15 (<code>t06195.png</code>)</td>
+<td align="right">61</td>
+<td><code>00101011</code> briefly has the wrong final bit. Zero AND one must be zero.</td>
+</tr>
+<tr>
+<td>1:44:00–1:44:05 (<code>t06240.png</code>, <code>t06245.png</code>)</td>
+<td align="right">59–61</td>
+<td>Corrected <code>00101010</code>; the six low mask bits are initially selected to show why the input pattern passes.</td>
+</tr>
+<tr>
+<td>1:45:00 (<code>t06300.png</code>)</td>
+<td align="right">62–64</td>
+<td><code>10000000</code> and an <code>or</code> separator, with a blank result row.</td>
+</tr>
+<tr>
+<td>1:46:05 (<code>t06365.png</code>)</td>
+<td align="right">64</td>
+<td><code>10101010</code> is now the completed continuation.</td>
+</tr>
+<tr>
+<td>1:46:55–1:47:00 (<code>t06415.png</code>, <code>t06420.png</code>)</td>
+<td align="right">66–67</td>
+<td><code>11010100 10101010</code> over <code>110xxxxx 10xxxxxx</code>; first the lead payload, then a portion of the tail is highlighted.</td>
+</tr>
+</tbody></table>
+<p>The final row is consistent with a separate execution: U+052A produced <code>D4 AA</code>, not <code>D6 AA</code> or <code>D4 AB</code>. The wrong scratch rows were neither exceptions nor alternative encodings emitted by the class program. At 1:49:33 the view is OBS over Discord, with a <code>Stop Recording</code> control; it does not show another computation or establish the exact stop-button click.</p>
+</section><section id="s-47" class="passage"><h2 class="source-heading">Micro-Learning Insights</h2>
+<ul>
+<li><strong>Start with the question the app cannot answer.</strong> Seeing bytes appear after pressing a button confirms a result, but not how it was produced. Here the missing link was a table in RFC 3629 and the Python that fills its bit positions.</li>
+<li><strong>Read a large standard by following one rule.</strong> The C draft became useful when the class stopped trying to read hundreds of pages and traced <em>identifier</em> to something a programmer can actually type. A base case makes a self-referential rule usable.</li>
+<li><strong>Read an agreement, not a tone of voice.</strong> Before treating <em>shall</em> as weaker than <em>must</em>, look up the document’s requirement conventions. In RFC 2119 they mean the same thing.</li>
+<li><strong>Ask what the digits describe.</strong> <code>1F618</code> is a character number written in hex; <code>F0 9F 98 98</code> is the UTF-8 encoding of that number. Both answers can be correct because they answer different questions.</li>
+<li><strong>Keep four places per hex digit while converting.</strong> Write <code>2</code> as <code>0010</code> in <code>271E</code>. Discarding leading zeros inside a group shifts the positions of the following digits.</li>
+<li><strong>Separate the count from the last label.</strong> Seven free bits offer 128 choices; the last is 127 because the first is zero. Apply the same reasoning to eleven free bits before looking up the upper endpoint.</li>
+<li><strong>Count the x’s, not all the ink.</strong> <code>110xxxxx 10xxxxxx</code> takes sixteen transmitted bits but has only eleven places for the character number. The other five bits tell a reader how to interpret the bytes.</li>
+<li><strong>Check a hand trace by undoing it.</strong> Strip <code>110</code> from <code>11010100</code> and <code>10</code> from <code>10101010</code>; put <code>10100</code> beside <code>101010</code>. The recovered groups reproduce the original payload without depending on a font or on the printed glyph.</li>
+<li><strong>A successful example is not a validator.</strong> The class encoder reproduces the hand example. A separate surrogate test still distinguishes its behavior from strict UTF-8: correct packing and checking which values are allowed are different jobs.</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

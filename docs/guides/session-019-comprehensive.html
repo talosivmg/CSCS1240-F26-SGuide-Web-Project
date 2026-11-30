@@ -1,0 +1,954 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 19 · Sorting by Hand · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 19</div><header class="reader-head"><span class="eyebrow">Session 19 · Comprehensive</span><h1>Sorting by Hand</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_19_Sorting_by_Hand_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_19_Sorting_by_Hand_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> </div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">Sorting by hand: what must the machine remember?</option><option value="s-2">1 · What does “sort these numbers” actually ask for?</option><option value="s-3">2 · From seeing the minimum to remembering it</option><option value="s-4">3 · Two regions, two 536s, and what “remove” means</option><option value="s-5">4 · Why the representation changes the cost</option><option value="s-6">5 · Finish the minimum-transfer sort, including the last item</option><option value="s-7">6 · Count the work, not the milliseconds</option><option value="s-8">7 · Move to the front, insert, or swap a neighbor?</option><option value="s-9">Syntax and decisions to remember</option><option value="s-10">Knowledge check</option><option value="s-11">Answer key</option><option value="s-12">Library of definitions</option><option value="s-13">Sources</option><option value="s-14">Appendix A · Numbered historical screen record</option><option value="s-15">A1 · Why the instructor asks about line 2</option><option value="s-16">A2 · Empty the slot or close the gap?</option><option value="s-17">A3 · Shrinking work, growing result</option><option value="s-18">A4 · Restored working data and competing moves</option><option value="s-19">Micro-Learning Insights · Removable appendix</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=19">Search session 19</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">Sorting by hand: what must the machine remember?</h1>
+<p><strong>CSCS1240F26 · Session 19 · Worked teaching companion</strong></p>
+<p>Given a column of numbers, a person can point straight at <code>0</code>. A program needs instructions for what to read, what to remember, and when it has seen enough. The class builds those instructions in a plain-text editor, then changes the rules: what if two entries are equal? What if removing one changes the indexes? Can we put entries in order without a second list? By the end, the difference between moving a number to the front and swapping it with its neighbor explains why bubble sort works.</p>
+<p><strong>Recording and evidence.</strong> JoesTA, <a href="https://www.youtube.com/watch?v=CikvDyntx9U">CSCS1240F26 19 — play from the beginning</a>.[1] Time ranges below are elapsed time from the opening, not from the supplied link’s playback offset. The saved English auto-captions contain 1,297 cues (first start <code>0:00:00.800</code>; last end <code>1:02:35.040</code>). The capture manifest records a video duration of <code>1:02:37.483</code>. All 63 whole-minute targets, eight additional event frames and a closing frame were present; every PNG decoded and matched the archived copy. These are requested seeks, not measured frame times. Short intervals lack captions, including the final 2.44 seconds; they do not establish silence.</p>
+<p><strong>How to use the guide.</strong> Follow §§1–7 for the lesson. Use the knowledge check before consulting the answer key. Appendix A preserves the editor&#39;s numbers and notation, not a Python program. Python blocks in the teaching sections are <strong>guide-created, independently tested examples</strong>, not the instructor’s source, a challenge submission, or evidence of a classroom run.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">1 · What does “sort these numbers” actually ask for?</h2>
+<p><strong>0:00:00–0:13:59.</strong> A question about the code challenges opens the lesson. Earlier tasks dealt with getting data into or out of a program: standard input, standard output, standard error, files and command-line arguments. Challenge 2060 changed the question from <em>where does data go?</em> to <em>what decisions does the program make about it?</em> The instructor reported two attempts and two passes at the time, but said the checks were incomplete. Calling a ready-made sort might produce the right output without demonstrating the intended reasoning. The instructor also discussed slow progress, break-week catch-up, and releasing more challenges; neither a final challenge count nor a grading decision was announced. These are historical comments, not current course policy.[1]</p>
+<p>On screen in the course Discord’s <strong><code>#general</code></strong> channel, the actual question asks whether anything is available after 2060. Earlier messages mention building item lists from command-line arguments, standard input or a file, writing items back out, and adding a prepend method. A student also proposes checking prices daily using watched items and changing price/date records. Those messages illustrate the prior I/O and collection work; neither the tracker nor its code was demonstrated here.</p>
+<p>The instructor connects sorting to organizing information for search, using Google as a motivation, then sets aside the large-scale problem. Start with the actual ten-entry scratch column, here written across the page in <strong>reading order</strong>:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>344.5   353.3   23   536   2535   34   54   0   0.2   53</code></pre></div>
+<p>“Sort” does not specify a direction, or even a comparison rule. The class assumes <strong>ascending numeric order</strong>: <code>0</code> must precede <code>0.2</code>. In descending order it would follow it. A student first looked for negatives; another strategy used digit count and aligned columns. Both reveal how much a human gets from seeing the whole screen. A short spelling need not denote the smallest value, and a decimal point is not a digit. The instructor’s “every character matters” is a way to break the task down, not a claim that modern processors literally fetch only one bit at a time.</p>
+<p>Before comparing two values, work out how the program gets <strong>one</strong> value. Read the characters <code>3</code>, <code>4</code>, <code>4</code>, <code>.</code>, <code>5</code>, then the line ending. The radix point separates the whole and fractional parts; the line boundary tells us when that numeral ends. A text file gives the program a string, not the number it depicts. At <code>0:05:00</code>, line 2 reads <code>353.</code>; a minute later it reads <code>353.3</code>. The first spelling is unusual, not necessarily invalid: Python accepts <code>float(&quot;353.&quot;)</code> as <code>353.0</code>. Adding the last <code>3</code> changes the value, not just its appearance. The instructor also mentions a letter entry rejected while composing the example; no general parser or challenge validation rule was shown.</p>
+<p><strong>Annotated teaching version — guide-added example and comments</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from io import StringIO                   # A small text stream instead of a course file.
+source = StringIO(&quot;344.5\n53\n&quot;)           # Two actual lesson values, one per line.
+a = source.readline()                     # Reads &#39;344.5\n&#39;; the next call starts after it.
+b = source.readline()                     # Reads &#39;53\n&#39;, not a list of numbers.
+print(a &lt; b)                              # Text: &#39;3&#39; precedes &#39;5&#39;, so True.
+print(float(a) &lt; float(b))                # Numbers: 344.5 is not below 53, so False.</code></pre></div>
+<p><strong>Independent output</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>True
+False</code></pre></div>
+<p>This distinction matters to the sorting rule: the very same lines give opposite answers. In Python, <strong><code>readline()</code></strong> returns one line as a string for a text stream; <strong><code>readlines()</code></strong> or <strong><code>list(source)</code></strong> collects the remaining lines. That clarifies the spoken shorthand about getting a list. Conversion is a separate decision.[4]</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>#general</code></strong> — the question about challenges after 2060 prompts the lesson; the price watcher is a prior proposal.</li>
+<li><strong>2060</strong> — the sorting challenge motivated reasoning about comparisons; a passing check did not prove that reasoning had been implemented.</li>
+<li><strong>Ascending numeric order</strong> — least to greatest by value, not by spelling, width, or original position.</li>
+<li><strong><code>readline()</code></strong> — reads one text line; <strong><code>readlines()</code></strong> and <strong><code>list(source)</code></strong> collect lines, not converted numbers.</li>
+<li><strong><code>float(a)</code></strong> — turns the text for <code>344.5</code> into a number before comparison.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">2 · From seeing the minimum to remembering it</h2>
+<p><strong>0:14:00–0:19:59.</strong> The instructor switches to a scratch tab and tries to show the class one number at a time. Pressing Enter out of habit spoils the intended one-at-a-time presentation; afterward even the instructor cannot confidently name the least value. The point is not the answer to that fleeting sequence. It is the student’s remedy: remember the first number, then replace it only when the next one is smaller. A <strong>variable</strong> makes that selective memory explicit. No need to remember each losing candidate.</p>
+<p>Back in the ten-entry column, <code>344.5</code> is a sound starting value <strong>because it is the only value seen so far</strong>, not because it is especially small. Using an arbitrary <code>0</code> instead would fail on a list of strictly positive numbers: it might report a minimum that never occurred.</p>
+<p><strong>Annotated teaching version — one pass only</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>values = [344.5, 353.3, 23, 536, 2535, 34, 54, 0, 0.2, 53]
+least_at = 0                              # Start at the first entry; the list is nonempty.
+for i in range(1, len(values)):           # Visit the other nine positions in order.
+    if values[i] &lt; values[least_at]:      # Compare this number with the best so far.
+        least_at = i                      # Save its position; the list itself is unchanged.
+print(least_at, values[least_at])         # Display position 7 and the value there: 0.</code></pre></div>
+<p><strong>Independent output:</strong> <code>7 0</code>. The spoken reasoning first keeps just the value; the example also saves its position to prepare for removal. This is not an editor line number.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Python index</th>
+<th align="right">Number read</th>
+<th>Smaller than the remembered number?</th>
+<th align="right">Remembered value afterward</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0</td>
+<td align="right">344.5</td>
+<td>First entry; no comparison</td>
+<td align="right">344.5</td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td align="right">353.3</td>
+<td>No</td>
+<td align="right">344.5</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">23</td>
+<td>Yes</td>
+<td align="right">23</td>
+</tr>
+<tr>
+<td align="right">3–6</td>
+<td align="right">536, 2535, 34, 54</td>
+<td>No at each position</td>
+<td align="right">23</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="right">0</td>
+<td>Yes</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td align="right">8–9</td>
+<td align="right">0.2, 53</td>
+<td>No at either position</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p>After each comparison the remembered value is the least <strong>of the part already inspected</strong>. This claim, called a <em>loop invariant</em>, explains why the last remembered value is the minimum of the whole sequence. It does not mean the sequence has been sorted: <code>344.5</code> is still first. When a student asks whether the goal is just to return a value, the instructor clarifies: order the entire list. The instructor tentatively recalls a restriction on functions for the challenge; no assignment specification was shown to settle that rule.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Loop invariant</strong> — after each visit, the remembered entry is the smallest seen so far.</li>
+<li><strong>First entry</strong> — initializes the search from data that really exists. Empty input has no first entry.</li>
+<li><strong><code>values[i] &lt; values[least_at]</code></strong> — only a strictly smaller entry changes the remembered position.</li>
+<li><strong><code>least_at</code></strong> — <code>0 → 2 → 7</code>; the corresponding remembered values are <code>344.5 → 23 → 0</code>.</li>
+<li><strong>One pass</strong> — identifies one winner, not a complete ordering.</li>
+</ul>
+</section><section id="s-4" class="passage"><h2 class="source-heading">3 · Two regions, two 536s, and what “remove” means</h2>
+<p><strong>0:19:00–0:30:59.</strong> The class starts a second region below the working column. Write <code>0</code> there as the first sorted value. Now imagine scanning the upper region again without changing it. The same <code>0</code> would win every time. To make progress, each pass must transfer <strong>one occurrence</strong>: add the winner to the result and remove it from the remaining work. A momentary screen with <code>0</code> in both regions can illustrate copying; it is not evidence that the input contained two zeros.</p>
+<p>The instructor adds a second <code>536</code> and asks whether this is still a valid input. It is. A <strong>list</strong> keeps both occurrences at different positions. A <strong>set</strong> of those numbers would retain the value only once; that changes the question from sorting observations to identifying distinct values. Consider prices in a store: for a mean or median across items, a price attached to two different items deserves two observations. For a list of price points offered, once per distinct price might be exactly right. The class chooses the former rule: keep the original number of entries and all their frequencies. Students propose remembering the last value or removing every match for the <em>different</em> deduplication task.</p>
+<p>Once <code>536</code> is the smallest remaining value, move just the first winning occurrence. The other remains and will win another pass. A strict comparison leaves the first tie as winner; changing <strong><code>&lt;</code></strong> to <strong><code>&lt;=</code></strong> lets a later equal occurrence take its place. In a column of bare numbers the difference is invisible in the printed result. If two equal prices belong to different items, the order of those records can reveal it. Choosing the first equal minimum and leaving the remainder in its original relative order preserves ties in this particular transfer method.</p>
+<p>Why remember a position as well as a value? A position identifies the exact occurrence. The instructor calls the zero on editor <strong>line 8</strong> “index 8” while treating the gutter as a position marker. In the original Python sequence the zero is at <strong>index 7</strong>. Delete that slot and <em>later</em> indexes decrease by one; earlier ones do not change. Erase only its text in an editor and you can instead leave an empty row. Assigning Python’s <strong><code>None</code></strong> is a useful analogy for a retained slot, not what a blank line in Sublime Text literally contains.</p>
+<p><strong>Annotated teaching version — replacement versus deletion</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>work = [54, 0, 536, 0.2]                 # Small fixture keeping the neighbors of zero.
+work[1] = None                           # Replace zero. There are still four slots.
+print(work, len(work))                   # 536 is still at index 2.
+work = [54, 0, 536, 0.2]                 # Reset: a NEW four-entry list, not another edit.
+picked = work.pop(1)                     # Return 0; remove its slot; later indexes shift.
+print(picked, work, len(work))           # 536 is now at index 1; three slots remain.</code></pre></div>
+<p><strong>Independent output</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>[54, None, 536, 0.2] 4
+0 [54, 536, 0.2] 3</code></pre></div>
+<p>A Python list can also <strong><code>remove(value)</code></strong>, which deletes the <em>first equal</em> occurrence; it does not force the caller to supply an index. <strong><code>pop(index)</code></strong> deletes the chosen occurrence and returns it. The discussion of positions explains what changes inside an ordered sequence, not a restriction that Python only allows deletion by index.[2]</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Two regions</strong> — the remaining entries are candidates; the lower region contains winners in the order found.</li>
+<li><strong>Two <code>536</code>s</strong> — preserve both; a set would discard one before the sort.</li>
+<li><strong><code>&lt;</code> / <code>&lt;=</code></strong> — keep the first minimum in a tie / replace it with the later equal occurrence.</li>
+<li><strong><code>None</code></strong> — occupies a slot. <strong><code>pop(1)</code></strong> removes a slot and returns what occupied it.</li>
+<li><strong><code>remove(536)</code></strong> — deletes the first equal value; it is not “remove index 536.”</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">4 · Why the representation changes the cost</h2>
+<p><strong>0:26:00–0:37:59.</strong> At <code>0:27:15</code>, a second editor shows the eleven working values without the numbered gutter. The separate result zero is visible behind it in Sublime Text, not in the foreground copy. Take the line numbers away: can you still find the minimum? Yes: visit each value and compare it with the best seen. To delete or reposition a particular occurrence, however, something has to locate it. That need not be a numbered index: in the course’s doubly linked <code>Item</code> example, one can follow links forward or backward. A student points out that Python often hides these details; the instructor compares this with being able to program without thinking about object identity. Abstraction hides bookkeeping from the caller, not the need to do it somewhere.</p>
+<p>The instructor models a <strong>classic array</strong> as a single block of neighboring slots, each the same width. Suppose each occupies <strong>23 units</strong>, the class’s deliberately arbitrary choice. With base address <code>B</code>, index 0 starts at <code>B</code>, index 1 at <code>B + 23</code>, and index 2 at <code>B + 46</code>. The <strong>third element</strong> is at index 2, <em>not</em> at index 3. For index <code>i</code>, the address is <code>B + i × 23</code>. You can calculate a distant slot without inspecting the intervening entries. If widths varied, the multiplication alone could not say where the third one began.</p>
+<table>
+<thead>
+<tr>
+<th>Arrangement</th>
+<th>What reaching the third entry entails</th>
+<th>What growth may cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fixed-width contiguous array</td>
+<td>Skip two slot widths from the base</td>
+<td>The next memory location may already be occupied. A larger block and a copy may be needed.</td>
+</tr>
+<tr>
+<td>Linked nodes in the course example</td>
+<td>Start at the first node, follow its next link, then follow the next one</td>
+<td>Nodes need not be contiguous; links let the structure change, but finding a distant node takes traversal.</td>
+</tr>
+<tr>
+<td>Growable array of slots</td>
+<td>Compute an index as in the fixed-width case</td>
+<td>Reserve spare capacity; when it runs out, allocate and copy rather than assuming adjoining memory is free.</td>
+</tr>
+</tbody></table>
+<p>The instructor proposes reserving <strong>ten extra spaces</strong> rather than reallocating for each new value. The trade is unused space now for fewer later copies; ten is an illustration, not a Python setting. For a nearly fixed collection, a classic array’s direct access is attractive. For frequent growth or shrinkage, ask what has to move, how often, and whether the algorithm needs random access or only the next item.</p>
+<p><strong>Supplemental Python clarification.</strong> The course’s linked <code>Item</code> is <strong>not</strong> the implementation of CPython’s built-in <strong><code>list</code></strong>. CPython stores a contiguous, variable-length array of references; the referred-to objects need not be adjacent or the same size. Deleting from the middle shifts later <em>references</em>, not necessarily the number objects themselves.[3] The classroom base-address arithmetic models array slots; it is not an instruction to add 23 to a Python object’s identity.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>B + i × 23</code></strong> — address in the hypothetical fixed-width array; index 2 is 46 units past the base.</li>
+<li><strong>Linked traversal</strong> — two links to reach the third node from the first; the editor’s visible line numbers are unnecessary.</li>
+<li><strong>Capacity versus length</strong> — reserved slots may exceed the number of live entries; that spare space can postpone copying.</li>
+<li><strong>CPython <code>list</code></strong> — contiguous references, not a chain of the course’s <code>Item</code> nodes.[3]</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">5 · Finish the minimum-transfer sort, including the last item</h2>
+<p><strong>0:37:00–0:43:59.</strong> With the storage question settled, the instructor returns to the upper column. Reset the remembered minimum to the <strong>first remaining entry</strong> on every pass. After removing zero, the next scan starts at <code>344.5</code>, improves to <code>23</code>, then improves again to <code>0.2</code>. Append <code>0.2</code> after <code>0</code> and remove only that occurrence. At <code>0:39:00</code> its new position is editor line 9, or Python index 8. The auto-captions near this point say “2”; the screen and the spoken correction identify <strong>zero point two</strong>.</p>
+<p>The easiest stopping question is not “Does my new length equal the original length?” unless you saved the original count. Here the working list is shrinking; <strong>no remaining entries</strong> means there is nothing left to transfer. With exactly one left, that entry is automatically the minimum. There is no second position to inspect. Trying to read index 1 in <code>[2535]</code> raises <strong><code>IndexError</code></strong>, not a special end-of-list number.</p>
+<table>
+<thead>
+<tr>
+<th>Pass or phase</th>
+<th>Value moved to result</th>
+<th>Why this step matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1–2</td>
+<td><code>0</code>, then <code>0.2</code></td>
+<td>Start a fresh search after each removal; a previous winner is no longer a candidate.</td>
+</tr>
+<tr>
+<td>3–6</td>
+<td><code>23</code>, <code>34</code>, <code>53</code>, <code>55</code></td>
+<td>The later scratch state uses <code>55</code>. The earlier ten-number setup used <code>54</code>; the class changes the data.</td>
+</tr>
+<tr>
+<td>7–8</td>
+<td><code>344.5</code>, <code>353.3</code></td>
+<td>Decimal values are compared numerically, not alphabetically.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>First <code>536</code></td>
+<td>Candidates <code>536, 2535, 536</code>: the last equals, but is not less than, the first.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Second <code>536</code></td>
+<td>Remaining candidates <code>2535, 536</code>: now the second occurrence wins.</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>2535</code></td>
+<td>One item, zero comparisons with neighbors. Transfer it, leaving the working list empty.</td>
+</tr>
+</tbody></table>
+<p><strong>Guide-derived trace</strong>, using the later <code>55</code> state consistently and preserving the two <code>536</code>s. It is not a continuous sequence of eleven observed program executions. The lower editor region at <code>0:43:25</code> reads <code>0, 0.2, 23, 34, 53, 55, 344.5, 353.3, 536, 536, 2535</code>. A separate partially edited upper line is <strong>not</strong> another result entry.</p>
+<p><strong>Annotated teaching version — isolate the last three transfers.</strong> This small fixture tests the tricky end of the reasoning, not the code challenge’s file interface.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>work = [536, 2535, 536]                  # Reset to the last three candidates.
+result = []                              # New result for this suffix only.
+while work:                              # No first entry is read if work is empty.
+    best = 0                             # First remaining entry is the provisional winner.
+    for i in range(1, len(work)):         # A singleton has no other positions to inspect.
+        if work[i] &lt; work[best]:          # Equal 536 does not replace the first one.
+            best = i                     # Save the winning position in this pass.
+    result.append(work.pop(best))         # Remove once, return that value, append it once.
+    print(result, work)                  # Show completed transfers and remaining candidates.</code></pre></div>
+<p><strong>Independent output</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>[536] [2535, 536]
+[536, 536] [2535]
+[536, 536, 2535] []</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Fresh <code>best = 0</code></strong> — starts in the current, shorter working list; an index saved on an earlier pass can now mean something else.</li>
+<li><strong><code>result.append(work.pop(best))</code></strong> — <code>pop</code> returns the value, <code>append</code> changes the result list, and neither action prints it.[2]</li>
+<li><strong>Empty versus singleton</strong> — an empty working list starts no pass; one element starts a pass but needs no comparison.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">6 · Count the work, not the milliseconds</h2>
+<p><strong>0:43:25–0:51:59.</strong> The completed column answers “Does it sort?” The instructor restores working data and asks a different question: “What happens if I give this method one more entry?” <strong>Space</strong> means storage such as a second list; <strong>time</strong> means how much work is required, rather than the clock time on one particular machine. Here <strong>N</strong> is the number of data items, not the number of instructions. Big O describes an upper bound on how work grows with the input; in informal discussion it often names the characteristic growth rate.</p>
+<p>Consider the eleven-value version. Finding its minimum takes ten comparisons <em>after</em> accepting the first entry as a candidate. On the next pass only ten entries remain, requiring nine comparisons. The last singleton needs none. The count is <code>10 + 9 + … + 1 + 0 = 55</code>, or <code>N(N − 1)/2</code> for this comparison rule. Adding a twelfth entry brings the count to <code>66</code>: eleven more comparisons in total, not just one. The list shrinks, but repeated scans still give quadratic growth. These are <strong>verified counts of numeric comparisons only</strong>, not timings or counts of removals, shifts or appends.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>On already ascending input</th>
+<th>What the result does and does not establish</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Is this list ordered?</td>
+<td>A single scan can verify all neighboring pairs; ten checks for eleven entries.</td>
+<td>Linear work, O(N). No need to build a sorted copy just to answer yes or no.</td>
+</tr>
+<tr>
+<td>What does the minimum-transfer method actually do?</td>
+<td>It still searches for each winner and transfers it; 55 comparisons for eleven entries.</td>
+<td>O(N²) comparisons even if the answer looks obvious. The second list grows to N entries.</td>
+</tr>
+<tr>
+<td>Could a different method stop early?</td>
+<td>A full adjacent-comparison pass with <strong>no swaps</strong> certifies order.</td>
+<td>One pass suffices in this case. A swap on a pass means the no-swap test has not yet certified completion.</td>
+</tr>
+</tbody></table>
+<p>The class considers reversed order and then a nearly sorted list with one item out of place. A student suggests insertion; the instructor recognizes that the proposed “done after one pass” has slipped into thinking about an <strong>optimization</strong>, a change to the method. A flag can remember whether a move occurred, but its meaning depends on the algorithm: a minimum-transfer sort must remove even the winning first entry; a no-removal test cannot certify order for that method. Nor does a single out-of-place value promise exactly two passes for every possible procedure. The important question is <em>which completed pass proves what?</em></p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>N</strong> — count of entries; <strong>O(N)</strong> — work bounded linearly in that count, such as checking every neighboring pair once.</li>
+<li><strong>O(N²)</strong> — here, repeated searches through progressively shorter lists; their counts add rather than multiply by a fixed pass length.</li>
+<li><strong>O(log N)</strong> — logarithmic growth, mentioned for contrast. The instructor did not demonstrate a logarithmic sorting algorithm; the editor shorthand is transcribed in Appendix A.</li>
+<li><strong>No-swap flag</strong> — meaningful only after a full pass checking all relevant neighboring pairs.</li>
+<li><strong>Extra storage</strong> — the result list grows as the source shrinks; avoiding a second collection is a separate question from reducing comparisons.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">7 · Move to the front, insert, or swap a neighbor?</h2>
+<p><strong>0:51:00–1:02:35.</strong> The class now asks whether it can reuse the working list instead of building a second result. A mutable list can be changed in place, but permission to change it is not a strategy. <code>344.5</code> followed by <code>353.3</code> is already in ascending order <em>as a pair</em>. One caption says <code>354.3</code>; the screen reads <code>353.3</code>. When <code>23</code> arrives, it is smaller than <code>353.3</code>. A student proposes moving it to index zero. That works for this prefix because <code>23</code> is also smaller than <code>344.5</code>; it does <strong>not</strong> follow simply from winning the comparison against its neighbor.</p>
+<p>Try the same shortcut when the next offending value is <code>34</code>. The rest of the prefix can include <code>23</code>. Moving <code>34</code> straight to the front gives <code>34, 23, …</code>, which is out of order. At <code>0:55:00</code> the front reads <code>23, 34, …</code>. The original prefix is restored at <code>0:56:00</code>; <code>34, 23, …</code> appears at <code>0:57:00</code> in a separate trial. If you insert <code>34</code> into an ordered prefix, its proper place is <strong>after <code>23</code></strong> and before the larger entries. If you swap two neighbors, by contrast, you are making only a local claim about that pair. A variable remembering where to restart is useful only when you can explain why positions you skip are finished.</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>What it preserves</th>
+<th>What it does <strong>not</strong> prove</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Move the first smaller-than-previous value to the front</td>
+<td>You can keep all entries if you remove and reinsert one occurrence.</td>
+<td>That the moved value is the least of everything before it.</td>
+</tr>
+<tr>
+<td>Pick the minimum of the <strong>entire remaining region</strong></td>
+<td>No still-unselected entry belongs before that winner.</td>
+<td>That a local dip such as <code>34</code> was that minimum.</td>
+</tr>
+<tr>
+<td>Compare adjacent entries; swap only if the left is larger</td>
+<td>The two entries are now in the correct relative order.</td>
+<td>That either entry is already in its final position after that single comparison.</td>
+</tr>
+</tbody></table>
+<p><strong>0:58:00 onward: change the unit of work.</strong> Rather than moving <code>23</code> past the whole prefix, exchange just <code>353.3</code> and <code>23</code>. The first three values now read <code>344.5, 23, 353.3</code>: this is progress, not a sorted list. Continue across neighboring pairs. When <code>2535</code> meets <code>34</code> and then <code>55</code>, it can move one slot to the right each time. The <code>0:59:34</code> frame shows the local sequence <code>536, 34, 55, 2535</code> within the column. The intermediate trio <code>34, 2535, 55</code> is reconstructed from the speech and the two endpoints. No sampled frame shows that intermediate exchange or a completed sort.</p>
+<p><strong>Worked continuation — two adjacent comparisons, guide-added comments.</strong> The fixture isolates the later neighbors rather than claiming to run the classroom editor.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>row = [2535, 34, 55]                    # Only the three neighbors being studied.
+for left in range(len(row) - 1):         # Left indexes 0 and 1; each has a right neighbor.
+    right = left + 1                    # Neighbor immediately to the right.
+    if row[left] &gt; row[right]:          # Ascending order: swap only an inverted pair.
+        saved = row[left]               # Preserve 2535 before overwriting its slot.
+        row[left] = row[right]          # Move 34 (then 55) into the left slot.
+        row[right] = saved              # Put the preserved 2535 back on the right.
+    print(row)                          # Display the same list after each comparison.</code></pre></div>
+<p><strong>Independent output</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>[34, 2535, 55]
+[34, 55, 2535]</code></pre></div>
+<p>For a left-to-right pass in ascending order, the greater of the two neighbors goes right. At the next comparison the larger value carried forward competes with the next entry. By the end of a full pass the greatest remaining value has reached the far right; smaller values can “bubble” toward the front over later passes. That is why the instructor calls this <strong>bubble sort</strong>. Reversing the comparison sign without reversing the intended ordering changes what gets pushed where. The instructor catches a less-than/greater-than mix-up during the live reasoning.</p>
+<p><strong>The closing student question.</strong> How do you move a value without accidentally duplicating one and losing another? The instructor uses <code>55</code> and <code>34</code> as a mental exercise: if you take <code>55</code> out to move <code>34</code>, you are still <em>remembering</em> <code>55</code>. A temporary variable does just that. Overwriting the first slot and then reading that overwritten slot back cannot recover its old occupant. The same temporary variable can be reused for each swap. A student realizes the already remembered least value may be enough for the operation they are coding. That works <strong>if</strong> it is the value that needs to survive the overwrite; remembering a value is not, by itself, remembering its location. The closing “It worked” is a spoken report, not a visible program, grader result or traceback.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>34, 23</code></strong> — counterexample to moving every newly smaller value straight to the front.</li>
+<li><strong><code>row[left] &gt; row[right]</code></strong> — a larger left neighbor is an inversion for ascending order. Equal values need not swap.</li>
+<li><strong><code>saved</code></strong> — holds the displaced value until the second assignment; prevents overwriting both slots with the same value.</li>
+<li><strong>One full forward bubble pass</strong> — the largest remaining value moves to the right end; a single neighbor swap has a weaker guarantee.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">Syntax and decisions to remember</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Meaning in this lesson</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>range(1, len(work))</code></td>
+<td>First item already supplies a candidate. Visit the rest; a singleton produces no positions here.</td>
+</tr>
+<tr>
+<td><code>work[i] &lt; work[best]</code></td>
+<td>Compare numeric values, not indexes. Keep the earlier equal minimum.</td>
+</tr>
+<tr>
+<td><code>work.pop(best)</code></td>
+<td>Remove exactly the winning slot and return its value.</td>
+</tr>
+<tr>
+<td><code>result.append(value)</code></td>
+<td>Add one occurrence at the end of the sorted region. Changes the list; does not return the changed list.[2]</td>
+</tr>
+<tr>
+<td><code>while work:</code></td>
+<td>Start another pass only while a candidate exists.</td>
+</tr>
+<tr>
+<td><code>row[left] &gt; row[left + 1]</code></td>
+<td>Test for an inverted adjacent pair in an ascending sort. Ensure the right neighbor exists.</td>
+</tr>
+<tr>
+<td><code>values.sort()</code> versus <code>sorted(values)</code></td>
+<td>The list method changes that list in place; the built-in function produces a new sorted list. Neither explains the manual comparisons requested in class.[2]</td>
+</tr>
+</tbody></table>
+</section><section id="s-10" class="passage"><h2 class="source-heading">Knowledge check</h2>
+<ol>
+<li>If the first item is <code>344.5</code>, why initialize the minimum to it rather than to <code>0</code>? When does that initialization need a guard?</li>
+<li>In <code>[536, 2535, 536]</code>, which position wins the first pass with <code>&lt;</code>? What changes with <code>&lt;=</code>? Which property of the numeric result stays the same?</li>
+<li>The editor shows <code>0</code> on line 8. After deleting its slot, what happens to the entry formerly on line 9? How would replacing the slot with <code>None</code> differ?</li>
+<li>For slots 23 units wide, how far from the base does the third entry start? Why can’t you use that rule to reach the third node of a linked list?</li>
+<li>A student claims an already sorted eleven-item input makes the two-list minimum-transfer algorithm finish in ten comparisons. Which <em>other</em> task does that count describe?</li>
+<li>A prefix starts <code>23, 344.5, 353.3</code>; a later <code>34</code> is smaller than its predecessor. Why not put it at index zero? In a swap of <code>[55, 34]</code>, what must be kept before overwriting the first slot?</li>
+</ol>
+</section><section id="s-11" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>The first entry really occurs and is the least of the one value seen. Starting at zero would report a nonexistent minimum on positive-only input. Check for empty input before accessing index zero.</li>
+<li>Strict <code>&lt;</code> keeps index 0 because the <code>536</code> at index 2 only ties it; <code>&lt;=</code> changes the saved position to 2. Removing one per pass keeps both occurrences in the eventual numeric result either way.</li>
+<li>Editor line 8 corresponds to Python index 7 in this column. On deletion, the next entry moves one slot earlier. On replacement it stays at its old index, and the length is unchanged.</li>
+<li>Two intervening slot widths: <code>2 × 23 = 46</code> units. Linked nodes need not occupy predictable adjacent addresses; follow two next links instead.</li>
+<li>Ten adjacent comparisons can <em>verify order</em> in eleven entries. Repeated minimum selection still compares <code>10 + 9 + … + 0 = 55</code> times; it does not acquire an early exit merely because the data happens to be sorted.</li>
+<li><code>23</code> belongs before <code>34</code>; being less than one predecessor does not establish being less than the entire prefix. In the swap, preserve <code>55</code> first. Otherwise writing <code>34</code> over it loses the value needed in the second slot.</li>
+</ol>
+</section><section id="s-12" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition anchored to the demonstration</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Algorithm</td>
+<td>A repeatable set of decisions: read a number, compare it, remember a winner, and know when to stop.</td>
+</tr>
+<tr>
+<td>Ascending / descending</td>
+<td>Smaller first / larger first under an agreed comparison rule. A text comparison can disagree with a numeric one.</td>
+</tr>
+<tr>
+<td>Radix point</td>
+<td>The <code>.</code> in <code>344.5</code>, separating whole from fractional places in this base-ten numeral.</td>
+</tr>
+<tr>
+<td>Sequence / index</td>
+<td>Values visited in order / a position naming an occurrence, such as index 7 for zero in the first column.</td>
+</tr>
+<tr>
+<td>Conditional / invariant</td>
+<td>A test chooses whether to update; the fact that the remembered entry is the smallest seen stays true after either choice.</td>
+</tr>
+<tr>
+<td>Duplicate / multiplicity</td>
+<td>Two entries can have equal values. Multiplicity counts occurrences; <code>536</code> has multiplicity two in the later example.</td>
+</tr>
+<tr>
+<td>Mutable</td>
+<td>An existing list can change contents, positions or length. Rebinding a name to a newly constructed list is different.</td>
+</tr>
+<tr>
+<td>Array / base address</td>
+<td>Equal-width slots in contiguous storage / the start of the first slot in the classroom model.</td>
+</tr>
+<tr>
+<td>Linked list / traversal</td>
+<td>Nodes connected by references / following those references rather than calculating a slot address.</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>How many slots are allocated; length counts how many currently hold entries.</td>
+</tr>
+<tr>
+<td>Edge case</td>
+<td>A boundary that can break a plausible rule: all equal, no values, or one value with no next neighbor.</td>
+</tr>
+<tr>
+<td>Time and space complexity</td>
+<td>How work and storage requirements grow with input size, not a stopwatch time or exact memory reading.</td>
+</tr>
+<tr>
+<td>In place / temporary variable</td>
+<td>Change the existing collection rather than building another result list / keep one displaced value safe while overwriting a slot.</td>
+</tr>
+<tr>
+<td>Adjacent inversion / bubble sort</td>
+<td>Neighbors out of the desired order / a method that fixes such pairs over successive passes.</td>
+</tr>
+</tbody></table>
+</section><section id="s-13" class="passage"><h2 class="source-heading">Sources</h2>
+<p>[1] <a href="https://www.youtube.com/watch?v=CikvDyntx9U&amp;t=3577s">https://www.youtube.com/watch?v=CikvDyntx9U&amp;t=3577s</a> — CSCS1240F26 19 — JoesTA</p>
+<p>[2] <a href="https://docs.python.org/3/tutorial/datastructures.html">https://docs.python.org/3/tutorial/datastructures.html</a> — Python tutorial: Data Structures</p>
+<p>[3] <a href="https://docs.python.org/3/faq/design.html">https://docs.python.org/3/faq/design.html</a> — Python Design FAQ: How are lists implemented in CPython?</p>
+<p>[4] <a href="https://docs.python.org/3/tutorial/inputoutput.html">https://docs.python.org/3/tutorial/inputoutput.html</a> — Python tutorial: Methods of File Objects</p>
+</section><section id="s-14" class="passage"><h2 class="source-heading">Appendix A · Numbered historical screen record</h2>
+<p><strong>Sublime Text, Plain Text.</strong> The tab labeled <code>344.5</code> contains scratch data; no saved program filename, command or output stream is established. These are transcriptions of discrete editor states after a second visual pass, not an executable file. Read <strong>down one timestamp column</strong>. The left column is the one-based editor gutter, not source to type and not a Python index. A centered dot (·) represents a visible blank line; a dash (—) means no line with that number is shown in that state. Do not combine columns into a single run.</p>
+</section><section id="s-15" class="passage"><h3 class="source-heading">A1 · Why the instructor asks about line 2</h3>
+<p>At <code>0:05:00</code>, line 2 ends with the decimal point in <code>353.</code>. At <code>0:06:00</code> it reads <code>353.3</code>. All the other nonblank entries in the first column below agree between those two frames. This minor edit changes the numeric value; the running-minimum walkthrough uses the later spelling. At <code>0:15:00</code> the separate one-at-a-time display shows just <code>6</code> on line 1; the following minute frames show an empty tab. They do not reveal a complete former sequence or its minimum.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Editor line</th>
+<th align="right"><code>0:05:00</code></th>
+<th align="right"><code>0:06:00</code></th>
+<th align="right"><code>0:20:00</code></th>
+<th align="right"><code>0:22:00</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>344.5</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right"><code>353.</code></td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>353.3</code></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>23</code></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right"><code>2535</code></td>
+<td align="right"><code>2535</code></td>
+<td align="right"><code>2535</code></td>
+<td align="right"><code>2535</code></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>34</code></td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="right"><code>54</code></td>
+<td align="right"><code>54</code></td>
+<td align="right"><code>54</code></td>
+<td align="right"><code>54</code></td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>0</code></td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>536</code></td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>0.2</code></td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><code>53</code></td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">·</td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><code>0</code></td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><code>0</code></td>
+</tr>
+</tbody></table>
+<p>At <code>0:20:00</code>, the upper zero is on line 8; line 13 is the lower result, not an eleventh input. By <code>0:22:00</code> a duplicate <code>536</code> occupies the upper line 9, shifting the lower zero to line 14. Selecting identical text in an editor can highlight both appearances; it does not implement comparison or deletion.</p>
+</section><section id="s-16" class="passage"><h3 class="source-heading">A2 · Empty the slot or close the gap?</h3>
+<p>At <code>0:27:15</code> these are the numbered rows of Sublime Text behind the unnumbered second editor. The highlighted work region stops at line 11; the separate result is below it. Compare line 8 <strong>and the line number of <code>0.2</code></strong> across the first three columns. A blank leaves later rows where they were. Removing the row pulls them up. At <code>0:38:00</code> the upper zero is visible again; do not read <code>0:31:00</code> through <code>0:39:00</code> as an irreversible series of list mutations. By <code>0:39:00</code>, <code>55</code> replaces the earlier <code>54</code> in the visible work.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Editor line</th>
+<th align="right"><code>0:27:15</code></th>
+<th align="right"><code>0:30:00</code></th>
+<th align="right"><code>0:31:00</code></th>
+<th align="right"><code>0:39:00</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>344.5</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>353.3</code></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>23</code></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right"><code>2535</code></td>
+<td align="right"><code>2535</code></td>
+<td align="right"><code>2535</code></td>
+<td align="right"><code>2535</code></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>34</code></td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="right"><code>54</code></td>
+<td align="right"><code>54</code></td>
+<td align="right"><code>54</code></td>
+<td align="right"><code>55</code></td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="right"><code>0</code></td>
+<td align="right">·</td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>0.2</code></td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>53</code></td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>53</code></td>
+<td align="right">·</td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>0</code></td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>0</code></td>
+<td align="right">—</td>
+<td align="right">—</td>
+</tr>
+</tbody></table>
+</section><section id="s-17" class="passage"><h3 class="source-heading">A3 · Shrinking work, growing result</h3>
+<p>Read from the top until the blank separator to see what still needs sorting. At <code>0:40:49</code>, for instance, five unsorted numbers remain and the lower block already contains six winners. At <code>0:42:00</code>, the upper region is the three-item tie test worked in §5. At <code>0:43:25</code>, the top row literally says <code>25</code> during an edit; the <code>2535</code> in the lower region is fully legible. Do not silently turn the upper <code>25</code> into a new input or complete it to <code>2535</code>.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Editor line</th>
+<th align="right"><code>0:40:00</code></th>
+<th align="right"><code>0:40:49</code></th>
+<th align="right"><code>0:42:00</code></th>
+<th align="right"><code>0:43:25</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>25</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>2535</code></td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>2535</code></td>
+<td align="right">·</td>
+<td align="right"><code>0</code></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right"><code>2535</code></td>
+<td align="right"><code>536</code></td>
+<td align="right">·</td>
+<td align="right"><code>0.2</code></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right"><code>34</code></td>
+<td align="right">·</td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>23</code></td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="right"><code>55</code></td>
+<td align="right">·</td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>34</code></td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>53</code></td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>55</code></td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="right">·</td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>344.5</code></td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td align="right">·</td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>55</code></td>
+<td align="right"><code>353.3</code></td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>536</code></td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>55</code></td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>536</code></td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td align="right">—</td>
+<td align="right">·</td>
+<td align="right">—</td>
+<td align="right"><code>2535</code></td>
+</tr>
+</tbody></table>
+</section><section id="s-18" class="passage"><h3 class="source-heading">A4 · Restored working data and competing moves</h3>
+<p>By <code>0:44:00</code> the earlier working layout is back, with just <code>5</code> visible on line 7 at that instant. At <code>0:45:00</code> it reads <code>55</code>; the instructor has written growth-rate notation under the data. Later, line 20 reads <code>O(LOG)</code> without the <code> N</code>. Both are reproduced as plain-text notation, including the caret in <code>O(N^2)</code>; neither is Python code. Read the first three rows at <code>0:53:00</code>, <code>0:57:00</code> and <code>0:58:15</code> to distinguish sending values to the front from swapping neighboring values. Compare rows 5–7 of the last two columns to see the effect of adjacent exchanges without pretending the stills capture every edit.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Editor line</th>
+<th align="right"><code>0:45:00</code></th>
+<th align="right"><code>0:53:00</code></th>
+<th align="right"><code>0:57:00</code></th>
+<th align="right"><code>0:58:15</code></th>
+<th align="right"><code>0:59:34</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>344.5</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>23</code></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right"><code>23</code></td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>344.5</code></td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>353.3</code></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>353.3</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right"><code>2535</code></td>
+<td align="right"><code>2535</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>2535</code></td>
+<td align="right"><code>34</code></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>2535</code></td>
+<td align="right"><code>34</code></td>
+<td align="right"><code>55</code></td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="right"><code>55</code></td>
+<td align="right"><code>55</code></td>
+<td align="right"><code>55</code></td>
+<td align="right"><code>55</code></td>
+<td align="right"><code>2535</code></td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+<td align="right"><code>536</code></td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>0.2</code></td>
+<td align="right"><code>0.2</code></td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>53</code></td>
+<td align="right"><code>53</code></td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>0</code></td>
+<td align="right"><code>0</code></td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td align="right"><code>O(N)</code></td>
+<td align="right"><code>O(N)</code></td>
+<td align="right"><code>O(N)</code></td>
+<td align="right"><code>O(N)</code></td>
+<td align="right"><code>O(N)</code></td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td align="right"><code>O(N^2)</code></td>
+<td align="right"><code>O(N^2)</code></td>
+<td align="right"><code>O(N^2)</code></td>
+<td align="right"><code>O(N^2)</code></td>
+<td align="right"><code>O(N^2)</code></td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td align="right"><code>O(LOG N)</code></td>
+<td align="right"><code>O(LOG N)</code></td>
+<td align="right"><code>O(LOG N)</code></td>
+<td align="right"><code>O(LOG)</code></td>
+<td align="right"><code>O(LOG)</code></td>
+</tr>
+</tbody></table>
+<p>The <code>1:00:18</code> editor still shows the <code>0:59:34</code> arrangement while the class discusses temporary storage. The recording returns to OBS/Discord near the end. None of these views is a submitted challenge, a completed bubble-sort run, or the student&#39;s code.</p>
+</section><section id="s-19" class="passage"><h2 class="source-heading">Micro-Learning Insights · Removable appendix</h2>
+<ul>
+<li><strong>Start with a real candidate.</strong> <code>344.5</code> is a valid first minimum even though it won’t win. “Smallest seen” is already true before the first comparison. (§2)</li>
+<li><strong>Ask what “smaller” compares.</strong> For <code>344.5</code> and <code>53</code>, comparing the strings and comparing the numbers give opposite answers. Decide what one input line represents first. (§1)</li>
+<li><strong>A value is not an occurrence.</strong> At <code>0:42:00</code>, <code>536</code> is on two rows. Remembering the winning position distinguishes them; comparing with <code>&lt;</code> keeps the first tie. (§§3, 5)</li>
+<li><strong>Read the whitespace as evidence.</strong> Find <code>0.2</code> before and after deleting the line holding zero. If <code>0.2</code> has not moved up, an empty slot may have been left instead. (Appendix A2)</li>
+<li><strong>Ask what “next” costs.</strong> In fixed-width storage, index 2 is two widths past the base. In a linked structure, “third” is two next-link operations from the first node. (§4)</li>
+<li><strong>Test the last pass on paper.</strong> With <code>[2535]</code>, choose index 0, compare nothing, move 2535, stop. A rule that always reads a second item fails this test. (§5)</li>
+<li><strong>A right answer is not a cost measurement.</strong> Sorting and checking an already sorted sequence can display the same numbers while doing very different amounts of work. (§6)</li>
+<li><strong>Demand proof before skipping a position.</strong> <code>34</code> beats its predecessor but not <code>23</code>. Only a properly established prefix or suffix justifies skipping it. (§7)</li>
+<li><strong>Name what must survive the overwrite.</strong> Before changing <code>[55, 34]</code>, point to the old <code>55</code> and say where it will live until you put it back. That is the purpose of the temporary variable. (§7)</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

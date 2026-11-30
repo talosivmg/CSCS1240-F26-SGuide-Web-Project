@@ -1,0 +1,826 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 25 · Counting and Indexing a Doubly Linked List · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 25</div><header class="reader-head"><span class="eyebrow">Session 25 · Comprehensive</span><h1>Counting and Indexing a Doubly Linked List</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> <a href="session-025-supplemental.html">Read supplemental edition</a></div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">Counting and indexing a doubly linked list</option><option value="s-2">Count the stored items, not the links</option><option value="s-3">Test empty, one, and more than one</option><option value="s-4">The neighboring methods: what moves, and where is the position kept?</option><option value="s-5">How large could the count become?</option><option value="s-6">Moving from counting to a position</option><option value="s-7">What would it mean to ask for the fruit at a position? (13:00–20:50)</option><option value="s-8">Read punctuation by what it does (20:53–24:42)</option><option value="s-9">Same two numbers, different punctuation (24:43–31:30)</option><option value="s-10">Which collection permits the operation? (31:31–35:59)</option><option value="s-11">Looking up a fruit by position: what comes back?</option><option value="s-12">One handler for four requests</option><option value="s-13">Inside at : stop at the requested item, not necessarily the tail</option><option value="s-14">Trace the positions 0, 2, 3, and 11</option><option value="s-15">The next revision is visible; the next lesson is not</option><option value="s-16">Syntax to remember</option><option value="s-17">Knowledge check</option><option value="s-18">Answer key</option><option value="s-19">Library of definitions</option><option value="s-20">Historical appendix · numbered screen code</option><option value="s-21">The count revision: item.py and fruit.py</option><option value="s-22">From count driver to positional-lookup scratchpad ( fruit.py , 13:00–35:00)</option><option value="s-23">Historical screen code: the index checkpoint and its driver</option><option value="s-24">item.py at the at(index) checkpoint — assembled visual reconstruction</option><option value="s-25">test\fruit.py — from color index 1 to 11</option><option value="s-26">PowerShell scrollback — count output versus the final checkout</option><option value="s-27">item.py — visible additional method after the has(object) checkout</option><option value="s-28">Removable appendix · Micro-Learning Insights</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=25">Search session 25</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">Counting and indexing a doubly linked list</h1>
+<p><strong>CSCS1240F26 · Session 25 · Worked teaching companion</strong><br><a href="https://www.youtube.com/watch?v=eU49LGG63rM">Class recording · JoesTA · October 28, 2026</a></p>
+<p>How many items are there, and which item is at position two? Both questions use the same links, but they count different things. With apple, banana, and grape, there are <strong>three stored items</strong> and it takes <strong>two forward moves</strong> to reach grape from apple. That distinction explains why the two methods start their counters differently, where each loop stops, and what happens when someone asks for an item beyond grape.</p>
+<p><strong>Reading route.</strong> Start with the empty-list test and the counter’s capacity. Follow the detour through brackets, parentheses, and types: it explains what the instructor wants <code>fruit[2]</code> to <em>mean</em>, before the class supports that spelling. Then trace the actual <code>at</code> method, including the failed lookup. The numbered appendix preserves the editor states separately from the teaching examples.</p>
+<p><strong>Evidence.</strong> The English auto-caption track has 1,138 cues from 00:01.040 through 54:22.280, including the sign-off. The downloaded video lasts 54:27.350. All 55 whole-minute targets (00:00–54:00), 21 additional event targets, and the 54:25 closing target yielded 1920 × 1080 frames. Times identify requested seeks, not exact decoded-frame timestamps. The final 5.070 seconds are uncaptioned; the closing sample shows the course Discord, not a further code run. Still images do not establish every keystroke, save, or execution. “Observed” below means readable class evidence; a separate Python test is not a replay of the instructor’s project.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">Count the stored items, not the links</h2>
+<p><em>Class discussion, 01:04–04:26; screen: <code>item.py</code> at 02:00, 03:00 and 04:00.</em> After confirming that class can meet while the instructor has no court reporting date, the group picks up a question from the previous meeting. They had set out to count a doubly linked list, then paused to ask how Python knows what to do with a loop over an object. Now return to the count: if you start at apple and follow a link to banana, you have followed one link, but visited two items. Where should the counter start?</p>
+<p>There is a wrinkle even before the first link. The class allows an <strong><code>Item</code></strong> object to exist without storing a value. In that empty state its <strong><code>_object</code></strong>, <strong><code>_prev</code></strong> and <strong><code>_next</code></strong> attributes are all <strong><code>None</code></strong>. A single apple also has no next item. So looking only for a next link cannot tell empty and one-apple lists apart. The method first checks what the first node stores, and only then counts the links it can follow. A <em>node</em> here is one object with room for a stored value and links to its neighbors.</p>
+<p><em>Annotated teaching version — guide-added comments; complete visible method in <code>t03m00s.png</code>, lines 135–146.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def count(self):                       # Count the entire list containing this node.
+    iter = self.first( )               # Start at its first node, not necessarily self.
+    if iter._object == None:           # Is the first node present but empty?
+        count = 0                      # No stored items yet.
+    else:                              # The first node already holds a value.
+        count = 1                      # Count that first value, e.g. apple.
+    while True:                        # Both starting cases reach this loop.
+        if iter._next == None:         # No neighbor after the current node?
+            break                      # Stop before following a missing link.
+        iter = iter._next              # Move the local position, e.g. apple → banana.
+        count += 1                     # One more stored item reached: 1 becomes 2.
+    return count                       # Give the number to the caller; do not print it.</code></pre></div>
+<p>The instructor first describes starting at zero and incrementing on moves. The visible code makes the necessary distinction: on a nonempty list it credits the first value <em>before</em> making a move. And although the empty-case explanation says to assign zero and return it, the visible <strong><code>return count</code></strong> is shared: the empty case also tests for a next link and immediately breaks. Reassigning <strong><code>iter</code></strong> changes which node this call is looking at; it does not move apple or change either link.</p>
+<p><em>Guide-derived trace of the visible code on the driver&#39;s three inputs:</em> </p>
+<table>
+<thead>
+<tr>
+<th>Driver case</th>
+<th>First node examined</th>
+<th>Next-link decisions in order</th>
+<th align="right">Value returned</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Empty</td>
+<td>No stored value → start at 0</td>
+<td>No next node; break on the first check</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>Apple → start at 1</td>
+<td>No next node; break on the first check</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>Apple, banana</td>
+<td>Apple → start at 1</td>
+<td>Apple has a next node: move to banana, add 1. Banana has none: break on the second check.</td>
+<td align="right">2</td>
+</tr>
+</tbody></table>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Item</code></strong> — the class can represent an empty list with an actual object; the object alone is not an item to count.</li>
+<li><strong><code>_object</code></strong> — holds the stored value; <strong><code>None</code></strong> here distinguishes the empty starting state from one apple.</li>
+<li><strong><code>_prev</code></strong> and <strong><code>_next</code></strong> — links to the previous and next nodes; this loop follows only the next link after finding the first node.</li>
+<li><strong><code>iter = self.first( )</code></strong> — gives the call its own local starting position at the first node; <strong><code>iter</code></strong> is a variable here, not a call to Python&#39;s built-in function.</li>
+<li><strong><code>while True</code></strong> and <strong><code>break</code></strong> — keep checking until the current node has no successor; the last node has already been counted.</li>
+<li><strong><code>count += 1</code></strong> — add one only after a successful move. <strong><code>return count</code></strong> gives the total back without displaying it.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">Test empty, one, and more than one</h2>
+<p><em>Class discussion, 04:29–05:11; screen: <code>fruit.py</code> and PowerShell, 04:50–05:06.</em> The instructor chooses three small cases that force different decisions. Empty and one apple both stop immediately, but they must give different answers. Two items force a successful move as well as a stop. The test file, or <em>driver</em>, creates the inputs and prints the answers; the counting method itself does neither.</p>
+<p><em>Annotated teaching version — guide-added comments; <code>fruit.py</code>, lines 1–11.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item           # Make the class from the item module available here.
+
+fruit = Item( )                 # Create a new empty list; fruit refers to that object.
+print( fruit.count( ) )         # Get 0 from count, then print 0.
+
+fruit = Item( &quot;apple&quot; )         # Rebind fruit to a NEW list holding one apple.
+print( fruit.count( ) )         # Get 1, then print 1.
+
+fruit = Item( &quot;apple&quot; )         # Start over again: a different one-apple list.
+fruit.append(&quot;banana&quot;)          # Change THIS list by adding banana after apple.
+print( fruit.count( ) )         # Get 2 from the changed list, then print 2.</code></pre></div>
+<p><em>Observed PowerShell scrollback, <code>t05m00s.png</code>; command and output:</em></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\com\joesta\Item&gt; py .\test\fruit.py
+0
+1
+2</code></pre></div>
+<p>The second apple constructor matters: the third case doesn&#39;t depend on retaining the object used in the second test. Only the append in that third case changes an existing list. Seeing two gives the instructor confidence that the same step can count three, four, and more. It does not establish how many objects fit in memory, or record a million-item test.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>from item import Item</code></strong> — imports the class the driver uses; it is the three explicit prints that display the totals.</li>
+<li><strong><code>Item( )</code></strong> — creates the empty test case, which returns 0.</li>
+<li><strong><code>Item( &quot;apple&quot; )</code></strong> — each call creates a fresh one-apple list; the second such call resets the third test to one item.</li>
+<li><strong><code>fruit.append(&quot;banana&quot;)</code></strong> — adds banana to the current apple list; the count becomes 2.</li>
+<li><strong><code>print( fruit.count( ) )</code></strong> — asks for the number first, then displays it. <strong><code>py .\test\fruit.py</code></strong> is the observed command that produces three output lines.</li>
+</ul>
+</section><section id="s-4" class="passage"><h3 class="source-heading">The neighboring methods: what moves, and where is the position kept?</h3>
+<p><em>Screen evidence, not a new narrated run: <code>item.py</code>, <code>t02m00s.png</code>, lines 106–133.</em> Comparing these methods with the count explains the earlier discussion of iteration. In <strong><code>forEach</code></strong>, the method delivers a value to another object&#39;s method itself. In <strong><code>__iter__</code></strong> and <strong><code>__next__</code></strong>, Python&#39;s iteration machinery can ask for values one at a time. The latter approach needs somewhere to remember the position after a call returns.</p>
+<p><em>Annotated teaching version — guide-added comments; separate methods from the same screen. Apple and banana illustrate expected behavior, not an observed callback or loop run.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def forEach(self, caller):               # caller supplies the action to perform.
+    iter = self.first( )                 # Begin at the first node, e.g. apple.
+    while True:                          # Process the current node before testing its link.
+        caller.withItem(iter._object)    # Give caller apple, then banana on the next pass.
+        if iter._next == None:           # Is this the last node (banana)?
+            break                        # Leave after delivering its value.
+        iter = iter._next                # Otherwise advance to the next node.
+
+def __iter__(self):                      # Start (or restart) iteration over this list.
+    head = self.first( )                 # Find the first node, e.g. apple.
+    head._iter = head                    # Store apple as the next node to deliver.
+    return head._iter                    # Return that node as the iterator, not the fruit value.
+
+def __next__(self):                      # Supply one stored value per successful request.
+    head = self.first( )                 # Return to where the position is kept.
+    if head._iter == None:               # Is there no node left to deliver?
+        raise StopIteration              # Signal exhaustion; do not return another value.
+    target = head._iter._object          # Save the current value before advancing.
+    head._iter = head._iter._next        # After apple, point to banana; after banana, to None.
+    return target                        # Give back the saved value, not the new position.</code></pre></div>
+<p>For apple followed by banana, the first request returns apple and leaves the saved position at banana. The second returns banana and leaves it at <strong><code>None</code></strong>. A <em>third</em> request raises <strong><code>StopIteration</code></strong>; it neither returns nor prints a third fruit. In contrast, <strong><code>count</code></strong> uses a local position and returns just once, after the traversal is over. A separate guide fixture with two linked nodes verified the two deliveries and the third-request exception; it was not a run of the instructor&#39;s full project.</p>
+<p>One more visible fragment shows a different use of node references: changing the list itself rather than walking through it. The enclosing method name and earlier cases are above the screen. In the visible branch, suppose the current node has a neighbor on each side. The assignments make those two neighbors point to one another, and the trailing lines disconnect the current node. This is a reading of the fragment, not an observed deletion or a reconstruction of the missing branches.</p>
+<p><em>Annotated teaching version — guide-added comments; indentation is relative to the cropped fragment, which is not standalone Python.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>            else:                           # Inner alternate case; earlier tests aren&#39;t visible.
+                self._prev._next = self._next  # Previous node now leads to the following node.
+                self._next._prev = self._prev  # Following node now links back to the previous one.
+                rest = self._prev              # Save the previous node before clearing the link.
+    self._prev = None                       # Disconnect this node from its former predecessor.
+    self._next = None                       # Disconnect it from its former successor.
+    return rest                             # In this branch, give the caller the saved previous node.</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>forEach</code></strong> — calls <strong><code>caller.withItem(iter._object)</code></strong> once per visited node; the check for the final link comes <em>after</em> that call.</li>
+<li><strong><code>__iter__</code></strong> — stores the first node in <strong><code>head._iter</code></strong>; starting iteration again resets that saved position.</li>
+<li><strong><code>__next__</code></strong> — saves one fruit in <strong><code>target</code></strong>, advances the position, then returns the saved fruit.</li>
+<li><strong><code>None</code></strong> — as a saved iterator position, means no next node is available; <strong><code>StopIteration</code></strong> is the exception raised on the next request.</li>
+<li><strong><code>count</code></strong> — follows links with a local variable instead of updating the position saved on the head.</li>
+<li><strong><code>rest</code></strong> — in the visible two-neighbor branch, preserves the previous node even after the current node&#39;s two links are cleared.</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">How large could the count become?</h2>
+<p><em>Class discussion, 05:11–12:38. The screen remains on the counting code; the quantities below are not terminal output.</em> A student asks about a million items. If a million works, why not a billion or a trillion? Trying successively larger lists never answers the general question. The instructor returns to three things to identify about a variable: its <strong>name</strong>, its <strong>value</strong>, and the <strong>type</strong> of that value. In the math-class example “x equals 3,” x is the name and 3 the value. In this program, the same distinction applies to the name <code>count</code> and its current integer value. Other names can refer to strings, lists, or objects of a class the programmer defines.</p>
+<p>A student suggests an <strong>address</strong>. That answers a different question: <em>where is this particular object?</em> For the integer-range question, the instructor wants to know <em>how much storage is available and how is it organized?</em> One bit has two possible settings. Eight independent bits therefore provide two choices eight times over, not eight times two. The class&#39;s first suggestion of 16 gives way to 256.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Fixed width discussed</th>
+<th align="right">Number of distinct bit patterns (guide calculation)</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">8 bits</td>
+<td align="right">2⁸ = 256</td>
+<td>If the numbering starts at 0, the last value is 255.</td>
+</tr>
+<tr>
+<td align="right">16 bits</td>
+<td align="right">2¹⁶ = 65,536</td>
+<td>Eight more bits multiply the number of possibilities by 256.</td>
+</tr>
+<tr>
+<td align="right">32 bits</td>
+<td align="right">2³² = 4,294,967,296</td>
+<td>Whether that is “large” depends on what one must count.</td>
+</tr>
+<tr>
+<td align="right">64 bits</td>
+<td align="right">2⁶⁴ = 18,446,744,073,709,551,616</td>
+<td>Still a finite set if the width is fixed.</td>
+</tr>
+</tbody></table>
+<p>The number of patterns is not the largest represented number. The instructor says to remember zero, but also says “0 to 256”: <strong>256 patterns</strong> numbered consecutively from zero cover <strong>0 through 255</strong>, not 256. You could instead assign some patterns to negative numbers. The mapping changes what the patterns mean, not how many there are. The bank-account versus Amazon-transactions example makes the practical point: the same capacity can be generous for one application and inadequate for another.</p>
+<p>The instructor contrasts common fixed-width integer types in C, C++, and Java with Python integers: Python can use more bits when the value grows. That flexibility has overhead; the lesson shows no timing benchmark or largest feasible list. Even if the integer can represent the count, the separate list nodes still have to fit somewhere and the method still has to visit them. Arrays and stacks come up as possible <em>later</em> settings for thinking about how to represent numbers of arbitrary size, not as implementations shown here.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Name, value, type</strong> — <code>count</code> names a value such as 2; its integer type matters when asking what larger values can be represented.</li>
+<li><strong>Address</strong> — identifies where a particular object is stored, not how many patterns a fixed number of bits can encode.</li>
+<li><strong>256 patterns</strong> — eight bits; <strong>0 through 255</strong> if the patterns encode consecutive unsigned integers.</li>
+<li><strong>Fixed-width integer</strong> — adding one more distinct value beyond the allotted patterns requires a different representation; doubling the number of bits does not just double the number of patterns.</li>
+<li><strong>Python integer</strong> — can use more bits as needed; this is not evidence that a billion-node list was built or traversed in class.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">Moving from counting to a position</h2>
+<p><em>Screen: <code>t05m00s.png</code> and <code>t12m50s.png</code>; speech: 12:50–12:58.</em> The instructor uses Git revisions to move between examples in the same files. The word <strong><code>HEAD</code></strong> in PowerShell means the checked-out Git revision, not the first node of the fruit list. Two earlier checkouts in the scrollback explain why both method names appear even though the visible driver prints only counts:</p>
+<table>
+<thead>
+<tr>
+<th>Screen action in order</th>
+<th>Effect reported in PowerShell</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>git checkout master~10</code></td>
+<td><code>HEAD is now at 91be848 at(index)</code></td>
+</tr>
+<tr>
+<td><code>git checkout master~11</code></td>
+<td><code>HEAD is now at 3907fbe count</code></td>
+</tr>
+<tr>
+<td><code>py .\test\fruit.py</code></td>
+<td>Prints <code>0</code>, <code>1</code>, <code>2</code> on successive lines in the count revision.</td>
+</tr>
+</tbody></table>
+<p>Here <strong><code>master~10</code></strong> names the ancestor ten first-parent steps behind <code>master</code>; it is not a new branch named “version 10.” At 12:50 the class is about to return to the other revision. The last prompt visible in that frame is still below <code>0</code>, <code>1</code>, <code>2</code>, with no new command entered. In the following captions the instructor says the checkout is to “version 10” and identifies the commit message. This is the transition from <em>how many items are there?</em> to <em>what might a method named <code>at</code> do with an index?</em> By the 13:00 frame a <em>new</em> <code>git checkout master~10</code> appears below the count output and reports <code>HEAD is now at 91be848 at(index)</code>. The right editor still displays the count driver; the checkout did not turn its old results into an index test.</p>
+<p>The terminal also offers a way to retain any new work done while looking at an older commit: <strong><code>git switch -c &lt;new-branch-name&gt;</code></strong> would create a branch there. It also offers <strong><code>git switch -</code></strong> to switch back. These are Git&#39;s suggestions, not two more completed classroom commands.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>HEAD</code></strong> — Git&#39;s currently checked-out revision; read the status line after a command to see which version is active.</li>
+<li><strong><code>git checkout master~11</code></strong> — the earlier return to <strong><code>3907fbe count</code></strong> precedes the observed count run.</li>
+<li><strong><code>master~10</code></strong> — the revision whose status identifies <strong><code>91be848 at(index)</code></strong>; the instructor announces a return to it at the end of the discussion.</li>
+<li><strong><code>git switch -c &lt;new-branch-name&gt;</code></strong> — suggested way to create a branch at the checked-out commit; <strong><code>git switch -</code></strong> is the separate suggestion for switching back.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">What would it mean to ask for the fruit <em>at</em> a position? (13:00–20:50)</h2>
+<p>The instructor starts with a name rather than an implementation. The commit message <strong><code>at(index)</code></strong> invites a prediction: if someone asked you to implement this method, what should a caller get? A student suggests that you are “calling something.” True, but that explains the act of calling, not what the call means. In an email address, <em>at</em> relates a user to a domain. A book’s index or a library location number points you toward something you want to find. For this class, the more specific clue is the earlier use of <em>index</em>: a position in a Python list.</p>
+<p>Consider the three colors in the editor. The brackets on the right side of the first assignment enclose the items of a <strong>list literal</strong>: the program gives Python the values directly. In <strong><code>color[1]</code></strong>, by contrast, the list already exists; the brackets ask for one of its items. Counting starts at zero, so asking for position one selects the <strong>second</strong> color. The bare expression in the earlier editor state becomes an assignment to <strong><code>fav</code></strong> in the later one.</p>
+<p><em>Annotated teaching version — guide-added comments; color literal and selection from <code>t18m00s.png</code>, assignment from <code>t20m45s.png</code>.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>color = [&#39;red&#39;, &#39;white&#39;, &quot;blue&quot;]  # Create a new three-item list in this order.
+color[1]                         # Earlier scratch expression: evaluates to &#39;white&#39;.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>fav = color[1]                   # Later version: bind fav to &#39;white&#39;; color is unchanged.</code></pre></div>
+<p><em>Trace of the positions, independently checked with the displayed literal:</em> index 0 → <code>&#39;red&#39;</code>; index 1 → <code>&#39;white&#39;</code>; index 2 → <code>&#39;blue&#39;</code>. Neither a bare expression in a script nor an assignment prints those strings. No color output is shown in the classroom frames.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>at(index)</code></strong> — the commit message suggests a lookup by numbered position; it is not the literal Python signature.</li>
+<li><strong>List literal</strong> — <code>[&#39;red&#39;, &#39;white&#39;, &quot;blue&quot;]</code> creates the three-item example. The different quote styles still enclose strings.</li>
+<li><strong><code>color[1]</code></strong> — reads the second value, <code>&#39;white&#39;</code>; it makes no change to the list.</li>
+<li><strong><code>fav</code></strong> — the name the editor uses to keep the selected color for later use.</li>
+</ul>
+<p>The custom doubly linked list poses a different question. It already lets you start at the first or last item and move to a neighboring item in either direction. A student asks whether the list can therefore <em>already</em> do the job. Yes, if the caller performs the navigation; no, if the caller wants to ask for a number and let the list do the work. The instructor prefers thinking in links rather than positions, but proposes <strong><code>at</code></strong> as a <em>convenience method</em>: start at the first item and count forward moves until the count equals the requested index. Adding a numeric interface need not change how the items are linked.</p>
+<p>The left editor shows why the counter does not start at one. An apple at the front already counts as <strong>one item</strong>, but finding it takes <strong>zero moves</strong>. The method’s actual parameter is <strong><code>n</code></strong>, not the word <em>index</em> used in the commit message.</p>
+<p><em>Annotated teaching version — beginning of the method visible in <code>item.py</code> at <code>t16m35s.png</code>, guide-added comments. The rest is below this frame.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def at(self, n):                  # n is the requested position in this custom list.
+    iter = self.first( )          # Begin at the first node, regardless of the starting node.
+    if iter._object != None:      # A populated first node has a stored object, such as apple.
+        count = 0                # Already at position 0; no link has been followed yet.</code></pre></div>
+<p><em>Guide-derived trace of that proposal, using the populated apple/banana/grape example in <code>t16m35s.png</code>; this is a reasoning trace, not a captured run.</em></p>
+<table>
+<thead>
+<tr>
+<th>Position requested</th>
+<th>Start</th>
+<th>Moves from first</th>
+<th>Item reached</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>apple</td>
+<td>Zero moves</td>
+<td>apple (first)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>apple</td>
+<td>apple → banana</td>
+<td>banana (second)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>apple</td>
+<td>apple → banana → grape</td>
+<td>grape (third)</td>
+</tr>
+</tbody></table>
+<p>The distinction between <em>third item</em> and <em>index three</em> matters. Two moves from the first item reach the third; index three would ask for a fourth. The edited line <strong><code>lunch = fruit[2]</code></strong> expresses the interface the instructor <em>wants</em>, analogous to the color lookup. It does not demonstrate that this custom type already supports brackets. Nor is it a run showing that lunch becomes grape: the editor has a fresh empty <code>Item( )</code> assignment above the scratch line. The trace describes the populated example, not an execution of that whole buffer.</p>
+<p><em>Annotated teaching version — observed scratch statement, guide-added comment (<code>t20m45s.png</code>).</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>lunch = fruit[2]                 # Proposed spelling: ask for the item at index 2.</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>at</code></strong> — packages “start at first and follow links” into one request; the left editor shows <code>def at(self, n):</code>, with <code>n</code> as the position parameter.</li>
+<li><strong><code>n</code></strong>, <strong><code>count = 0</code></strong> — the destination and the starting position. A populated first node represents one item but zero moves from the front.</li>
+<li><strong>Index 2</strong> — the third item, two forward links from apple; not three forward moves.</li>
+<li><strong><code>lunch = fruit[2]</code></strong> — desired custom-list syntax, not evidence that bracket lookup was implemented or executed.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">Read punctuation by what it does (20:53–24:42)</h2>
+<p>When a student suggests that the brackets are an argument, the instructor separates the marks from the data. In <strong><code>color[1]</code></strong>, <strong><code>[]</code></strong> signals a subscription—select something from the object on the left—and the <strong>operand</strong> inside is the index, <code>1</code>. In a written method call, the value supplied inside the call parentheses is an <strong>argument</strong>. These are two ways of asking for work to be done, not interchangeable marks. The question here is how to read the notation; it is not a claim that an object’s methods can never implement an operator.</p>
+<p>Addition makes the distinction visible. In <strong><code>n = 2 + 3</code></strong>, Python recognizes <strong><code>+</code></strong> as the instruction to add and the two numbers as what to add. It is a <strong>binary operator</strong> because it uses two operands; <strong>infix notation</strong> puts the operator between them. Thus <code>n+m</code> reads as two names with an operation between them, not one identifier containing a plus sign. The instructor mentions prefix and postfix as possible future topics, not further demonstrations.</p>
+<p><em>Annotated teaching version — completed editor line in <code>t23m00s.png</code>, guide-added comment.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>n = 2 + 3                        # Evaluate the right side to 5, then bind n to 5.</code></pre></div>
+<p><em>Independently checked:</em> the sum is <code>5</code>. The assignment does not print. An earlier frame catches an unfinished <code>n ==</code> (<code>t22m15s.png</code>); the completed addition uses one equals sign, not two. <strong><code>=</code></strong> assigns, while <strong><code>==</code></strong> asks whether two values compare equal. The instructor also recalls subtraction and multiplication, then points out what is unusual about subscription: its opening and closing brackets are two separate characters marking one operation. Parentheses also come in a matching pair, but they do not mean the same thing as brackets.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>color[1]</code></strong>, <strong><code>[]</code></strong> — subscription of the existing color list by position; the two brackets act together.</li>
+<li><strong>Operand</strong> — a value an operation works on, such as the index <code>1</code> or the two numbers in <code>2 + 3</code>.</li>
+<li><strong>Argument</strong> — a value supplied in a call, as in the fruit driver’s <code>fruit.append(&quot;banana&quot;)</code>.</li>
+<li><strong><code>n = 2 + 3</code></strong>, <strong><code>+</code></strong> — add first, then store the result. A plus sign cannot be part of a single Python identifier.</li>
+<li><strong>Binary operator</strong>, <strong>infix notation</strong> — two operands; the addition sign sits between them.</li>
+<li><strong><code>=</code></strong>, <strong><code>==</code></strong> — storing a value and comparing values are different operations.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">Same two numbers, different punctuation (24:43–31:30)</h2>
+<p>A question about swapping brackets and parentheses leads to the class’s “four-letter word” hint: <strong>type</strong>. If <code>2</code> and <code>3</code> appear inside parentheses, are they arguments to a function? They could be if those parentheses followed something being called. In the driver, <strong><code>fruit.append(&quot;banana&quot;)</code></strong> calls a method with one argument; its parentheses belong to the call. After an equals sign, <strong><code>(2 + 3)</code></strong> has no function in front of it. Here the parentheses group an expression. To see why grouping matters, the instructor adds a multiplication by four and asks whether removing the parentheses will make Python fail. It changes the calculation, not its validity.</p>
+<p><em>Annotated teaching version — separate alternatives for the same line, not three lines executed by the instructor. Grouped states are visible at <code>t27m20s.png</code> and <code>t28m00s.png</code>; the ungrouped form is the complete alternative discussed aloud.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>r = (2 + 3)                      # One addition produces the integer 5.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>r = (2 + 3) * 4                  # Group first: 5 times 4 produces 20.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>r = 2 + 3 * 4                    # Multiply first: 2 plus 12 produces 14.</code></pre></div>
+<p><em>Execution order, independently checked:</em> grouped → add → multiply → <code>20</code>; ungrouped → multiply → add → <code>14</code>. This ordering is <strong>precedence</strong>. The class supplied <code>14</code> and <code>20</code> orally; neither is printed by these statements. The 28:18 frame is mid-edit, not a completed execution of the ungrouped form.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Type</strong> — ask what kind of value an expression creates, not just which marks surround it.</li>
+<li><strong><code>fruit.append(&quot;banana&quot;)</code></strong> — parentheses supply an argument to a named method.</li>
+<li><strong><code>(2 + 3)</code></strong> — parentheses group the addition; its result is a single integer, <code>5</code>.</li>
+<li><strong>Precedence</strong> — in <code>2 + 3 * 4</code>, multiplication goes first; in <code>(2 + 3) * 4</code>, the grouped addition goes first.</li>
+</ul>
+<p>The instructor next asks for the most literal difference between the neighboring editor lines. One has a plus sign; one has a comma. Addition combines the two numbers into one number. A comma keeps the values separate: in <strong><code>m = (2, 3)</code></strong> they become one <strong>tuple</strong> with two entries. In <strong><code>p = [2, 3]</code></strong>, the brackets create one <strong>list</strong> with the same two entries in the same order. The instructor calls the comma a “separation” operation as a reading aid. The comma in this tuple expression, not parentheses by themselves, distinguishes the pair from the grouped sum.</p>
+<p><em>Annotated teaching version — the three neighboring expressions in <code>t30m00s.png</code>, guide-added comments.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>r = (2 + 3)                      # Add: r refers to one integer, 5.
+m = (2, 3)                       # Keep both values: m refers to the tuple (2, 3).
+p = [2, 3]                       # Keep both values in a new list, [2, 3].</code></pre></div>
+<p><em>Expected state:</em> one scalar, one tuple, one list; no printed output. The choice between the two collections becomes meaningful when a caller tries to replace an item.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>m = (2, 3)</code></strong>, <strong>tuple</strong> — stores two ordered entries; the comma is not addition.</li>
+<li><strong><code>p = [2, 3]</code></strong>, <strong>list</strong> — stores two ordered entries in a collection whose items can be replaced.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">Which collection permits the operation? (31:31–35:59)</h2>
+<p>Start with the same second item, <code>3</code>, in the list and the tuple. If you ask Python to replace it with <code>6</code>, does it change, stay as it was, or signal that the request is not allowed? <strong>Mutability</strong> answers whether the existing collection can be changed. It is distinct from whether a name can later be made to refer to a different collection. The editor uses an indexed assignment in both cases, so the difference cannot be explained by the index or the replacement value.</p>
+<p><em>Annotated teaching version — list and tuple setup and assignments visible at <code>t33m30s.png</code>, guide-added comments. Standalone excerpt, not execution of the whole fruit driver.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>m = (2, 3)                       # Create a tuple; its second item is 3.
+p = [2, 3]                       # Create a separate list; its second item is also 3.
+p[1] = 6                         # Replace the list&#39;s 3 with 6 in place.
+m[1] = 6                         # Attempt the same replacement; Python raises TypeError.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Before</th>
+<th>Result, independently checked</th>
+<th>State afterward</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>p[1] = 6</code></strong></td>
+<td><code>[2, 3]</code></td>
+<td>Replacement succeeds; nothing printed</td>
+<td>The same list is <code>[2, 6]</code></td>
+</tr>
+<tr>
+<td><strong><code>m[1] = 6</code></strong></td>
+<td><code>(2, 3)</code></td>
+<td>Raises <strong><code>TypeError</code></strong>; not a silent no-op</td>
+<td>The tuple remains <code>(2, 3)</code></td>
+</tr>
+</tbody></table>
+<p><em>Independent Python exception, not classroom terminal output:</em></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>TypeError: &#39;tuple&#39; object does not support item assignment</code></pre></div>
+<p>The frame still shows the original list literal <code>[2, 3]</code>: executing an assignment would change an object in memory, not rewrite the source text. The instructor explicitly predicts an exception rather than a silent refusal. No classroom traceback for this line is shown.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Mutability</strong> — the list can change in place; the tuple’s item slots cannot be reassigned.</li>
+<li><strong><code>p[1] = 6</code></strong> — index 1 is the second slot; only the list’s <code>3</code> is replaced.</li>
+<li><strong><code>m[1] = 6</code></strong>, <strong><code>TypeError</code></strong> — the corresponding tuple request raises an exception and leaves its contents unchanged.</li>
+</ul>
+<p>The class separates three questions about a group of values: Does order matter? Must the entries be unique? Can they be changed? A list and a tuple both preserve position and both permit duplicates. It is the third question, replacement, that separates them in this example. A student suggests dictionaries when the instructor asks about uniqueness. The relevant distinction for a <strong>dictionary</strong> is that its <em>keys</em> are unique; values assigned to different keys may be equal. The instructor eventually gives away the other type by explaining why he carefully said “group of values” rather than “set of values”: a <strong>set</strong> has distinct members, not numbered positions. No set or dictionary literal is typed in the sampled editor.</p>
+<p><em>Separately tested illustration — not classroom code; guide-added comments.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>members = {2, 2, 3}              # Only two distinct members: 2 and 3.
+labels = {&#39;first&#39;: 2, &#39;second&#39;: 2}  # Two distinct keys may both map to 2.</code></pre></div>
+<p><em>Independent checks:</em> the set has two members and compares equal to <code>{3, 2}</code>; the dictionary has two entries. Neither assignment prints. This brings the review back to its starting point: choosing an ordinal position makes sense for an ordered list of fruit. The next step is to see what the custom method returns for such a request.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Order</strong> — list and tuple positions matter; the second element does not become the first just because the values are unchanged.</li>
+<li><strong>Uniqueness</strong> — repeated items are allowed in lists and tuples; a <strong>set</strong> keeps only distinct members.</li>
+<li><strong>Dictionary</strong> — uniqueness applies to keys, not necessarily to the values stored under different keys.</li>
+</ul>
+</section><section id="s-11" class="passage"><h2 class="source-heading">Looking up a fruit by position: what comes back?</h2>
+<p>Apple, banana, grape: which of those should position zero give us? The class wants the <strong>first item</strong>, but the driver asks for two things in succession. <strong><code>fruit.at(0)</code></strong> should find the <em>item</em> at that position. <strong><code>.object()</code></strong> should then read the value stored in that item. Only the outer <strong><code>print()</code></strong> displays the value. If the lookup returned the string <code>apple</code> itself, the next call would be asking that string for the course class’s accessor. The way the caller is written tells us something about what the method must return. (35:43–38:10; driver visible at 36:00 and 36:28.)</p>
+<p><em>Annotated teaching version — guide-added comments; setup and first lookup from the driver.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item                  # Bring the linked-item class into this file.
+fruit = Item( &quot;apple&quot; )                # Create a new item containing apple; name it fruit.
+fruit.append(&quot;banana&quot;)                 # Add banana after apple in this same list.
+fruit.append(&quot;grape&quot;)                  # Add grape last; the positions are now 0, 1, 2.
+# Inside the driver&#39;s try block:
+print( fruit.at( 0 ).object( ) )       # Get the apple item, read its value, expect to print apple.</code></pre></div>
+<p>Position 11 is a different question. A long enough list could have that position; this three-item list does not. The instructor compares it with a built-in list of colors: change the requested index from 1 to 11 and ask what Python <em>would</em> do. The lesson borrows the idea of signaling an invalid request, not Python’s exact built-in exception class. For this built-in list, requesting index 11 would raise <code>IndexError</code>; the custom method instead explicitly raises the base <code>Exception</code> class. No classroom traceback for the color example is shown. (38:10–39:24; 36:00 vs. 39:00/39:10.)</p>
+<p><em>Annotated teaching version — guide-added comments; successive scratch states, not successive executions.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>color = [&#39;red&#39;, &#39;white&#39;, &quot;blue&quot;]      # Three values: there is no position 11.
+fav = color[1]                        # Earlier buffer: second color, white; assignment does not print.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>fav = color[11]                       # Replacement line: if reached, lookup fails before assignment.</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>First item</strong> — zero-based position 0 is apple; the third position in everyday speech is index 2, grape.</li>
+<li><strong><code>fruit.at(0)</code></strong> — asks the custom list for the first linked item, not just its contents.</li>
+<li><strong><code>.object()</code></strong> — reads the stored value from that returned item.</li>
+<li><strong><code>print()</code></strong> — displays a value only after its argument has been evaluated successfully.</li>
+<li><strong><code>color[1]</code></strong> — selects white; <strong><code>color[11]</code></strong> is outside this three-color list.</li>
+<li><strong><code>Exception</code></strong> — the custom class uses a general exception for a missing forward position; the built-in comparison motivates the choice to raise.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">One handler for four requests</h2>
+<p>Before looking inside the method, read the driver as a prediction. The four lookups share <strong>one</strong> <strong><code>try</code></strong> block, not four independent tests. The first lookup can display apple, but the second cannot supply an item. Control transfers to <strong><code>except Exception as e</code></strong>; it does not come back and try the remaining two lines. Execution can continue <em>after the handler</em>. This resolves the class question about whether the program can go on: yes, but not by resuming at the third print inside the interrupted block. (39:21–40:56; 40:00, 41:00.)</p>
+<p><em>Annotated teaching version — guide-added comments; same three-item setup as above.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>try:                                  # A failure in any of these four statements leaves the block.
+    print( fruit.at( 0 ).object( ) )  # Expect apple to print before any failure.
+    print( fruit.at( 11 ).object( ) ) # at raises; neither object() nor this print runs.
+    print( fruit.at( 2 ).object( ) )  # Skipped here, though position 2 exists.
+    print( fruit.at( 3 ).object( ) )  # Also skipped here; not a second observed exception.
+except Exception as e:                # Catch the first matching exception and name it e.
+    print( e )                        # Expect just its message: Index beyond end.
+
+fruit = Item( )                       # Start over: fruit now names a NEW empty item, not the apple list.
+print( fruit.at( 0 ).object( ) )      # Expect None: the empty item is returned, then its value is read.</code></pre></div>
+<p><strong>Expected displayed lines through the empty-item print</strong> (driver lines 1–15). A separate teaching check using the transcribed <code>at</code> method and minimal stand-ins for list construction and access reproduced these lines; this is not classroom terminal output or a test of the full project:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>apple
+Index beyond end.
+None</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>try</code></strong> — covers the four nonempty-list requests in the order 0, 11, 2, 3.</li>
+<li><strong><code>except Exception as e</code></strong> — takes control on the failure at 11; positions 2 and 3 are not evaluated in this sequence.</li>
+<li><strong><code>print( e )</code></strong> — displays the message from the caught exception, not an entire uncaught traceback.</li>
+<li><strong><code>fruit = Item( )</code></strong> — rebinds the name after the handler; does not empty the earlier three-item chain.</li>
+<li><strong><code>None</code></strong> — the empty item&#39;s stored value, not a missing item returned by this successful lookup.</li>
+</ul>
+</section><section id="s-13" class="passage"><h2 class="source-heading">Inside <code>at</code>: stop at the requested item, not necessarily the tail</h2>
+<p>A caller might hold the banana item rather than the apple item. The method therefore starts by following the list back to its first item. The instructor describes <strong><code>first()</code></strong> as following previous links until there is no predecessor. The local name <strong><code>iter</code></strong> is the instructor’s choice for the item currently being examined; this code moves it explicitly rather than calling the class’s iterator protocol. No fruit is added, removed, or overwritten. (41:15–43:25; complete method visible at 42:00.)</p>
+<p><em>Annotated teaching version — guide-added comments; method of <code>Item</code>.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def at(self, n):                           # n is the requested position; self can be any item in the chain.
+    iter = self.first( )                   # Start at apple, even if the caller held banana.
+    if iter._object != None:               # Enter only if the first item stores a value.
+        count = 0                          # Apple is already position 0; no links traversed yet.
+        while count &lt; n:                   # Continue only while the requested position is ahead.
+            if iter._next == None:         # Need another link, but the current item is the last one.
+                iter = None                # Clear the local name; does not delete the last item.
+                raise Exception( &quot;Index beyond end.&quot; )  # Leave the method; do not return None.
+            iter = iter._next              # Only on success: move to the next item.
+            count += 1                     # Its position is one higher; check the loop again.
+    return iter                            # Give back the reached item (also the empty item if guard failed).</code></pre></div>
+<p>Two checks involving <strong><code>None</code></strong> answer different questions. <strong><code>iter._object != None</code></strong> asks whether the first item contains anything. The instructor briefly reverses the reading, then corrects it: <code>apple</code> is not <code>None</code>, so enter the search; an empty item skips the entire search and reaches the return. The single leading underscore marks an internal attribute in this class; it is not what tests for emptiness. <strong><code>iter._next == None</code></strong> asks about a <em>link</em>, not a stored value. A grape with no successor is still a perfectly valid result at index 2. Its missing link matters only if the loop asks to move farther. (41:40–43:18, 47:02–48:26.)</p>
+<p>Why not scan the whole list and remember the matching item? Once the count equals the requested index, the local name already points to the answer. <strong><code>while count &lt; n</code></strong> avoids unnecessary moves and does not even enter the loop for zero. To reach the <strong><code>raise</code></strong>, the method must have been called, the first item must contain a value, another move must be required, and the current item must have no successor. Setting the local name to <code>None</code> immediately beforehand is not a return. The exception leaves this call, bypassing the move, increment, and return. The instructor compares this with <strong><code>break</code></strong> in the count loop: both interrupt ordinary progression, but <code>break</code> exits its loop and continues within the method; a raise searches for a matching handler, potentially all the way back to the command line. (43:27–46:55.)</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>first()</code></strong> — returns the first item so positions are measured from the list’s start, not from the caller’s location.</li>
+<li><strong><code>iter</code></strong> — the current item; assigning a new value to this local name does not change the links.</li>
+<li><strong><code>None</code></strong> — can mark an empty item’s contents or an absent link; inspect which attribute is being compared.</li>
+<li><strong><code>iter._object != None</code></strong> — an empty first item skips the search and is returned as an item.</li>
+<li><strong><code>while count &lt; n</code></strong> — keep moving only while the desired position is farther ahead.</li>
+<li><strong><code>iter._next == None</code></strong> — if another move is required here, the request is out of range.</li>
+<li><strong><code>raise</code></strong> — sends <code>Exception(&quot;Index beyond end.&quot;)</code> to the caller; the normal return is not reached.</li>
+<li><strong><code>break</code></strong> — by contrast, the earlier count loop can stop and still execute its following return.</li>
+<li><strong><code>count += 1</code></strong> — record one successful move, not one attempted move.</li>
+</ul>
+</section><section id="s-14" class="passage"><h2 class="source-heading">Trace the positions 0, 2, 3, and 11</h2>
+<p>Keep the current item and the number of links already followed beside each other: apple/0, banana/1, grape/2. The table traces <strong>separate calls on the same nonempty chain</strong>, starting from the first item each time. It follows the displayed code and the class’s walkthrough; it is not a transcript of four terminal runs. In particular, the instructor walks through positions 2 and 3 that the displayed driver&#39;s shared handler prevents it from reaching. (48:24–51:31.)</p>
+<table>
+<thead>
+<tr>
+<th>Requested position</th>
+<th>Each loop check and the move it permits</th>
+<th>Result of the call; display only if a caller prints</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Apple/0: <code>0 &lt; 0</code> is false. No link is inspected.</td>
+<td>Return the apple item. Reading and printing its value displays <code>apple</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Apple/0: <code>0 &lt; 2</code>, move to banana/1. Banana/1: <code>1 &lt; 2</code>, move to grape/2. Grape/2: <code>2 &lt; 2</code> is false.</td>
+<td>Return the grape item. Its value would display as <code>grape</code> in an independent print; skipped in the driver.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Apple/0: <code>0 &lt; 3</code>, move to banana/1. Banana/1: <code>1 &lt; 3</code>, move to grape/2. Grape/2: <code>2 &lt; 3</code>, but there is no next item.</td>
+<td>Set the local item to <code>None</code> and raise. Count never becomes 3. No item or fruit value is returned.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Apple/0: <code>0 &lt; 11</code>, move to banana/1. Banana/1: <code>1 &lt; 11</code>, move to grape/2. Grape/2: <code>2 &lt; 11</code>, but there is no next item.</td>
+<td>Same exception, <strong>at grape</strong>, not after eleven iterations. The driver’s handler would print <code>Index beyond end.</code></td>
+</tr>
+</tbody></table>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Index 0</strong> — zero moves, one existing item returned.</li>
+<li><strong>Index 2</strong> — two moves bring the search to grape; the loop stops before checking for a successor.</li>
+<li><strong>Index 3</strong> — a third move is needed but impossible; being <em>at</em> the tail differs from trying to move <em>past</em> it.</li>
+<li><strong>Index 11</strong> — fails at the same missing link as 3; the method does not need to know the list’s total length first.</li>
+</ul>
+<p>A useful limit of the analogy: in this revision an empty <code>Item</code> skips the index test altogether, and a negative <code>n</code> on a populated list makes <code>0 &lt; n</code> false immediately. Separate fixture checks confirmed that <code>empty.at(11)</code> returns that same empty node and <code>fruit.at(-1)</code> returns apple, <strong>not</strong> the last fruit. Those are consequences of the code, not promised features or classroom runs.</p>
+</section><section id="s-15" class="passage"><h2 class="source-heading">The next revision is visible; the next lesson is not</h2>
+<p>The closing choice was between inspecting a membership search and giving this class bracket syntax. In PowerShell, <strong><code>git checkout master~9</code></strong> actually switches from <strong><code>91be848 at(index)</code></strong> to <strong><code>0ec6bc1 has(object)</code></strong> (52:38). The old <code>0</code>, <code>1</code>, <code>2</code> above that command belong to an earlier run of the <strong>count</strong> revision, not to <code>at</code>. At 53:00 and 53:15 the next method is visible below <code>at</code>; the class does not walk through or run it in this interval. Read its visible start as a change of question: instead of asking for <em>position 2</em>, it compares each stored value to a requested object.</p>
+<p><em>Annotated teaching version — guide-added comments; visible <code>has</code> prefix only.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def has(self, obj):                 # obj is the value being sought, not an index.
+    if self._object != None:        # Test the receiver’s stored value before starting a search.
+        iter = self.first( )        # For a nonempty receiver, begin at the first item.
+        while iter != None:         # Examine each item while there is one to examine.
+            if iter._object == obj: # Compare this item&#39;s contents with the requested value.
+                break               # Stop scanning on a match; not itself a return statement.
+            iter = iter._next       # Otherwise advance toward the tail.</code></pre></div>
+<p><em>Result boundary:</em> the remainder is below the visible editor pane. Neither a return statement nor a displayed search result is established by this fragment.</p>
+<p>The alternate direction was <strong>operator overloading</strong>: define what an existing operator means for this class. The right-hand buffer already contained a line illustrating the desired spelling. Writing that line is not the same as implementing subscription. The instructor says the current class does not support that operation; no bracket traceback or working custom bracket implementation is visible. In the displayed driver this line is <em>after</em> the empty-item reset and <em>outside</em> the handler. If it fails as predicted, the later color and tuple scratch lines are never reached in that run. (51:46–53:23.)</p>
+<p><em>Annotated teaching version — guide-added comment; proposed use visible in the driver.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>lunch = fruit[2]                    # Ask by bracket notation; instructor predicts an error, not an assignment.</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>git checkout master~9</code></strong> — the observed command that exposes the subsequent revision.</li>
+<li><strong><code>91be848 at(index)</code></strong> — the checkpoint just left; its position lookup was the lesson’s worked method.</li>
+<li><strong><code>0ec6bc1 has(object)</code></strong> — the new checkpoint; the visible search compares stored objects rather than following a requested number of links.</li>
+<li><strong><code>has(self, obj)</code></strong> — only the search prefix is visible here; its final return is off-screen.</li>
+<li><strong>Operator overloading</strong> — the proposed way to give the custom class a meaning for an operator; not implemented in the demonstrated bracket example.</li>
+<li><strong><code>fruit[2]</code></strong> — desired subscription syntax; unlike <code>fruit.at(2)</code>, it cannot rely merely on the existence of an <code>at</code> method.</li>
+</ul>
+</section><section id="s-16" class="passage"><h2 class="source-heading">Syntax to remember</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Read it this way in this lesson</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>iter = self.first( )</code></td>
+<td>Start this search at the first node, even when the method was called on another node. This local name holds one node at a time.</td>
+</tr>
+<tr>
+<td><code>iter = iter._next</code></td>
+<td>Look up the next node using the <strong>old</strong> local reference; then make the local name refer to that successor. This does not change a link.</td>
+</tr>
+<tr>
+<td><code>count += 1</code></td>
+<td>In <code>count()</code>, credit another stored item; in <code>at()</code>, record one forward move. Same arithmetic, different quantity.</td>
+</tr>
+<tr>
+<td><code>fruit.at(2).object( )</code></td>
+<td>First get the node at position two; then ask that node for its stored value. This expression alone is not a print statement.</td>
+</tr>
+<tr>
+<td><code>except Exception as e:</code></td>
+<td>After a matching failure, bind the exception object to <code>e</code>. <code>print(e)</code> displays its message; it does not resume the failed loop.</td>
+</tr>
+<tr>
+<td><code>color[1]</code> versus <code>[2, 3]</code></td>
+<td>Following a collection, brackets ask for an item. Standing alone here, brackets construct a list.</td>
+</tr>
+<tr>
+<td><code>(2 + 3)</code> versus <code>(2, 3)</code></td>
+<td>The former groups one arithmetic expression. The comma in the latter separates the elements of a tuple.</td>
+</tr>
+</tbody></table>
+</section><section id="s-17" class="passage"><h2 class="source-heading">Knowledge check</h2>
+<ol>
+<li>An empty <code>Item()</code> and a one-apple <code>Item</code> each have no next node. Why don’t they both count as one? Does the empty case return immediately in the displayed code?</li>
+<li>A student argues that an eight-bit counter can store all the integers from 0 through 256. What is the fencepost error? Does a Python <code>int</code> have that cutoff?</li>
+<li>With apple → banana → grape, begin <strong>at banana</strong> and call <code>at(2)</code>. Which node does the search start from, how many forward moves does it make, and what must the caller do to <em>display</em> <code>grape</code>?</li>
+<li>One <code>try</code> block prints the results for positions 0, 11, 2, and 3, in that order. Predict which of those calls actually run. What changes if 2 is tested separately?</li>
+<li>A student says that removing the parentheses from <code>(2 + 3) * 4</code> is a syntax error, and that <code>m[1] = 6</code> always works if <code>m</code> contains two numbers. Correct both predictions.</li>
+<li>Why can the course class have a working <code>at(2)</code> method while <code>fruit[2]</code> still fails? Which part was left for another class?</li>
+</ol>
+</section><section id="s-18" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>The method inspects the first node’s <code>_object</code>. A vacant node starts the counter at <strong>0</strong>; a node already holding apple starts it at <strong>1</strong>. Both still enter <code>while True</code>. With no successor both break on the first check, then return the counter. The difference was established <em>before</em> the loop.</li>
+<li>Eight bits yield <strong>256 distinct patterns</strong>. Starting at zero uses one of them, so the largest ordinary unsigned value is <strong>255</strong>. Python integers can grow as needed; that does not give the process unlimited time or memory.</li>
+<li><code>self.first( )</code> follows backward links to <strong>apple</strong>. Two forward steps reach banana and then grape. The result of <code>at(2)</code> is the <strong>grape node</strong>, not a string or printed line. <code>print(fruit.at(2).object())</code> retrieves the string and displays it.</li>
+<li>Position <strong>0</strong> succeeds. At <strong>11</strong>, grape has no successor; <code>raise</code> transfers control to the handler. Neither <code>.object()</code> nor <code>print()</code> finishes for that expression, and the remaining calls <strong>in the same try</strong> are skipped. The handler prints <code>Index beyond end.</code> A separate call for <strong>2</strong> can return the grape node normally; an independent call for <strong>3</strong> reaches the same end condition as 11.</li>
+<li>Both arithmetic expressions are valid: grouped addition gives <strong>20</strong>; multiplication first gives <strong>14</strong>. With <code>[2, 3]</code>, replacing index 1 yields <code>[2, 6]</code>. With <code>(2, 3)</code>, the same assignment raises <code>TypeError</code>; the tuple’s entries cannot be replaced.</li>
+<li>A method name does not automatically define what Python’s subscription syntax means. <code>at</code> is the explicit method in this revision. Giving the class bracket behavior was a proposed next step, not an implementation demonstrated here.</li>
+</ol>
+</section><section id="s-19" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in the classroom example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Doubly linked list; node</td>
+<td>Each <code>Item</code> can store a value and refer to a previous and next item. Apple, banana, and grape reside in nodes, not in three numbered slots of the <code>Item</code> class.</td>
+</tr>
+<tr>
+<td>Head; empty representation</td>
+<td>The head is the first node. Even an empty course list has an <code>Item</code> object; its stored value and links are <code>None</code>. A missing successor alone only identifies the end.</td>
+</tr>
+<tr>
+<td>Reference; rebinding; mutation</td>
+<td>A reference identifies an object. Assigning <code>iter = iter._next</code> changes what the name denotes; appending banana changes the linked structure. Starting a fresh <code>fruit = Item(...)</code> reuses the name, not the previous structure.</td>
+</tr>
+<tr>
+<td>Traversal; iterator</td>
+<td>Traversal means moving along the links. The earlier iterator protocol supports asking for successive values. The search here uses its own local position; naming it <code>iter</code> is not a call to Python’s built-in <code>iter()</code>.</td>
+</tr>
+<tr>
+<td>Count; zero-based index</td>
+<td>Count is the number of elements. The index is the number of forward steps from the first element: grape is the third item but has index two.</td>
+</tr>
+<tr>
+<td>Parameter; argument; return value</td>
+<td><code>n</code> is the parameter in the method definition; <code>2</code> is an argument at a call. The node supplied back to the caller is the return value of <code>at(2)</code>.</td>
+</tr>
+<tr>
+<td>Operator; operand; infix; precedence</td>
+<td>In <code>2 + 3</code>, <code>+</code> is the operator, 2 and 3 are operands, and infix means <em>between</em> them. Precedence explains why multiplication groups first in <code>2 + 3 * 4</code>.</td>
+</tr>
+<tr>
+<td>Subscription; operator overloading</td>
+<td><code>color[1]</code> asks a collection for the item associated with the key or index 1. Overloading lets a type supply its own behavior for supported syntax. It does not give a linked list random access for free.</td>
+</tr>
+<tr>
+<td>Type; bit width</td>
+<td>A type determines supported operations and representation. A bit width counts binary positions available in a fixed-width representation, not the largest value directly.</td>
+</tr>
+<tr>
+<td>Ordered; mutable; unique</td>
+<td>These answer three different questions: do positions matter, can entries change, and are repeated elements permitted? A list and a tuple both keep order and permit duplicates; only the list permits replacing a slot.</td>
+</tr>
+<tr>
+<td>Exception; handler; propagation</td>
+<td><code>raise</code> signals failure rather than returning a result. Control leaves the failing code and goes to a matching handler; if none handles it, the failure reaches the calling environment.</td>
+</tr>
+<tr>
+<td>Revision; checkout; <code>HEAD</code></td>
+<td>A revision is a recorded project state. A checkout can switch which revision is being examined; <code>HEAD</code> identifies the checked-out position. Old terminal lines do not change when the file on screen changes.</td>
+</tr>
+</tbody></table>
+<p><strong>Supplemental Python references.</strong> The class supplies the examples; these language references clarify terminology and behavior rather than reconstructing the recording: <a href="https://docs.python.org/3/builtins/stdtypes.html">built-in types: integers, lists, tuples, sets and mappings</a> [1]; <a href="https://docs.python.org/3/reference/expressions.html">expressions: parentheses, calls and subscriptions</a> [2]; <a href="https://docs.python.org/3/tutorial/errors.html">handling exceptions and skipping the rest of a <code>try</code> clause</a> [3].</p>
+</section><section id="s-20" class="passage"><h2 class="source-heading">Historical appendix · numbered screen code</h2>
+</section><section id="s-21" class="passage"><h3 class="source-heading">The count revision: <code>item.py</code> and <code>fruit.py</code></h3>
+<p><strong>Historical screen code.</strong> The numbers before <code>│</code> are the editor gutter, not Python to type. These are listings of visible buffers, not a copy of the whole repository. Indentation is represented with spaces at the displayed depth. No instructional comments have been inserted.</p>
+<p><strong><code>item.py</code>, lines 106–147 — assembled visual reconstruction.</strong> <code>t02m00s.png</code> shows lines 106–140; <code>t03m00s.png</code> supplies the continuation through 147. The overlapping <code>__iter__</code>, <code>__next__</code> and start of <code>count</code> agree; <code>t04m00s.png</code> independently shows the end of the method. The header and preceding branches of the method ending at 112 are above the screen, not recoverable here. No intervening save or change to unseen lines can be established from the stills.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>106 │                else:
+107 │                    self._prev._next = self._next
+108 │                    self._next._prev = self._prev
+109 │                    rest = self._prev
+110 │        self._prev = None
+111 │        self._next = None
+112 │        return rest
+113 │
+114 │    def forEach(self, caller):
+115 │        iter = self.first( )
+116 │        while True:
+117 │            caller.withItem(iter._object)
+118 │            if iter._next == None:
+119 │                break
+120 │            iter = iter._next
+121 │
+122 │    def __iter__(self):
+123 │        head = self.first( )
+124 │        head._iter = head
+125 │        return head._iter
+126 │
+127 │    def __next__(self):
+128 │        head = self.first( )
+129 │        if head._iter == None:
+130 │            raise StopIteration
+131 │        target = head._iter._object
+132 │        head._iter = head._iter._next
+133 │        return target
+134 │
+135 │    def count(self):
+136 │        iter = self.first( )
+137 │        if iter._object == None:
+138 │            count = 0
+139 │        else:
+140 │            count = 1
+141 │        while True:
+142 │            if iter._next == None:
+143 │                break
+144 │            iter = iter._next
+145 │            count += 1
+146 │        return count
+147 │</code></pre></div>
+<ul>
+<li><strong>106–112:</strong> In the legible alternate branch, the previous and next nodes are joined in both directions. The branch saves the previous node in <code>rest</code>; the shared tail clears this node&#39;s links and returns <code>rest</code>. The name of the enclosing method and other possible <code>rest</code> assignments are not shown.</li>
+<li><strong>114–120:</strong> <code>forEach</code> calls <code>caller.withItem</code> with the current node&#39;s stored value, including on the last visit. It tests for a successor <em>after</em> the call; no separate empty-value guard is visible in this method.</li>
+<li><strong>122–133:</strong> <code>__iter__</code> puts the first node into its own <code>_iter</code> field. <code>__next__</code> looks up that shared position each time, saves the current value, advances the field and returns the saved value. An exhausted request raises rather than returning. No output for these helpers is shown in this run.</li>
+<li><strong>135–146:</strong> <code>count</code> starts at zero for the empty placeholder, otherwise one for the first stored item. Each successful move earns one increment. Both branches reach the same <code>while</code> and the same <code>return</code>.</li>
+</ul>
+<p><strong><code>fruit.py</code>, lines 1–12 — directly observed, <code>t04m50s.png</code>; compare <code>t02m00s.png</code>.</strong> The first two constructors set up the empty and singleton tests. The third constructor starts a different singleton list before appending banana, so the three printed counts are independent checks.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 │from item import Item
+ 2 │
+ 3 │fruit = Item( )
+ 4 │print( fruit.count( ) )
+ 5 │
+ 6 │fruit = Item( &quot;apple&quot; )
+ 7 │print( fruit.count( ) )
+ 8 │
+ 9 │fruit = Item( &quot;apple&quot; )
+10 │fruit.append(&quot;banana&quot;)
+11 │print( fruit.count( ) )
+12 │</code></pre></div>
+<p><strong>Run evidence.</strong> At 05:00 the recorded <code>py .\test\fruit.py</code> invocation prints <code>0</code>, <code>1</code>, <code>2</code> at <code>3907fbe count</code>. The longer shell transcript at the end of this appendix preserves that run alongside the later checkouts; the initial <code>HEAD</code> status line is already on screen, not an independently witnessed command.</p>
+</section><section id="s-22" class="passage"><h3 class="source-heading">From count driver to positional-lookup scratchpad (<code>fruit.py</code>, 13:00–35:00)</h3>
+<p>These are editor states, not a program assembled for execution. Left-hand numbers reproduce the visible gutter; do not type them. A blank numbered row is a blank editor line. The excerpts below come from individual frames unless explicitly compared. Selection, caret and completion popups are not source characters.</p>
+<p><strong>Earlier count buffer — <code>t13m00s.png</code>; also visible through <code>t16m00s.png</code>.</strong> The three calls test an empty list, an apple, then a <em>new</em> apple list to which banana is appended. The nearby PowerShell scrollback shows <code>py .\test\fruit.py</code> printing <code>0</code>, <code>1</code>, <code>2</code>, in that order, at <code>3907fbe count</code>. <strong>After</strong> that run, <code>git checkout master~10</code> reports <code>HEAD is now at 91be848 at(index)</code>. The still-visible count buffer and old output do not establish a run of the new positional-lookup code.</p>
+<p>The unchanged count driver is transcribed in the preceding listing (lines 1–12).</p>
+<p><strong>Early color scratch — <code>t18m00s.png</code>, right editor.</strong> After the driver changes, the color list is initially written at line 17; line 18 holds an unassigned expression. The earlier samples show just <code>colo</code> on line 17 at 16:35, the completed literal at 17:00, and <code>color</code> alone on line 18 at 17:15. The 19:00 sample still shows the version below.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>17  color = [&#39;red&#39;, &#39;white&#39;, &quot;blue&quot;]
+18  color[1]</code></pre></div>
+<p>At 19:55 the two lines occupy 19–20; at 20:00, line 17 contains just <code>fruit</code>. By 20:45, line 17 is a complete <em>proposal</em> for bracket access and the second color line binds the result to <code>fav</code>. Neither spelling of the color expression includes <code>print</code>.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>17  lunch = fruit[2]
+18
+19
+20  color = [&#39;red&#39;, &#39;white&#39;, &quot;blue&quot;]
+21  fav = color[1]</code></pre></div>
+<p><strong>Addition before the collection comparison — two distinct line 22 states.</strong> At <code>t22m15s.png</code>, the line reads <code>22  n ==</code> with no right operand. At <code>t23m00s.png</code>, it reads <code>22  n = 2 + 3</code>. The earlier text is a typing state, not a demonstrated comparison or a captured syntax error.</p>
+<p><strong>Building the comparison — <code>t26m00s.png</code>.</strong> At 25:00, the tuple expression is complete on line 24 but line 25 is only <code>p</code> with editor suggestions. A minute later the contrasting list expression is present. At 27:00, the same expressions are visible; higher in the driver a popup for <code>append</code> shows “Definition of append” at <code>item.py:23</code> and “References” at <code>fruit.py:4</code>. The popup is editor assistance, not a program result.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>24  m = (2, 3)
+25  p = [2, 3]</code></pre></div>
+<p><strong>Precedence scratch — <code>t27m20s.png</code> and later revisions.</strong> The grouped sum is now line 24 and the pair of collection displays moves down to lines 25–26. The alternatives in the following table replace line 24; they are not successive instructions in one file.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>24  r = (2 + 3)
+25  m = (2, 3)
+26  p = [2, 3]</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Target frame</th>
+<th align="right">Gutter</th>
+<th>Editor text</th>
+<th>Why this state matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>t28m00s.png</code></td>
+<td align="right">24</td>
+<td><code>r = (2 + 3) * 4</code></td>
+<td>Grouped addition now feeds multiplication.</td>
+</tr>
+<tr>
+<td><code>t28m18s.png</code></td>
+<td align="right">24</td>
+<td><code>r = (2 + 3 * 4</code></td>
+<td>Mid-edit; opening parenthesis still visible, no closing parenthesis on the line. Not the completed ungrouped teaching example.</td>
+</tr>
+<tr>
+<td><code>t29m00s.png</code></td>
+<td align="right">24</td>
+<td><code>r = (2 + 3) * 4</code></td>
+<td>Balanced grouped product again.</td>
+</tr>
+<tr>
+<td><code>t30m00s.png</code></td>
+<td align="right">24</td>
+<td><code>r = (2 + 3)</code></td>
+<td>Product removed for the comparison of <code>+</code> with the comma below it.</td>
+</tr>
+</tbody></table>
+<p><strong>Fullest visible driver and scratchpad — <code>t35m00s.png</code>, single-frame <code>fruit.py</code> state.</strong> Lines 1–15 belong to the driver in the upper editor region; lines 17–28 are active-looking scratch statements, not printed notes or observed output. At 33:00 only the list write is present; both writes are visible by 33:30. The frame does not establish that the file was saved or this entire state ran.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1  from item import Item
+ 2
+ 3  fruit = Item( &quot;apple&quot; )
+ 4  fruit.append(&quot;banana&quot;)
+ 5  fruit.append(&quot;grape&quot;)
+ 6  try:
+ 7      print( fruit.at( 0 ).object( ) )
+ 8      print( fruit.at( 11 ).object( ) )
+ 9      print( fruit.at( 2 ).object( ) )
+10      print( fruit.at( 3 ).object( ) )
+11  except Exception as e:
+12      print( e )
+13
+14  fruit = Item( )
+15  print( fruit.at( 0 ).object( ) )
+16
+17  lunch = fruit[2]
+18
+19
+20  color = [&#39;red&#39;, &#39;white&#39;, &quot;blue&quot;]
+21  fav = color[1]
+22  n = 2 + 3
+23
+24  r = (2 + 3)
+25  m = (2, 3)
+26  p = [2, 3][remainder not visible]
+27  p[1] = 6[remainder not visible]
+28  m[1] = 6[remainder not visible]
+29  [remainder not visible]</code></pre></div>
+<p>Lines 3–5 set up apple, banana and grape. Lines 7–10 request <strong>0, 11, 2, 3</strong>, in that order: line 8 is not <code>1</code>. Each line requests an item, then its stored object, then prints the result if both calls succeed. If a call in the <code>try</code> raises, the remaining lines in that block are skipped and the handler prints the exception. Lines 14–15 rebind <code>fruit</code> to a fresh empty <code>Item</code> and try index 0 <strong>outside</strong> the handler. Thus the later scratch lines cannot be treated as independent proof of a successful fruit lookup or a historical tuple exception. They serve here as evidence for what the instructor wrote while reasoning.</p>
+</section><section id="s-23" class="passage"><h3 class="source-heading">Historical screen code: the index checkpoint and its driver</h3>
+<p>Numbers at the left reproduce the editor gutter; <strong>do not type them</strong>. A marker in square brackets is an editorial visibility note, not source. The filenames give requested capture times, not exact decoded timestamps.</p>
+</section><section id="s-24" class="passage"><h4 class="source-heading"><code>item.py</code> at the <code>at(index)</code> checkpoint — assembled visual reconstruction</h4>
+<p>At <code>t36m28s.png</code> the top of the pane is already inside a method. Lines 115–120 pass each current value to a caller; the containing signature is above this view. Lines 122–133 show a different use of traversal state: the first item holds <code>_iter</code> across requests, and exhaustion raises <code>StopIteration</code>. Neither is how <code>at</code> counts positions: its <code>iter</code> is local to one call.</p>
+<p>The 36:28 frame supplies 115–148, <code>t36m00s.png</code> independently shows 121–154, and <code>t42m00s.png</code> supplies 133–159, including all of <code>at</code> on a single screen. Shared line numbers and text agree. This is an assembly of the visible editor regions, not a recovered disk file or proof that no intervening keystrokes occurred.</p>
+<p>At this checkpoint, lines 115–147 agree with the numbered count-revision listing above; line 114 is above the 36:28 view. Here is the newly visible continuation. In the middle of the lesson (16:35 and 35:00), the viewport ends at line 151; the later 42:00 view independently supplies the complete implementation.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>148     def at(self, n):
+149         iter = self.first( )
+150         if iter._object != None:
+151             count = 0
+152             while count &lt; n:
+153                 if iter._next == None:
+154                     iter = None
+155                     raise Exception( &quot;Index beyond end.&quot; )
+156                 iter = iter._next
+157                 count += 1
+158         return iter
+159</code></pre></div>
+<p>Lines 135–146 count <em>all</em> items, starting with zero for an empty first item or one for a populated first item. Lines 148–158 instead start position counting at zero on a populated list. Reaching line 155 means another move was required and impossible; lines 156–158 are not a continuation of that failure path. The message is present <strong>as code</strong> in this revision. The terminal run reproduced below was a count run, not a run of this listing’s index method.</p>
+</section><section id="s-25" class="passage"><h4 class="source-heading"><code>test\fruit.py</code> — from color index 1 to 11</h4>
+<p>At 36:00 the right editor still shows the three-item driver and scratchpad transcribed in the 35:00 listing. Its video overlay hides the far right of the last rows. No intervening run is established.</p>
+<p><code>t39m00s.png</code> and <code>t39m10s.png</code> show the altered assignment. The latter frame shows the same visible surrounding driver, including the earlier custom call at index 11 on line 8. Those two occurrences of 11 are different operations: the custom method call is inside the handler; the built-in color lookup is later, outside it. The line below persists in the right-hand buffer even after the later library checkout (<code>t53m15s.png</code>); that does not certify a saved driver at either checkpoint.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>20 color = [&#39;red&#39;, &#39;white&#39;, &quot;blue&quot;]
+21 fav = color[11]
+22 n = 2 + 3</code></pre></div>
+</section><section id="s-26" class="passage"><h4 class="source-heading">PowerShell scrollback — count output versus the final checkout</h4>
+<p><code>t52m38s.png</code> foregrounds the shell. The following contiguous excerpt preserves the executed commands and output in order. The <code>0</code>, <code>1</code>, <code>2</code> follow the script invocation at <code>3907fbe count</code>; <strong>they are not the results of index lookups</strong>. After the last checkout the prompt returns, with no intervening invocation of the index or membership driver in this visible sequence. Git’s <code>git switch</code> lines higher in the window are advice, not evidence of executed commands.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>HEAD is now at 3907fbe count
+PS C:\com\joesta\Item&gt; git checkout master~10
+Previous HEAD position was 3907fbe count
+HEAD is now at 91be848 at(index)
+PS C:\com\joesta\Item&gt; git checkout master~11
+Previous HEAD position was 91be848 at(index)
+HEAD is now at 3907fbe count
+PS C:\com\joesta\Item&gt; py .\test\fruit.py
+0
+1
+2
+PS C:\com\joesta\Item&gt; git checkout master~10
+Previous HEAD position was 3907fbe count
+HEAD is now at 91be848 at(index)
+PS C:\com\joesta\Item&gt; git checkout master~9
+Previous HEAD position was 91be848 at(index)
+HEAD is now at 0ec6bc1 has(object)
+PS C:\com\joesta\Item&gt;</code></pre></div>
+</section><section id="s-27" class="passage"><h4 class="source-heading"><code>item.py</code> — visible additional method after the <code>has(object)</code> checkout</h4>
+<p>At <code>t53m00s.png</code> and <code>t53m15s.png</code>, lines 133–158 still show the same count tail and index method transcribed above; here the file visibly continues below line 159. This later state is not evidence that <code>has</code> existed in the earlier checkout. The visible code searches by value, breaking at the first match and otherwise advancing one link. Line 166 is the last readable line; the method’s return value is not recoverable from these frames.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>158         return iter
+159
+160     def has(self, obj):
+161         if self._object != None:
+162             iter = self.first( )
+163             while iter != None:
+164                 if iter._object == obj:
+165                     break
+166                 iter = iter._next</code></pre></div>
+<p>There is no shown invocation or result for this fragment, and no observed bracket error text. The final captures at 54:00 and 54:25 show the course chat rather than more source code; the last caption starts at 54:16.640. Neither the closing still nor the absence of later cues establishes what was said or not said between sampled moments.</p>
+</section><section id="s-28" class="passage"><h2 class="source-heading">Removable appendix · Micro-Learning Insights</h2>
+<ul>
+<li><strong>Ask what the counter measures before choosing its first value.</strong> In <code>count()</code>, apple has already contributed one item. In <code>at(0)</code>, reaching apple has cost zero forward moves. The different starting values are both right. <em>02:00–04:00; 43:00–49:00.</em></li>
+<li><strong>Test the boundary, then the transition.</strong> Empty, apple alone, and a new apple followed by banana test three distinct paths. The last verifies that one successful advance contributes exactly one; it is not proof that a billion-node list is practical. <em>04:00–06:00.</em></li>
+<li><strong>Count patterns before naming their values.</strong> Eight binary places allow 256 patterns. Whether a pattern denotes zero, a negative number, or something else depends on the representation. <em>08:00–11:00.</em></li>
+<li><strong>Read punctuation with its neighbors.</strong> In <code>[2, 3]</code> the brackets build a list; in <code>color[1]</code> they request a value. In <code>(2, 3)</code> the comma matters; in <code>(2 + 3) * 4</code> the grouping changes what is multiplied. <em>16:00–31:00.</em></li>
+<li><strong>Separate order, repetition, and changeability.</strong> Position one means something in both <code>[2, 3]</code> and <code>(2, 3)</code>. Only the list allows that position to be reassigned. A set answers a different question: which distinct elements are present? <em>31:00–35:00.</em></li>
+<li><strong>Read a chain from the object outward.</strong> For <code>fruit.at(0).object()</code>, establish what <code>fruit</code> names, what <code>at</code> returns, and only then what <code>.object()</code> can access. If <code>at</code> raises, there is no returned node on which to make the next call. <em>36:00–41:00.</em></li>
+<li><strong>Find the stop condition before tracing the body.</strong> With <code>n = 0</code>, <code>0 &lt; 0</code> is already false: zero iterations is a successful lookup. With <code>n = 3</code>, the third forward move is needed but unavailable: that is failure, not normal termination. <em>48:00–51:00.</em></li>
+<li><strong>A handled error does not mean every test ran.</strong> To see all four outcomes for 0, 11, 2 and 3, test each request independently. One handler around the whole group skips the later requests after 11 fails. <em>38:00–41:00; 45:00–47:00.</em></li>
+<li><strong>Keep the interface distinct from the work.</strong> Spelling a future lookup <code>fruit[2]</code> might make the caller’s code look like a built-in list operation. It would not remove the need to walk two links in this design. <em>17:00–21:00; 52:00–53:30.</em></li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

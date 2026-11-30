@@ -1,0 +1,1199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 30 · Byte Order Base64 and Kivy Callbacks · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 30</div><header class="reader-head"><span class="eyebrow">Session 30 · Comprehensive</span><h1>Byte Order Base64 and Kivy Callbacks</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_30_Byte_Order_Base64_and_Kivy_Callbacks_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_30_Byte_Order_Base64_and_Kivy_Callbacks_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> </div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">From byte order to the Encode button</option><option value="s-2">Two lines of output, two different questions (0:00–3:08)</option><option value="s-3">When the same bytes mean two different numbers (3:15–6:21)</option><option value="s-4">What the script actually measures (6:21–10:20)</option><option value="s-5">Is a pointer to an unspecified type the same as a pointer to nothing?</option><option value="s-6">Bytes in memory, bits on a link (10:21–11:58)</option><option value="s-7">Does every object tell you its byte order? (12:00–13:20)</option><option value="s-8">Opening the converter: what comes from Kivy? (13:25–14:59)</option><option value="s-9">Who decides how two computers read the same message? (15:00–21:25)</option><option value="s-10">Read the address before interpreting the encoding (21:26–24:06)</option><option value="s-11">Fit any byte into a printable alphabet (24:06–30:50)</option><option value="s-12">Explain the converter&#39;s two results, byte for byte (30:50–35:59)</option><option value="s-13">Why adding one letter makes the result four characters longer</option><option value="s-14">Start at the bottom: why importing the app need not open a window (36:00–39:17)</option><option value="s-15">Follow the build from the title bar to the editable text (39:17–45:45)</option><option value="s-16">One constructor, one font-size change</option><option value="s-17">Give two buttons one row and two different jobs (45:45–51:59)</option><option value="s-18">From the button row to the output and clipboard (screen evidence)</option><option value="s-19">Inside the converter: three input bytes, four alphabet positions (screen evidence)</option><option value="s-20">Making the buttons respond: give Kivy a method, not its result</option><option value="s-21">Two buttons, one event name, different actions (0:52:19–0:56:46)</option><option value="s-22">From a press to text in the result box (0:53:13–0:56:00)</option><option value="s-23">Why self.encode() is a different experiment (0:56:31–1:00:05)</option><option value="s-24">Two real startup failures: a missing name and a non-callable value (1:00:06–1:02:17)</option><option value="s-25">Where is bind actually implemented? (student question at 0:57:53 and 1:00:10)</option><option value="s-26">Syntax to remember</option><option value="s-27">Knowledge check</option><option value="s-28">Answer key</option><option value="s-29">Library of definitions</option><option value="s-30">Historical screen record</option><option value="s-31">Opening roadmap — a planning document, not executable Python</option><option value="s-32">byteOrder.py — the six-line editor example and its two output lines</option><option value="s-33">From the roadmap to the RFC and the converter (15:00–35:59)</option><option value="s-34">base64App.py — conversion helper, Kivy form and handlers</option><option value="s-35">Lines 1–85: convert strings without any Kivy widgets</option><option value="s-36">Lines 86–141: form construction through the button row</option><option value="s-37">Lines 142–212: show a result, report a problem, or copy text</option><option value="s-38">Later input-font revision — not part of the listing above</option><option value="s-39">base64App.py — the button registrations, result widgets and callbacks</option><option value="s-40">base64App.py , line 131 — editor experiments versus runs</option><option value="s-41">Micro-Learning Insights</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=30">Search session 30</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">From byte order to the Encode button</h1>
+<p>CSCS1240F26 · Session 30 · Worked teaching companion · Unified v2</p>
+<p>When you press <strong>Encode</strong>, why do six typed characters turn into eight different ones? And how does that particular button know which Python method to call? The class answers those questions in order. First, a reader and a writer have to agree about what the bits mean. RFC 4648 makes that agreement precise for Base64. Finally, Kivy connects a press in the window to the Python code that acts on the input. The conversion and the click are separate mechanisms; understanding both lets you predict what should happen before running the program.</p>
+<p><strong>Find your place in the recording</strong></p>
+<table>
+<thead>
+<tr>
+<th>Start</th>
+<th>What to watch for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.youtube.com/watch?v=2DAz1gVHTFM&amp;t=0s">00:00</a></td>
+<td>Why a machine reports <code>little</code> and what the 16-byte calculation actually measures.</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=2DAz1gVHTFM&amp;t=900s">15:00</a></td>
+<td>Follow the question about Internet governance to the document that specifies Base64.</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=2DAz1gVHTFM&amp;t=1712s">28:32</a></td>
+<td>Regroup three bytes into four alphabet indexes; test the result in the converter.</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=2DAz1gVHTFM&amp;t=2167s">36:07</a></td>
+<td>Read the app from its entry point back to the widgets; locate the font-size change.</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=2DAz1gVHTFM&amp;t=3153s">52:33</a></td>
+<td>Distinguish registering a method from calling it, then diagnose the two apple experiments.</td>
+</tr>
+</tbody></table>
+<p><strong>Evidence.</strong> <a href="https://www.youtube.com/watch?v=2DAz1gVHTFM&amp;t=155s">JoesTA’s recording, as supplied</a> opens at a playback offset; this guide starts at the beginning. The saved same-ID transcript contains 1,832 ordered timestamped entries, from the greeting at 00:00 through “recording” at 1:03:42. It reports a duration of 1:03:45; the video stream runs to 1:03:50.083. Cue durations and caption authorship are not recorded in this export. The final seconds are not treated as evidence of either speech or silence.</p>
+<p>The visual record includes every whole-minute target, the closing view and selected events. A timestamp names the requested seek, not a frame-exact edit or keystroke. In the worked examples, guide-added comments teach the behavior; historical listings preserve visible spelling and mark hidden text. A separately tested example checks the mechanism, not which saved file produced an earlier classroom result.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">Two lines of output, two different questions (0:00–3:08)</h2>
+<p>The instructor opens <strong><code>Roadmap.md</code></strong> to find where the class left off. They had built a Kivy window up to a button that did something and a text label, then looked at binary and bitwise operators and truth tables. The last marked entry is <strong><code>byteOrder.py</code></strong>. Next on the roadmap is <strong><code>base64, utf-8</code></strong>. Other filenames below it are plans, not a list of things already demonstrated.</p>
+<p>The instructor asks what <em>big endian</em> and <em>little endian</em> actually mean. The first answer is to run a small program. Here is the command at the PowerShell prompt in the Numerical project, with its two observed output lines (1:59–2:00):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>py .\src\byteOrder.py
+System byte order is little endian.
+The PyObject header size on this system is 16</code></pre></div>
+<p>Those lines answer different questions. The first reports a convention: which end of a multi-byte number occupies the first byte in memory? The second reports a size calculated by the script. A size of 16 doesn&#39;t tell you the order, and the word <em>little</em> doesn&#39;t tell you the size. The Kivy/OpenGL messages higher up in that terminal belong to earlier activity; the byte-order script did not open a graphics window.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong> (first two lines of the file, visible at 3:00):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import sys                                          # Make the interpreter&#39;s system information available.
+print(f&quot;System byte order is {sys.byteorder} endian.&quot;)  # Insert the string &#39;little&#39; here on the class machine.</code></pre></div>
+<p>The value comes from <strong><code>sys.byteorder</code></strong>, an attribute, not a function to call. Python evaluates the expression inside the braces, inserts its value into the formatted string, then prints the completed sentence. Do not copy the class machine&#39;s answer as a constant for another machine. <a href="https://docs.python.org/3.12/library/sys.html#sys.byteorder">Supplemental reference: Python&#39;s definition of native byte order</a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Roadmap.md</code></strong> — the first four marked entries are <strong><code>kivySteps</code></strong>, <strong><code>binOp.py</code></strong>, <strong><code>truthTableWIP.py</code></strong>, and <strong><code>byteOrder.py</code></strong>.</li>
+<li><strong><code>base64, utf-8</code></strong> — the next roadmap entry, not the output of the byte-order program.</li>
+<li><strong><code>py .\src\byteOrder.py</code></strong> — runs the Python script from the Numerical project; the script prints two lines.</li>
+<li><strong><code>sys.byteorder</code></strong> — reports <strong><code>&#39;little&#39;</code></strong> or <strong><code>&#39;big&#39;</code></strong> for the platform; it does not read an order marker from a particular object or input file.</li>
+<li><strong><code>f&quot;...{sys.byteorder}...&quot;</code></strong> — fills the braces with the attribute&#39;s value; the surrounding words and final period are literal text.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">When the same bytes mean two different numbers (3:15–6:21)</h2>
+<p>Start with bits. In ordinary written binary, the rightmost place counts ones, the next counts twos, and the next counts fours: their weights are 2⁰ = 1, 2¹ = 2 and 2² = 4. Moving a <strong>1</strong> to a different place changes what it contributes. The <strong>least significant</strong> position has the smallest weight; the <strong>most significant</strong> has the largest weight in the chosen width. For bytes of a multi-byte integer, the idea is the same, but crossing one byte moves eight binary places. <em>First in memory</em> need not mean <em>largest contribution</em>.</p>
+<p>The instructor compares a sender with a receiver and a program storing a value with one retrieving it. Both ends need the same rule. Could you fix a mismatch? A student suggests moving each value to the other end. The instructor distinguishes two cases: if the original is still accessible, reread it in the correct order; if a stream has already passed, rearrange what you kept. That requires knowing the unit, field boundaries, and intended order. The instructor invites students to try it, rather than demonstrating a swap program in class.</p>
+<p><strong>Transfer example — guide-added comments; independently verified, not a classroom run.</strong> Treat exactly two bytes as one unsigned integer. The first byte is hexadecimal <strong><code>01</code></strong>, the second <strong><code>02</code></strong>. The high byte counts groups of 256; the low byte counts units.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>data = bytes.fromhex(&quot;01 02&quot;)                 # Keep the two original bytes in their received order.
+print(int.from_bytes(data, &quot;big&quot;))            # 01 counts 256s; 02 counts ones: print 258.
+print(int.from_bytes(data, &quot;little&quot;))         # 01 counts ones; 02 counts 256s: print 513.
+print(int.from_bytes(data[::-1], &quot;little&quot;))   # Make reversed bytes 02 01; read as little: print 258.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Bytes passed to reader</th>
+<th>Order requested</th>
+<th>Calculation</th>
+<th align="right">Verified integer printed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01 02</td>
+<td>big</td>
+<td>1 × 256 + 2</td>
+<td align="right">258</td>
+</tr>
+<tr>
+<td>01 02</td>
+<td>little</td>
+<td>1 + 2 × 256</td>
+<td align="right">513</td>
+</tr>
+<tr>
+<td>02 01</td>
+<td>little</td>
+<td>2 + 1 × 256</td>
+<td align="right">258</td>
+</tr>
+</tbody></table>
+<p>The second <code>print</code> changes only the reader&#39;s interpretation; it doesn&#39;t change the bytes. The third <code>print</code> uses a reversed copy and changes the interpretation relative to the first line. It produces the same number as the first line without reversing the bits <em>inside</em> either byte. If the format already says “big endian,” specifying that order directly is simpler than reversing anything. If the order is unknown, the bytes alone do not choose between 258 and 513.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Least significant / most significant</strong> — smallest/largest place weight; not synonyms for first/last address.</li>
+<li><strong><code>01</code></strong>, <strong><code>02</code></strong> — byte values in the order received. <strong><code>01 02</code></strong> is one two-byte field in this example.</li>
+<li><strong>Big endian</strong> — most significant byte first; <strong><code>int.from_bytes(data, &quot;big&quot;)</code></strong> prints 258 when passed to <strong><code>print()</code></strong>.</li>
+<li><strong>Little endian</strong> — least significant byte first; the unchanged bytes yield 513 here.</li>
+<li><strong><code>data[::-1]</code></strong> — creates the reversed byte sequence for this field; the original <strong><code>data</code></strong> is unchanged. Don&#39;t reverse an entire multi-field message indiscriminately.</li>
+</ul>
+</section><section id="s-4" class="passage"><h2 class="source-heading">What the script actually measures (6:21–10:20)</h2>
+<p>The class moves from a Python attribute to C-sized quantities. Why use another language&#39;s types? The instructor notes that different parts of a project can be written in different languages and used together at run time. Here, Python&#39;s <strong><code>ctypes</code></strong> library exposes C-compatible types and their storage sizes; the class hasn&#39;t written or compiled a new C program.</p>
+<p>The instructor prompts the class: <em>Everything in Python is an object. What does every object have?</em> Students supply a type and an address. More precisely, <strong><code>type()</code></strong> gives the object&#39;s type, and <strong><code>id()</code></strong> gives an integer identifying that object for its lifetime. In CPython that identity is its memory address; that&#39;s not a promise other Python implementations must keep. Another student says the type tells how much memory something takes and how it is arranged. That&#39;s a useful starting point for interpreting a fixed C layout; it doesn&#39;t mean knowing that two objects are strings tells you their text, length, or total memory use. <a href="https://docs.python.org/3.12/library/functions.html#id">Supplemental reference: Python on object identity</a>.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong> (second part of the classroom script, expression wrapped for reading):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import ctypes                                       # Use C-compatible types without reading any raw address.
+pyObjectHeaderSize = (                              # Save the sum of two sizes, not the contents of an object.
+    ctypes.sizeof(ctypes.c_ssize_t)                 # Count bytes for a signed size-sized integer: 8 in our check.
+    + ctypes.sizeof(ctypes.c_void_p)                # Add the width of a generic pointer: another 8 here.
+)
+print(f&quot;The PyObject header size on this system is {pyObjectHeaderSize}&quot;)  # Display the sum, 16.</code></pre></div>
+<p><strong><code>ctypes.sizeof</code></strong> returns the size of the specified C-compatible type or buffer in <strong>bytes</strong>. The precise visible spelling is <strong><code>c_ssize_t</code></strong> (signed), not <strong><code>c_size_t</code></strong> (unsigned). <strong><code>c_void_p</code></strong> represents the C generic object-pointer type. The script measures how much space a pointer occupies, <em>not</em> how big the thing it could point to is. It never passes a particular Python object into either size call. The class terminal shows the sum, not the individual operands. A separate local run returned 8 and 8, then printed the same two lines as the class run. <a href="https://docs.python.org/3.12/library/ctypes.html#ctypes.sizeof">Supplemental reference: ctypes types and sizes</a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>type()</code></strong> — identifies what kind of object a value is; it does not measure a particular object&#39;s total storage.</li>
+<li><strong><code>id()</code></strong> — identifies a live object; interpreting the result as its address is specific to CPython.</li>
+<li><strong><code>ctypes</code></strong> — provides the C-compatible types used for these two width measurements.</li>
+<li><strong><code>ctypes.sizeof</code></strong> — gives a byte count; neither call reads memory at a supplied address.</li>
+<li><strong><code>c_ssize_t</code></strong> versus <strong><code>c_size_t</code></strong> — signed versus unsigned size-sized integer; the script uses the former.</li>
+<li><strong><code>c_void_p</code></strong> — the generic pointer type; its own width, not a pointed-to object&#39;s size, contributes to the sum.</li>
+<li><strong><code>pyObjectHeaderSize</code></strong> — script variable holding the calculated total, 16 on the class machine.</li>
+</ul>
+</section><section id="s-5" class="passage"><h3 class="source-heading">Is a pointer to an unspecified type the same as a pointer to nothing?</h3>
+<p>The class compares an address, pointer, reference and link: each helps express <em>where another thing is</em>, though the words do not have identical language-level rules. The phrase “pointer to nothing” can hide two distinctions. A C <strong><code>void *</code></strong> doesn&#39;t specify the pointed-to object&#39;s type. It can point to a real object. A <strong>null pointer</strong>, on the other hand, points to no object. The class mentions zero and whether C itself defines null. C does standardize null pointer constants; for example, the integer constant <strong><code>0</code></strong> is a null pointer constant, and the standard <strong><code>NULL</code></strong> macro expands to an implementation-defined null pointer constant. That is a rule about values and conversions, not a requirement to infer a pointer&#39;s stored bit pattern from the spelling zero. <a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf">Supplemental reference: WG14 C11 committee draft N1570, §§6.3.2.3 and 7.19</a>.</p>
+<p>Python&#39;s <strong><code>None</code></strong> is an actual object representing absence; <strong><code>NoneType</code></strong> is its type, not a second spelling for that value. Here&#39;s a safe way to check the distinctions without following any address.</p>
+<p><strong>Transfer example — guide-added comments; independently verified:</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import ctypes                              # Supply the Python wrapper for the C pointer type.
+thing = None                               # This name refers to the existing None object.
+print(type(thing).__name__)                # Print the type&#39;s name: NoneType.
+print(id(thing) == id(None))               # Both names/expressions refer to the same object: True.
+print(ctypes.c_void_p().value is None)     # A new null pointer wrapper exposes its value as None: True.</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>void *</code></strong> — generic pointer to an object of unspecified type; not necessarily null.</li>
+<li><strong>Null pointer</strong>, <strong><code>0</code></strong>, <strong><code>NULL</code></strong> — distinguish the null pointer value, a language-defined way to express a null pointer constant, and a standard library macro.</li>
+<li><strong><code>None</code></strong> and <strong><code>NoneType</code></strong> — a Python value representing absence and the name of that value&#39;s type, respectively.</li>
+<li><strong><code>ctypes.c_void_p().value</code></strong> — reads the wrapper&#39;s value; for the null pointer constructed here it is <strong><code>None</code></strong>. No address is dereferenced.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">Bytes in memory, bits on a link (10:21–11:58)</h2>
+<p>A student asks whether little endian takes the least significant part first. Yes—but first <em>what</em>? For a multi-byte number in memory, it&#39;s the least significant <strong>byte</strong> at the lowest address. A serial link sends a sequence of <strong>bits</strong>; its rules for bit order within each unit are a separate question. The student&#39;s “natural order” is a mnemonic, not a universal rule. Check the data format rather than assuming it matches your own machine.</p>
+<p>The instructor contrasts one-bit-at-a-time communication with the usual byte-addressed memory model. Adjacent addresses identify individual bytes; a larger operation can access several at once. A 64-bit quantity spans eight eight-bit bytes. That doesn&#39;t make the bytes individually unaddressable, guarantee a particular cycle count, or give each bit its own address. To test a single bit in a byte already read, use a bitwise operation, as in this independent connection to the earlier operators review.</p>
+<p><strong>Transfer example — guide-added comments; independently verified:</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>b = 0b00000101           # The fours and ones bits are set: the byte&#39;s numeric value is 5.
+print(b &amp; 0b00000100)    # Keep only the fours bit: print 4, not 1.
+print(b &amp; 0b00000010)    # Keep only the twos bit: print 0 because that bit is clear.</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Byte order</strong> — which byte of a multi-byte number comes first; <strong>bit order</strong> — which bit of a unit is sent or numbered first under a particular convention.</li>
+<li><strong>Byte-addressable</strong> — an individual byte has an address even when a larger read fetches several bytes.</li>
+<li><strong><code>&amp;</code></strong> — bitwise AND; a one in the mask preserves the corresponding input bit. A nonzero result such as 4 means the selected bit was set.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">Does every object tell you its byte order? (12:00–13:20)</h2>
+<p>At 12:19 the instructor asks what sits at the address of a Python object. Think of a <strong>header</strong> as a common beginning, before the object&#39;s type-specific information. A student asks whether that header announces the byte order. No: in this example the native order is obtained from the interpreter, not from a tag in each header. The instructor also relates the header to the type and the memory that follows it. One refinement matters: in the normal CPython 3.12 release layout the common <strong><code>PyObject</code></strong> contains a reference count and a pointer to the type object, not a universal byte count of everything that follows. <strong><code>PyVarObject</code></strong> adds a size field for types that use that structure; this isn&#39;t a universal allocation length in bytes either. The class calculation models a layout; it does not inspect an object&#39;s header or establish a 16-byte rule for all Python builds. <a href="https://docs.python.org/3.12/c-api/structures.html#c.PyObject">Supplemental reference: CPython 3.12 common object structures</a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Header / <code>PyObject</code></strong> — the common start of the classroom CPython model contains reference-count and type information; it does not carry a per-object byte-order flag.</li>
+<li><strong><code>PyVarObject</code></strong> — extends the base structure with size information for types using that layout.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">Opening the converter: what comes from Kivy? (13:25–14:59)</h2>
+<p>The instructor now wants an application that uses these representations. From PowerShell the class launches <strong><code>py .\src\base64App.py</code></strong>. At 13:46 the <strong>Base64 Encoder / Decoder</strong> window has an empty input area, two buttons side by side, an empty output area, and a clipboard button. Gray hints indicate where text and results belong; they are not a sample input or an encoded result. The two action buttons suggest a useful question even before typing: <em>Which direction am I converting?</em></p>
+<table>
+<thead>
+<tr>
+<th>What is visible in the first open window</th>
+<th>What it lets the learner distinguish</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Input Text / Base64 String:</td>
+<td>One input area accepts either kind of text; the next action determines how it is treated.</td>
+</tr>
+<tr>
+<td>Encode to Base64 / Decode from Base64</td>
+<td>Separate directions, not two names for the same operation. No click or conversion is established by this initial view.</td>
+</tr>
+<tr>
+<td>Output Result: / Copy Output to Clipboard</td>
+<td>The result belongs in the lower area; copying a result is a separate action from computing it.</td>
+</tr>
+</tbody></table>
+<p>Asked whether he wrote it in Kivy, the instructor says yes. He contrasts Kivy with the earlier GUI toolkit (the caption renders the name “flat”). High-level GUI work feels familiar: a <strong>widget</strong> is a visible control or display element, such as a button or label; a <strong>container hierarchy</strong> groups these into a layout, for example a button row within the window. The visible arrangement illustrates the idea but doesn&#39;t reveal the app&#39;s exact widget classes. A difference becomes important when drawing individual lines, pixels, or other shapes: the instructor describes Kivy as taking an <strong>OpenGL</strong> approach. The terminal agrees about this run&#39;s graphics system; it does not show the Python implementation of the converter. The earlier progression from blank window to working controls is what makes the interface recognizable even before the encoding has been explained.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>py .\src\base64App.py</code></strong> — launches the separate GUI demonstration; not a second option to the byte-order script.</li>
+<li><strong>Base64 Encoder / Decoder</strong> — title of the initially empty converter; <strong>Base64 Converter</strong> is the heading inside it.</li>
+<li><strong>Encode to Base64 / Decode from Base64</strong> — choose the direction before interpreting a result.</li>
+<li><strong>Copy Output to Clipboard</strong> — acts on output after a conversion, not on the original text.</li>
+<li><strong>Widget / container hierarchy</strong> — buttons and labels are individual elements; containers organize elements together.</li>
+<li><strong>OpenGL</strong> — the graphics system named by the instructor and the Kivy log, distinct from the code that performs an encoding.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">Who decides how two computers read the same message? (15:00–21:25)</h2>
+<p>Before entering anything in the open converter, the instructor asks who owns or governs the Internet. A student suggests several governments. The useful distinction is between owning <strong>a network</strong> and owning <strong>the Internet</strong>: many parties operate networks, and governments can regulate activities within their jurisdictions, but no single party owns or directs the whole interconnected system. So how can two programs written by strangers agree on what a string means? Compare three different kinds of coordination in the class&#39;s browser tour.</p>
+<table>
+<thead>
+<tr>
+<th>Class example</th>
+<th>Who does what?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The Internet Society homepage stresses access, trust and safe use.</td>
+<td>The <strong>Internet Society (ISOC)</strong> advocates for an open, accessible Internet. Its mission is not authority over every network. <a href="https://www.internetsociety.org/about-internet-society/">Internet Society: About</a></td>
+</tr>
+<tr>
+<td>You want a domain name. You check whether it is available, choose a registrar and pay to register it.</td>
+<td>The <strong>Internet Corporation for Assigned Names and Numbers (ICANN)</strong> coordinates globally unique identifiers. The registrar deals with the registrant; the registry maintains registrations for its domain. You do not normally buy a domain directly from ICANN. <a href="https://www.icann.org/resources/pages/what-2012-02-25-en">ICANN: What Does ICANN Do?</a></td>
+</tr>
+<tr>
+<td>Two independent programs need the same rule for translating bytes to text.</td>
+<td>The <strong>Internet Engineering Task Force (IETF)</strong> develops and reviews technical specifications in an open process. A common published specification lets each programmer implement the rule without having to know the other programmer. <a href="https://www.ietf.org/process/rfcs/">IETF: About RFCs</a></td>
+</tr>
+</tbody></table>
+<p>The instructor likens naming operations to the present-day focus of IT and protocol design to forward-looking computer science. Treat this as a way to remember the examples, not an organizational chart: ICANN and the IETF are not two departments commanded by ISOC. Open participation also does not mean an absence of governance or review. Individuals, including people working for companies and governments, can contribute technical proposals and discuss them in working groups.</p>
+<p>The browser goes from <strong>About RFCs</strong> to the <strong>RFC Editor</strong>. An RFC is a <em>Request for Comments</em>, a numbered publication in a public technical series. The IETF page gives TLS, QUIC and WebRTC as examples of protocols described there. The name is historical: the document circulated for review while an IETF proposal is developing is an <strong>Internet-Draft</strong>. Anyone can author one; it need not be adopted or published. A published RFC&#39;s text is stable. A later RFC can update part of it or obsolete it; errata can be recorded separately. Not every RFC is an Internet Standard, and not every RFC originates in the IETF. <a href="https://www.ietf.org/participate/ids/">IETF: Internet-Drafts</a> · <a href="https://www.ietf.org/process/rfcs/">IETF: About RFCs</a></p>
+<p>Search the RFC Editor for <strong><code>base64</code></strong>, as the instructor does. The relevant result is S. Josefsson&#39;s <a href="https://www.rfc-editor.org/info/rfc4648/">RFC 4648, <em>The Base16, Base32, and Base64 Data Encodings</em></a>. Its header says <strong><code>Obsoletes: 3548</code></strong>, <em>Standards Track</em>, October 2006; the search result labels it <em>Proposed Standard</em>. That date is the publication date, not a running “last edited” date. The abstract identifies choices that could make two implementations disagree: line feeds, padding, non-alphabet characters, the choice of alphabet, and canonical encoding (one prescribed representation). The introduction gives the practical reason to care: some storage and transfer environments accept only US-ASCII data, and even modern tools can benefit from a text representation of binary data.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Internet Society (ISOC)</strong> — open access and trust; not an owner of the Internet.</li>
+<li><strong>ICANN</strong> — coordinates unique identifiers. A <strong>registrar</strong> registers an available name for a customer; a <strong>registry</strong> maintains the records for its domain.</li>
+<li><strong>IETF</strong> — develops shared technical specifications; participation and implementation do not depend on a single network owner.</li>
+<li><strong>Internet-Draft</strong> — working proposal open for discussion, not an assigned RFC number or a guarantee of adoption.</li>
+<li><strong>About RFCs</strong> — the IETF&#39;s explanation of the series; <strong>RFC Editor</strong> — authoritative place to find the actual publication.</li>
+<li><strong><code>base64</code></strong> — the class search that turns a general Internet question into a specific document.</li>
+<li><strong><code>Obsoletes: 3548</code></strong> — use RFC 4648 in place of its predecessor; the older publication was not silently rewritten.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">Read the address before interpreting the encoding (21:26–24:06)</h2>
+<p>When Firefox puts the address bar in focus, the full address becomes visible: <strong><code>https://www.rfc-editor.org/info/rfc4648/</code></strong>. Read it from left to right. <strong><code>https</code></strong> is the scheme (here, it identifies the protocol to use); the colon terminates the scheme. <strong><code>//</code></strong> introduces the authority, which in this address is just the host <strong><code>www.rfc-editor.org</code></strong>. The next slash starts the path <strong><code>/info/rfc4648/</code></strong>. A slash-separated path can look like folders and a file without naming any physical file on a server. As the instructor notes, software can route that path to code that supplies the requested resource; REST (Representational State Transfer) is the architectural style mentioned here, not another kind of character encoding.</p>
+<p>ASCII is a seven-bit character code. If a system accepts only ASCII, raw bytes from, say, an image cannot simply be treated as a string of printable letters. One real application of Base64 is the content-transfer encoding used by MIME (Multipurpose Internet Mail Extensions): a mail body can carry binary data in printable form. It is the representation required by the format that matters, not a claim that present-day Internet hardware can transport only seven bits. <a href="https://www.rfc-editor.org/info/rfc2045/#section-6.8">RFC 2045 §6.8</a></p>
+<p><strong>Supplemental clarification.</strong> Unusual characters in a browser address are not automatically Base64. For example, in a URL path the UTF-8 bytes for <strong><code>é</code></strong> can appear as <strong><code>%C3%A9</code></strong>: percent encoding writes each byte as a percent sign followed by two hexadecimal digits. Thus <strong><code>café</code></strong> can appear as <strong><code>caf%C3%A9</code></strong> (separately checked). An internationalized identifier can display Unicode to the reader. A particular application may choose Base64url for a data field, but percent encoding, Unicode text and Base64url are different things. <a href="https://www.rfc-editor.org/info/rfc3986/#section-2.1">RFC 3986 §2.1, <em>Percent-Encoding</em></a> · <a href="https://www.rfc-editor.org/info/rfc3987/">RFC 3987, <em>Internationalized Resource Identifiers</em></a></p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>https://www.rfc-editor.org/info/rfc4648/</code></strong> — the classroom URL. <strong><code>https</code></strong> names the scheme; <strong><code>//</code></strong> introduces the authority; <strong><code>www.rfc-editor.org</code></strong> is the host.</li>
+<li><strong><code>/info/rfc4648/</code></strong> — path to the RFC information resource, not proof of a directory on disk. <strong>REST</strong> concerns resources and their representations.</li>
+<li><strong>ASCII</strong> — limited character repertoire; <strong>MIME</strong> — mail format with defined ways to carry content such as binary attachments.</li>
+<li><strong><code>é</code> → <code>%C3%A9</code></strong> — two UTF-8 bytes represented in a path. <strong><code>café</code> → <code>caf%C3%A9</code></strong> is percent encoding, not Base64.</li>
+</ul>
+</section><section id="s-11" class="passage"><h2 class="source-heading">Fit any byte into a printable alphabet (24:06–30:50)</h2>
+<p>A student catches a mismatch: doesn&#39;t ASCII have 128 values, not 256? Yes. The 128 describe the <strong>character set from which we choose output symbols</strong>. The 256 describe <strong>the possible values of one input byte</strong>. The 64 describe <strong>how many distinct data symbols the encoding uses</strong>. These counts answer different questions.</p>
+<table>
+<thead>
+<tr>
+<th>Bits</th>
+<th align="right">Number of patterns</th>
+<th>What the number means here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8</td>
+<td align="right">2⁸ = 256</td>
+<td>One input octet (eight-bit byte) can contain any unsigned value from 0 to 255. “256 possibilities” does not mean 256 is a byte value.</td>
+</tr>
+<tr>
+<td>7</td>
+<td align="right">2⁷ = 128</td>
+<td>US-ASCII codes range from 0 to 127, including controls; not all are printable.</td>
+</tr>
+<tr>
+<td>6</td>
+<td align="right">2⁶ = 64</td>
+<td>Each group of six input bits supplies an index from 0 to 63 into the printable output alphabet.</td>
+</tr>
+</tbody></table>
+<p>How could one of only 64 symbols stand for any of 256 bytes? It cannot, one for one. The instructor asks the class to factor 24: a student supplies both <strong><code>3 × 8</code></strong> and <strong><code>4 × 6</code></strong>. Take three bytes in input order, concatenate their bits (write one immediately after another), then move the boundaries. Reading each byte most significant bit first, cut the same 24 bits into four six-bit groups. Use each number as an index into the agreed alphabet. The result is four printable characters. Each represents six input bits; it is not a six-bit ASCII character, and the numbers involved are not “64-bit values.” A four-character output stored as ASCII bytes takes more space, not less.</p>
+<p><a href="https://www.rfc-editor.org/info/rfc4648/#section-4">Section 4, Table 1 of RFC 4648</a> is the table actually on screen. Indices 0–25 are uppercase <strong><code>A–Z</code></strong>; 26–51 are lowercase <strong><code>a–z</code></strong>; 52–61 are <strong><code>0–9</code></strong>. At 62 and 63, standard Base64 uses <strong><code>+</code></strong> and <strong><code>/</code></strong>. <a href="https://www.rfc-editor.org/info/rfc4648/#section-5">Section 5</a> defines a separate URL- and filename-safe alphabet, <strong>base64url</strong>, which substitutes <strong><code>-</code></strong> and <strong><code>_</code></strong> at just those two positions. <strong><code>=</code></strong> is a separate padding marker, not the symbol for index 0 (that is uppercase <strong><code>A</code></strong>). If the data never use indices 62 or 63, looking at the output may not reveal which alphabet was selected. Use the surrounding format&#39;s specification rather than guessing.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Input byte</strong> — any of 256 values may arrive, even though the <em>output</em> uses only a printable subset of ASCII.</li>
+<li><strong><code>3 × 8</code> = <code>4 × 6</code></strong> — both describe the same 24 bits. Change the boundaries, not the order or the bits.</li>
+<li><strong><code>A–Z</code></strong>, <strong><code>a–z</code></strong>, <strong><code>0–9</code></strong> — indices 0–61, in that order; case matters.</li>
+<li><strong><code>+</code></strong>, <strong><code>/</code></strong> — indices 62 and 63 in standard Base64. <strong><code>-</code></strong>, <strong><code>_</code></strong> — those positions in <strong>base64url</strong>.</li>
+<li><strong><code>A</code></strong> — six zero data bits. <strong><code>=</code></strong> — a marker for a missing data-symbol position at the end, not an additional value.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">Explain the converter&#39;s two results, byte for byte (30:50–35:59)</h2>
+<p>The Kivy window starts with an input box, two buttons (<strong>Encode to Base64</strong> and <strong>Decode from Base64</strong>), an <strong>Output Result</strong> box and <strong>Copy Output to Clipboard</strong>. In this demonstration the class uses the encode direction. At first the lower box contains only a placeholder. The upper box then contains <strong><code>abc!@#</code></strong>: lowercase letters even though the captions render the spoken letter names as “ABC.” After encoding, the lower box shows <strong><code>YWJjIUAj</code></strong> (32:00). The input is still visible; encoding displayed a second representation rather than replacing the message.</p>
+<p><strong>Worked trace — guide reconstruction from the visible input; values independently checked.</strong> Each character in this particular input has the same single-byte value in ASCII and UTF-8. Read each row from left to right; four six-bit groups from each row become four output characters.</p>
+<table>
+<thead>
+<tr>
+<th>Three input bytes (hex)</th>
+<th>Same bytes, eight bits apiece</th>
+<th>Same bits, six bits apiece</th>
+<th>Indices → output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>abc</code>: <code>61 62 63</code></td>
+<td><code>01100001 01100010 01100011</code></td>
+<td><code>011000 010110 001001 100011</code></td>
+<td><code>24 22 9 35</code> → <code>YWJj</code></td>
+</tr>
+<tr>
+<td><code>!@#</code>: <code>21 40 23</code></td>
+<td><code>00100001 01000000 00100011</code></td>
+<td><code>001000 010100 000000 100011</code></td>
+<td><code>8 20 0 35</code> → <code>IUAj</code></td>
+</tr>
+</tbody></table>
+<p>A student spots a repeated lowercase character even though no input character repeats. Look at the last group in each row: both end in <strong><code>100011</code></strong>. Index 35 gives lowercase <strong><code>j</code></strong> both times. The input characters <strong><code>c</code></strong> and <strong><code>#</code></strong> differ, but the final six bits of their bytes agree. The punctuation was not discarded either: the entire second block <strong><code>IUAj</code></strong> encodes <strong><code>!@#</code></strong>. Reading the alphabet table in reverse and reassembling groups of eight recovers the bytes. There is no secret key involved; this is encoding, not encryption.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Encode to Base64</strong> — reads the source field; <strong>Output Result</strong> displays the conversion. <strong>Decode from Base64</strong> and <strong>Copy Output to Clipboard</strong> are visible controls, not demonstrated actions in these examples.</li>
+<li><strong><code>abc!@#</code> → <code>YWJjIUAj</code></strong> — two complete three-byte blocks, eight output characters and no padding.</li>
+<li><strong><code>100011</code> → <code>j</code></strong> — both <strong><code>c</code></strong> and <strong><code>#</code></strong> end in these six bits. This is why the output has a repeated letter.</li>
+<li><strong><code>!@#</code> → <code>IUAj</code></strong> — punctuation is legal <em>input</em>; it does not have to belong to the <em>output</em> alphabet.</li>
+</ul>
+</section><section id="s-13" class="passage"><h3 class="source-heading">Why adding one letter makes the result four characters longer</h3>
+<p>The instructor appends a lowercase <strong><code>t</code></strong>. At 34:27 the input already reads <strong><code>abc!@#t</code></strong> but the result still reads <strong><code>YWJjIUAj</code></strong>. At 34:34 the result reads <strong><code>YWJjIUAjdA==</code></strong>. The first eight symbols are unchanged: the first six bytes have not moved. The new byte starts its own final group. Here is how it fills that group:</p>
+<table>
+<thead>
+<tr>
+<th>Final-group step</th>
+<th>What happens to the bits</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start with <code>t</code></td>
+<td>Hex <code>74</code>, binary <code>01110100</code>: eight real input bits.</td>
+</tr>
+<tr>
+<td>Read the first six bits</td>
+<td><code>011101</code> is index 29 → lowercase <code>d</code>. Two real bits, <code>00</code>, remain.</td>
+</tr>
+<tr>
+<td>Finish the second index</td>
+<td>Append four zero <strong>bits</strong> on the right of <code>00</code> to make <code>000000</code>: index 0 → uppercase <code>A</code>. No byte was added to the message.</td>
+</tr>
+<tr>
+<td>Mark the two unused positions</td>
+<td>Only two data symbols were needed. Add two <strong>characters</strong>, <code>==</code>, to finish the last four-character group: <code>dA==</code>.</td>
+</tr>
+</tbody></table>
+<p>Deletion makes the interface behavior particularly clear: at 34:51 the shorter input is back, while the <em>longer</em> output is still displayed. By 34:52 the result is again <strong><code>YWJjIUAj</code></strong>. A changed input field and the last calculated result need not refer to the same run. The group-count rule for padded Base64 is simple: three remaining bytes need four data symbols and no padding; two need three data symbols and one pad; one needs two data symbols and two pads. Follow the enclosing format if it explicitly permits omitted padding. Count <strong>bytes</strong>, not visible letters, for arbitrary Unicode text. <a href="https://www.rfc-editor.org/info/rfc4648/#section-3.2">RFC 4648 §§3.2, 4</a></p>
+<p><strong>Independent check — guide-created Python, not classroom source or console output.</strong> This directly checks the two results visible in the app and shows how to reverse the second one.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import base64                            # Use Python&#39;s standard Base64 implementation.
+message = b&quot;abc!@#&quot;                      # The six original bytes, without a newline.
+print(base64.b64encode(message))         # Display the bytes spelling YWJjIUAj.
+longer = message + b&quot;t&quot;                  # Make seven bytes; message is still six bytes.
+encoded = base64.b64encode(longer)       # Return the padded representation as bytes.
+print(encoded)                           # Display the twelve encoded characters as bytes.
+print(base64.b64decode(encoded))         # Recover and display the original seven bytes.</code></pre></div>
+<p><strong>Independently executed output</strong> (the <code>b</code> prefix and quotes are Python&#39;s display notation, not part of the app&#39;s result):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>b&#39;YWJjIUAj&#39;
+b&#39;YWJjIUAjdA==&#39;
+b&#39;abc!@#t&#39;</code></pre></div>
+<p>The next difficulty is not mathematical. The instructor tries to make the letters easier to count. A student suggests resizing or using Ctrl-plus. Resizing changes how much space Kivy gives the panels, but the letters stay small. At 35:59 the converter is no longer visible, Kivy reports <code>Leaving application in progress...</code>, and PowerShell shows <strong><code>py .\src\base64App.py</code></strong> at the prompt with the caret at the end. This frame shows the previous application exiting, not a successful rerun of that command.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>t</code> → <code>dA==</code></strong> — one byte yields two data symbols. Four zero <em>bits</em> finish the last index; two <strong><code>=</code></strong> <em>characters</em> mark unused positions.</li>
+<li><strong><code>abc!@#t</code> → <code>YWJjIUAjdA==</code></strong> — the original two groups remain intact; only the final group is new.</li>
+<li><strong><code>YWJjIUAj</code></strong> — also appears briefly alongside the <em>longer</em> input before re-encoding. Always check which edit the displayed result belongs to.</li>
+<li><strong><code>base64.b64encode</code></strong> — returns encoded bytes. <strong><code>base64.b64decode</code></strong> — returns recovered bytes in the independent check; <strong><code>print</code></strong> is what displays them.</li>
+<li><strong>Kivy resizing</strong> — moving the window boundary changes widget layout; it did not enlarge the characters in this demonstration.</li>
+<li><strong><code>py .\src\base64App.py</code></strong> — command at the prompt after the app exits; a typed command is not evidence of a new run.</li>
+</ul>
+</section><section id="s-14" class="passage"><h2 class="source-heading">Start at the bottom: why importing the app need not open a window (36:00–39:17)</h2>
+<p>The instructor had tried giving the converter more screen space. Kivy spaced the widgets out, but the letters were still small. To fix that, the class needed to find the code that <em>creates the text box</em>, not the code that resizes the window. They started at the last two lines of <strong><code>base64App.py</code></strong> and followed the path back to the box.</p>
+<p>Annotated teaching version — guide-added comments (editor, 36:38–39:19):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>if __name__ == &quot;__main__&quot;:  # True for the top-level file being run; false on ordinary import.
+    Base64App().run()        # Create a new app instance, then start Kivy on that instance.</code></pre></div>
+<p>At 36:00 PowerShell shows <strong><code>py .\src\base64App.py</code></strong> at the prompt, below messages from an application loop that had already exited. That still is not itself proof the new command has executed. At 36:12 the instructor reports the app is running, and the window is visible in subsequent frames. The guard controls the two operations on its indented line, not the entire module: Python still processes imports and defines classes when another program imports this file. A student spotted the benefit: the other program can use those types without this line launching the GUI.</p>
+<p>That also answers a practical question about the current doubly linked-list challenge. The instructor’s driver imports the submitted <strong><code>Item</code></strong> class. A top-level debugging print can add unexpected standard output before the driver prints anything, causing the challenge to report an error even if the class methods work. Keep tests in a separate driver (the instructor suggested a fruit example), or put them under the same guard in the submitted module. This is a reason to separate demonstrator output from the work a reusable class does, not a ban on testing. When asked about the required upload filename, the instructor <em>thought</em> the system renamed the file to <strong><code>submission</code></strong> and offered to double-check. That was not confirmation of a naming rule.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>base64App.py</code></strong> — defines reusable classes as well as a guarded launch action.</li>
+<li><strong><code>py .\src\base64App.py</code></strong> — visible PowerShell invocation; the earlier loop-exit lines are previous output.</li>
+<li><strong><code>__name__ == &quot;__main__&quot;</code></strong> — distinguishes directly running this module from importing it.</li>
+<li><strong><code>Base64App().run()</code></strong> — constructs the app first, then calls the inherited runner.</li>
+<li><strong><code>Item</code></strong> — the grader’s driver should be able to import and exercise this class without unrelated prints.</li>
+<li><strong><code>submission</code></strong> — instructor’s tentative account of the grader’s internal naming, not a verified filename requirement.</li>
+</ul>
+</section><section id="s-15" class="passage"><h2 class="source-heading">Follow the build from the title bar to the editable text (39:17–45:45)</h2>
+<p>There are two titles to find on screen. “Base64 Encoder / Decoder” is the operating-system window title; “Base64 Converter” is a bold label <em>inside</em> that window. The code responsible for each is different. <strong><code>Base64App</code></strong> inherits from Kivy’s <strong><code>App</code></strong>. The inherited runner looks for <strong><code>build</code></strong> by that name; the local name <strong><code>rootLayout</code></strong>, in contrast, was the instructor’s choice. The visible imports are from Kivy: the application, layout and widget classes, and the clipboard. There is no Base64 library import doing the actual conversion.</p>
+<p>Annotated teaching version — guide-added comments; excerpts of the start and end of the build, with a shorter layout of the first two labels (40:00–44:01):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Base64App(App):                         # This window uses Kivy’s app lifecycle.
+    def build(self):                          # Called at startup; supplies the root widget.
+        self.title = &quot;Base64 Encoder / Decoder&quot;  # Window chrome, not a label inside the form.
+        rootLayout = BoxLayout(orientation=&quot;vertical&quot;, padding=15, spacing=10)  # Top to bottom.
+        rootLayout.add_widget(Label(          # First child: the bold heading inside the form.
+            text=&quot;Base64 Converter&quot;, font_size=&quot;20sp&quot;,
+            size_hint_y=None, height=40, bold=True))  # Explicit height instead of a vertical share.
+        rootLayout.add_widget(Label(          # Next child: identifies what may go in the field.
+            text=&quot;Input Text / Base64 String:&quot;, size_hint_y=None,
+            height=25, halign=&quot;left&quot;, valign=&quot;middle&quot;))  # Alignment settings on this label.
+        # The remaining children are built here; see the next examples.
+        return rootLayout                     # Hand Kivy the container, not the text in a field.</code></pre></div>
+<p>The outer <strong><code>BoxLayout</code></strong> is a container. It gives the whole group an inset (<strong><code>padding</code></strong>) and separates successive children (<strong><code>spacing</code></strong>); it does not need a visible border. In this vertical layout the sequence of <strong><code>add_widget</code></strong> calls predicts the arrangement: heading, input caption, editable field, row of buttons, output header, result area, copy button. Start with a visible neighbor and follow the nesting and insertion order to find the code for a control.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>App</code></strong>, <strong><code>Base64App</code></strong>, <strong><code>build</code></strong> — framework base class, concrete app subclass, and named startup hook respectively.</li>
+<li><strong><code>self.title</code></strong> — writes the title bar; <strong><code>Label</code></strong> creates the distinct on-form heading or caption.</li>
+<li><strong><code>rootLayout</code></strong>, <strong><code>BoxLayout</code></strong> — chosen variable name and actual container class; the root stacks children vertically.</li>
+<li><strong><code>padding</code></strong>, <strong><code>spacing</code></strong> — space inside the outer edge versus space between children.</li>
+<li><strong><code>add_widget</code></strong> — attaches an already constructed child; creating it alone does not place it in the form.</li>
+<li><strong><code>return rootLayout</code></strong> — makes the assembled tree available to the runner.</li>
+</ul>
+</section><section id="s-16" class="passage"><h3 class="source-heading">One constructor, one font-size change</h3>
+<p>The upper dark rectangle is a <strong><code>TextInput</code></strong> instance, not the caption above it. The app keeps it as <strong><code>self.inputText</code></strong> so the button handlers can later read what was typed. A student found the closing parenthesis on editor line 119: everything between it and the opening parenthesis on 112 configures <em>one</em> widget. Splitting keyword arguments onto separate lines was the instructor’s readability preference, not a different calling convention.</p>
+<p>Annotated teaching version — guide-added comments, original input state (44:01):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>self.inputText = TextInput(      # Create the editable field; save its reference on this app.
+    multiline=True,             # Allow more than one line of input.
+    hint_text=&quot;Enter text to encode or Base64 string to decode...&quot;,  # Prompt while empty.
+    size_hint_y=0.25,           # Request a relative share of the available layout height.
+    background_normal=&quot;&quot;,       # Clear the default normal background image for this widget.
+    background_color=(0.1, 0.1, 0.1, 1),  # Dark gray, opaque: low equal red/green/blue.
+    foreground_color=(0.9, 0.9, 0.9, 1)   # Near-white, opaque: high equal red/green/blue.
+)
+rootLayout.add_widget(self.inputText)  # Attach that same field below the two labels.</code></pre></div>
+<p>The fourth number in the color settings is alpha (opacity), on the same zero-to-one scale. The “normal” in <strong><code>background_normal</code></strong> is a widget state, not a geometric normal; the instructor deferred a fuller explanation. The faint hint shown over the dark area is not the user’s input; it disappears when the user types. With no explicit <strong><code>font_size</code></strong> here, the field uses its default, even though the heading specifies a size. Asked how to find the correct spelling, a student proposed checking whether there is an underscore. The instructor recommended checking the Kivy application programming interface (API) for the class and its properties; the heading also supplied a local example. No documentation page visit is needed to explain the edit.</p>
+<p>Annotated teaching version — guide-added comment, <strong>inserted keyword argument</strong> between the size hint and background in the existing constructor, not a stand-alone script (45:37):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    font_size=&quot;24sp&quot;,           # Set the input field&#39;s font; the separate result field is unchanged.</code></pre></div>
+<p>Observed GUI (45:44): after the instructor’s save-and-rerun sequence, the empty input shows the larger “Enter text to encode or Base64 string to decode...” while “Result will appear here...” below is still small. The edit was <strong><code>24sp</code></strong>, not the alternative 28 mentioned aloud. This result was visible in the form, not printed by the program.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>TextInput</code></strong>, <strong><code>self.inputText</code></strong> — widget class and the app’s reference to this particular editable instance.</li>
+<li><strong><code>multiline=True</code></strong>, <strong><code>hint_text</code></strong> — permits multiple lines; supplies an instruction only while empty.</li>
+<li><strong><code>size_hint_y=0.25</code></strong> — requests relative vertical space, not a larger font.</li>
+<li><strong><code>background_normal</code></strong> — normal-state background image property, set to an empty string here.</li>
+<li><strong><code>background_color</code></strong>, <strong><code>foreground_color</code></strong> — dark gray background and nearly white entered text; fourth component is opacity.</li>
+<li><strong><code>font_size</code></strong>, <strong><code>24sp</code></strong> — the exact property and the input’s new size. The separate result field did not inherit this edit.</li>
+</ul>
+</section><section id="s-17" class="passage"><h2 class="source-heading">Give two buttons one row and two different jobs (45:45–51:59)</h2>
+<p>To find the output, the class first passed two buttons. Why introduce another layout between input and output? The outer box stacks children vertically. To make the buttons neighbors from left to right, <strong><code>encodeLayout</code></strong> is itself a horizontal box. The layout organizes the visible buttons; there is no separate visible “encode layout” control. A button has to be constructed, wired to an action, and placed. None of those three operations substitutes for the other two.</p>
+<p>Annotated teaching version — guide-added comments; equivalent compact formatting of the button construction (46:00–50:15):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>encodeLayout = BoxLayout(orientation=&quot;horizontal&quot;, spacing=10,   # One row rather than two stacked buttons.
+                         size_hint_y=None, height=45)             # Give that row an explicit height.
+encodeButton = Button(text=&quot;Encode to Base64&quot;,                    # A new button object, not a new class.
+                      background_color=(0.2, 0.6, 1.0, 1.0))     # Blue-toned encode control.
+encodeButton.bind(on_press=self.encode)                           # Register the method; do not convert yet.
+decodeButton = Button(text=&quot;Decode from Base64&quot;,                  # A second object of the same button class.
+                      background_color=(0.2, 0.8, 0.4, 1.0))     # Green-toned decode control.
+decodeButton.bind(on_press=self.decode)                           # Give this object&#39;s press a different action.
+encodeLayout.add_widget(encodeButton)                             # Left child in this horizontal row.
+encodeLayout.add_widget(decodeButton)                             # Right child in the same row.
+rootLayout.add_widget(encodeLayout)                               # Place the entire row below the input.</code></pre></div>
+<p>In <strong><code>encodeButton.bind(on_press=self.encode)</code></strong>, the object before the dot is the button, not the application class. <strong><code>on_press</code></strong> names its event; <strong><code>self.encode</code></strong> gives Kivy the method belonging to <em>this app</em> to call later. The visible form shows “Encode to Base64” on the left and “Decode from Base64” on the right. Merely constructing the form has not put an encoded string in the result field.</p>
+<p>A student compared this binding with another UI toolkit and described the difficulty of finding the correct parameter in its API documentation. The instructor discussed documentation quality, the other toolkit’s newer declarative approach, and Kivy&#39;s relative maturity as personal impressions, not a benchmark. The captions render the other toolkit as “Flutter”; the exact product identification is uncertain. The classroom takeaway was to find both the documented event and the handler it expects rather than assume every toolkit spells them alike.</p>
+<p>Another student asked for the source because constructing objects was starting to make sense and they wanted to experiment. The instructor said this example was <strong>not then on GitHub</strong>, offered to post it in a demo repository, and invited a Discord reminder. No URL or completed publication was demonstrated. The recently assembled demos were not presented as a model of project organization. The instructor was more hesitant about sharing the linked-list solution while its challenge was active: typing and trying code was the learning exercise, not merely recovering text from the video.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>encodeLayout</code></strong> — one horizontal child of the vertical root; its own children are the two conversion buttons.</li>
+<li><strong><code>Button</code></strong>, <strong><code>encodeButton</code></strong>, <strong><code>decodeButton</code></strong> — one class, two objects with different text, colors and actions.</li>
+<li><strong><code>encodeButton.bind(on_press=self.encode)</code></strong> — register the encode action on that button without calling it during construction.</li>
+<li><strong><code>on_press</code></strong>, <strong><code>self.encode</code></strong>, <strong><code>self.decode</code></strong> — framework event name versus the app’s chosen methods that respond to it.</li>
+<li><strong>GitHub / demo repository</strong> — sharing was offered, not shown completed; the linked-list source was a separate decision.</li>
+</ul>
+</section><section id="s-18" class="passage"><h3 class="source-heading">From the button row to the output and clipboard (screen evidence)</h3>
+<p>Below that row, the program builds a second horizontal container for “Output Result:” and a status message. <strong><code>self.statusLabel</code></strong> starts empty; it is not the result field. Despite its name, <strong><code>self.outputLabel</code></strong> is a read-only multiline text input. A person cannot type into it, but the app can still change its text when a conversion finishes. The enclosing <strong><code>ScrollView</code></strong> holds the result field; the gold-colored copy button sits below it.</p>
+<p>Annotated teaching version — guide-added comments; shortened from the pre-font-edit screen state (39:32–39:38). The output-header container is assumed already created: its full constructor extends beyond the editor edge.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>outputHeaderLayout.add_widget(Label(text=&quot;Output Result:&quot;, halign=&quot;left&quot;, valign=&quot;middle&quot;))  # Static caption.
+self.statusLabel = Label(text=&quot;&quot;, color=(0.3, 1.0, 0.3, 1.0),    # Initially no green feedback.
+                         halign=&quot;right&quot;, valign=&quot;middle&quot;)        # Put status in the other header position.
+outputHeaderLayout.add_widget(self.statusLabel)                   # Keep feedback separate from the result.
+rootLayout.add_widget(outputHeaderLayout)                         # Place that header beneath the buttons.
+outputScroll = ScrollView(size_hint_y=0.3)                        # Container for the result field.
+self.outputLabel = TextInput(readonly=True, multiline=True,       # User cannot edit; handlers can assign text.
+    hint_text=&quot;Result will appear here...&quot;, background_normal=&quot;&quot;, # Placeholder, not an initial result.
+    background_color=(0.1, 0.1, 0.1, 1), foreground_color=(0.9, 0.9, 0.9, 1))  # Match the input colors.
+outputScroll.add_widget(self.outputLabel)                         # Put the field inside the scroll view.
+rootLayout.add_widget(outputScroll)                               # Place the scroll view on the form.
+copyButton = Button(text=&quot;Copy Output to Clipboard&quot;, size_hint_y=None, height=45,
+                    background_color=(0.9, 0.6, 0.1, 1.0))        # New, separate action below the result.
+copyButton.bind(on_press=self.copyOutput)                         # Register what to do when it is pressed.
+rootLayout.add_widget(copyButton)                                 # Add the final visible control.</code></pre></div>
+<p>The conversion itself happens in two layers. The app method reads a widget and displays a result; the similarly named class method in <strong><code>Base64</code></strong> takes a string and <em>returns</em> a string. Keeping those jobs apart lets us test the conversion without creating a GUI. The following methods are screen evidence, not a claim that the instructor narrated all their branches.</p>
+<p>Annotated teaching version — guide-added comments; handler excerpts (39:31):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def encode(self, instance):                      # Kivy supplies the widget on a press.
+    source = self.inputText.text                 # Read the editable box, not its hint.
+    try:                                         # A conversion problem should appear in the GUI.
+        encoded = Base64.encode(source)          # Ask the helper for a string; no printing.
+        self.outputLabel.text = encoded          # Replace the result field&#39;s previous contents.
+        self.statusLabel.text = &quot;&quot;               # Clear any earlier clipboard feedback.
+    except Exception as e:                       # If conversion/display raises an exception here...
+        self.outputLabel.text = f&quot;Encoding Error: {str(e)}&quot;  # Show its reason in the field.
+        self.statusLabel.text = &quot;&quot;               # Do not leave a stale success status.
+
+def decode(self, instance):                      # Other button, same input and result objects.
+    source = self.inputText.text                 # Read what the user supplied for decoding.
+    try:                                         # Invalid alphabet or unusable UTF-8 can raise.
+        decoded = Base64.decode(source)          # Turn encoded text back into ordinary text.
+        self.outputLabel.text = decoded          # Display the returned text, not the encoded input.
+        self.statusLabel.text = &quot;&quot;               # This action supersedes old copy feedback.
+    except Exception as e:                       # On failure there is no decoded text to display.
+        self.outputLabel.text = f&quot;Decoding Error: {str(e)}&quot;  # Replace the result with the reason.
+        self.statusLabel.text = &quot;&quot;               # Clear feedback on the failure path too.</code></pre></div>
+<p>The copy handler reads the result’s text, <strong>not</strong> the input. The observed guard requires nonempty data and rejects an <strong><code>Encoding Error</code></strong> prefix; it begins a second prefix check whose full literal is clipped. On the accepted path, <strong><code>Clipboard.copy(data)</code></strong> writes the output and the status becomes “Copied to clipboard!”; otherwise the status becomes “Nothing valid to copy!” without a copy call. That message is separate from the result. Here is the supported branch behavior without pretending to recover the missing suffix:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>data = self.outputLabel.text                          # Read the current output (may be empty).
+# Inside the accepted branch of the visible guard:
+Clipboard.copy(data)                                  # Send the output, not the hint, to the clipboard.
+self.statusLabel.text = &quot;Copied to clipboard!&quot;         # Change the status, not the result itself.
+# In the alternative branch instead:
+# self.statusLabel.text = &quot;Nothing valid to copy!&quot;     # No clipboard write on that path.</code></pre></div>
+<p>Independent handler fixture (stand-ins for the fields, not a Kivy run): encoding “A” left the input as “A”, set the output to “QQ==” and cleared the old status. Decoding “?” set the output to <code>Decoding Error: Invalid Base64 character encountered: &#39;?&#39;</code> and cleared the status. Those are tested field values, <strong>not</strong> historical GUI output. For the clipboard branches the described messages are expected from the visible statements, not evidence of a clipboard test.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>self.statusLabel</code></strong> — initially empty green feedback; a new conversion clears it on success or failure.</li>
+<li><strong><code>self.outputLabel</code></strong>, <strong><code>ScrollView</code></strong> — a program-writable, user-read-only text field and its parent container.</li>
+<li><strong><code>Base64</code></strong> — conversion helper; it returns text to a GUI handler rather than printing or drawing it.</li>
+<li><strong><code>self.inputText.text</code></strong>, <strong><code>self.outputLabel.text</code></strong> — source read from one widget; result or exception message assigned to the other.</li>
+<li><strong><code>Encoding Error</code></strong> — visible excluded output prefix. The second checked prefix extends off-screen.</li>
+<li><strong><code>Clipboard.copy(data)</code></strong> — writes the accepted result; the feedback message goes into the separate status label.</li>
+</ul>
+</section><section id="s-19" class="passage"><h3 class="source-heading">Inside the converter: three input bytes, four alphabet positions (screen evidence)</h3>
+<p>The imports promised no library shortcut. The upper half of the file shows how the promise is kept: <strong><code>Base64.encode</code></strong> first turns text into UTF-8 bytes, then processes up to three bytes at a time. It does not look up a whole input character in an alphabet of 64 symbols. It builds an integer, splits <em>that</em> into six-bit positions, and looks those positions up in the class’s alphabet ending in <strong><code>+/</code></strong>. These details were visible during scrolling at 36:05–36:18; the following small inputs are independent fixtures, not additional classroom runs.</p>
+<p>Annotated teaching version — guide-added comments; encoder excerpts from lines 13–47. Indentation is shown relative to the current block. The full branches are numbered in the historical appendix.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>if not text:                         # An empty input has nothing to encode.
+    return &quot;&quot;                        # Return an empty string, not padding.
+octets = text.encode(&quot;utf-8&quot;)        # For &quot;ABC&quot;, obtain bytes 65, 66, 67.
+encoded = []                         # New collection for this call, not retained across presses.
+i = 0                                # Begin at the first byte.
+while i &lt; len(octets):               # Stop when the next starting index is outside the input.
+    chunk = octets[i:i+3]            # Take at most three bytes, including a short final group.
+    i += 3                           # Next pass starts after that group.
+    integer = 0                      # Reset the accumulator for this group, not the output list.
+    for octet in chunk:              # Add bytes in their original order.
+        integer = (integer &lt;&lt; 8) + octet  # Make room for one byte, then insert its value.
+    # The appropriate length branch appends alphabet symbols (see below).</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Independent input</th>
+<th align="right">Integer after packing</th>
+<th>What the visible length branch does</th>
+<th>Verified return</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>A</code></td>
+<td align="right">65</td>
+<td>Shift left four bits; two six-bit indices remain, then append two equals signs.</td>
+<td><code>QQ==</code></td>
+</tr>
+<tr>
+<td><code>AB</code></td>
+<td align="right">16706</td>
+<td>Shift left two bits; emit three alphabet symbols, then one equals sign.</td>
+<td><code>QUI=</code></td>
+</tr>
+<tr>
+<td><code>ABC</code></td>
+<td align="right">4276803</td>
+<td>Already 24 bits wide as a group: extract at shifts 18, 12, 6 and 0. Indices 16, 20, 9 and 3 select Q, U, J and D.</td>
+<td><code>QUJD</code></td>
+</tr>
+</tbody></table>
+<p>For example, the exact one-byte branch is short enough to follow by hand:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>if len(chunk) == 1:                                     # For &quot;A&quot;, only byte 65 remains.
+    integer &lt;&lt;= 4                                       # 65 becomes 1040: make two six-bit groups.
+    encoded.append(cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F])  # Top index 16 contributes Q.
+    encoded.append(cls.alphabet[integer &amp; 0x3F])         # Bottom index 16 contributes Q.
+    encoded.append(&quot;==&quot;)                                # No second or third byte: add both pad markers.
+# After the whole input loop, not inside the one-byte branch:
+return &quot;&quot;.join(encoded)                                 # Collect the pieces into &quot;QQ==&quot;.</code></pre></div>
+<p>The reverse method <strong><code>Base64.decode</code></strong> trims surrounding whitespace and removes trailing equals signs before mapping symbols to numbers. It separately counts the equals signs but the recovered code never uses that count. Its real control is the number of nonpadding indices in the current group. Consequently this is a converter, not a strict validator of all Base64 padding arrangements.</p>
+<p>Annotated teaching version — guide-added comments; decoder excerpts from lines 49–85:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>base64String = base64String.strip()           # Ignore surrounding whitespace, not arbitrary interior spaces.
+if not base64String:                          # No remaining characters?
+    return &quot;&quot;                                 # No bytes to reconstruct.
+padding = base64String.count(&quot;=&quot;)             # Count is recorded; no later branch reads it.
+cleanedString = base64String.rstrip(&quot;=&quot;)      # For &quot;QQ==&quot;, keep &quot;QQ&quot; only.
+values = []                                   # A fresh list of alphabet positions.
+for char in cleanedString:                    # Translate each remaining symbol, in order.
+    if char not in cls.alphabet:              # &quot;?&quot; has no entry in this alphabet.
+        raise ValueError(f&quot;Invalid Base64 character encountered: &#39;{char}&#39;&quot;)  # Signal a failure, not text.
+    values.append(cls.alphabet.index(char))   # Both Qs contribute position 16.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>octetArray = bytearray()                      # New destination for decoded bytes.
+i = 0                                         # Start at the first alphabet index.
+while i &lt; len(values):                        # Handle at most four indices per pass.
+    chunk = values[i:i+4]                     # &quot;QQ&quot; contributes the partial group [16, 16].
+    i += 4                                    # Advance to the next four-symbol group.
+    integer = 0                               # Start this group&#39;s packed bits afresh.
+    for value in chunk:                       # Append six bits per alphabet index.
+        integer = (integer &lt;&lt; 6) + value      # With [16, 16], first 16, then 1040.
+    if len(chunk) == 2:                       # Two symbols carry one byte plus four padding bits.
+        integer &gt;&gt;= 4                         # Discard those four bits: 1040 becomes 65.
+        octetArray.append(integer &amp; 0xFF)     # Keep one byte: 65.
+    # For three indices, drop two bits and append two bytes; for four, append three.
+return octetArray.decode(&quot;utf-8&quot;)             # Turn the reconstructed bytes back into text: &quot;A&quot;.</code></pre></div>
+<p>An invalid symbol and invalid decoded text fail at different places. A question mark raises <strong><code>ValueError</code></strong> before any byte extraction. By contrast, <code>/w==</code> contains legal symbols but produces byte 255, which cannot by itself be decoded as UTF-8; the final conversion raises <strong><code>UnicodeDecodeError</code></strong>. Both distinctions were independently checked on the recovered helper; neither is a claim that the instructor entered those strings. Conversely <code>QQ</code> without padding still returned “A”, and the single symbol <code>Q</code> returned an empty string because none of the length branches handled a one-index group. Do not mistake these implementation behaviors for a general input specification.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Base64.encode</code></strong>, <strong><code>@classmethod</code></strong> — call the helper on the class; <strong><code>cls.alphabet</code></strong> supplies its lookup table ending in <strong><code>+/</code></strong>.</li>
+<li><strong><code>text.encode(&quot;utf-8&quot;)</code></strong> — produces bytes first; three <em>bytes</em> need not mean three human-readable characters.</li>
+<li><strong><code>integer &lt;&lt; 8</code></strong>, <strong><code>0x3F</code></strong> — make room for the next byte, then use a six-bit mask for an alphabet index.</li>
+<li><strong><code>&quot;&quot;.join(encoded)</code></strong> — returns the completed string after all chunks, rather than printing individual symbols.</li>
+<li><strong><code>Base64.decode</code></strong>, <strong><code>rstrip(&quot;=&quot;)</code></strong> — remove trailing padding and process the remaining indices in groups of up to four.</li>
+<li><strong><code>integer &lt;&lt; 6</code></strong>, <strong><code>0xFF</code></strong> — append a six-bit index during unpacking, then isolate each reconstructed eight-bit byte.</li>
+<li><strong><code>ValueError</code></strong>, <strong><code>UnicodeDecodeError</code></strong> — invalid alphabet character versus bytes that cannot form UTF-8 text.</li>
+</ul>
+</section><section id="s-20" class="passage"><h2 class="source-heading">Making the buttons respond: give Kivy a method, not its result</h2>
+</section><section id="s-21" class="passage"><h3 class="source-heading">Two buttons, one event name, different actions (0:52:19–0:56:46)</h3>
+<p>Putting a blue Encode button and a green Decode button side by side tells Kivy where to draw them. It does not tell Kivy which operation either button should perform. For that, the app calls <strong><code>bind</code></strong> on each <em>button</em>. The button supplies the event name, <strong><code>on_press</code></strong>; the programmer chooses what should respond to that event on that particular button. The instructor considered this association more important than the styling and said that, at the time, no Kivy code challenge was expected and the Kivy example would be posted. That was a plan, not evidence of publication.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> These are the two registrations from the editor (lines 131 and 137), after the respective buttons have been created:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>encodeButton.bind(on_press=self.encode)  # Remember this app&#39;s encode method for this button.
+decodeButton.bind(on_press=self.decode)  # Same event, different button and different handler.</code></pre></div>
+<p>The class asked whether spelling <strong><code>self.encode</code></strong> automatically runs the method. Python looks up the method on the current app and produces a <em>bound method</em>: it already knows which app is <strong><code>self</code></strong>. No conversion occurs. The outer parentheses call the button&#39;s registration method <strong>now</strong>; there are no parentheses after the handler. When Kivy dispatches a press <strong>later</strong>, it calls that handler with the button that sent the event. The instructor called the argument an “event object”; for this particular event, <strong><code>instance</code></strong> is the button instance, not the input text or a separate mouse-event record. The method&#39;s name need not be “encode”; it is the callback value, not a string Kivy searches for by that spelling.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What happens</th>
+<th>What does <em>not</em> happen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Building the interface</td>
+<td>Register the bound app method on this button.</td>
+<td>No input is read and no result is displayed merely by binding.</td>
+</tr>
+<tr>
+<td>A user presses Encode</td>
+<td>Kivy calls the registered method, effectively <code>self.encode(encodeButton)</code>.</td>
+<td>The button does not itself implement Base64 conversion.</td>
+</tr>
+<tr>
+<td>Inside the handler</td>
+<td>The app supplies access to its widgets; the other argument identifies the pressed button.</td>
+<td>The event argument is not the source string.</td>
+</tr>
+</tbody></table>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>bind</code></strong> — a method available on the widget through Kivy&#39;s event machinery; not a class and not a call on the app in these two lines.</li>
+<li><strong><code>on_press</code></strong> — the button&#39;s press event. Preserve its spelling; inventing another name does not create a press event.</li>
+<li><strong><code>self.encode</code></strong> — a callable bound to this app; Python looks it up now without executing its body. <strong><code>self.decode</code></strong> supplies the other button&#39;s action.</li>
+<li><strong><code>self</code></strong> — the app whose data and widgets the callback accesses. <strong><code>instance</code></strong> — the button Kivy passes when it calls the registered handler.</li>
+</ul>
+</section><section id="s-22" class="passage"><h3 class="source-heading">From a press to text in the result box (0:53:13–0:56:00)</h3>
+<p>Follow the registered method back to the two handlers in the earlier worked listing. <code>instance</code> identifies the pressed button, but neither handler needs it to find the message: both read <code>self.inputText.text</code>. The app, not the button, owns the references to the input, result and status widgets. This is why the same button event can produce different conversions.</p>
+<p>Neither handler prints or explicitly returns its result; each updates an existing widget and normally returns <strong><code>None</code></strong>. A converter&#39;s return value, text displayed by the GUI, and terminal output are three different things. The input field is read before the <code>try</code>, so this block is not a catch-all for every possible failure in the app. The later startup failures below occur <em>before a handler is called</em>: these <code>except</code> blocks cannot catch them. The Copy handler reads the existing result instead; the earlier screen record shows its two status branches.</p>
+<p><strong>Independently verified transfer example, not classroom input or output.</strong> A small fixture registered a bound method with a real Kivy 2.3.1 event dispatcher, used ordinary fields instead of GUI widgets and used Python&#39;s standard Base64 converter instead of the class project. With input <code>apple</code>, registration left the output empty and made no calls. Dispatching <code>on_press</code> supplied the same button to the handler, set the result field to <code>YXBwbGU=</code> and cleared the status to <code>&#39;&#39;</code>. Those are field values, not text the classroom app printed.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>self.outputLabel</code></strong> — despite its name, the read-only <strong><code>TextInput</code></strong> whose text the handlers replace. Its hint is not a result.</li>
+<li><strong><code>self.inputText.text</code></strong> — the current source text read by either handler; pressing Decode does not automatically make the preceding output the new input.</li>
+<li><strong><code>Base64.encode(source)</code></strong> and <strong><code>Base64.decode(source)</code></strong> — calls to the converter. Their results become the output widget&#39;s text.</li>
+<li><strong><code>self.statusLabel.text = &quot;&quot;</code></strong> — clears a separate status display; does not erase the conversion result.</li>
+<li><strong><code>except Exception as e</code></strong> — catches exceptions in the corresponding <code>try</code> and uses their message in the result field.</li>
+<li><strong><code>self.copyOutput</code></strong> — callback attached to the Copy button, beginning by reading the result field.</li>
+<li><strong><code>return rootLayout</code></strong> — the builder returns the interface. The two conversion callbacks instead change state and return <strong><code>None</code></strong> on normal completion.</li>
+</ul>
+</section><section id="s-23" class="passage"><h3 class="source-heading">Why <code>self.encode()</code> is a different experiment (0:56:31–1:00:05)</h3>
+<p>A student connected this to a previous <code>Item</code> example: if a constructor parameter were given <code>self.add_one</code>, would making an instance automatically run it? No. Python lets a method travel as a value like other objects; this is what <em>first-class</em> means here. What the receiver does matters. It could store the value, call it, or ignore it. Kivy specifically registers it for later. The instructor&#39;s “address” analogy helps distinguish a reference from the action itself; the programmer passes a Python callable, not a numeric address. A <em>callback</em> is the callable you hand to someone else for them to invoke when needed. The instructor compared it to leaving a way to call you back and briefly recalled the earlier <code>Item</code> / <code>for</code> discussion; <code>Item</code> was not changed here.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> Compare these alternatives, not two consecutive statements:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>encodeButton.bind(on_press=self.encode)    # Supply the method itself; the press supplies instance later.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>encodeButton.bind(on_press=self.encode())  # Attempt to call NOW, without the required instance.</code></pre></div>
+<p>The second line is visible at 0:58:17. In a call, <strong><code>on_press=</code></strong> names a keyword argument; it is not a standalone assignment. Before <code>bind</code> can receive a value, Python must evaluate the argument expression. In general an inner call passes its <em>return value</em> outward if it succeeds. But here <strong><code>self.encode()</code></strong> is missing the required button argument. Python raises <strong><code>TypeError</code></strong> before entering that handler or calling <code>bind</code>; it does not first run the conversion and hand Kivy <code>None</code>. No classroom execution of this edit is established. The separately run matching-signature fixture reported <code>TypeError: DemoApp.encode() missing 1 required positional argument: &#39;instance&#39;</code>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>on_press=</code></strong> — names the event in a keyword argument to <code>bind</code>; the expression after <code>=</code> must produce a usable callback.</li>
+<li><strong><code>self.encode()</code></strong> — the inner parentheses request immediate execution. Here that fails with <strong><code>TypeError</code></strong> because the pressed-button argument is absent.</li>
+<li><strong>First-class callable</strong> — a function or bound method can be passed as a value. <strong>Callback</strong> describes its role when another object invokes it later; it is not a special kind of Python declaration.</li>
+</ul>
+</section><section id="s-24" class="passage"><h3 class="source-heading">Two real startup failures: a missing name and a non-callable value (1:00:06–1:02:17)</h3>
+<p>To test the student&#39;s “what if it&#39;s just a value?” question, the instructor changed <em>only the proposed Encode callback</em> in two runs. A suggestion to “put it in quotes” fixed one problem and exposed another. Neither run failed because somebody pressed a button or because the Base64 input was invalid: the app could not finish building its interface.</p>
+<p><strong>Annotated teaching version — guide-added comments, first run.</strong> The observed PowerShell launch was <code>py .\src\base64App.py</code>; the screen identified Kivy 2.3.1 and Python 3.12.7. Its traceback ends at line 131 in <code>build</code>.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>encodeButton.bind(on_press=apple)   # Look up a Python name; none named apple is defined here.</code></pre></div>
+<p><strong>Observed terminal error, 1:00:50:</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>NameError: name &#39;apple&#39; is not defined. Did you mean: &#39;tuple&#39;?</code></pre></div>
+<p>The suggested word is diagnostic text, not a repair. Python cannot produce the argument value, so Kivy never gets a chance to check it.</p>
+<p><strong>Annotated teaching version — guide-added comments, second run:</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>encodeButton.bind(on_press=&quot;apple&quot;)  # Supplies a real string, but Kivy needs something callable.</code></pre></div>
+<p><strong>Observed terminal error, 1:01:08:</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>AssertionError: &#39;apple&#39; is not callable</code></pre></div>
+<p>This time Python successfully produces a string and enters <code>EventDispatcher.bind</code>. Line 444 in Kivy&#39;s <code>_event.pyx</code> rejects the value. Quoting a method name would have the same conceptual problem: a string containing its spelling is not the method. To repair the registration, pass the bound method itself as in the first example. The late editor still shows the quoted test value; a successful repaired classroom run is not shown.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>apple</code></strong> — unquoted name; no object found, hence <strong><code>NameError</code></strong> before the binding call.</li>
+<li><strong><code>&quot;apple&quot;</code></strong> — valid string value; Kivy receives it but raises <strong><code>AssertionError</code></strong> when it checks whether it is callable.</li>
+<li><strong><code>py .\src\base64App.py</code></strong> — observed relaunch from the project directory. A traceback during <code>build</code> is a startup error, not an error message displayed in the GUI result widget.</li>
+</ul>
+</section><section id="s-25" class="passage"><h3 class="source-heading">Where is <code>bind</code> actually implemented? (student question at 0:57:53 and 1:00:10)</h3>
+<p><strong>Supplemental source answer — not a website shown in class.</strong> Open <a href="https://github.com/kivy/kivy/blob/2.3.1/kivy/_event.pyx#L440-L453">Kivy 2.3.1&#39;s <code>EventDispatcher.bind</code>, <code>kivy/_event.pyx</code>, lines 440–453</a>. This is the release named in the classroom terminal. The method iterates over the keyword names and values; line 444 checks <code>callable(value)</code>. For <code>on_press</code>, it looks up the button&#39;s existing event observers and registers a weak-method wrapper for the supplied callback. If an <code>on_</code> name is not in that registry, this version skips it; a typo can leave the button inactive rather than immediately crashing. “Use the framework&#39;s event name” is the practical rule.</p>
+<p>The matching press is the other half: <a href="https://github.com/kivy/kivy/blob/2.3.1/kivy/uix/behaviors/button.py#L133-L152">Kivy&#39;s button behavior</a> dispatches <code>&#39;on_press&#39;</code> for an accepted touch. <a href="https://github.com/kivy/kivy/blob/2.3.1/kivy/_event.pyx#L725-L731">The dispatch implementation</a> notifies the registered observers with the dispatching object. A <a href="https://github.com/kivy/kivy/blob/2.3.1/kivy/uix/widget.py#L292-L295">widget inherits the dispatcher machinery</a>; the student&#39;s proposed search for the method directly inside the app class would miss it. Kivy&#39;s <a href="https://kivy.org/doc/stable/api-kivy.event.html#kivy.event.EventDispatcher.bind">event API example</a> contrasts a one-object press callback with a property-change callback that receives the object <em>and</em> its new value. Check the signature for the particular event, not just the word “callback.” The class ended with a reminder to follow up on the source; it did not show a link being posted.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>EventDispatcher.bind</code></strong> — registers; the implementation is in <code>_event.pyx</code>, not in the classroom app&#39;s conversion methods.</li>
+<li><strong><code>callable(value)</code></strong> — the exact test explaining the quoted-apple traceback. A callable must also accept the arguments that dispatch will supply.</li>
+<li><strong><code>dispatch(&#39;on_press&#39;)</code></strong> — signals a press on this button; the registered handler receives the dispatching button.</li>
+</ul>
+</section><section id="s-26" class="passage"><h2 class="source-heading">Syntax to remember</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What it lets you predict</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sys.byteorder</code></td>
+<td>Reads the native byte order; it does not convert any stored value.</td>
+</tr>
+<tr>
+<td><code>ctypes.sizeof(...)</code></td>
+<td>Returns a count in bytes for the C-compatible type or object passed in, not the size of every Python object.</td>
+</tr>
+<tr>
+<td><code>if __name__ == &quot;__main__&quot;:</code></td>
+<td>A direct launch enters this suite. An ordinary import defines the module’s classes without running the guarded launch.</td>
+</tr>
+<tr>
+<td><code>self.inputText</code></td>
+<td>An attribute of this app instance. A handler can use the widget after the layout-building call has finished.</td>
+</tr>
+<tr>
+<td><code>encodeButton.bind(on_press=self.encode)</code></td>
+<td>Look up a method on the app and give it to the button for later. The event name belongs to Kivy; the handler name belongs to the program.</td>
+</tr>
+<tr>
+<td><code>self.encode()</code></td>
+<td>Evaluate a call <em>now</em>. Failing to supply a required argument can stop evaluation before <code>bind</code> is even entered.</td>
+</tr>
+</tbody></table>
+</section><section id="s-27" class="passage"><h2 class="source-heading">Knowledge check</h2>
+<ol>
+<li>You are given two bytes from a file and told the original machine was little-endian. Is that alone enough to decide how to read a two-byte field? What fact is missing?</li>
+<li>A classmate says, “There are 256 possible byte values, so a 64-symbol alphabet loses information.” Use the input <code>abc</code> to explain the mistake. Why does the punctuation in <code>abc!@#</code> not have to appear in its encoded output?</li>
+<li>The converter already has two complete groups of three input bytes. Add one ASCII character. How many alphabet symbols describe the new byte, and what else appears in a padded result?</li>
+<li>Which change would make the input characters easier to read: widening the app window, changing the title label, or setting the input widget’s font size? Explain why those changes are not equivalent.</li>
+<li>A test driver imports your module to exercise a class. Where should you put the statement that opens your demo window? What other kind of side effect caused concern in the class?</li>
+<li>Compare <code>on_press=apple</code>, <code>on_press=&quot;apple&quot;</code>, and <code>on_press=self.encode</code>. Assume the name <code>apple</code> is undefined and the app defines <code>encode</code>. Which expression fails before registration, which supplies the wrong kind of object, and which can work when pressed?</li>
+</ol>
+</section><section id="s-28" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>You need the <strong>file format’s rule</strong>. A writer may deliberately serialize the field in big-endian order on a little-endian machine. Native order describes the host, not every file the host writes. Reading the same bytes with the opposite rule generally changes the integer; reversing bits inside each byte is a different operation.</li>
+<li>Base64 does not insist on one output symbol per input byte. The three bytes for <code>abc</code> supply 24 bits. Reading them in groups of six gives four indexes, which select <code>YWJj</code>. The same rule processes the bits of <code>!@#</code>; those punctuation characters are data going <strong>in</strong>, not candidates that must appear in the output alphabet.</li>
+<li>The new byte contributes eight bits: six select the first symbol, and the remaining two plus four zero fill bits select the second. Two <code>=</code> markers complete the four-character final group. The decoder must yield one data byte here, not three; fill bits and padding do not add characters to the original message.</li>
+<li>Set the input widget’s <code>font_size</code>. A layout can allocate more room without changing the size of a glyph. The title and the input are different widget instances, so changing the title’s text size need not affect the input. Check the output widget independently.</li>
+<li>Put the launch under the <code>__main__</code> guard. An import still executes top-level statements; it merely skips that guarded suite when the condition is false. Even a diagnostic <code>print</code> outside the guard can contaminate the standard output a grading driver expects.</li>
+<li>Bare <code>apple</code> requires Python to resolve a name; if undefined, lookup fails before the registration call. Quoted <code>&quot;apple&quot;</code> resolves to a string, but Kivy cannot call that string. <code>self.encode</code> resolves to a bound method and can be registered. Event dispatch later supplies the button instance; parentheses at registration would instead attempt an immediate call.</li>
+</ol>
+</section><section id="s-29" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this lesson</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Significance; byte order</td>
+<td>Significance is the weight a digit has in a number. Byte order specifies where the least- and most-significant <strong>bytes</strong> go in a multibyte representation. A serial link’s bit order is a separate agreement.</td>
+</tr>
+<tr>
+<td>Identity; type; header</td>
+<td>Identity distinguishes a live object from all other live objects; type governs how the object behaves. A header is implementation bookkeeping, not the object’s entire payload.</td>
+</tr>
+<tr>
+<td>Pointer; <code>void *</code>; null pointer</td>
+<td>A pointer can designate an object. <code>void *</code> can carry an object pointer without naming its pointed-to type. A null pointer designates no object; an untyped pointer need not be null.</td>
+</tr>
+<tr>
+<td>ASCII; octet</td>
+<td>ASCII defines 128 code positions. An octet is eight bits and admits 256 patterns. Base64 can represent any octets, not just ASCII input.</td>
+</tr>
+<tr>
+<td>Alphabet; sextet; padding</td>
+<td>The alphabet maps a six-bit group (a sextet) to a printable symbol. In padded Base64, <code>=</code> marks unused character positions in the last output group. It is not a 65th data value.</td>
+</tr>
+<tr>
+<td>RFC; URL</td>
+<td>A Request for Comments is a published document in the RFC series; not every RFC is an Internet Standard. A URL locates a resource. Its path can select an application route rather than a directory on disk.</td>
+</tr>
+<tr>
+<td>API; widget; layout</td>
+<td>An application programming interface defines the names and behavior code can use. A widget is an interface object such as a button. A layout is a container that sizes or positions its children.</td>
+</tr>
+<tr>
+<td>Inheritance; bound method</td>
+<td>Inheritance lets a class use behavior defined by a base class. A bound method already carries the instance on which the underlying function will operate.</td>
+</tr>
+<tr>
+<td>Event; callback; dispatch</td>
+<td>A button press is an event. A callback is a callable handed to another object for later invocation. Dispatch is the step that delivers the event to registered listeners.</td>
+</tr>
+<tr>
+<td>Entry point; standard output</td>
+<td>The entry point is where the app starts when launched directly. Standard output is the stream used by ordinary <code>print</code>; text there is observable even without a GUI window.</td>
+</tr>
+</tbody></table>
+</section><section id="s-30" class="passage"><h2 class="source-heading">Historical screen record</h2>
+<p>The following listings are evidence, not paste-ready programs. Editor gutter numbers identify original rows where legible; they are not statements. A clipped line ends at the readable prefix. Separate views of the same filename can be different revisions. Use the worked examples above for runnable or adapted code.</p>
+</section><section id="s-31" class="passage"><h3 class="source-heading">Opening roadmap — a planning document, not executable Python</h3>
+<p><strong><code>Roadmap.md</code></strong>, Sublime Text; source frame <strong><code>CSCS1240F26_30_00h01m33s.png</code></strong>. The instructor uses the first four marked entries to recall earlier work; line 5 points ahead to the converter. The rest of the visible page is an agenda and mathematical planning note, not evidence that the class ran those programs or covered each topic. The gutter numbers below are for locating text; they are not part of the file.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1  * kivySteps
+ 2  * binOp.py
+ 3  * truthTableWIP.py
+ 4  * byteOrder.py
+ 5  &lt; base64, utf-8
+ 6  jStruct.py
+ 7  floatBytes.py
+ 8  doc/IEEE Standard 754-2019.pdf
+ 9  ieee754App.py
+10  ulp.py
+11  doc/Accuracy of Mathematical Functions.pdf
+12  doc/How Many Decimals of Pi Do We Really Need.pdf
+13  &lt; squareRootGuesser.py
+14  squareRoot.py
+15  &lt; zodiac.py piPolygon.py, 360 c/d .py,
+16  piCalc.py
+17  &lt; see below
+18  poly2.py
+19  ellipseScale.py
+20  expScale.py
+21  expSlopeAtOne.py
+22  expSlope.py
+23  poly.py
+24
+25  triangleScaler.py
+26
+27  Start simply with an independent variable &quot;a&quot; and a dependent variable &quot;b&quot;.
+28  We can think of b as a function of a: b = f(a).
+29  We can think of putting a vector &quot;A&quot; of values into f and getting a vector &quot;B&quot; out.
+30  Consider the domain and codomain of f to be continuous (smooth) sets.
+31  Consider A to be an ordered subset of the domain sampled at some regular interval &quot;h&quot;.</code></pre></div>
+</section><section id="s-32" class="passage"><h3 class="source-heading"><code>byteOrder.py</code> — the six-line editor example and its two output lines</h3>
+<p><strong>Observed source</strong>, <strong><code>C:\com\joesta\Numerical\src\byteOrder.py</code></strong>, at <strong><code>CSCS1240F26_30_00h03m00s.png</code></strong>; the unobstructed text in <strong><code>CSCS1240F26_30_00h13m03s.png</code></strong> confirms the expression in line 2. The script first asks the interpreter its native byte order, then adds the sizes of two C-compatible types. The screen shows a blank line 3 and an empty final editor line 7; there are no guide-added Python comments in this listing.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>1  import sys
+2  print(f&quot;System byte order is {sys.byteorder} endian.&quot;)
+3
+4  import ctypes
+5  pyObjectHeaderSize = ctypes.sizeof(ctypes.c_ssize_t) + ctypes.sizeof(ctypes.c_void_p)
+6  print(f&quot;The PyObject header size on this system is {pyObjectHeaderSize}&quot;)
+7</code></pre></div>
+<p>Lines 1–2 print the value returned by the attribute lookup inside a sentence. Lines 4–5 ask about widths of C types, not an object&#39;s contents. Line 6 prints their sum with no period after the number. Different caret positions and selections in later editor views are not revisions to the program.</p>
+<p>Observed PowerShell command and output at <strong><code>CSCS1240F26_30_00h01m59s.png</code></strong> (also at 2:00):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>(Numerical) PS C:\com\joesta\Numerical&gt; py .\src\byteOrder.py
+System byte order is little endian.
+The PyObject header size on this system is 16</code></pre></div>
+<p><strong>Later transition, not another copy of that output.</strong> At <strong><code>2DAz1gVHTFM_t823.png</code></strong> (13:43), scrollback preserves the two output lines above and then shows these separate prompts:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>(Numerical) PS C:\com\joesta\Numerical&gt; .\src\byteOrder.py
+(Numerical) PS C:\com\joesta\Numerical&gt; py .\src\base64App.py</code></pre></div>
+<p>No intervening printed result is visible for the first of those two commands. The Base64 command is followed by a black window at 13:44 and the rendered <strong>Base64 Encoder / Decoder</strong> interface at 13:46 (<strong><code>2DAz1gVHTFM_t824.png</code></strong>, <strong><code>2DAz1gVHTFM_t826.png</code></strong>). At 13:53 (<strong><code>2DAz1gVHTFM_t833.png</code></strong>) PowerShell shows Kivy&#39;s startup and exit messages and the same launch text at the input cursor; that prompt alone does not prove a second run. The script filename and interface are recoverable here, but its Python source is not visible in these opening frames.</p>
+</section><section id="s-33" class="passage"><h3 class="source-heading">From the roadmap to the RFC and the converter (15:00–35:59)</h3>
+<p><strong>Roadmap, not program source.</strong> At 15:00 Sublime Text shows <code>C:\com\joesta\Numerical\doc\Roadmap.md</code>; line 5 reads <code>&lt; base64, utf-8</code>. The bullets and less-than sign are roadmap marks, not executable Python. No converter implementation is visible in this section.</p>
+<p><strong>Browser record.</strong> The sampled pages progress from <code>www.internetsociety.org</code> (16:00), to <code>www.icann.org/en</code> (17:00), to <code>www.ietf.org</code> (18:00), then the IETF&#39;s <em>About RFCs</em> (18:45–19:00). At 20:00 the RFC Editor search field contains <code>base64</code>; the first result is RFC 4648, marked <code>PROPOSED STANDARD</code>. At 20:23 the document shows <code>Request for Comments: 4648</code>, <code>Obsoletes: 3548</code>, <code>Category: Standards Track</code> and <code>October 2006</code>. At 22:00–23:00 the address bar shows <code>https://www.rfc-editor.org/info/rfc4648/</code>. Table 1 (24:09–28:00) explicitly ends with <code>62 +</code>, <code>63 /</code>, <code>(pad) =</code>; the separate URL/filename-safe alphabet is listed as section 5 in the contents. At 29:00–30:27 the selection shifts within the section 4 paragraph about combining the bits of three eight-bit groups.</p>
+<p><strong>Observed application states.</strong> The window title is <code>Base64 Encoder / Decoder</code>; its heading is <code>Base64 Converter</code>. The table transcribes the two fields as displayed, not as predicted by a library. Gray hints are placeholders, not conversion results. The 1080p detail targets corroborate letter case and two brief stale-output states.</p>
+<table>
+<thead>
+<tr>
+<th>Capture target</th>
+<th>Upper field</th>
+<th>Lower field</th>
+<th>Screen evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>31:00</td>
+<td><code>Enter text to encode or Base64 string to decode...</code></td>
+<td><code>Result will appear here...</code></td>
+<td>Separate <code>Encode to Base64</code>, <code>Decode from Base64</code>, and <code>Copy Output to Clipboard</code> buttons.</td>
+</tr>
+<tr>
+<td>31:20; 31:25–31:28</td>
+<td><code>a</code>, then <code>abc!@#</code></td>
+<td>Placeholder</td>
+<td>Typing has not generated a result.</td>
+</tr>
+<tr>
+<td>32:00–34:22</td>
+<td><code>abc!@#</code></td>
+<td><code>YWJjIUAj</code></td>
+<td>Six input bytes, eight displayed characters. At 32:19 the input is selected, not replaced.</td>
+</tr>
+<tr>
+<td>34:27</td>
+<td><code>abc!@#t</code></td>
+<td><code>YWJjIUAj</code></td>
+<td>New input, old result. The appended letter is lowercase.</td>
+</tr>
+<tr>
+<td>34:34–34:50</td>
+<td><code>abc!@#t</code></td>
+<td><code>YWJjIUAjdA==</code></td>
+<td>Padded result. At 34:46 the six-character prefix is selected; <code>t</code> remains visible beside it.</td>
+</tr>
+<tr>
+<td>34:51</td>
+<td><code>abc!@#</code></td>
+<td><code>YWJjIUAjdA==</code></td>
+<td>The input has reverted, but the previous result remains.</td>
+</tr>
+<tr>
+<td>34:52–35:09; 35:51</td>
+<td><code>abc!@#</code></td>
+<td><code>YWJjIUAj</code></td>
+<td>Short result restored. In the 35:51 frame the app is narrower.</td>
+</tr>
+</tbody></table>
+<p>At 35:40 PowerShell is in front, showing Kivy v2.3.1 and Python v3.12.7 startup information; this is not an encoded result. By 35:59 the converter is no longer visible. The last log message reads <code>Leaving application in progress...</code>; the active <code>(Numerical)</code> PowerShell prompt shows <code>py .\src\base64App.py</code> with the caret at the end. No new execution result is attached to that prompt in this frame.</p>
+</section><section id="s-34" class="passage"><h3 class="source-heading"><code>base64App.py</code> — conversion helper, Kivy form and handlers</h3>
+<p>Assembled visual reconstruction of the earlier, pre-font-edit buffer. The gutter numbers and vertical bars below are not Python to type. Overlapping numbered views recover the file from its first import to its launch statement, but two lines extend past the right edge. The sequence does not establish that every line was visible in one saved version at one instant. Requested frame times are seek targets, not measured presentation timestamps. No class-run output is inferred from this listing.</p>
+</section><section id="s-35" class="passage"><h4 class="source-heading">Lines 1–85: convert strings without any Kivy widgets</h4>
+<p>Lines 1–7 import the UI dependencies. Lines 10–47 use a class alphabet to turn UTF-8 bytes into Base64 symbols; lines 49–85 map those symbols back to bytes and interpret them as UTF-8. The recorded padding count has no later use in this version. Source: <code>Unified_v2_detail3</code> frames <code>detail3_02165.000s.png</code> (1–30), <code>detail3_02176.550s.png</code> (25–54), <code>detail3_02176.850s.png</code> (46–75), and <code>detail3_02177.120s.png</code> (66–95). In particular line 61 is complete in the 2176.850 s frame despite being covered in a later view.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>  1 | from kivy.app import App
+  2 | from kivy.uix.boxlayout import BoxLayout
+  3 | from kivy.uix.label import Label
+  4 | from kivy.uix.textinput import TextInput
+  5 | from kivy.uix.button import Button
+  6 | from kivy.uix.scrollview import ScrollView
+  7 | from kivy.core.clipboard import Clipboard
+  8 |
+  9 |
+ 10 | class Base64:
+ 11 |     alphabet = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&quot;
+ 12 |
+ 13 |     @classmethod
+ 14 |     def encode(cls, text: str) -&gt; str:
+ 15 |         if not text:
+ 16 |             return &quot;&quot;
+ 17 |
+ 18 |         octets = text.encode(&quot;utf-8&quot;)
+ 19 |         encoded = []
+ 20 |
+ 21 |         i = 0
+ 22 |         while i &lt; len(octets):
+ 23 |             chunk = octets[i:i+3]
+ 24 |             i += 3
+ 25 |
+ 26 |             integer = 0
+ 27 |             for octet in chunk:
+ 28 |                 integer = (integer &lt;&lt; 8) + octet
+ 29 |
+ 30 |             if len(chunk) == 1:
+ 31 |                 integer &lt;&lt;= 4
+ 32 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F])
+ 33 |                 encoded.append(cls.alphabet[integer &amp; 0x3F])
+ 34 |                 encoded.append(&quot;==&quot;)
+ 35 |             elif len(chunk) == 2:
+ 36 |                 integer &lt;&lt;= 2
+ 37 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 12) &amp; 0x3F])
+ 38 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F])
+ 39 |                 encoded.append(cls.alphabet[integer &amp; 0x3F])
+ 40 |                 encoded.append(&quot;=&quot;)
+ 41 |             else:
+ 42 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 18) &amp; 0x3F])
+ 43 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 12) &amp; 0x3F])
+ 44 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F])
+ 45 |                 encoded.append(cls.alphabet[integer &amp; 0x3F])
+ 46 |
+ 47 |         return &quot;&quot;.join(encoded)</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 48 |
+ 49 |     @classmethod
+ 50 |     def decode(cls, base64String: str) -&gt; str:
+ 51 |         base64String = base64String.strip()
+ 52 |         if not base64String:
+ 53 |             return &quot;&quot;
+ 54 |
+ 55 |         padding = base64String.count(&quot;=&quot;)
+ 56 |         cleanedString = base64String.rstrip(&quot;=&quot;)
+ 57 |
+ 58 |         values = []
+ 59 |         for char in cleanedString:
+ 60 |             if char not in cls.alphabet:
+ 61 |                 raise ValueError(f&quot;Invalid Base64 character encountered: &#39;{char}&#39;&quot;)
+ 62 |             values.append(cls.alphabet.index(char))
+ 63 |
+ 64 |         octetArray = bytearray()
+ 65 |         i = 0
+ 66 |         while i &lt; len(values):
+ 67 |             chunk = values[i:i+4]
+ 68 |             i += 4
+ 69 |             integer = 0
+ 70 |             for value in chunk:
+ 71 |                 integer = (integer &lt;&lt; 6) + value
+ 72 |
+ 73 |             if len(chunk) == 2:
+ 74 |                 integer &gt;&gt;= 4
+ 75 |                 octetArray.append(integer &amp; 0xFF)
+ 76 |             elif len(chunk) == 3:
+ 77 |                 integer &gt;&gt;= 2
+ 78 |                 octetArray.append((integer &gt;&gt; 8) &amp; 0xFF)
+ 79 |                 octetArray.append(integer &amp; 0xFF)
+ 80 |             elif len(chunk) == 4:
+ 81 |                 octetArray.append((integer &gt;&gt; 16) &amp; 0xFF)
+ 82 |                 octetArray.append((integer &gt;&gt; 8) &amp; 0xFF)
+ 83 |                 octetArray.append(integer &amp; 0xFF)
+ 84 |
+ 85 |         return octetArray.decode(&quot;utf-8&quot;)</code></pre></div>
+</section><section id="s-36" class="passage"><h4 class="source-heading">Lines 86–141: form construction through the button row</h4>
+<p>The app starts building the vertical root at 88–92, adds the two headings at 93–111 and retains the editable text widget at 112–120. The horizontal row at 122–140 is built locally and attached to the root as a single child. Source: <code>detail3_02401.000s.png</code> (83–112, including the full root constructor on 92); <code>detail3_02641.000s.png</code> (97–126, including the full hint on 114); <code>detail3_02378.150s.png</code> (123–151). Their line numbers agree before the later insertion.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 86 |
+ 87 |
+ 88 | class Base64App(App):
+ 89 |     def build(self):
+ 90 |         self.title = &quot;Base64 Encoder / Decoder&quot;
+ 91 |
+ 92 |         rootLayout = BoxLayout(orientation=&quot;vertical&quot;, padding=15, spacing=10)
+ 93 |         rootLayout.add_widget(
+ 94 |             Label(
+ 95 |                 text=&quot;Base64 Converter&quot;,
+ 96 |                 font_size=&quot;20sp&quot;,
+ 97 |                 size_hint_y=None,
+ 98 |                 height=40,
+ 99 |                 bold=True,
+100 |             )
+101 |         )
+102 |
+103 |         rootLayout.add_widget(
+104 |             Label(
+105 |                 text=&quot;Input Text / Base64 String:&quot;,
+106 |                 size_hint_y=None,
+107 |                 height=25,
+108 |                 halign=&quot;left&quot;,
+109 |                 valign=&quot;middle&quot;,
+110 |             )
+111 |         )
+112 |         self.inputText = TextInput(
+113 |             multiline=True,
+114 |             hint_text=&quot;Enter text to encode or Base64 string to decode...&quot;,
+115 |             size_hint_y=0.25,
+116 |             background_normal=&quot;&quot;,
+117 |             background_color=(0.1, 0.1, 0.1, 1),
+118 |             foreground_color=(0.9, 0.9, 0.9, 1)
+119 |         )
+120 |         rootLayout.add_widget(self.inputText)</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>121 |
+122 |         encodeLayout = BoxLayout(
+123 |             orientation=&quot;horizontal&quot;, spacing=10, size_hint_y=None, height=45
+124 |         )
+125 |
+126 |         encodeButton = Button(
+127 |             text=&quot;Encode to Base64&quot;,
+128 |             background_color=(0.2, 0.6, 1.0, 1.0)
+129 |         )
+130 |         encodeButton.bind(on_press=self.encode)
+131 |
+132 |         decodeButton = Button(
+133 |             text=&quot;Decode from Base64&quot;,
+134 |             background_color=(0.2, 0.8, 0.4, 1.0)
+135 |         )
+136 |         decodeButton.bind(on_press=self.decode)
+137 |
+138 |         encodeLayout.add_widget(encodeButton)
+139 |         encodeLayout.add_widget(decodeButton)
+140 |         rootLayout.add_widget(encodeLayout)
+141 |</code></pre></div>
+</section><section id="s-37" class="passage"><h4 class="source-heading">Lines 142–212: show a result, report a problem, or copy text</h4>
+<p>Lines 142–157 put the fixed output caption next to a changeable status label. Lines 159–180 install the read-only field, its scroll container and the copy control before returning the root. Lines 182–200 update the <em>same</em> result and status objects on each press; 202–208 use the result as the clipboard source. Only the last two lines are under the direct-run guard. Source: <code>detail3_02372.430s.png</code> (140–169), <code>detail3_02377.500s.png</code> (154–182), <code>detail3_02371.300s.png</code> (173–202), and <code>detail3_02184.900s.png</code> (187–212); guard corroborated by <code>CSCS1240F26_30_00h37m00s.png</code>. The clipped header dimension and second prefix test are not completed from the apparent intent.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>142 |         outputHeaderLayout = BoxLayout(orientation=&quot;horizontal&quot;, size_hint_y=None, heig[remainder not visible]
+143 |         outputHeaderLayout.add_widget(
+144 |             Label(
+145 |                 text=&quot;Output Result:&quot;,
+146 |                 halign=&quot;left&quot;,
+147 |                 valign=&quot;middle&quot;,
+148 |             )
+149 |         )
+150 |         self.statusLabel = Label(
+151 |             text=&quot;&quot;,
+152 |             color=(0.3, 1.0, 0.3, 1.0),
+153 |             halign=&quot;right&quot;,
+154 |             valign=&quot;middle&quot;,
+155 |         )
+156 |         outputHeaderLayout.add_widget(self.statusLabel)
+157 |         rootLayout.add_widget(outputHeaderLayout)
+158 |
+159 |         outputScroll = ScrollView(size_hint_y=0.3)
+160 |         self.outputLabel = TextInput(
+161 |             readonly=True,
+162 |             multiline=True,
+163 |             hint_text=&quot;Result will appear here...&quot;,
+164 |             background_normal=&quot;&quot;,
+165 |             background_color=(0.1, 0.1, 0.1, 1),
+166 |             foreground_color=(0.9, 0.9, 0.9, 1)
+167 |         )
+168 |         outputScroll.add_widget(self.outputLabel)
+169 |         rootLayout.add_widget(outputScroll)
+170 |
+171 |         copyButton = Button(
+172 |             text=&quot;Copy Output to Clipboard&quot;,
+173 |             size_hint_y=None,
+174 |             height=45,
+175 |             background_color=(0.9, 0.6, 0.1, 1.0)
+176 |         )
+177 |         copyButton.bind(on_press=self.copyOutput)
+178 |         rootLayout.add_widget(copyButton)
+179 |
+180 |         return rootLayout</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>181 |
+182 |     def encode(self, instance):
+183 |         source = self.inputText.text
+184 |         try:
+185 |             encoded = Base64.encode(source)
+186 |             self.outputLabel.text = encoded
+187 |             self.statusLabel.text = &quot;&quot;
+188 |         except Exception as e:
+189 |             self.outputLabel.text = f&quot;Encoding Error: {str(e)}&quot;
+190 |             self.statusLabel.text = &quot;&quot;
+191 |
+192 |     def decode(self, instance):
+193 |         source = self.inputText.text
+194 |         try:
+195 |             decoded = Base64.decode(source)
+196 |             self.outputLabel.text = decoded
+197 |             self.statusLabel.text = &quot;&quot;
+198 |         except Exception as e:
+199 |             self.outputLabel.text = f&quot;Decoding Error: {str(e)}&quot;
+200 |             self.statusLabel.text = &quot;&quot;
+201 |
+202 |     def copyOutput(self, instance):
+203 |         data = self.outputLabel.text
+204 |         if data and not data.startswith(&quot;Encoding Error&quot;) and not data.startswith(&quot;Deco[remainder not visible]
+205 |             Clipboard.copy(data)
+206 |             self.statusLabel.text = &quot;Copied to clipboard!&quot;
+207 |         else:
+208 |             self.statusLabel.text = &quot;Nothing valid to copy!&quot;
+209 |
+210 |
+211 | if __name__ == &quot;__main__&quot;:
+212 |     Base64App().run()</code></pre></div>
+</section><section id="s-38" class="passage"><h4 class="source-heading">Later input-font revision — not part of the listing above</h4>
+<p>At 45:37 (<code>detail3_02737.000s.png</code>), editor line 116 adds an input font size. The closing parenthesis moves from 119 to 120, the insertion into the root from 120 to 121, and the encode button binding from 130 to 131 (corroborated by <code>detail3_02759.000s.png</code>). At 45:44 the input hint is visibly bigger than the output hint (<code>detail3_02744.000s.png</code>); that is a visible UI result, not console output. No output-field font edit is needed to account for this state.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>112 |         self.inputText = TextInput(
+113 |             multiline=True,
+114 |             hint_text=&quot;Enter text to encode or Base64 string to decode...&quot;,
+115 |             size_hint_y=0.25,
+116 |             font_size=&quot;24sp&quot;,
+117 |             background_normal=&quot;&quot;,
+118 |             background_color=(0.1, 0.1, 0.1, 1),
+119 |             foreground_color=(0.9, 0.9, 0.9, 1)
+120 |         )
+121 |         rootLayout.add_widget(self.inputText)</code></pre></div>
+</section><section id="s-39" class="passage"><h3 class="source-heading"><code>base64App.py</code> — the button registrations, result widgets and callbacks</h3>
+<p><strong>Later buffer, after the input-font insertion.</strong> In the 0:52:00–0:56:00 views, the one-line insertion shifts the button, result widgets and handlers down by one row relative to the earlier listing. At 0:54:00 the horizontal row still ends in <code>height=45</code>. The 0:53:24–0:53:26 views show the output header and read-only <code>TextInput</code>; 0:55:43–0:56:00 shows both conversion handlers and the start of <code>copyOutput</code>. The unchanged construction and method bodies are printed in the earlier lines 122–203 rather than repeated. The header constructor is still clipped (now line 143); the full later clipboard guard is not established. The registrations used for the subsequent experiment are:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>131         encodeButton.bind(on_press=self.encode)
+137         decodeButton.bind(on_press=self.decode)</code></pre></div>
+</section><section id="s-40" class="passage"><h3 class="source-heading"><code>base64App.py</code>, line 131 — editor experiments versus runs</h3>
+<p>Each entry is a different time, <strong>not successive lines of a file</strong>. None of the edits changes the purpose of line 137, the Decode registration. In particular the classroom terminal did not report a <code>TypeError</code> for the parenthesized edit.</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Line 131 as seen in the editor or the executed traceback</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0:52:28</td>
+<td><code>encodeButton.bind(on_press=self.encode)</code></td>
+<td>The original registration.</td>
+</tr>
+<tr>
+<td>0:53:00</td>
+<td><code>encodeButton.bind(on_press=self.encode</code></td>
+<td>Incomplete editor line; no closing parenthesis visible, no execution shown.</td>
+</tr>
+<tr>
+<td>0:53:09</td>
+<td><code>encodeButton.bind(on_press=self.encode)</code></td>
+<td>Outer call closed again.</td>
+</tr>
+<tr>
+<td>0:58:17</td>
+<td><code>encodeButton.bind(on_press=self.encode())</code></td>
+<td>Added inner call; discussion, no corresponding classroom traceback.</td>
+</tr>
+<tr>
+<td>0:59:00</td>
+<td><code>encodeButton.bind(on_press=self.encode)</code></td>
+<td>Back to the method reference.</td>
+</tr>
+<tr>
+<td>1:00:26</td>
+<td><code>encodeButton.bind(on_press=)</code></td>
+<td>Blank keyword value during edit; not a demonstrated run.</td>
+</tr>
+<tr>
+<td>1:00:50</td>
+<td><code>encodeButton.bind(on_press=apple)</code></td>
+<td>Executed line in the first traceback.</td>
+</tr>
+<tr>
+<td>1:01:00</td>
+<td><code>encodeButton.bind(on_press=&quot;apple)</code></td>
+<td>Only the opening string quote in this transient editor state; bare-name traceback remains behind it.</td>
+</tr>
+<tr>
+<td>1:01:08</td>
+<td><code>encodeButton.bind(on_press=&quot;apple&quot;)</code></td>
+<td>Executed line in the second traceback; the full editor line is also visible at 1:02:00 and 1:03:08.</td>
+</tr>
+</tbody></table>
+<p><strong>Observed run evidence.</strong> At 1:00:43 the already-open “Base64 Encoder / Decoder” window has empty input/result placeholders. At 1:00:46 PowerShell shows the preceding application leaving, followed by the new command <code>py .\src\base64App.py</code> at the <code>(Numerical) PS C:\com\joesta\Numerical&gt;</code> prompt. At 1:00:50 the new run has reached <code>Base64App().run()</code> (line 213) and <code>root = self.build()</code> in Kivy; it stops at line 131. The terminal ends with:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>NameError: name &#39;apple&#39; is not defined. Did you mean: &#39;tuple&#39;?</code></pre></div>
+<p>At 1:01:05 that <em>older</em> bare-name traceback is still visible. In the second traceback at 1:01:08, the application again fails during <code>build</code>, this time <strong>inside</strong> <code>kivy._event.EventDispatcher.bind</code> after the line <code>encodeButton.bind(on_press=&quot;apple&quot;)</code>. The reported source line is 444; the terminal ends with:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>AssertionError: &#39;apple&#39; is not callable</code></pre></div>
+<p>The last stills of the editor retain the invalid string. The closing 1:03:50 captures show the OBS recording controls, not a restored binding, a successful conversion, or a posted Kivy link.</p>
+</section><section id="s-41" class="passage"><h2 class="source-heading">Micro-Learning Insights</h2>
+<p>Removable recall sheet · CSCS1240F26 · Session 30</p>
+<ul>
+<li><strong>Ask “first in what sense?”</strong> At 03:32–05:59 the class discusses significance and reversing order. Before swapping anything, decide whether the unit is a bit in a stream or a byte in a multibyte field.</li>
+<li><strong>Read the measuring expression, not just its print label.</strong> At 07:56–13:00 the number 16 comes from adding two sizes. That observation is narrower than “every Python object has a 16-byte header.”</li>
+<li><strong>Follow the document trail.</strong> At 20:15 the instructor checks which RFC obsoletes which. For Base64, use RFC 4648 and then locate the section for the alphabet you actually need: standard or URL-safe.</li>
+<li><strong>Count choices separately from the highest value.</strong> The student’s ASCII question at 27:06 exposes the distinction: 128 code positions run from 0 to 127; 256 possible byte values run from 0 to 255.</li>
+<li><strong>Draw the boundaries twice.</strong> At 28:32–30:20 the same 24 bits are divided first into three octets, then into four sextets. No bit is discarded; the alphabet lookup happens only after regrouping.</li>
+<li><strong>Use a one-byte change as a test.</strong> Start with <code>abc!@#</code>, then append one ASCII character. A previously complete group stays unchanged; the extra byte creates a new padded group. Look at the end of the result.</li>
+<li><strong>Find the correct widget before changing a property.</strong> Around 42:11–45:36, the title already has large type but the input does not. Follow the constructor for the text you want to enlarge; resizing the container is a different experiment.</li>
+<li><strong>Keep imported tools quiet.</strong> At 37:18–38:35 the instructor links the GUI entry point to the Item challenge. A useful test under the main guard can remain in the file without printing during an ordinary import.</li>
+<li><strong>Trace a binding in two directions.</strong> Around 52:33–58:51, start at <code>encodeButton</code> to identify the event source, then follow <code>self.encode</code> to the receiving method. The button and the app are distinct objects.</li>
+<li><strong>Debug the earliest failure first.</strong> Around 1:00:18–1:01:34, quoting <code>apple</code> fixes name lookup, not callability. A different error after a small change can be evidence that execution reached the next check.</li>
+<li><strong>Test what you think the framework does.</strong> The student asks to see <code>bind</code> rather than accepting that Python “just knows.” The useful question is who <strong>stores</strong> the callable and who <strong>invokes</strong> it later—not whether its name sounds like an event.</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

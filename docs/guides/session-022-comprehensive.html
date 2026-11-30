@@ -1,0 +1,700 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 22 · Extracting Linked Items and Testing Imports · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 22</div><header class="reader-head"><span class="eyebrow">Session 22 · Comprehensive</span><h1>Extracting Linked Items and Testing Imports</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_22_Extracting_Linked_Items_and_Testing_Imports_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_22_Extracting_Linked_Items_and_Testing_Imports_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> <a href="session-022-supplemental.html">Read supplemental edition</a></div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">CSCS1240F26 · Session 22 | Taking an Item out without losing the list</option><option value="s-2">1 · What the challenge asks, and what today adds | 00:00–05:51</option><option value="s-3">2 · Read the three fields before reading the branches | 05:51–21:54</option><option value="s-4">Read the methods behind the three fields</option><option value="s-5">3 · Extract the item you already hold | 11:11–43:22</option><option value="s-6">Alone: why assign None twice when nothing changes?</option><option value="s-7">Front and back: whose attribute changes?</option><option value="s-8">Middle: take the fifth of ten out, in both directions</option><option value="s-9">4 · Two names in the fruit driver: one for each result | 43:29–45:49; screen detail at 56:00</option><option value="s-10">What the helper methods do to the chain</option><option value="s-11">Display once per node, including the last one</option><option value="s-12">5 · A class file that can test itself | 44:44–50:35</option><option value="s-13">6 · The failed import is a different problem | 50:35–55:31</option><option value="s-14">7 · Change one thing and watch the first output line | 55:31–58:23</option><option value="s-15">Syntax to remember</option><option value="s-16">Check your understanding</option><option value="s-17">Answer key</option><option value="s-18">Library of definitions</option><option value="s-19">Appendix A · Numbered screen-code record</option><option value="s-20">A1 · src/item.py : what one item knows</option><option value="s-21">A2 · Insert at the ends; walk to an endpoint</option><option value="s-22">A3 · insertAfter and insertBefore : insert beside the receiver</option><option value="s-23">A4 · extract and the completed direct-run test</option><option value="s-24">A5 · test/fruit.py : the recoverable driver</option><option value="s-25">A6 · What the terminal establishes</option><option value="s-26">Appendix B · Micro-Learning Insights</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=22">Search session 22</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">CSCS1240F26 · Session 22 | Taking an Item out without losing the list</h1>
+<p><strong>Worked teaching companion · Unified v2</strong><br><a href="https://www.youtube.com/watch?v=qOvl06SSbjI&amp;t=1s">Class recording: CSCS1240F26 22, JoesTA</a> · October 21, 2026</p>
+<p>If you take item 5 out of a chain of ten, what should the caller hold afterward? In this class the caller can keep <strong>both</strong> the isolated fifth item and a reference into the surviving chain. Which one comes back from the method is the key to reading the code. The second half asks a related question about testing: how can a file demonstrate its own class without printing that demonstration whenever another program imports it?</p>
+<p><strong>Reading route.</strong> Start with the assignment boundary and the meaning of an empty <strong><code>Item</code></strong>. Trace the four extraction cases, follow a fruit driver that saves two different references, then diagnose an import failure before interpreting the test output. The knowledge check, definitions, numbered screen record and detachable recall notes are at the end.</p>
+<p><strong>Evidence.</strong> The saved English auto-captions contain 1,445 cues from the opening to the sign-off. Their last cue begins at 59:12.160 and nominally ends at 59:15.200; the previously probed video ends at 59:14.217. The extra fraction in the caption timing is not extra footage. All 60 whole-minute pictures (00:00–59:00), five event pictures and the 59:12 closing picture match the capture manifest and decode at 1920×1080. Times below identify requested image times or approximate discussion windows, not exact decoded video timestamps. A screen shows a buffer or terminal at an instant, not every edit or save. The separate Python practice checks below are not classroom runs.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">1 · What the challenge asks, and what today adds | 00:00–05:51</h2>
+<p>A student had reached challenge 2060 and asked whether another had been released. The instructor said <strong>2070</strong> was available that morning. Its starting point was the doubly linked list from about two classes earlier: a class named <strong><code>Item</code></strong>, navigation to the ends, and adding an item at either end or on either side of a chosen item. The instructor also named forward and backward accessors; the code spells them <strong><code>next()</code></strong> and <strong><code>prev()</code></strong>. The grader would import the submission and exercise the class itself. An unexpected line on standard output could therefore matter even if the links were correct.</p>
+<p>Allowing an empty list was a more recent design change. Extracting an item is <strong>today’s extension</strong>, not a stated 2070 requirement. The instructor speculated it might come later. The captions also render the later recap as “Challenge 27”; the opening release discussion uses 2070. The oral overview is not a substitute for the assignment’s written contract.</p>
+<p>The instructor said the starting point was ten revisions back. The terminal later preserves the completed <strong><code>git checkout master~9</code></strong>: <strong><code>HEAD</code></strong> moved from <strong><code>8887c71</code></strong> (“empty list edge case”) to <strong><code>a5c546d</code></strong> (“extract( ). Cannot extract last value, but can check return for empty”). <strong><code>master~9</code></strong> means nine first-parent steps back from <strong><code>master</code></strong>, not nine more steps back from whatever happens to be on screen. It was a way to inspect a particular historical implementation, not an instruction to overwrite your working copy. The commit note makes sense once you distinguish the original one-item receiver from the <em>new empty remainder</em>.</p>
+<p>With this revision available, the instructor posed a design question: if objects are constructed for us, what would it mean to <em>delete</em> one from this structure? In Python, <strong><code>__new__</code></strong> creates the instance and <strong><code>__init__</code></strong> initializes it; <strong><code>del</code></strong> can remove a name without destroying an object that another reference still reaches. The proposed operation is about membership, not forcing destruction. Many designs distinguish a list container from its nodes. Here an <strong><code>Item</code></strong> is itself a point of access into a chain, so removing that very item raises a practical question: how will the caller still reach the rest?</p>
+<p>A student suggested that <em>extract</em> means the item does not go away. The instructor initially described returning the removed element. Keep that design intention separate from the implementation: <strong>the object on which you call the method becomes isolated; <code>return rest</code> gives you an entry into what remains.</strong> No automatic move to a new storage location is needed.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>git checkout master~9</code></strong> — moved to the recorded extraction revision. The editor and old terminal lines do not automatically describe the same execution.</li>
+<li><strong><code>Item</code></strong> — the class submitted for import; its instances also serve as nodes. There is no separate list-wrapper object in this example.</li>
+<li><strong><code>first()</code></strong>, <strong><code>last()</code></strong> — find an end starting from the item you hold; they do not remove anything.</li>
+<li><strong><code>append</code></strong>, <strong><code>prepend</code></strong>, <strong><code>insertAfter</code></strong>, <strong><code>insertBefore</code></strong> — add at an end or relative to a selected item. These belong to the earlier design; extraction is a separate operation.</li>
+<li><strong><code>__new__</code> / <code>__init__</code></strong> — creation followed by initialization. Neither means “remove this item from a chain.”</li>
+<li><strong><code>del</code></strong> — dropping a name and repairing neighboring links solve different problems.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">2 · Read the three fields before reading the branches | 05:51–21:54</h2>
+<p>Suppose the current item’s previous link and next link are both <strong><code>None</code></strong>. Students first described this as “nothing there.” The instructor asked: <em>where</em> is “there”? It is true that there is no <strong>neighbor</strong> on either side. The instructor’s next question—whether to allow an empty list at all—matters because it changes what that answer tells you. It does not follow that the item you are holding contains no <strong>value</strong>. One item storing fruit and the object used to represent an empty list have identical links. The stored object distinguishes them.</p>
+<table>
+<thead>
+<tr>
+<th>Current item</th>
+<th><code>_prev</code></th>
+<th><code>_object</code></th>
+<th><code>_next</code></th>
+<th>What this establishes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Empty <code>Item()</code></td>
+<td><code>None</code></td>
+<td><code>None</code></td>
+<td><code>None</code></td>
+<td>A real <code>Item</code> instance represents no stored fruit.</td>
+</tr>
+<tr>
+<td>Only apple</td>
+<td><code>None</code></td>
+<td><code>&quot;apple&quot;</code></td>
+<td><code>None</code></td>
+<td>One stored value; both first and last.</td>
+</tr>
+<tr>
+<td>First of several</td>
+<td><code>None</code></td>
+<td>A value</td>
+<td>Another item</td>
+<td>Its successor can become first.</td>
+</tr>
+<tr>
+<td>Last of several</td>
+<td>Another item</td>
+<td>A value</td>
+<td><code>None</code></td>
+<td>Its predecessor can become last.</td>
+</tr>
+<tr>
+<td>Interior item</td>
+<td>Another item</td>
+<td>A value</td>
+<td>Another item</td>
+<td>At least three items, not necessarily exactly three.</td>
+</tr>
+</tbody></table>
+<p>A singly linked list would follow one direction. Here two links let you walk either way. These rules assume the class has maintained a valid chain; assigning an arbitrary number to a neighbor field would not turn that number into an <strong><code>Item</code></strong>. When a student asked whether “previous” could be 17, the important missing setup was that some caller had already constructed the instances and joined them with the class methods. A method definition in an editor does not itself build ten items or run an extraction.</p>
+<p>Supporting emptiness was a <strong>design choice</strong>, not a Python requirement. Once made, it affects insertions as well as extraction: adding the first value to the empty representative must not leave an extra empty node in front of it. Under this class’s convention <strong><code>None</code></strong> in the value field denotes no stored item; it cannot also distinguish an ordinary stored <strong><code>None</code></strong> value.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>_prev</code></strong> — <strong><code>None</code></strong> means no predecessor. In a valid chain, the current item is first.</li>
+<li><strong><code>_next</code></strong> — <strong><code>None</code></strong> means no successor. The current item is last, not second-to-last.</li>
+<li><strong><code>_object</code></strong> — holds the stored value. Inspect it, not just the links, to distinguish empty from one real item.</li>
+<li><strong><code>self</code></strong> — the specific instance used for this call. Its identity and the references stored in its fields are different things.</li>
+</ul>
+</section><section id="s-4" class="passage"><h3 class="source-heading">Read the methods behind the three fields</h3>
+<p>The editor supplies a detail the captions alone do not: the raw <strong><code>_next</code></strong> link can be <strong><code>None</code></strong> while the public <strong><code>next()</code></strong> method still returns an <strong><code>Item</code></strong>. That choice explains the fruit driver’s stopping test later. The class-body assignments provide fallback values of <strong><code>None</code></strong>; <strong><code>__init__</code></strong> sets the new instance’s payload. Later assignments such as <strong><code>banana._prev = apple</code></strong> give that instance its own link. The leading underscore is a naming convention, not protection against all access.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong> (39:00, class opening):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:  # Define the type; this does not construct an apple.
+    _object = None  # Default: no stored value.
+    _next = None  # Default: no following node.
+    _prev = None  # Default: no preceding node.
+
+    def __init__(self, obj = None):  # Item() uses None; Item(&quot;apple&quot;) supplies apple.
+        self._object = obj  # Store that value on this instance.
+
+    def object(self):  # Read the payload, not a link.
+        return self._object  # Return apple if this node stores apple.
+
+    def next(self):  # Ask for the following item.
+        if self._next != None:  # A raw successor exists.
+            return self._next  # Return that existing node.
+        return self  # At the end, return the current item instead.
+
+    def prev(self):  # Ask for the preceding item.
+        if self._prev != None:  # A raw predecessor exists.
+            return self._prev  # Return that existing node.
+        return self  # At the beginning, stay on this item.</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>object()</code></strong> — returns the payload; the driver’s <strong><code>print</code></strong> is what displays it.</li>
+<li><strong><code>next()</code></strong> — returns a neighbor or, at the end, the current object. It is an ordinary course-defined method, not <strong><code>__next__</code></strong>.</li>
+<li><strong><code>prev()</code></strong> — the backward counterpart; being at the front does not make this method return <strong><code>None</code></strong>.</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">3 · Extract the item you already hold | 11:11–43:22</h2>
+<p>The instructor read the method as a series of questions. First, <em>is this item alone?</em> If so, make a new empty <strong><code>Item</code></strong> for the remainder and skip the whole <strong><code>else</code></strong>. Otherwise at least one neighbor exists. Test the front first, the back second; the final <strong><code>else</code></strong> is the interior case. The common ending clears the current item’s two links and returns the saved remainder. It does <strong>not</strong> clear its fruit.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> This is the method shown at 48:40, formatted compactly for study. It belongs inside <strong><code>Item</code></strong>; it is not a complete standalone class.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def extract(self):                       # Isolate the item on which this is called.
+        rest = None                          # Placeholder, not yet a surviving Item.
+        if self._prev == None and self._next == None:
+            rest = Item( )                   # Alone: return a NEW empty representative.
+        else:                                # At least one neighbor exists.
+            if self._prev == None:            # First of at least two: next exists.
+                self._next._prev = None       # The old second item now has no predecessor.
+                rest = self._next             # Save the new first item, not a copy.
+            else:                            # A predecessor definitely exists.
+                if self._next == None:        # Last of at least two.
+                    self._prev._next = None   # The old penultimate item becomes last.
+                    rest = self._prev         # Return access at that surviving end.
+                else:                        # Both neighbors exist: e.g., 4 and 6.
+                    self._prev._next = self._next  # 4 now points forward to 6.
+                    self._next._prev = self._prev  # 6 now points backward to 4.
+                    rest = self._prev         # Save 4 before clearing 5’s links.
+        self._prev = None                     # The selected item has no predecessor.
+        self._next = None                     # It has no successor either.
+        return rest                           # Give the caller the remainder; do not print.</code></pre></div>
+</section><section id="s-6" class="passage"><h3 class="source-heading">Alone: why assign <code>None</code> twice when nothing changes?</h3>
+<p>For an isolated apple, the two-part test is true. After <strong><code>rest = Item( )</code></strong>, execution jumps past every neighbor-repair branch. The next executed statement clears the previous link, not the first line of the <strong><code>else</code></strong>. Both links were already <strong><code>None</code></strong>. The common cleanup is redundant <strong>on this path</strong>, but necessary on the others. Apple stays apple; the returned item is a <em>different object</em> with no fruit. Starting with an empty <strong><code>Item()</code></strong> takes the same path: you still have the original empty instance and receive a distinct empty instance, not the special value <strong><code>None</code></strong>.</p>
+</section><section id="s-7" class="passage"><h3 class="source-heading">Front and back: whose attribute changes?</h3>
+<p>At the front, follow <strong><code>self._next</code></strong> <strong>once</strong>: you reach the old second item. Its <strong><code>_prev</code></strong> currently refers back to <strong><code>self</code></strong>. Assigning <strong><code>self._next._prev = None</code></strong> changes a field <strong>on that second item</strong>. It does not set <strong><code>self</code></strong> to <strong><code>None</code></strong> or erase its <strong><code>_next</code></strong>. That is why the next line can still use <strong><code>self._next</code></strong> to save the survivor. Only then does common cleanup sever the old first item’s remaining link. For two items the survivor is now both first and last.</p>
+<p>At the back the process is reversed. If a predecessor exists and the current item’s <strong><code>_next</code></strong> is <strong><code>None</code></strong>, <strong>the current item is last</strong>. Its predecessor is second-to-last <em>before</em> the edit and last <em>after</em> it. Set that predecessor’s <strong><code>_next</code></strong> to <strong><code>None</code></strong>, save it as <strong><code>rest</code></strong>, then detach the original last item. Some spoken ordinal labels switched between the two items. The field being assigned settles which one changes position.</p>
+<p>A student wondered whether the chained assignment was a way to change <strong><code>self</code></strong> indirectly. The useful distinction is ownership: the second item’s field can refer to the same object as the local name <strong><code>self</code></strong>, but they are not the same place to store a reference. Python allows rebinding the <strong>local name</strong> <strong><code>self</code></strong>; that would not rebind the caller’s variable or repair either neighbor. Mutating an attribute on a shared object is what other holders of that object can observe. “Pointer” and “address” in the discussion describe following references; this method needs no address arithmetic.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>and</code></strong> — only the simultaneous absence of both neighbors enters the first branch. Its <strong><code>else</code></strong> does not mean “both neighbors exist.”</li>
+<li><strong><code>rest = Item( )</code></strong> — allocate an empty representative; unlike <strong><code>rest = self._next</code></strong>, this creates a new instance.</li>
+<li><strong><code>self._next._prev = None</code></strong> — modify the old second item. The current item’s own forward link survives long enough to save the remainder.</li>
+<li><strong><code>self._prev._next = None</code></strong> — modify the old penultimate item. You can return a valid remainder from its <em>last</em> item.</li>
+</ul>
+</section><section id="s-8" class="passage"><h3 class="source-heading">Middle: take the fifth of ten out, in both directions</h3>
+<p>Treat 1–10 as <strong>positions before extraction</strong>, not as required stored values. The fifth item has a predecessor and a successor. A student pictured the operation as combining two lists. That works if you picture the portions before and after 5: the program joins them by changing links on their existing boundary items. It does not concatenate copies. Watch which old links stay usable while the new ones are being installed.</p>
+<table>
+<thead>
+<tr>
+<th>Step in the displayed method</th>
+<th>State change with <code>self</code> at 5</th>
+<th>Why the next step still works</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Enter the final <code>else</code></td>
+<td>4 points forward to 5; 6 points back to 5.</td>
+<td>5 still points to both 4 and 6.</td>
+</tr>
+<tr>
+<td>Set the predecessor’s forward link</td>
+<td>4 now points forward to 6.</td>
+<td>Walking forward skips 5; walking backward from 6 still reaches 5. The repair is only half done.</td>
+</tr>
+<tr>
+<td>Set the successor’s back link</td>
+<td>6 now points back to 4.</td>
+<td>Both directions bypass 5, but 5 still knows its old neighbors.</td>
+</tr>
+<tr>
+<td>Save <code>rest</code></td>
+<td>The local name refers to the existing item 4.</td>
+<td>Nothing was copied. Clearing 5’s links will not clear this saved reference.</td>
+</tr>
+<tr>
+<td>Clear both links on 5</td>
+<td>5 is an isolated one-item chain.</td>
+<td>Any caller reference to 5 still identifies that same object.</td>
+</tr>
+<tr>
+<td>Return</td>
+<td>The call yields item 4; no output is printed by <code>extract</code>.</td>
+<td>Walk back from 4 to 3, 2, 1 or forward to 6, 7, 8, 9, 10.</td>
+</tr>
+</tbody></table>
+<p>Subtle but important: the returned item is <strong>not necessarily first</strong>. If you want the entire remaining chain in order, start at <strong><code>rest.first()</code></strong>, not at <strong><code>rest</code></strong> and certainly not at the now-isolated item. The method only repairs nearby links; locating the fifth item in the first place is a separate operation.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>self._prev._next = self._next</code></strong> — with 5 selected, install the forward route 4 → 6.</li>
+<li><strong><code>self._next._prev = self._prev</code></strong> — install the return route 6 → 4. A forward-only test would miss a forgotten backward repair.</li>
+<li><strong><code>rest = self._prev</code></strong> — remember 4 while 5 still points to it. Moving this assignment below the cleanup would lose that reference.</li>
+<li><strong><code>return rest</code></strong> — gives the caller access to survivors. The selected item and its value are still accessible through the caller’s original reference.</li>
+</ul>
+<p><strong>Independent execution check.</strong> In a separate fixture, the guide ran this method on empty and single-apple representatives, on each end of a pair, and on old item 5 of ten. For 5, the returned payload was <strong><code>4</code></strong>; checking every survivor’s forward <strong>and</strong> backward link gave <strong><code>1, 2, 3, 4, 6, 7, 8, 9, 10</code></strong>. The detached item still contained <strong><code>5</code></strong>. The empty and single-apple calls each returned a distinct empty <strong><code>Item</code></strong>; the test checked instance identity, not just matching payloads. These are new checks of the displayed logic, not runs from the class terminal.</p>
+</section><section id="s-9" class="passage"><h2 class="source-heading">4 · Two names in the fruit driver: one for each result | 43:29–45:49; screen detail at 56:00</h2>
+<p>Returning to challenge 2070, the instructor explained why the grader could supply its own driver. The fruit file is a concrete example of that arrangement. It imports the class, builds a chain, and examines what remains after removing selected items. The full opening of this driver is legible later, at 56:00. It gives actual values to the earlier discussion of references.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong>, fruit setup. The <strong><code>display</code></strong> function used here is shown below.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item  # Bring the Item class into this driver.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>fruit = Item(&quot;apple&quot;)  # Start a new one-item chain; fruit refers to apple.
+fruit.append(&quot;banana&quot;)  # Append banana; fruit still refers to apple.
+fruit.append(&quot;peach&quot;)  # Append peach after banana; fruit still refers to apple.
+fruit = fruit.last()  # Rebind fruit to peach. No fruit moved.
+fruit.insertBefore(&quot;mango&quot;)  # Put mango just before peach, not at the beginning.
+fruit.prepend(&quot;acai&quot;)  # Put acai before the first item, apple; fruit is still peach.
+print(&quot;\nFruit:&quot;)  # Print a blank line and the Fruit: heading.
+display(fruit)  # Walk from the first item, regardless of where fruit points.</code></pre></div>
+</section><section id="s-10" class="passage"><h3 class="source-heading">What the helper methods do to the chain</h3>
+<p>Compare the actions while <strong><code>fruit</code></strong> refers to peach. <strong><code>insertBefore(&quot;mango&quot;)</code></strong> works <strong>at peach</strong>; <strong><code>prepend(&quot;acai&quot;)</code></strong> first travels <strong>all the way to apple</strong>. Both add a value, but only one deliberately finds an endpoint. The source also implements the forward counterparts <strong><code>append</code></strong> and <strong><code>insertAfter</code></strong>. These are visible class methods, not four new live terminal runs.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong>, representative endpoint search and end insertion:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def last(self):  # Find the last item, from wherever the caller is.
+        iter = self  # Use a local reference; do not move the caller’s variable.
+        while True:  # Keep walking until the explicit stopping test.
+            if iter._next == None:  # At peach the raw next link is None.
+                break  # Stop before moving past the end.
+            iter = iter._next  # Otherwise advance one existing node.
+        return iter  # Return the endpoint itself, not its fruit string.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def append(self, obj):  # Place obj at the far end, e.g., add peach.
+        if self._object == None:  # Is the receiver the empty representative?
+            self._object = obj  # Fill this instance instead of linking an extra empty node.
+            newItem = self  # In this case the added item is self.
+        else:  # For a nonempty list, make a separate node.
+            last = self.last()  # When adding peach, the current last item is banana.
+
+            newItem = Item(obj)  # Create peach, a new Item.
+            newItem._prev = last  # Peach points back to banana.
+            last._next = newItem  # Banana now points forward to peach.
+        return newItem  # Return the filled or newly linked item.</code></pre></div>
+<p><strong><code>first()</code></strong> follows the raw <strong><code>_prev</code></strong> links with the same stop-before-advancing rule. In <strong><code>prepend</code></strong>, the nonempty branch finds that first item, creates acai, sets acai’s forward link to apple, and sets apple’s backward link to acai. Calling these methods without assigning their return values still changes the chain. It does not change which instance the caller’s variable names.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong>, interior insertion before peach, from the nonempty branch of <strong><code>insertBefore</code></strong>. Here the old predecessor is banana.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>            newItem = Item(obj)  # Create mango; self is still peach.
+            if self._prev != None:  # Is there an old predecessor to reconnect?
+                newItem._next = self  # Mango’s forward link points to peach.
+                newItem._prev = self._prev  # Mango’s backward link points to banana.
+                self._prev._next = newItem  # Banana now points forward to mango.
+                self._prev = newItem  # Peach now points back to mango.
+            else:  # If inserting before the first item, no old predecessor exists.
+                newItem._next = self  # New first item points forward to the old first.
+                self._prev = newItem  # Old first points back to the new first.</code></pre></div>
+<p><strong><code>insertAfter</code></strong> reverses those roles: with a successor, save that successor in the new item, change the successor’s back link, then change the receiver’s forward link. Without a successor, only the new item’s backward link and the old endpoint’s forward link need writing. Both relative-insertion methods also have the empty-representative branch: store the first payload on <strong><code>self</code></strong> and return it. The numbered listing preserves all four implementations.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong>, the other direction. These excerpts show what changes when the target is an interior successor, or when the operation is explicitly at the front. The setup and the empty-receiver rule are the same as above.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def insertAfter(self, obj):  # Insert immediately after this chosen item.
+        if self._object == None:  # An empty receiver needs a payload, not a neighbor.
+            self._object = obj  # Store the first value on self.
+            newItem = self  # Return this same, now-filled item.
+        else:  # Otherwise link a new node.
+            newItem = Item(obj)  # Create it before reconnecting the old neighbors.
+            if self._next != None:  # Does the selected item already have a successor?
+                newItem._prev = self  # New item points back to the selected one.
+                newItem._next = self._next  # Keep the old successor reachable through the new item.
+                self._next._prev = newItem  # That old successor now points back to the new item.
+                self._next = newItem  # Make the selected item point forward to the new item.
+            else:  # No successor: the selected item was the tail.
+                newItem._prev = self  # Connect the new tail backward.
+                self._next = newItem  # Connect the old tail forward.
+        return newItem  # Return the inserted item, not the old tail.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def prepend(self, obj):  # Add a value at the beginning, even when called on peach.
+        if self._object == None:  # Does this representative still have no payload?
+            self._object = obj  # Fill it with obj.
+            newItem = self  # The added item is the existing receiver.
+        else:  # Otherwise use the old first item.
+            first = self.first()  # Follow backward links to the old first item, apple.
+            newItem = Item(obj)  # Create a new item for acai.
+            newItem._next = first  # Acai points forward to apple.
+            first._prev = newItem  # Apple now points back to acai.
+        return newItem  # Return acai; the driver ignores this return value.</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>fruit = fruit.last()</code></strong> — peach already exists. This changes a name, not the list’s order.</li>
+<li><strong><code>append(&quot;peach&quot;)</code></strong> — banana and peach acquire reciprocal links; the new node is returned, even though this call ignores it.</li>
+<li><strong><code>insertBefore(&quot;mango&quot;)</code></strong> — joins banana → mango → peach and repairs the reverse direction.</li>
+<li><strong><code>prepend(&quot;acai&quot;)</code></strong> — finds apple even when called on peach; acai becomes first.</li>
+<li><strong><code>insertAfter</code></strong> — works at a selected item instead of always finding the tail. At an interior position it must repair the old successor too.</li>
+</ul>
+</section><section id="s-11" class="passage"><h3 class="source-heading">Display once per node, including the last one</h3>
+<p><strong>Annotated teaching version — guide-added comments</strong>, the driver’s <strong><code>display</code></strong> function:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def display(list):  # The parameter is an Item reference, not a built-in Python list.
+    iter = list.first()  # Start at acai even if the caller passed peach.
+    print(&quot;-----&quot;)  # Print the five-dash divider.
+    while True:  # A break below, not the loop header, ends traversal.
+        print(iter.object())  # Read and print the current payload, including the last.
+        if iter.next() == iter:  # At peach, next() returns this very peach.
+            break  # Stop here so peach does not print forever.
+        iter = iter.next()  # Otherwise advance the local position.</code></pre></div>
+<p>With the five-fruit input, display prints acai, apple, banana, mango and peach on separate lines. It does <strong>not</strong> make a sixth pass. The test follows the print so peach appears once. The parameter <strong><code>list</code></strong> and the traversal variable <strong><code>iter</code></strong> are names chosen by the instructor; they shadow Python built-ins but do not turn these course objects into a Python list or a protocol iterator. As a consequence of this exact loop, calling it on the empty representative would print its <strong><code>None</code></strong> payload once; that is a prediction about the helper, not a claim about the cropped end of the classroom run.</p>
+<p><strong>Annotated teaching version — guide-added comments</strong>, beginning of the extraction driver:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>iter = fruit.first()  # Save the actual first item, acai.
+fruit = iter.extract()  # Isolate acai; fruit now refers to the surviving apple.
+print(&quot;\nIter:&quot;)  # Label the isolated group.
+display(iter)  # Print only acai.
+print(&quot;\nFruit:&quot;)  # Label the remaining group.
+display(fruit)  # Print apple, banana, mango, peach.
+
+iter = fruit.last()  # Now select peach, the last remaining item.
+fruit = iter.extract()  # Isolate peach; fruit now refers to mango, not apple.
+print(&quot;\nIter:&quot;)  # Start the next isolated-item group.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Selected reference (<code>iter</code>)</th>
+<th>Reference returned into <code>fruit</code></th>
+<th>Values displayed from each group</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Before extraction</td>
+<td>Not yet assigned at driver level</td>
+<td><code>fruit</code> already refers to peach</td>
+<td><code>Fruit:</code> acai, apple, banana, mango, peach</td>
+</tr>
+<tr>
+<td>Extract first</td>
+<td>Acai, now isolated</td>
+<td>Apple, new first</td>
+<td><code>Iter:</code> acai; <code>Fruit:</code> apple, banana, mango, peach</td>
+</tr>
+<tr>
+<td>Extract last</td>
+<td>Peach, now isolated</td>
+<td>Mango, new last</td>
+<td><code>Iter:</code> peach; <code>Fruit:</code> apple, banana, mango. Display starts at <code>first()</code>, not at mango.</td>
+</tr>
+</tbody></table>
+<p>The group values above are visible across 55:00 and 55:28; returned references are traced from the displayed code. Later scrollback also shows isolated banana, survivors apple and mango, and then isolated apple. It does not show the complete ending or establish the exact driver statements for those later groups. The independent run of the recovered driver prefix (lines 1–30) reproduced the initial five-fruit group, isolated acai and its four survivors; the prefix stops immediately after printing the next <strong><code>Iter:</code></strong> heading. It does not claim to reproduce the rest of the historical driver.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>display(fruit)</code></strong> — normalizes the starting position with <strong><code>first()</code></strong>; a reference to mango can still display earlier survivors.</li>
+<li><strong><code>iter.next() == iter</code></strong> — endpoint test for this particular class. Testing the public return for <strong><code>None</code></strong> instead would not stop at peach.</li>
+<li><strong><code>iter = fruit.first()</code></strong> — keep a name for the object about to be detached. After extraction it still names acai.</li>
+<li><strong><code>fruit = iter.extract()</code></strong> — give the surviving chain a name as well. Without that assignment, the returned handle is discarded.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">5 · A class file that can test itself | 44:44–50:35</h2>
+<p>What happens if you hand Python the class file rather than the fruit driver? In the first demonstration, the instructor reported that it ran without showing anything. At 50:49 the terminal history shows two such <strong><code>py .\src\item.py</code></strong> invocations with no intervening output. That is different from doing nothing. Python executes the module, builds the class and makes its methods available. Defining <strong><code>extract</code></strong> does not call it, and defining <strong><code>Item</code></strong> does not by itself create a fruit instance. Entering a <strong><code>.py</code></strong> pathname in PowerShell also need not mean “run this with Python”; the instructor explicitly used the Windows launcher <strong><code>py .\src\item.py</code></strong> for the test.</p>
+<p>Adding two lines changed what was visible. <strong>Annotated teaching version — guide-added comments</strong>, at module level after the class:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>a = Item()       # Create an empty Item instance, not the class itself.
+print(a)         # Ask Python to display that instance; this writes to stdout.</code></pre></div>
+<p>The observed direct-run scrollback includes <strong><code>&lt;__main__.Item object at 0x0000017AD9C986E0&gt;</code></strong>. This is the default representation of <strong>one instance</strong>, not a dump of the list or a fixed address to expect. The text before the dot is the module name under which the class was defined. An unguarded <strong><code>print(a)</code></strong> is useful for a quick test, but it also runs when the grader first imports the file.</p>
+<p>The class wanted to keep the test while letting callers import quietly. <strong>Annotated teaching version — guide-added comments</strong>, completed editor state at 48:40:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>if __name__ == &quot;__main__&quot;:    # Is this module the program’s entry point?
+    a = Item()               # Direct run only: construct the sample instance.
+    print(a)                 # Direct run only: display its representation.</code></pre></div>
+<p>The left operand <strong><code>__name__</code></strong> is a variable supplied by Python; putting it in quotes would compare the wrong thing. The right operand <strong><code>&quot;__main__&quot;</code></strong> is a string literal. When <strong><code>item.py</code></strong> is launched as the program, those values match. When <strong><code>fruit.py</code></strong> is launched, <em>fruit</em> is the entry point. Its <strong><code>from item import Item</code></strong> first loads the module under the name <strong><code>item</code></strong>, so the condition in <strong><code>item.py</code></strong> is false. The later direct launch still produced <strong><code>&lt;__main__.Item object at 0x000002243E7386E0&gt;</code></strong>, as the 50:49 history shows. An ordinary import can define several classes in one file; only the indented test is skipped here. This is a guard for the test, not a way to prevent importing the class or to stop all module code from executing.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>py .\src\item.py</code></strong> — explicitly run the class file using the Windows Python launcher, from the classroom project directory.</li>
+<li><strong><code>a = Item()</code></strong> — this statement constructs the sample; the <strong><code>class</code></strong> definition alone does not.</li>
+<li><strong><code>print(a)</code></strong> — the source of the extra standard-output line. <strong><code>extract</code></strong> does not print it.</li>
+<li><strong><code>__name__ == &quot;__main__&quot;</code></strong> — true for the directly executed module, false for <strong><code>item</code></strong> when imported by the driver.</li>
+</ul>
+</section><section id="s-13" class="passage"><h2 class="source-heading">6 · The failed import is a different problem | 50:35–55:31</h2>
+<p>A student asked whether the two files were in the same directory. They were not: <strong><code>src\item.py</code></strong> provided the class and <strong><code>test\fruit.py</code></strong> used it. The instructor preferred keeping tests apart from source. That layout is legitimate, but it does not automatically put the sibling <strong><code>src</code></strong> directory on the driver’s import search path. Until Python can locate <strong><code>item</code></strong>, the guard and extraction code are irrelevant: execution stops at line 1 of the driver.</p>
+<table>
+<thead>
+<tr>
+<th>Observed PowerShell action, in order</th>
+<th>Result and reasoning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>py .\test\fruit.py</code></td>
+<td><code>from item import Item</code> fails with <code>ModuleNotFoundError: No module named &#39;item&#39;</code>. The driver has not reached fruit construction.</td>
+</tr>
+<tr>
+<td><code>.\script\path.ps1</code>, then <code>py .\test\fruit.py</code></td>
+<td>The same error returns. Running a configuration helper does not prove it configured the right directory.</td>
+</tr>
+<tr>
+<td><code>cat .\script\path.ps1</code></td>
+<td>Read the helper rather than guessing. Its setting names <code>C:\CSCS1240F25\Item\src</code>; the prompt is under <code>C:\CSCS1240F26\Item</code>. The stale <strong>year</strong>, not the name <code>Item</code>, distinguishes the paths.</td>
+</tr>
+<tr>
+<td>Set the corrected value in PowerShell, then <code>py .\test\fruit.py</code></td>
+<td>The driver now reaches <code>Fruit:</code> and prints the five fruit names. This establishes that this launch could import the module; it does not establish that the helper file was permanently edited.</td>
+</tr>
+</tbody></table>
+<p><strong>Observed setting at the prompt</strong> (55:00; PowerShell, not Python):</p>
+<div class="listing"><div class="listing-bar"><span>powershell</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>$env:PYTHONPATH=&quot;$env:PYTHONPATH;C:\CSCS1240F26\Item\src&quot;
+py .\test\fruit.py</code></pre></div>
+<p>The quoted right side keeps the current <strong><code>PYTHONPATH</code></strong> value and appends a directory. The semicolon separates <strong>search directories</strong> on Windows; it is not the backslash that separates folders inside one path. Unix-like systems, including macOS and GNU/Linux, generally separate search-path entries with a colon. An environment is a collection of name/value settings available to a process; Python started from this PowerShell session can inherit the change. That does not alter the class, move the file, or configure every other terminal and IDE. The instructor noted that an IDE’s project settings may supply the path behind the scenes and deferred formal module organization. In particular, the directory of a launched script and the shell’s working directory are not interchangeable guarantees about where an import will search.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>src\item.py</code></strong> — contains the class definition; the search path needs its <em>directory</em> for <strong><code>from item import Item</code></strong>.</li>
+<li><strong><code>test\fruit.py</code></strong> — the directly launched consumer in this test. Its sibling is not automatically searched merely because both folders belong to the project.</li>
+<li><strong><code>ModuleNotFoundError</code></strong> — here it names <strong><code>item</code></strong> at the import line. Do not debug list links for a run that never got that far.</li>
+<li><strong><code>cat .\script\path.ps1</code></strong> — revealed <strong><code>F25</code></strong>, explaining why the helper did not fix an <strong><code>F26</code></strong> run.</li>
+<li><strong><code>$env:PYTHONPATH</code></strong> — a PowerShell environment setting; its corrected <strong><code>src</code></strong> entry lets a subsequently launched Python process find the class.</li>
+</ul>
+</section><section id="s-14" class="passage"><h2 class="source-heading">7 · Change one thing and watch the first output line | 55:31–58:23</h2>
+<p>Once the path was correct, the first meaningful output from the guarded fruit run was <strong><code>Fruit:</code></strong>, not a class-and-address line. That absence has a cause: Python successfully loaded the class and skipped the test. It is not evidence that imports “don’t run files.” To distinguish those explanations, the instructor temporarily took the construction and print out of the conditional block, then ran the <strong>same driver</strong> again.</p>
+<p><strong>Observed start of the unguarded driver run</strong> (57:18; excerpt):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&lt;item.Item object at 0x0000021A514786E0&gt;
+
+Fruit:
+-----
+acai
+apple
+banana
+mango
+peach</code></pre></div>
+<p>The first line belongs to <strong><code>print(a)</code> in the imported <code>item</code> module</strong>. The <strong><code>Fruit:</code></strong> label and names belong to the driver. The prefix <strong><code>item.Item</code></strong> rather than <strong><code>__main__.Item</code></strong> is a second clue to where that first instance was created. The numerical address is specific to the run. The instructor then restored the guard in stages. At 58:00 the header was back but its body was not yet indented; the closing frame shows the two test lines indented and the header hidden behind the terminal. Its scrollback still shows the earlier unguarded launch, not a fresh test of the restoration.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>__main__.Item</code></strong> — the instance representation seen when the class’s module ran directly.</li>
+<li><strong><code>item.Item</code></strong> — the module-qualified class seen in the extra line during the unguarded import experiment.</li>
+<li><strong><code>Fruit:</code></strong> — the driver’s heading. Its position relative to the object line helps identify who printed what.</li>
+<li><strong>Indentation beneath the guard</strong> — controls whether both test statements are conditional; commenting out a heading alone is not a complete working edit if the body remains indented.</li>
+</ul>
+</section><section id="s-15" class="passage"><h2 class="source-heading">Syntax to remember</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern from the lesson</th>
+<th>Read it as</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rest = self._prev</code></td>
+<td>Keep another reference to the predecessor; do not clone a sublist.</td>
+</tr>
+<tr>
+<td><code>self._prev._next = self._next</code></td>
+<td>Look up the successor, then write that reference into the predecessor’s forward-link field.</td>
+</tr>
+<tr>
+<td><code>iter = iter.next()</code></td>
+<td>Move a local name to the neighboring instance. At the endpoint this class returns the same item.</td>
+</tr>
+<tr>
+<td><code>if __name__ == &quot;__main__&quot;:</code></td>
+<td>Compare a module variable to a literal string; the indented suite is a direct-run test.</td>
+</tr>
+<tr>
+<td><code>from item import Item</code></td>
+<td>Find the module named <code>item</code>, execute its top-level code on first load in this interpreter, then make its <code>Item</code> class available here.</td>
+</tr>
+</tbody></table>
+</section><section id="s-16" class="passage"><h2 class="source-heading">Check your understanding</h2>
+<ol>
+<li>An item has no previous or next neighbor. Which field must you inspect before saying the list is empty? What does <strong><code>extract()</code></strong> return if that field contains apple?</li>
+<li>Before a front extraction, the second item’s <strong><code>_prev</code></strong> points to the current first item. Why doesn’t assigning <strong><code>None</code></strong> to that field also erase <strong><code>self._next</code></strong>?</li>
+<li>In the fifth-of-ten example, a forward walk looks correct after only one write. Give a backward test that would still fail. Which item is returned after the whole method finishes?</li>
+<li>In a fruit driver, what goes wrong if you detach the first fruit, ignore the return value and try to visit the remaining fruit by following links from the isolated one?</li>
+<li>A direct run prints an <strong><code>Item</code></strong> representation, but a driver fails at <strong><code>from item import Item</code></strong>. Should you remove the print first? After import succeeds, how would you let a direct run print without making a successful import noisy?</li>
+</ol>
+</section><section id="s-17" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>Inspect <strong><code>_object</code></strong>. With <strong><code>&quot;apple&quot;</code></strong> stored, the receiver is a one-item list, not empty. Extraction leaves that same apple in the caller’s hands and returns a <strong>new empty <code>Item</code></strong>, not <strong><code>None</code></strong> and not apple.</li>
+<li><strong><code>self._next</code></strong> belongs to the old first item; <strong><code>self._next._prev</code></strong> belongs to the old second item. Clearing the second item’s reference to the first does not change the first item’s reference to the second. The method can still save the second item before clearing the old first item’s links.</li>
+<li>Ask where the old sixth item points <strong>back</strong>: until the second repair it still points to 5, not 4. After both repairs and cleanup, the caller still holds 5 and receives the old fourth item as a way into the remainder.</li>
+<li>Its links now end in both directions. Unless you kept another reference into the chain, you cannot reach the survivors from that item. Save the returned reference, then call <strong><code>first()</code></strong> on it to start a complete forward display.</li>
+<li>The import failure comes first: make the directory containing <strong><code>item.py</code></strong> discoverable. A guard cannot run in a module Python cannot find. Once it can load the file, put the sample construction <strong>and</strong> print inside <strong><code>if __name__ == &quot;__main__&quot;:</code></strong>. The import still defines <strong><code>Item</code></strong>; only the direct-run test is skipped.</li>
+</ol>
+</section><section id="s-18" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this recording</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Instance; class</td>
+<td>An instance is one actual <code>Item</code> (such as the node holding apple). <code>Item</code> is the class that defines the operations its instances support.</td>
+</tr>
+<tr>
+<td>Node; payload</td>
+<td>A node is one linked item. Its payload is the stored value in <code>_object</code>, as distinct from the links used to reach neighbors.</td>
+</tr>
+<tr>
+<td>Doubly linked; predecessor; successor</td>
+<td>Each item can refer to one item before it and one after it. The predecessor of old 5 is 4; the successor is 6.</td>
+</tr>
+<tr>
+<td>Reference; dereference</td>
+<td>A reference lets code reach an object. Following <code>self._next</code> reaches a neighbor; a further <code>._prev</code> accesses an attribute of <strong>that neighbor</strong>.</td>
+</tr>
+<tr>
+<td>Binding; mutation</td>
+<td><code>rest = self._prev</code> makes a name refer to an existing item. <code>self._prev._next = self._next</code> changes an existing item’s stored link.</td>
+</tr>
+<tr>
+<td>Receiver; method</td>
+<td>In <code>iter.extract()</code>, the receiver is the instance named <code>iter</code>; the method is <code>extract</code>. That instance is supplied as <code>self</code>.</td>
+</tr>
+<tr>
+<td>Endpoint; invariant</td>
+<td>An endpoint lacks a neighbor in one direction. An invariant is a relationship the implementation maintains: if 4’s successor is 6, 6’s predecessor should be 4 in the repaired chain.</td>
+</tr>
+<tr>
+<td>Empty representative</td>
+<td>A real <code>Item()</code> with no payload and no links. It is not the special Python object <code>None</code>.</td>
+</tr>
+<tr>
+<td>Module; entry point</td>
+<td>A Python file can be loaded as a module. The file started as the program gets the module name <code>__main__</code>; the ordinary import here uses <code>item</code>.</td>
+</tr>
+<tr>
+<td>Driver; standard output</td>
+<td>The driver creates inputs and calls the class. Standard output is the stream written by <code>print</code>; an importer can see unwanted test output even if every returned value is right.</td>
+</tr>
+<tr>
+<td>Environment variable; search path</td>
+<td>A named process setting and, here, an ordered set of directories to look in. <code>PYTHONPATH</code> contributes directories, not individual class names.</td>
+</tr>
+</tbody></table>
+</section><section id="s-19" class="passage"><h2 class="source-heading">Appendix A · Numbered screen-code record</h2>
+<p><strong>Do not type the line numbers or <code>|</code> separators.</strong> They reproduce the editor gutter for reference. These listings preserve the visible code without guide-added inline comments. This is an <strong>assembled visual reconstruction</strong>, not a repository export: blocks match overlapping views of <strong><code>src/item.py</code></strong> at the extraction revision, but the frames cannot establish what was saved between them. The module-level test below is a later edit, not part of the initial checkout. For the separate practice run only, the class and completed guarded test were assembled as <strong><code>src/item.py</code></strong> and the visible driver prefix as <strong><code>test/fruit.py</code></strong>.</p>
+</section><section id="s-20" class="passage"><h3 class="source-heading">A1 · <code>src/item.py</code>: what one item knows</h3>
+<p>Lines 1–20 (39:00, also visible in the earlier revision at 02:00). The three class defaults make unassigned links read as <strong><code>None</code></strong>; initialization writes the instance’s payload. The accessors return either a value or an <strong><code>Item</code></strong>; endpoint navigation returns the receiver rather than a missing neighbor.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>  1 | class Item:
+  2 |     _object = None
+  3 |     _next = None
+  4 |     _prev = None
+  5 |
+  6 |     def __init__(self, obj = None):
+  7 |         self._object = obj
+  8 |
+  9 |     def object(self):
+ 10 |         return self._object
+ 11 |
+ 12 |     def next(self):
+ 13 |         if self._next != None:
+ 14 |             return self._next
+ 15 |         return self
+ 16 |
+ 17 |     def prev(self):
+ 18 |         if self._prev != None:
+ 19 |             return self._prev
+ 20 |         return self</code></pre></div>
+</section><section id="s-21" class="passage"><h3 class="source-heading">A2 · Insert at the ends; walk to an endpoint</h3>
+<p>Lines 21–60 (39:00, 44:00, 45:00, with the next header at 61). Lines 22–43 distinguish filling an empty representative from attaching a new one. Lines 45–59 stop a local traversal on the endpoint itself; <strong><code>last</code></strong> uses raw forward links, <strong><code>first</code></strong> backward links. They return the endpoint without changing which node the caller holds.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 21 |
+ 22 |     def append(self, obj):
+ 23 |         if self._object == None:
+ 24 |             self._object = obj
+ 25 |             newItem = self
+ 26 |         else:
+ 27 |             last = self.last()
+ 28 |
+ 29 |             newItem = Item(obj)
+ 30 |             newItem._prev = last
+ 31 |             last._next = newItem
+ 32 |         return newItem
+ 33 |
+ 34 |     def prepend(self, obj):
+ 35 |         if self._object == None:
+ 36 |             self._object = obj
+ 37 |             newItem = self
+ 38 |         else:
+ 39 |             first = self.first()
+ 40 |             newItem = Item(obj)
+ 41 |             newItem._next = first
+ 42 |             first._prev = newItem
+ 43 |         return newItem</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 44 |
+ 45 |     def last(self):
+ 46 |         iter = self
+ 47 |         while True:
+ 48 |             if iter._next == None:
+ 49 |                 break
+ 50 |             iter = iter._next
+ 51 |         return iter
+ 52 |
+ 53 |     def first(self):
+ 54 |         iter = self
+ 55 |         while True:
+ 56 |             if iter._prev == None:
+ 57 |                 break
+ 58 |             iter = iter._prev
+ 59 |         return iter
+ 60 |</code></pre></div>
+</section><section id="s-22" class="passage"><h3 class="source-heading">A3 · <code>insertAfter</code> and <code>insertBefore</code>: insert beside the receiver</h3>
+<p>Lines 61–92 (03:00–05:00; <strong><code>insertBefore</code></strong> also complete at 40:00). In a nonempty chain, lines 66–74 wire the new node after the selected one; lines 82–90 wire it before. Each checks whether there is an existing outer neighbor whose reciprocal link must be repaired. If the receiver is empty, both methods reuse it instead.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 61 |     def insertAfter(self, obj):
+ 62 |         if self._object == None:
+ 63 |             self._object = obj
+ 64 |             newItem = self
+ 65 |         else:
+ 66 |             newItem = Item(obj)
+ 67 |             if self._next != None:
+ 68 |                 newItem._prev = self
+ 69 |                 newItem._next = self._next
+ 70 |                 self._next._prev = newItem
+ 71 |                 self._next = newItem
+ 72 |             else:
+ 73 |                 newItem._prev = self
+ 74 |                 self._next = newItem
+ 75 |         return newItem
+ 76 |</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 77 |     def insertBefore(self, obj):
+ 78 |         if self._object == None:
+ 79 |             self._object = obj
+ 80 |             newItem = self
+ 81 |         else:
+ 82 |             newItem = Item(obj)
+ 83 |             if self._prev != None:
+ 84 |                 newItem._next = self
+ 85 |                 newItem._prev = self._prev
+ 86 |                 self._prev._next = newItem
+ 87 |                 self._prev = newItem
+ 88 |             else:
+ 89 |                 newItem._next = self
+ 90 |                 self._prev = newItem
+ 91 |         return newItem
+ 92 |</code></pre></div>
+</section><section id="s-23" class="passage"><h3 class="source-heading">A4 · <code>extract</code> and the completed direct-run test</h3>
+<p>Lines 93–111 (e.g. 13:00 and 48:40). Lines 95–108 choose an empty representative, successor or predecessor to return. The last three lines do not delete the selected instance: they isolate it and return the stored remainder. Lines 112–115 below are from the later <strong>48:40</strong> frame; the guard’s suite is indented in this state.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 93 |     def extract(self):
+ 94 |         rest = None
+ 95 |         if self._prev == None and self._next == None:
+ 96 |             rest = Item( )
+ 97 |         else:
+ 98 |             if self._prev == None:
+ 99 |                 self._next._prev = None
+100 |                 rest = self._next
+101 |             else:
+102 |                 if self._next == None:
+103 |                     self._prev._next = None
+104 |                     rest = self._prev
+105 |                 else:
+106 |                     self._prev._next = self._next
+107 |                     self._next._prev = self._prev
+108 |                     rest = self._prev
+109 |         self._prev = None
+110 |         self._next = None
+111 |         return rest
+112 |
+113 | if __name__ == &quot;__main__&quot;:
+114 |     a = Item()
+115 |     print(a)</code></pre></div>
+<p><strong>The changing test, not four successful runs.</strong> These are distinct editor observations, not alternative working programs. At <strong>47:00</strong> line 113 contained the unsaved draft <strong><code>print()</code></strong>; the instructor then chose to construct and print an instance, not just print a blank line. At <strong>48:00</strong> the conditional header was still being typed; both following lines were at the left margin. At <strong>57:00</strong> the header was commented and the selection was mid-indent. The completed unguarded execution is evidenced by the 57:18 <strong>terminal</strong>, not by treating the 57:00 buffer as valid. At <strong>58:00</strong> the uncommented header is visible again but its suite is not yet indented. The 59:12 closing view exposes indented lines 114–115, not the hidden header or a new execution.</p>
+<p><strong>48:00 · draft</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>113 | if __name__ =
+114 | a = Item()
+115 | print(a)</code></pre></div>
+<p><strong>57:00 · draft</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>113 | #if __name__ == &quot;__main__&quot;:
+114 |         a = Item()
+115 | print(a)</code></pre></div>
+<p><strong>58:00 · restoration in progress</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>113 | if __name__ == &quot;__main__&quot;:
+114 | a = Item()
+115 | print(a)</code></pre></div>
+</section><section id="s-24" class="passage"><h3 class="source-heading">A5 · <code>test/fruit.py</code>: the recoverable driver</h3>
+<p>Lines 1–30 are fully readable at 56:00; the traceback at 50:49 independently shows the import at line 1. Lines 3–10 display a whole chain from whichever item the caller has. Lines 12–19 build five fruits; 21–26 compare isolated acai with the survivors; 28–30 select and extract peach and begin its output group. Later complete source lines are not established here merely because some later output is visible.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>  1 | from item import Item
+  2 |
+  3 | def display(list):
+  4 |     iter = list.first()
+  5 |     print(&quot;-----&quot;)
+  6 |     while True:
+  7 |         print(iter.object())
+  8 |         if iter.next() == iter:
+  9 |             break
+ 10 |         iter = iter.next()
+ 11 |
+ 12 | fruit = Item(&quot;apple&quot;)
+ 13 | fruit.append(&quot;banana&quot;)
+ 14 | fruit.append(&quot;peach&quot;)
+ 15 | fruit = fruit.last()
+ 16 | fruit.insertBefore(&quot;mango&quot;)
+ 17 | fruit.prepend(&quot;acai&quot;)
+ 18 | print(&quot;\nFruit:&quot;)
+ 19 | display(fruit)
+ 20 |
+ 21 | iter = fruit.first()
+ 22 | fruit = iter.extract()
+ 23 | print(&quot;\nIter:&quot;)
+ 24 | display(iter)
+ 25 | print(&quot;\nFruit:&quot;)
+ 26 | display(fruit)
+ 27 |
+ 28 | iter = fruit.last()
+ 29 | fruit = iter.extract()
+ 30 | print(&quot;\nIter:&quot;)</code></pre></div>
+<p><strong>Use it as a practice pair.</strong> In a fresh folder, save the gutter-free class and its completed 48:40 guard under <strong><code>src/item.py</code></strong>, and lines 1–30 above under <strong><code>test/fruit.py</code></strong>. Make the <strong><code>src</code></strong> directory discoverable before launching the driver. On Windows PowerShell, from that practice folder, the following uses <em>your</em> <strong><code>src</code></strong> path rather than the instructor’s:</p>
+<div class="listing"><div class="listing-bar"><span>powershell</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>$env:PYTHONPATH = (Resolve-Path .\src).Path
+py .\test\fruit.py</code></pre></div>
+<p>This practice setting replaces <strong><code>PYTHONPATH</code></strong> for the current shell; use a fresh practice terminal. Independent check: the exact recovered Python prefix ran in a fresh interpreter with <strong><code>src</code></strong> on the search path. It ended at the second <strong><code>Iter:</code></strong> heading, as it must with no later display call supplied. The historical classroom driver ran farther.</p>
+</section><section id="s-25" class="passage"><h3 class="source-heading">A6 · What the terminal establishes</h3>
+<p>At 50:49, four explicit launches of <strong><code>py .\src\item.py</code></strong> are visible in order. Two returned to the prompt without output; the next two printed an instance each. In the first case the class alone had been loaded. The discussion and intervening editor frames connect the first print to the added test and the second to the guarded direct launch. The command history itself does not identify the saved version.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&lt;__main__.Item object at 0x0000017AD9C986E0&gt;
+&lt;__main__.Item object at 0x000002243E7386E0&gt;</code></pre></div>
+<p>These are separate launches, not two outputs from one invocation. The subsequent <em>driver</em> launch failed before either the guard or the fruit code could print. This traceback appears at 50:49 and again after the unsuccessful helper at 51:00:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Traceback (most recent call last):
+  File &quot;C:\CSCS1240F26\Item\test\fruit.py&quot;, line 1, in &lt;module&gt;
+    from item import Item
+ModuleNotFoundError: No module named &#39;item&#39;</code></pre></div>
+<p><strong>Three checkpoints for reading the later terminal:</strong> At 55:00 the corrected search path and guarded launch are together: <strong><code>Fruit:</code></strong> comes first. At 55:28 later scrollback reaches isolated apple; the frame does not show the ending. At 57:18 a new driver launch begins with <strong><code>item.Item</code></strong> before <strong><code>Fruit:</code></strong>. This last result was reproduced independently by changing only the test guard in a practice copy: the fruit prefix was unchanged and the import added exactly one representation line.</p>
+</section><section id="s-26" class="passage"><h2 class="source-heading">Appendix B · Micro-Learning Insights</h2>
+<ul>
+<li><strong>Draw ownership, not just arrows.</strong> For “the second item points back to the first,” put <strong><code>_prev</code></strong> inside the second box. Erasing that arrow does not erase the first box or its forward link. This resolves the class question at 25:33–29:16.</li>
+<li><strong>Read the branch you actually reached.</strong> Inside the outer <strong><code>else</code></strong>, knowing <strong><code>_prev</code></strong> is <strong><code>None</code></strong> is enough to dereference <strong><code>_next</code></strong>: the both-missing case has already been excluded. Outside that context the same dereference need not be safe.</li>
+<li><strong>Distinguish no neighbors from no value.</strong> An isolated apple and the empty representative share the link pattern <strong><code>(None, None)</code></strong>. <strong><code>_object</code></strong> answers the other question. Two empty representatives can also be distinct instances.</li>
+<li><strong>Test in reverse.</strong> In the fifth-of-ten example, 4 → 6 can be correct while 6 still points back to 5. Verify both directions before declaring the repair complete.</li>
+<li><strong>Keep two names when you want two results.</strong> After <strong><code>fruit = iter.extract()</code></strong>, inspect <strong><code>iter</code></strong> for the detached fruit and <strong><code>fruit.first()</code></strong> for the remaining chain. Rebinding <strong><code>fruit</code></strong> does not turn <strong><code>iter</code></strong> into a different object.</li>
+<li><strong>Ask what the public method promises.</strong> At peach, <strong><code>_next</code></strong> is <strong><code>None</code></strong> but <strong><code>next()</code></strong> returns peach. A loop that waits for the public method to return <strong><code>None</code></strong> misses this class’s stop signal.</li>
+<li><strong>Read the failing line before editing the algorithm.</strong> The traceback stopped at <strong><code>from item import Item</code></strong>. Reading <strong><code>path.ps1</code></strong> exposed <strong><code>F25</code></strong> instead of <strong><code>F26</code></strong>; no change to the linked-list method could fix that failure.</li>
+<li><strong>Use output order as a witness.</strong> <strong><code>item.Item</code></strong> <strong>before</strong> <strong><code>Fruit:</code></strong> identifies an import-time side effect. Guard the test and repeat the same driver, rather than comparing different programs with different search paths.</li>
+<li><strong>Practice one changed link at a time.</strong> At 29:50 the instructor encouraged retracing the example after a break. Cover the final graph, predict the next assignment, then check both neighbors; that gives “try it, break it, fix it” a concrete test.</li>
+<li><strong>Treat a checkout, a buffer and a run as different evidence.</strong> A visible guard with an unindented body is a work in progress; old terminal output beside it does not show that draft running. The same discipline is useful when debugging your own code.</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

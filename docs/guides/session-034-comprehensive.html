@@ -1,0 +1,653 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 34 · Object Identity and the Eight Byte Puzzle · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 34</div><header class="reader-head"><span class="eyebrow">Session 34 · Comprehensive</span><h1>Object Identity and the Eight Byte Puzzle</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_34_Object_Identity_and_the_Eight_Byte_Puzzle_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_34_Object_Identity_and_the_Eight_Byte_Puzzle_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> </div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">Session 34 · Why is there an X in my bytearray?</option><option value="s-2">Which number changed: the float, or its ID?</option><option value="s-3">Why reserve eight bytes before writing the ID?</option><option value="s-4">Ask three different questions about the same object</option><option value="s-5">What does a name give you: the item or its location? (18:00–24:46)</option><option value="s-6">Split one integer into eight slots, then put it back together (24:47–26:08)</option><option value="s-7">Where does the escape end? (26:09–34:25)</option><option value="s-8">Same printed digits; different inputs to a function (34:26–39:54)</option><option value="s-9">Why does a capital X appear among the bytes? · 40:00–43:20</option><option value="s-10">Read the ASCII chart: outside the code, or defined but nonprinting? · 43:20–47:46</option><option value="s-11">The student’s A–F question: when is a letter a hex digit? · 48:00–53:16</option><option value="s-12">Count the stored bytes, not the escape markers · 53:17–close</option><option value="s-13">Syntax to remember</option><option value="s-14">Knowledge check</option><option value="s-15">Answer key</option><option value="s-16">Library of definitions</option><option value="s-17">Historical screen-code appendix</option><option value="s-18">jstruct.py · reading the classroom file, not rerunning it</option><option value="s-19">The 3fa scratch tab · paper-and-pencil reasoning in an editor</option><option value="s-20">Python prompt · the failure and the recovery in one terminal view</option><option value="s-21">Micro-Learning Insights</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=34">Search session 34</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">Session 34 · Why is there an X in my bytearray?</h1>
+<p><strong>CSCS1240F26 · JoesTA · Worked teaching companion</strong></p>
+<p>The class starts with a number that changed overnight and ends with a letter that seems not to belong among hex digits. The same question solves both puzzles: <strong>what does this particular number or symbol represent?</strong> First follow a float’s identity into eight byte slots. Then read what Python prints, one byte at a time. By the end, you should be able to explain the capital <code>X</code> without changing a single stored bit.</p>
+<p><strong>Recording and coverage.</strong> <a href="https://www.youtube.com/watch?v=2nL-Kl0Etc8&amp;t=2135s">Original recording, as supplied</a> · <a href="https://www.youtube.com/watch?v=2nL-Kl0Etc8">Play from the opening</a>. This guide covers the full 55:41 class, not just the linked moment. The saved English auto-caption track contains 1,036 cues, from 00:00.880 through the farewell. Its final timing extends to 55:43.040, slightly past the capture manifest’s 55:41.350 duration. Gaps between cues do not establish silence. Speaker names have not been inferred.</p>
+<p><strong>How to read the evidence.</strong> The original screen captures cover every whole minute from 00:00 through 55:00, plus five event targets and the 55:40 closing target. Times identify requested captures, not exact keystrokes. <em>Observed</em> means the screen shows it; <em>independently verified</em> means a separate safe example was run, not that the original classroom project was rerun. The screen-code appendix preserves editor states separately from terminal history. The final recall sheet can be detached without losing the worked lesson.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">Which number changed: the float, or its ID?</h2>
+<p>At the start of class the instructor asks how a program could still produce <strong><code>123.45</code></strong> when one of its large hexadecimal numbers differed from last class. Start by following the names: <strong><code>obj</code></strong> refers to the float; <strong><code>objId</code></strong> is an integer identifying that object. Breaking the <em>second</em> number into bytes and putting it back together does not break up the float. That distinction explains the whole demonstration. [Captions 00:41–01:53, 02:21–04:48; <code>01m00s.png</code>, lines 14–25.]</p>
+<p>First, check what actually ran. In PowerShell, the first input named an incomplete path. Python reported <strong><code>[Errno 2] No such file or directory</code></strong>. That is a file lookup failure, not a bug inside the script: none of its Python statements had run. The instructor mentioned using Tab to complete the name. The next completed command did name the script. [<code>02m16s_event.png</code>; captions 02:00–02:20.]</p>
+<table>
+<thead>
+<tr>
+<th>Command as entered</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>py .\src\jst</code></td>
+<td>Python could not open the named file.</td>
+</tr>
+<tr>
+<td><code>py .\src\jstruct.py</code></td>
+<td>Python ran the file under <code>src</code> and returned to the PowerShell prompt after the following output.</td>
+</tr>
+</tbody></table>
+<p>Observed output of the <strong>second</strong> command:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Python ID size: 64 bits
+Bytes: bytearray(b&#39;\x00\x00\x00\x00\x00\x00\x00\x00&#39;)
+obj id: 0x258f38eadf0
+Bytes: bytearray(b&#39;\xf0\xad\x8e\xf3X\x02\x00\x00&#39;)
+0x258f38eadf0
+123.45
+&lt;class &#39;float&#39;&gt;</code></pre></div>
+<p>Read the two matching hex numerals first: the integer survived the round trip. Now read the last two lines: the final displayed value was a float. In the class account, the last step treats the recovered address as referring to the original, still-live object; it is not a recipe for turning eight bytes of floating-point data into a new object. The editor tab for <strong><code>jstruct.py</code></strong> has a modification dot. The instructor said the code had not changed since last class; the stills establish what the shell ran and what the editor showed, not that the on-disk file and unsaved buffer were identical. [<code>01m00s.png</code>, <code>02m16s_event.png</code>; captions 01:09–01:48, 03:16–03:36.]</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>obj</code></strong> — the name for the float with displayed value <strong><code>123.45</code></strong>.</li>
+<li><strong><code>objId</code></strong> — the identity integer; its hexadecimal display was <code>0x258f38eadf0</code> in the script run shown.</li>
+<li><strong><code>py .\src\jst</code></strong> — failed at file lookup with <strong><code>[Errno 2] No such file or directory</code></strong>.</li>
+<li><strong><code>py .\src\jstruct.py</code></strong> — successful recorded invocation of <strong><code>jstruct.py</code></strong>; the modified editor tab is not proof of the saved revision.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">Why reserve eight bytes before writing the ID?</h2>
+<p>The instructor turns the hex-number puzzle into a source-reading question: <em>Which line displayed it?</em> Trace the setup first. The program estimates a width, converts a count of bits to a count of bytes, and allocates storage. Only then does it ask for the float’s ID. [Captions 04:32–07:41, 10:54–11:48; <code>05m00s.png</code>–<code>07m00s.png</code>, lines 5–16.]</p>
+<p>Annotated teaching version — visible setup with guide-added comments; the separate classroom import of <code>ctypes</code> is not needed for these lines.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import sys                                # Supplies the platform value sys.maxsize.
+idSize = (sys.maxsize.bit_length() + 1)    # Here the width calculation gives 64.
+print(f&quot;Python ID size: {idSize} bits&quot;)    # Displays Python ID size: 64 bits.
+octet = bytearray(int(idSize/8))           # Allocate 8 slots, each initialized to zero.
+print(f&quot;Bytes: {octet}&quot;)                   # Shows the eight zero bytes before any writes.
+obj = 123.45                              # Bind obj to the float, not to its printed text.
+objId = id(obj)                           # Keep its integer identity; obj still refers to the float.
+print(f&quot;obj id: {hex(objId)}&quot;)             # Line 16 displays that integer in base 16.</code></pre></div>
+<p><strong><code>sys.maxsize.bit_length()</code></strong> counts bits needed for a <em>platform limit</em>, not for this specific ID. Adding one gives the width used by this script on this interpreter; the label is not a Python promise that every ID always needs 64 significant bits. Dividing 64 by 8 yields 8.0; <strong><code>int(idSize/8)</code></strong> supplies the integer length 8. A <strong><code>bytearray</code></strong> of that length gives eight adjacent byte positions that can be changed individually. The zero initialization is behavior of this Python constructor, not something to assume of arbitrary allocated memory. The instructor also distinguishes the operating system’s protection of one process from another from Python’s initialization of the bytes. The array’s contents are what we inspect; its own object ID is not needed to locate its individual slots. [Captions 05:06–07:30; <code>06m00s.png</code>, line 11; initial bytes in <code>02m16s_event.png</code>.]</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>sys.maxsize.bit_length()</code></strong> — counts the bits in the platform limit; the script adds one and displays 64.</li>
+<li><strong><code>int(idSize/8)</code></strong> — converts the bit count to a whole number of byte slots: eight here.</li>
+<li><strong><code>bytearray</code></strong> — mutable byte storage; constructing it by length gives all zeros before the first assignment.</li>
+<li><strong><code>id(obj)</code></strong> — returns the identity integer for the live float; <strong><code>hex(objId)</code></strong> spells that integer in base 16 without changing it.</li>
+<li><strong><code>print(f&quot;obj id: {hex(objId)}&quot;)</code></strong> — line 16 answers the instructor’s question: the braces insert the formatted ID after the literal label.</li>
+</ul>
+</section><section id="s-4" class="passage"><h2 class="source-heading">Ask three different questions about the same object</h2>
+<p>Why might the ID change if the program did not? A student proposes randomness; the class also considers different bases. Neither explains what the number <em>denotes</em>. Changing base only changes the spelling of an integer. A fresh execution can assign the same numeric value to an object with a different identity. An ID is stable during an object’s lifetime; it need not repeat across processes, nor does variation make it a random-number generator. The instructor describes IDs as addresses for this implementation. The portable distinction is <em>which object</em>, not <em>which numeric value</em>. [Captions 02:49–04:48, 11:16–12:25, 16:25–17:53; <code>04m00s.png</code> shows the selected ID.]</p>
+<p>The highlighted <strong><code>123.45</code></strong> gives the instructor a reason to ask what <em>type</em> adds. Its radix point makes this literal a <strong><code>float</code></strong> rather than an integer. The instructor’s two memory questions are “the amount of memory” and “the organization of that memory”: how much storage is involved, and how are those bits interpreted? This is a way to reason about a representation, not a rule that an entire Python object occupies exactly eight bytes or that its value starts at its ID. The instructor asks for an explanation that will stick better than repeating the definition. Try the contrast below: the same two digits can be a number or two characters. [Captions 07:30–11:22; <code>08m00s.png</code>–<code>11m00s.png</code>, line 14.]</p>
+<p>In PowerShell the instructor next enters <strong><code>py</code></strong> by itself. That starts an interactive Python 3.12.7 prompt, distinct from the completed script run above it. At this prompt a bare expression displays its result; an assignment alone does not. A student supplies 64. When <strong><code>a</code></strong> is requested twice, the interpreter displays 64 twice. Asking <strong><code>id(a)</code></strong> instead changes the question, not the object. [Captions 12:38–14:19; <code>13m00s.png</code>, <code>14m00s.png</code>, <code>15m00s.png</code>.]</p>
+<p>Annotated teaching version — enter these lines at the Python prompt; guide-added comments give the observed results from this classroom session, not IDs to expect on your machine.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>a = 64       # Bind a to the integer 64; no result is displayed.
+a            # Display: 64.
+a            # Display: 64 again; nothing has reassigned a.
+id(a)        # Display the integer object&#39;s ID: 140730337849752 in this session.
+b = &quot;64&quot;     # Bind b to the two-character string; a is unchanged.
+b            # Display: &#39;64&#39;. The quotes identify a string representation.
+id(b)        # Display the string object&#39;s ID: 1705094706544 in this session.</code></pre></div>
+<p>Before the last input was submitted, the instructor asked what <em>would not</em> appear. It would not display the string <code>&#39;64&#39;</code>: the function returns an integer, not the object’s text. And it could not return the ID just displayed for the integer <strong><code>a</code></strong>: both objects are alive and they are distinct. At <code>16m00s.png</code>, <strong><code>id(b)</code></strong> is entered but there is no result yet; <code>17m00s.png</code> shows the returned number. The single quotes Python displayed for <strong><code>b</code></strong> and the double quotes used to write <strong><code>&quot;64&quot;</code></strong> delimit the same string; neither pair is stored among its two characters. [Captions 14:21–17:53; <code>15m00s.png</code>–<code>17m00s.png</code>.]</p>
+<p>The instructor calls <strong><code>dir</code></strong>, <strong><code>id</code></strong>, and <strong><code>type</code></strong> three useful questions to bring to an unfamiliar Python object. Use the last two to keep today’s answers separate: <em>What kind of object is this?</em> and <em>Which object is this?</em> Neither is the same as asking the prompt to display the object’s value. [Captions 11:50–12:13.]</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>123.45</code></strong> — the radix point makes this literal a <strong><code>float</code></strong>; the digits of its ID do not encode its numeric value.</li>
+<li><strong><code>py</code></strong> — starts an interactive interpreter here; a bare expression at <code>&gt;&gt;&gt;</code> displays a representation without <code>print()</code>.</li>
+<li><strong><code>a</code></strong> — refers to the integer 64; its displayed value is not its identity.</li>
+<li><strong><code>b</code></strong> — refers to <strong><code>&quot;64&quot;</code></strong>, two characters; the prompt displays it as <code>&#39;64&#39;</code>.</li>
+<li><strong><code>id(a)</code></strong> and <strong><code>id(b)</code></strong> — return integers that must differ for these two simultaneously live, distinct objects.</li>
+<li><strong><code>dir</code></strong> — asks which names are available on an object; mentioned as a tool, not run in this example.</li>
+<li><strong><code>id</code></strong> — asks which object; unique among live objects, not a permanently assigned number for each value.</li>
+<li><strong><code>type</code></strong> — asks what kind of object; use it to distinguish an integer, a string and a float.</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">What does a name give you: the item or its location? (18:00–24:46)</h2>
+<p>With the two interactive IDs still in view, a student asks whether the other number on the screen is “like the address of” the float. In the script, <strong><code>obj = 123.45</code></strong> binds a name to the float; <strong><code>objId = id(obj)</code></strong> gives a second name to its integer identity. The script&#39;s earlier output shows <strong><code>obj id: 0x258f38eadf0</code></strong>. The two decimal IDs above come from the interactive session; neither is the float&#39;s displayed ID. Ordinary Python code uses the first name to work with the float and has no need to know the second number.</p>
+<p>When a student asks whether the location changes, the instructor describes a program asking for enough storage for an object and being given an available location. On a different run it may get a different one; freed space can also be reused. The model explains why an ID is not a permanent serial number. Its limit matters: on the classroom CPython interpreter an object&#39;s identity corresponds to its address, but Python does not promise a portable storage layout. The “eight bytes” the class is about to split encode the <strong>identity integer</strong> at the chosen width. They are not a dump of the float&#39;s digits, the integer 64, or the characters of the string; the demonstration does not establish the size or layout of any of those entire objects.</p>
+<p><strong>Independent check on this distinction:</strong> encoding the number <code>123.45</code> as a little-endian IEEE 754 binary64 value gives <code>cd cc cc cc cc dc 5e 40</code> (verified with <code>struct.pack(&#39;&lt;d&#39;, 123.45)</code>). The script instead shows <code>f0 ad 8e f3 58 02 00 00</code>. Both sequences occupy eight bytes; only the second came from splitting the recorded ID. No object memory was read for this check.</p>
+<p>A student suggests a warehouse: a computer or its parts might be stored in different places. The instructor asks for a concrete order-picking scenario. The worker receives an aisle, a bin, and a quantity. The worker need not know whether the order calls for cookies, keys, or, as the class jokes, gorillas. If the question is <em>where do I go?</em>, the bin label helps. If the question is <em>what did I get?</em>, hand over the item, not the bin label. That is why it can be useful to ask either question without treating their answers as interchangeable.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>obj = 123.45</code></strong> — binds the script&#39;s name to a float, separate from the prompt&#39;s integer and string.</li>
+<li><strong><code>objId = id(obj)</code></strong> — names an integer identifying that float; <strong><code>obj id: 0x258f38eadf0</code></strong> is its hexadecimal display in the recorded script run.</li>
+<li><strong>Warehouse aisle and bin</strong> — directions for finding the item, not a description of the item itself.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">Split one integer into eight slots, then put it back together (24:47–26:08)</h2>
+<p>The editor and the earlier script output answer two different questions. Where did the eight slots come from? In this run <strong><code>sys.maxsize.bit_length() + 1</code></strong> gave 64; the script used that width, not the size of the float, to allocate the array. What changed between the two lines starting with <code>Bytes:</code>? The same array was printed before and after replacing individual zeros. It was not thrown away and replaced by a second array. The 25:00 editor shows both the extraction and its inverse; the 26:00–27:00 terminal shows the result already in scrollback, not a new execution at each timestamp.</p>
+<p>In the recorded ID, <strong><code>0x258f38eadf0</code></strong>, the rightmost pair is <strong><code>f0</code></strong>. Two hexadecimal digits hold eight bits. Looking one pair further left gives <code>ad</code>, then <code>8e</code>. The editor writes those groups to successive slots starting at zero. The key is not the computer’s native byte order: the assignments themselves specify which group goes in which slot. [<code>01m00s.png</code> and <code>05m00s.png</code>, lines 18–30; captions 01:36–01:53 and 02:37–02:49.]</p>
+<p>Annotated teaching version — guide-added comments on editor lines 18–27. The first two lines below are guide-added setup for an independent, repeatable run: copy the <strong>integer</strong>, not a live memory address. Each assignment changes the same array; none changes the ID or the float.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>objId = 0x258f38eadf0  # Use the recorded number as fixed data.
+octet = bytearray(8)   # Start a NEW eight-byte array, initially all zeros.
+octet[0] = objId &amp; 0xff                      # Keep the low 8 bits: f0.
+octet[1] = (objId &amp; 0xff00) &gt;&gt; 8             # Keep the next group; slide ad down to fit.
+octet[2] = (objId &amp; 0xff0000) &gt;&gt; 16          # Put 8e in slot 2.
+octet[3] = (objId &amp; 0xff000000) &gt;&gt; 24        # Put f3 in slot 3.
+octet[4] = (objId &amp; 0xff00000000) &gt;&gt; 32      # Put 58 in slot 4; it displays as X.
+octet[5] = (objId &amp; 0xff0000000000) &gt;&gt; 40    # Put 02 in slot 5.
+octet[6] = (objId &amp; 0xff000000000000) &gt;&gt; 48  # This high group is 00.
+octet[7] = (objId &amp; 0xff00000000000000) &gt;&gt; 56  # The highest group is also 00.
+print(f&quot;Bytes: {octet}&quot;)                     # Display all 8 bytes, including the zeros.</code></pre></div>
+<p>Why both operations? For slot 1, the <strong><code>&amp;</code></strong> mask leaves <code>0xad00</code>: the intended bits are still one byte too far left. <strong><code>&gt;&gt; 8</code></strong> moves them down to <code>0xad</code>, a value that fits in one slot. In the terminal’s byte representation, <strong><code>X</code></strong> is the printable character for byte <code>0x58</code>; it is one of the eight bytes, not a separator and not an extra character after <code>\xf3</code>.</p>
+<p>Independently verified display from the fixture:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Bytes: bytearray(b&#39;\xf0\xad\x8e\xf3X\x02\x00\x00&#39;)</code></pre></div>
+<p>To reverse the process, restore the position of each byte before combining it with the running integer. The editor writes out all seven left shifts. Here is the same sequence with guide-added comments; continue with the <code>octet</code> just filled, <strong>without resetting it</strong>.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>mem = octet[0]          # Start with the low byte: f0.
+mem |= octet[1] &lt;&lt; 8    # Insert ad one byte to the left: adf0.
+mem |= octet[2] &lt;&lt; 16   # Put 8e above the two bytes already present.
+mem |= octet[3] &lt;&lt; 24   # Restore f3; the low four bytes are now complete.
+mem |= octet[4] &lt;&lt; 32   # The byte displayed as X contributes 58 here.
+mem |= octet[5] &lt;&lt; 40   # Put 02 in its original position.
+mem |= octet[6] &lt;&lt; 48   # A high zero sets no bits; mem stays unchanged.
+mem |= octet[7] &lt;&lt; 56   # The final zero also leaves mem unchanged.
+print(hex(mem))         # Display the reconstructed identity integer.</code></pre></div>
+<p>Independently verified output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x258f38eadf0</code></pre></div>
+<p><strong>Trace of the fixture.</strong> Read down the last column: OR keeps the earlier bits, rather than replacing the partial result.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Slot</th>
+<th align="right">Shift (bits)</th>
+<th align="right">Byte stored, in hex</th>
+<th>Integer after restoring this slot</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right"><code>f0</code></td>
+<td><code>0xf0</code></td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td align="right">8</td>
+<td align="right"><code>ad</code></td>
+<td><code>0xadf0</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">16</td>
+<td align="right"><code>8e</code></td>
+<td><code>0x8eadf0</code></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">24</td>
+<td align="right"><code>f3</code></td>
+<td><code>0xf38eadf0</code></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">32</td>
+<td align="right"><code>58</code></td>
+<td><code>0x58f38eadf0</code></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">40</td>
+<td align="right"><code>02</code></td>
+<td><code>0x258f38eadf0</code></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right">48</td>
+<td align="right"><code>00</code></td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="right">56</td>
+<td align="right"><code>00</code></td>
+<td>unchanged</td>
+</tr>
+</tbody></table>
+<p>This trace explains why reading the byte-array display left to right is not the same as reading the hex numeral left to right. Slot 0 holds the <em>rightmost</em> pair from the numeral. Also notice a puzzle: the fifth byte is <code>58</code> in the trace, but the array prints an uppercase letter there. No slot is missing.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>sys.maxsize.bit_length() + 1</code></strong> — the script&#39;s way of getting 64 for this environment; not a measurement of the float&#39;s storage.</li>
+<li><strong><code>bytearray(int(idSize/8))</code></strong> — the classroom allocation: 64 bits give eight initially zero slots.</li>
+<li><strong><code>0x258f38eadf0</code></strong> — fixed input and reconstructed result in the separate arithmetic fixture.</li>
+<li><strong><code>(objId &amp; 0xff00) &gt;&gt; 8</code></strong> — selects the second-lowest byte and moves it down to <code>0xad</code>.</li>
+<li><strong><code>mem |= octet[1] &lt;&lt; 8</code></strong> — restores <code>ad</code> above <code>f0</code> while preserving the low byte.</li>
+<li><strong><code>print(f&quot;Bytes: {octet}&quot;)</code></strong> — shows the container&#39;s representation, not eight guaranteed pairs of hex digits.</li>
+<li><strong><code>objId &amp; 0xff</code></strong> — extract <code>f0</code>, the rightmost byte of <strong><code>0x258f38eadf0</code></strong>, without moving it.</li>
+<li><strong><code>&amp;</code></strong>, <strong><code>&gt;&gt; 8</code></strong> — select bits with AND, then move them to the right; the mask by itself would leave <code>ad00</code>, too large for one slot.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">Where does the escape end? (26:09–34:25)</h2>
+<p>A student had spotted a curly brace in a previous display. The instructor had called that display hexadecimal but hadn&#39;t yet followed up on the objection. This time the surprise isn&#39;t a brace. In the 28:00 terminal the selected text is <strong><code>f3X</code></strong>. The class plays “one of those things is not like the other”: there are lowercase x&#39;s after backslashes and one uppercase X with no backslash of its own. Is it part of the preceding number? No. Conventional hexadecimal digits are 0–9 and A–F (upper- or lowercase); X is not one. Inventing a different digit alphabet, as the instructor notes one could do, would be changing the notation, not explaining this Python output.</p>
+<p>There is a second, independent test. Suppose the third character <em>were</em> a legal hex digit. At 29:00 the plain-text scratch tab has only <code>3</code>; by 30:00 it shows <strong><code>3fa</code></strong> and <strong><code>001111111010</code></strong> on successive lines. This is hand-worked notation, not a command or terminal output. Group the second line by the first:</p>
+<table>
+<thead>
+<tr>
+<th>Hex digit</th>
+<th>Four bit positions (8, 4, 2, 1)</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>3</code></td>
+<td><code>0011</code></td>
+<td>2 + 1</td>
+</tr>
+<tr>
+<td><code>f</code></td>
+<td><code>1111</code></td>
+<td>8 + 4 + 2 + 1</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td><code>1010</code></td>
+<td>8 + 2</td>
+</tr>
+</tbody></table>
+<p>A student answers “12.” Twelve <em>what</em>? There are twelve written bit positions when each digit gets four. A single byte has only eight. More precisely, leading zeros can be dropped, but even then this particular value is 1018, larger than the maximum byte value 255. The point is not that another hex digit is impossible in a numeral: it&#39;s that <strong><code>\xhh</code></strong> represents exactly <em>one byte</em> and consumes exactly <em>two hex digits</em> after the lowercase x. It does not keep consuming characters until the next backslash.</p>
+<p>The instructor reads the display aloud, one escape at a time: <code>\xf0</code>, <code>\xad</code>, <code>\x8e</code>, <code>\xf3</code>. When the familiar cue stops, a student suggests “Surrender.” Instead, ask what was <em>not</em> said this time: there is no backslash before <strong><code>X</code></strong>. At 31:00 the single X is selected. The next question is not “What is X in hexadecimal?” but “Which byte can Python show as the printable character X?” This is a choice of representation; it doesn&#39;t convert the array into a mixture of strings and numbers.</p>
+<table>
+<thead>
+<tr>
+<th>Printed fragment (in order)</th>
+<th>What the display accounts for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>\xf0</code> <code>\xad</code> <code>\x8e</code> <code>\xf3</code></td>
+<td>Four bytes; each escape contributes one value.</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>One byte, hexadecimal <code>58</code> (decimal 88); displayed as its printable ASCII character.</td>
+</tr>
+<tr>
+<td><code>\x02</code> <code>\x00</code> <code>\x00</code></td>
+<td>The final three bytes, including two actual zeros.</td>
+</tr>
+</tbody></table>
+<p>At 33:00 two different display choices are visible in the editor. <strong><code>hex(objId)</code></strong> requests hexadecimal for the <em>whole integer</em>. Printing the byte array instead requests the array&#39;s normal representation: <code>b&#39;…&#39;</code> encloses the displayed byte sequence, and some values appear as characters. The student who answers “itself” has part of the answer: yes, the display shows <code>X</code> itself, but the stored thing is still a byte with value 88. The same reasoning explains why a printable brace could appear without being a hexadecimal digit.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>f3X</code></strong> — a misleading visual group; <code>f3</code> finishes one escape and <code>X</code> represents the next byte.</li>
+<li><strong><code>3fa</code></strong>, <strong><code>001111111010</code></strong> — the scratchpad&#39;s legal three-digit counterexample; its value cannot fit in one byte.</li>
+<li><strong><code>\xhh</code></strong> — one backslash, lowercase x, exactly two hex digits: one byte.</li>
+<li><strong><code>X</code></strong> — an unescaped printable ASCII character representing <code>0x58</code>, not an escape marker or a hex digit.</li>
+<li><strong><code>hex(objId)</code></strong> — explicitly formats the identity integer in base 16; the array&#39;s default display follows a different rule.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">Same printed digits; different inputs to a function (34:26–39:54)</h2>
+<p>The instructor returns to the integer <strong><code>a</code></strong> and the string <strong><code>b</code></strong>. What counts as “the same 64”? Ask a function that cares about type. <strong><code>bin(a)</code></strong> succeeds: it takes the integer and returns a <em>string</em> spelling its binary representation, prefix included. <strong><code>bin(b)</code></strong> fails before it can return anything. In the 35:30 event frame the word <code>object</code> is highlighted in the error. The message names both the type supplied and the type the operation needed. It isn&#39;t complaining about the spelling of the two digits.</p>
+<p>Annotated teaching version — guide-added comments. Separate prompt entries, with a fresh prompt following the exception, as on screen (35:00–37:00):</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>bin(a)          # a is 64: the shell displays the returned string &#39;0b1000000&#39;.
+bin(b)          # b is &#39;64&#39;: raises TypeError; no binary string is returned.</code></pre></div>
+<p>Observed last line of the traceback:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>TypeError: &#39;str&#39; object cannot be interpreted as an integer</code></pre></div>
+<p>The class identifies it as a <strong><code>TypeError</code></strong> and infers that <code>bin</code> expects a number; more precisely it needs an integer or an object usable as one. The instructor tries conversion by itself before nesting the calls. This separates parsing decimal digits from formatting the result in another base. The instructor mentions decimal alongside <code>bin</code> and <code>hex</code>; Python has no corresponding built-in <code>dec()</code> or <code>dac()</code>. For the ordinary decimal spelling of this integer, <code>str(a)</code> returns <code>&#39;64&#39;</code>.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>int(b)          # First check: &#39;64&#39; parses to the integer 64; b is not rebound.
+bin(int(b))     # Inner call gives 64; outer call returns the string &#39;0b1000000&#39;.</code></pre></div>
+<p>Observed prompt results, respectively (36:00 and 37:00):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>64
+&#39;0b1000000&#39;</code></pre></div>
+<p>A student says the two inputs are both 64 “in some way”: one is 64 numerically; the other represents 64 as a string. The conversion makes the <em>arguments passed to the outer binary formatter</em> equal; it doesn&#39;t make the original objects the same type. The quotes around the binary result are the interactive shell&#39;s way of representing a string, not extra digits in the number.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>a</code></strong>, <strong><code>bin(a)</code></strong> — integer input 64; the returned binary spelling is <code>&#39;0b1000000&#39;</code>.</li>
+<li><strong><code>b</code></strong>, <strong><code>bin(b)</code></strong> — text input <code>&#39;64&#39;</code>; no automatic parsing takes place here.</li>
+<li><strong><code>TypeError</code></strong> — the first failure signals an incompatible input type, not a wrong binary calculation.</li>
+<li><strong><code>int(b)</code></strong> — returns integer 64 without changing the original string.</li>
+<li><strong><code>bin(int(b))</code></strong> — parse the decimal text first, then format the number in binary.</li>
+</ul>
+<p>The class tests the distinction two more ways. <strong><code>type(a)</code></strong> and <strong><code>type(b)</code></strong> ask what objects they <em>are</em>. <strong><code>print(a)</code></strong> and <strong><code>print(b)</code></strong> ask what text to send to the screen. The first pair distinguishes the objects; the second pair does not. These are successive observations, not a change of type between frames.</p>
+<p>Annotated teaching version — guide-added comments. The first two results are visible at 38:00, and the final two at 39:00:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>type(a)         # The shell displays &lt;class &#39;int&#39;&gt;.
+type(b)         # The shell displays &lt;class &#39;str&#39;&gt; even after the earlier int(b).
+print(a)        # Writes 64 on a line, using the integer&#39;s decimal spelling.
+print(b)        # Writes 64 on a line, using the string&#39;s two characters.</code></pre></div>
+<p>Observed output of the two print calls:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>64
+64</code></pre></div>
+<p>Neither print call changes its input. The equal-looking lines show why the instructor started with the odd <code>X</code>: what you <em>see</em> depends on the display operation as well as on the stored value. Matching screen text cannot establish identical types or identical internal bits. Conversely, different spellings of the same byte, like <code>X</code> and <code>58</code> in a hex column, need not mean different underlying values.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>type(a)</code></strong> — identifies the original object as <code>&lt;class &#39;int&#39;&gt;</code>.</li>
+<li><strong><code>type(b)</code></strong> — identifies the original object as <code>&lt;class &#39;str&#39;&gt;</code>; conversion didn&#39;t reassign the name.</li>
+<li><strong><code>print(a)</code></strong> — writes decimal digits for the number, with no quotes.</li>
+<li><strong><code>print(b)</code></strong> — writes the string&#39;s characters, with no quotes; same printed line, different source type.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">Why does a capital X appear among the bytes? · 40:00–43:20</h2>
+<p>The instructor selects the <strong><code>X</code></strong> in the earlier PowerShell result. The line is a display of an eight-byte array, not a string decoded from a message. Python can show a byte whose value is 88 as the printable ASCII character <strong><code>X</code></strong>. It shows the neighboring byte whose value is 142 as <strong><code>\x8e</code></strong>. Neither byte changed when Python chose how to print it. At 42:00 the selection has moved from the letter to the digits <strong><code>8e</code></strong>. Why doesn’t that byte get a letter too?</p>
+<p>Observed PowerShell scrollback, 40:00–43:00 (one previously completed run):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Bytes: bytearray(b&#39;\xf0\xad\x8e\xf3X\x02\x00\x00&#39;)</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>X</code></strong> — one byte written as a printable character, not part of the preceding escape.</li>
+<li><strong><code>\x8e</code></strong> — also one byte; <strong><code>8e</code></strong> gives its value in hexadecimal. Its value is outside the ASCII range.</li>
+<li><strong><code>bytearray(b&#39;…&#39;)</code></strong> — Python’s readable display of the byte values. The wrapper and quotation marks are not stored bytes.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">Read the ASCII chart: outside the code, or defined but nonprinting? · 43:20–47:46</h2>
+<p>The class looks up an <a href="https://commons.wikimedia.org/wiki/File:ASCII-Table-wide.svg">ASCII table on Wikimedia Commons</a> (43:48 event). <strong>ASCII</strong> stands for <em>American Standard Code for Information Interchange</em>; the instructor connects the standard to the American National Standards Institute. Read <em>across</em> a row: the headings <strong>Decimal</strong>, <strong>Hex</strong>, and <strong>Char</strong> give two ways of writing one number and the symbol or control it identifies. For example, the row for 88 says 58 in hex and X in the character column. Changing the base used to write the number does not change its meaning.</p>
+<p>ASCII uses seven bits, so the chart ends at 127, not 255. Within those 128 entries, printable characters occupy decimal 32–126: space, punctuation, numeral characters, uppercase letters and lowercase letters. Space has a position and occupies a byte even though it leaves a blank. The first 32 entries and the last entry, 127, are different: they are <strong>control characters</strong>. The instructor recalls typewriters and teletypes used as consoles: a code could ask the equipment to <em>do</em> something rather than put ink on paper. The chart’s backspace and carriage return are examples; start of text and end of text instead mark boundaries in communication.</p>
+<table>
+<thead>
+<tr>
+<th>Byte in the classroom display</th>
+<th>What the chart tells you</th>
+<th>Why it looks that way</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>X</code></td>
+<td>Decimal 88, hex <code>58</code>, uppercase X</td>
+<td>Printable ASCII: Python shows the letter.</td>
+</tr>
+<tr>
+<td><code>\x00</code></td>
+<td>0, <code>[NULL]</code></td>
+<td>ASCII defines the code, but not a printable glyph. Both final zero bytes are present.</td>
+</tr>
+<tr>
+<td><code>\x02</code></td>
+<td>2, <code>[START OF TEXT]</code>; the next row is 3, <code>[END OF TEXT]</code></td>
+<td>It is a communication control, not the printed digit <code>2</code>.</td>
+</tr>
+<tr>
+<td><code>\xf0</code>, <code>\xad</code>, <code>\x8e</code>, <code>\xf3</code></td>
+<td>Decimal 240, 173, 142, 243</td>
+<td>Not on the chart at all. In an eight-bit byte, the leftmost bit is 1; its place alone is worth 128.</td>
+</tr>
+</tbody></table>
+<p>This gives two answers to “there’s no symbol for it.” A zero is <em>in</em> ASCII but has no printable glyph. <strong><code>0x8e</code></strong> is <em>outside</em> ASCII: its bits are <strong><code>10001110</code></strong>. Likewise, the chart’s last row, <strong><code>127</code></strong> (hex <strong><code>7F</code></strong>, <strong><code>[DEL]</code></strong>), is defined but nonprinting. The suggestion in the captions that the larger values exceed 100 is not the deciding test: decimal 101, for example, is on the chart as lowercase e. The boundary is 127/128.</p>
+<p>The instructor calls “print the character if possible, otherwise hex” an imprecise shortcut. It predicts the classroom line, but some nonprinting ASCII values have short escapes. Here is the distinction without using an address or changing any classroom object.</p>
+<p><em>Annotated teaching version — guide-added example and comments; independently executed:</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>controls = bytearray([0, 2, 9, 10, 13, 127])  # Make six bytes, including tab, line feed and carriage return.
+print(controls)                               # Show escapes, not a real tab or line break.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>bytearray(b&#39;\x00\x02\t\n\r\x7f&#39;)</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>ASCII</strong> — seven bits, 128 codes, decimal 0–127; not every code prints a mark.</li>
+<li><strong>Decimal</strong>, <strong>Hex</strong>, <strong>Char</strong> — read across one row: 88, 58, X are three descriptions of the same entry.</li>
+<li><strong>Control characters</strong> — 0–31 and <strong><code>127</code></strong> are defined without printable glyphs; <strong><code>7F</code></strong> is <strong><code>[DEL]</code></strong>.</li>
+<li><strong><code>0x8e</code></strong> / <strong><code>10001110</code></strong> — the bit worth 128 is set, so this byte cannot be a seven-bit ASCII code.</li>
+<li><strong><code>\t</code></strong>, <strong><code>\n</code></strong>, <strong><code>\r</code></strong> — in Python’s bytes display, tab, line feed and carriage return have short spellings rather than hex escapes.</li>
+</ul>
+</section><section id="s-11" class="passage"><h2 class="source-heading">The student’s A–F question: when is a letter a hex digit? · 48:00–53:16</h2>
+<p>A student asks what happens when the printable character <em>itself</em> looks like a hexadecimal digit: would a through f just appear as letters? Yes. The chart shows uppercase A–F at decimal 65–70 (hex 41–46), and lowercase a–f at decimal 97–102 (hex 61–66). Those are printable bytes. The <em>position in the notation</em>, not the shape of the letter, tells you whether it is being used as a hex digit. At 49:00 the chart is visible as an image; the instructor remarks that its text cannot be highlighted there.</p>
+<p>The instructor turns this into an exam-style question in Sublime Text’s plain-text scratch tab: how would you read <strong><code>\xaaa</code></strong>? Start at <strong><code>\x</code></strong>, take exactly the next <strong>two</strong> hex digits, and stop. Those two digits are <strong><code>aa</code></strong>; together they account for the entire byte <strong><code>10101010</code></strong>. There is still a third <strong><code>a</code></strong>, with no escape in front of it. Look up lowercase a on the chart: decimal 97, hex <strong><code>61</code></strong>, bits <strong><code>01100001</code></strong>. A printed letter can represent an entire byte all by itself.</p>
+<table>
+<thead>
+<tr>
+<th>Part of the scratch notation</th>
+<th>How to read it</th>
+<th>Bits stored</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>\xaa</code></td>
+<td>Take <code>aa</code> as two four-bit hex digits: <code>1010</code> then <code>1010</code>.</td>
+<td><code>10101010</code> (170)</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>Read one printable ASCII character, not a third digit of the escape.</td>
+<td><code>01100001</code> (97)</td>
+</tr>
+</tbody></table>
+<p>At 50:00 the scratch line underneath is still being typed. By 50:55 it reads <code>0000000 0000000 10101010</code>. Those first two groups actually have <strong>seven</strong> zeros apiece in the editor; a full zero byte needs eight. Around 50:21 the instructor catches the more important width mistake: a wider container could hold a number written with three hex digits, but one byte cannot consume all three. At 51:00 the ASCII chart is back; at 52:00 the third <strong><code>a</code></strong> is selected, and by 53:00 its full <strong><code>01100001</code></strong> group is selected. These are handwritten notes, not output from running a program.</p>
+<p><em>Annotated teaching version — guide-added, independently executed; isolates just the two bytes in question:</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>pair = bytearray(b&#39;\xaaa&#39;)   # The escape supplies 170; the unescaped a supplies 97.
+print(list(pair))            # Show the two stored integers without character formatting.
+print(pair.hex(&#39; &#39;))         # Show both bytes uniformly as hex, separated by a space.
+print(pair)                  # The same bytes, now in Python’s mixed display.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>[170, 97]
+aa 61
+bytearray(b&#39;\xaaa&#39;)</code></pre></div>
+<p>The scratch tab’s line 4 contains two leading zero escapes and <strong>five</strong> trailing zero escapes around the pair. Read literally as the contents of a bytes literal, that would describe <strong>nine</strong> bytes. The scratch line itself is only a fragment ending with a quote; it was not a newly printed version of the live eight-byte array. The four binary groups on line 5 explain only the start of the fragment.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>\x</code></strong> — notation announcing two hex digits for one byte, not bytes stored for the slash and x.</li>
+<li><strong><code>\xaaa</code></strong> — split after <strong><code>aa</code></strong>: the escape supplies <strong><code>10101010</code></strong>, and the remaining <strong><code>a</code></strong> supplies a second byte.</li>
+<li><strong><code>61</code></strong> / <strong><code>01100001</code></strong> — the hex and eight-bit binary forms of lowercase a, decimal 97. Uppercase A instead has hex value 41.</li>
+<li><strong><code>pair.hex(&#39; &#39;)</code></strong> — makes both byte boundaries visible as <code>aa 61</code>; it does not modify the pair.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">Count the stored bytes, not the escape markers · 53:17–close</h2>
+<p>Returning to PowerShell, the instructor compares the initial all-zero array with the filled one. At first there are eight identical <strong><code>\x00</code></strong> groups. In the filled display, counting hex escapes gives only seven. Look between <strong><code>\xf3</code></strong> and <strong><code>\x02</code></strong>: the capital <strong><code>X</code></strong> is the missing <em>count</em>, not missing data. An escape takes four visible characters to spell one byte; this ordinary printable letter takes just one. Neither the displayed line length nor the number of backslashes tells you the array length.</p>
+<table>
+<thead>
+<tr>
+<th>Position, counting from 1</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Observed spelling</td>
+<td><code>\xf0</code></td>
+<td><code>\xad</code></td>
+<td><code>\x8e</code></td>
+<td><code>\xf3</code></td>
+<td><code>X</code></td>
+<td><code>\x02</code></td>
+<td><code>\x00</code></td>
+<td><code>\x00</code></td>
+</tr>
+<tr>
+<td>Same bytes, all hex</td>
+<td><code>f0</code></td>
+<td><code>ad</code></td>
+<td><code>8e</code></td>
+<td><code>f3</code></td>
+<td><code>58</code></td>
+<td><code>02</code></td>
+<td><code>00</code></td>
+<td><code>00</code></td>
+</tr>
+</tbody></table>
+<p><em>Annotated teaching version — copies the eight observed byte values into a fresh local array. The output below was independently executed, not produced by rerunning the classroom script:</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>sample = bytearray([0xf0, 0xad, 0x8e, 0xf3, 0x58, 0x02, 0, 0])  # Eight values, including X at position five.
+print(len(sample))       # Count stored byte values, regardless of how they print.
+print(sample.hex(&#39; &#39;))   # Use two digits for every byte, including X and both zeros.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>8
+f0 ad 8e f3 58 02 00 00</code></pre></div>
+<p>The class stops after resolving the count. The last captions are a sign-off; the 55:40 frame shows the recording controls, not a new exercise.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>\x00</code></strong> — one zero byte each time it occurs; adjacent identical zeros still occupy separate positions.</li>
+<li><strong><code>\xf3</code></strong>, <strong><code>X</code></strong>, <strong><code>\x02</code></strong> — three consecutive bytes, at positions four, five and six. The letter is not part of either escape.</li>
+<li><strong><code>len(sample)</code></strong> — counts eight stored values; <strong><code>sample.hex(&#39; &#39;)</code></strong> reveals all eight boundaries without looking up any letters.</li>
+</ul>
+</section><section id="s-13" class="passage"><h2 class="source-heading">Syntax to remember</h2>
+<table>
+<thead>
+<tr>
+<th>When you need to…</th>
+<th>Expression to recognize</th>
+<th>What to expect in this lesson</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inspect what an object is, not how it prints</td>
+<td><code>type(b)</code></td>
+<td>With <code>b = &quot;64&quot;</code>, the result is the class <code>str</code>.</td>
+</tr>
+<tr>
+<td>Ask which live object a name refers to</td>
+<td><code>id(obj)</code></td>
+<td>An integer identity, not the numeric value <code>123.45</code>.</td>
+</tr>
+<tr>
+<td>Display an integer in another base</td>
+<td><code>hex(objId)</code> or <code>bin(a)</code></td>
+<td>A string with a prefix; no change to the original number.</td>
+</tr>
+<tr>
+<td>Isolate the second-lowest byte</td>
+<td><code>(objId &amp; 0xff00) &gt;&gt; 8</code></td>
+<td>The mask keeps just that position; shifting moves <code>0xad</code> down into the range of one slot.</td>
+</tr>
+<tr>
+<td>Restore that byte to its place</td>
+<td><code>octet[1] &lt;&lt; 8</code></td>
+<td>Moves <code>0xad</code> back to <code>0xad00</code>. Bitwise OR combines it with the low byte already in <code>mem</code>.</td>
+</tr>
+<tr>
+<td>Read an escaped byte</td>
+<td><code>\xf3X</code> in a bytes display</td>
+<td>Read <code>\xf3</code> first, then <code>X</code>: two bytes, not a three-digit hex number.</td>
+</tr>
+<tr>
+<td>Inspect all bytes in the same notation</td>
+<td><code>octet.hex(&#39; &#39;)</code></td>
+<td>One two-digit hex group per stored byte, including <code>58</code> for the capital <code>X</code>. This is a guide-added inspection aid.</td>
+</tr>
+</tbody></table>
+<p>The prefix <code>0x</code> introduces a hexadecimal integer in Python source. By contrast, <code>\xhh</code> inside a bytes literal consumes two hex digits for one byte. This is why <code>0x3fa</code> is a valid integer even though it cannot fit in one byte slot.</p>
+</section><section id="s-14" class="passage"><h2 class="source-heading">Knowledge check</h2>
+<ol>
+<li>The same script prints <code>123.45</code> again tomorrow, but its <code>obj id:</code> line changes. Which fact stayed the same? What guarantee did Python actually make?</li>
+<li>With <code>a = 64</code> and <code>b = &quot;64&quot;</code>, predict which of <code>print(b)</code>, <code>bin(b)</code>, and <code>bin(int(b))</code> succeeds. Explain the failure without using the phrase “because it’s Python.”</li>
+<li>The classroom ID ends in <code>adf0</code>. What goes into <code>octet[0]</code> and <code>octet[1]</code>? After reconstructing just those two positions, what does <code>mem</code> hold?</li>
+<li>In <code>\xf3X\x02</code>, how many bytes are represented? Why does each get its particular spelling? Would counting backslashes find all the bytes?</li>
+<li>Read <code>\xaaa</code> inside a bytes literal from left to right. Give the bytes as two-digit hex groups. How would you tell whether a <em>display</em> or the <em>array</em> had changed?</li>
+</ol>
+</section><section id="s-15" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>The float’s <strong>value</strong> stayed the same. The program can receive different identities in different processes, even when the source and numeric value are unchanged. Identity is stable during one object&#39;s lifetime, not across launches. A repeated address would not entail that the original object survived.</li>
+<li><code>print(b)</code> displays <code>64</code> without quotation marks. <code>bin(b)</code> raises <code>TypeError</code>: two characters that look numeric do not supply an integer to <code>bin</code>. <code>int(b)</code> first parses the text as the decimal integer 64; the outer <code>bin</code> then returns the string <code>&#39;0b1000000&#39;</code>. None of these calls rebinds <code>b</code>.</li>
+<li>Slot 0 holds <code>0xf0</code>; slot 1 holds <code>0xad</code>. In the reverse direction, start with <code>0xf0</code>, shift <code>0xad</code> left eight places to <code>0xad00</code>, and combine their disjoint bit positions: <code>0xadf0</code>. The program chose the low byte first; this example alone does not establish the host&#39;s native byte order.</li>
+<li>Three bytes: <code>f3</code>, <code>58</code>, <code>02</code>. <code>f3</code> is outside ASCII; <code>58</code> is printable capital <code>X</code>; <code>02</code> is the ASCII control STX (start of text). Two have hex escapes and one does not. Counting only the escapes loses the printable byte.</li>
+<li><code>aa 61</code>. The escape consumes <strong>exactly two hex digits</strong>. The third <code>a</code> is an ordinary lowercase letter. To compare contents rather than punctuation, check <code>len(octet)</code> and <code>octet.hex(&#39; &#39;)</code>: they give the count and one unambiguous group per byte.</li>
+</ol>
+</section><section id="s-16" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in the classroom example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Name / binding</td>
+<td>An assignment associates <code>obj</code> with a float object. A name is not a box containing a machine address you can portably read.</td>
+</tr>
+<tr>
+<td>Object identity</td>
+<td>What distinguishes this live object from others. <code>id()</code> exposes it as an integer. Two names may refer to the same object.</td>
+</tr>
+<tr>
+<td>Value / representation</td>
+<td><code>64</code> is an integer value; decimal <code>64</code> and binary <code>0b1000000</code> can name that same integer. A representation is a way of showing something, not necessarily its storage layout.</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>The kind of object, constraining what its values mean and which operations apply. The instructor connects type to the size and organization of storage; not every object of a type has the same total size.</td>
+</tr>
+<tr>
+<td>Literal / radix point</td>
+<td>Source notation for a value. <code>123.45</code> is a float literal; its point separates the whole and fractional portions. Quotes make <code>&quot;64&quot;</code> text instead.</td>
+</tr>
+<tr>
+<td>Bit, nibble, byte (octet)</td>
+<td>One binary digit, four bits, and eight bits respectively. One hex digit names a nibble; two name a full byte.</td>
+</tr>
+<tr>
+<td>Mask / shift</td>
+<td>A bitwise AND selects positions, and a shift moves them. Together these let each indexed byte hold its part of a wider integer.</td>
+</tr>
+<tr>
+<td>Contiguous storage</td>
+<td>The array’s <strong>data bytes</strong> occupy consecutive positions. This does not make the identity of the <code>bytearray</code> object the address of its first data byte.</td>
+</tr>
+<tr>
+<td>Little-endian order</td>
+<td>Store the least significant byte first. The explicit assignments in this example produce that ordering.</td>
+</tr>
+<tr>
+<td>ASCII / control character</td>
+<td>A seven-bit character code. Some values name controls such as NUL, STX and DEL rather than printable marks. Values above 127 are outside ASCII.</td>
+</tr>
+<tr>
+<td>Escape / printable character</td>
+<td><code>\x02</code> spells one byte using an escape; <code>X</code> shows one byte as a glyph. Neither spelling takes extra space <strong>in the array</strong>.</td>
+</tr>
+<tr>
+<td>REPL</td>
+<td>The interactive read–evaluate–print loop. It echoes the representation of expression results; assigning a name alone produces no result line.</td>
+</tr>
+</tbody></table>
+<p><strong>Supplemental references</strong> (not records of classroom activity): <a href="https://docs.python.org/3/library/functions.html">Python built-in functions: <code>id</code>, <code>bin</code>, <code>int</code>, <code>print</code>, <code>type</code></a>; <a href="https://docs.python.org/3/library/stdtypes.html#binary-sequence-types-bytes-bytearray-memoryview">Python bytes and bytearray</a>; <a href="https://www.rfc-editor.org/rfc/rfc20.html">RFC 20: ASCII format for network interchange</a>.</p>
+</section><section id="s-17" class="passage"><h2 class="source-heading">Historical screen-code appendix</h2>
+</section><section id="s-18" class="passage"><h3 class="source-heading"><code>jstruct.py</code> · reading the classroom file, not rerunning it</h3>
+<p><strong>Assembled visual reconstruction, not a saved-file claim.</strong> The opening at 05:00 supplies lines 1–30; the lower view at 48:00 supplies the remainder and overlaps the masks, array print and start of the reconstruction. The editor shows a modification indicator. These compatible views do not prove there were no edits between them or that the open buffer exactly matches the earlier launched file. <strong>Left-hand numbers are the editor gutter, not Python to type.</strong> Long lines may wrap in print without acquiring a new gutter number. Line 2 runs off the editor’s right edge; the bracketed words mark unavailable text.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1  &quot;&quot;&quot;
+ 2  Note: The Python language specification only guarantees that id() returns a unique and constant[remainder not visible]
+ 3  &quot;&quot;&quot;
+ 4
+ 5  import sys
+ 6  import ctypes
+ 7
+ 8  idSize = (sys.maxsize.bit_length() + 1)
+ 9  print(f&quot;Python ID size: {idSize} bits&quot;)
+10
+11  octet = bytearray(int(idSize/8))
+12  print(f&quot;Bytes: {octet}&quot;)
+13
+14  obj = 123.45
+15  objId = id(obj)
+16  print(f&quot;obj id: {hex(objId)}&quot;)
+17
+18  octet[0] = objId &amp; 0xff
+19  octet[1] = (objId &amp; 0xff00) &gt;&gt; 8
+20  octet[2] = (objId &amp; 0xff0000) &gt;&gt; 16
+21  octet[3] = (objId &amp; 0xff000000) &gt;&gt; 24
+22  octet[4] = (objId &amp; 0xff00000000) &gt;&gt; 32
+23  octet[5] = (objId &amp; 0xff0000000000) &gt;&gt; 40
+24  octet[6] = (objId &amp; 0xff000000000000) &gt;&gt; 48
+25  octet[7] = (objId &amp; 0xff00000000000000) &gt;&gt; 56
+26
+27  print(f&quot;Bytes: {octet}&quot;)
+28
+29  mem = octet[0]
+30  mem |= octet[1] &lt;&lt; 8
+31  mem |= octet[2] &lt;&lt; 16
+32  mem |= octet[3] &lt;&lt; 24
+33  mem |= octet[4] &lt;&lt; 32
+34  mem |= octet[5] &lt;&lt; 40
+35  mem |= octet[6] &lt;&lt; 48
+36  mem |= octet[7] &lt;&lt; 56
+37  print(hex(mem))
+38
+39  back = ctypes.cast(mem, ctypes.py_object).value
+40
+41  print(back)
+42  print(type(back))</code></pre></div>
+<p><strong>Reading the groups.</strong> Lines 8–16 establish the example’s width, allocate zeroed storage, and print the float object’s identity. Lines 18–27 replace the eight slots with bytes of that <strong>integer</strong>, lowest first. Lines 29–37 reverse the arithmetic: reposition each byte and combine the results, then display the integer in hex. Lines 39–42 are a historical, implementation-specific step, not conversion of a binary64 payload. The separately observed 02:16 scrollback ends in <code>0x258f38eadf0</code>, <code>123.45</code> and <code>&lt;class &#39;float&#39;&gt;</code>. No live-memory cast is needed to verify the preceding arithmetic; the saved address must not be used as a pointer in a new run.</p>
+</section><section id="s-19" class="passage"><h3 class="source-heading">The <code>3fa</code> scratch tab · paper-and-pencil reasoning in an editor</h3>
+<p>At 30:00 the class is testing whether three hex digits can describe one byte slot. These are <strong>plain-text scratch lines</strong>, not Python instructions or console results:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>1  3fa
+2  001111111010</code></pre></div>
+<p>At 53:00 the same tab shows a different state. Rows 2–3 are blank. Line 4 is a fragment with a closing quote, not a complete bytes literal; row 5 is a partial manual expansion, not the output of converting the entire row.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>1  3fa
+2
+3
+4  \x00\x00\xaaa\x00\x00\x00\x00\x00&#39;
+5  0000000 0000000 10101010 01100001</code></pre></div>
+<p>The first two groups on line 5 visibly have fewer than eight zero digits; a full-width rendering of either zero byte is <code>00000000</code>. The useful distinction is in the next two groups: <code>10101010</code> for <code>\xaa</code>, then <code>01100001</code> for literal <code>a</code>. If line 4’s body is interpreted separately as bytes, it has <strong>nine</strong>, not eight: two zero bytes, <code>aa</code>, <code>61</code>, and five more zero bytes. This hand-edited hypothetical is not a new run of the original eight-slot program.</p>
+</section><section id="s-20" class="passage"><h3 class="source-heading">Python prompt · the failure and the recovery in one terminal view</h3>
+<p>At 39:00 PowerShell contains a Python REPL. This <strong>observed scrollback excerpt</strong> starts after the two names have been set. Only lines beginning with <code>&gt;&gt;&gt;</code> were inputs; do not type the prompt marks or the returned lines. The fresh prompt after the exception is why the instructor could test the next expression without restarting.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&gt;&gt;&gt; bin(a)
+&#39;0b1000000&#39;
+&gt;&gt;&gt; bin(b)
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+TypeError: &#39;str&#39; object cannot be interpreted as an integer
+&gt;&gt;&gt; int(b)
+64
+&gt;&gt;&gt; bin(int(b))
+&#39;0b1000000&#39;
+&gt;&gt;&gt; type(a)
+&lt;class &#39;int&#39;&gt;
+&gt;&gt;&gt; type(b)
+&lt;class &#39;str&#39;&gt;
+&gt;&gt;&gt; print(a)
+64
+&gt;&gt;&gt; print(b)
+64</code></pre></div>
+<p>Read the quotation marks as evidence: the two successful binary conversions returned strings, the integer conversion returned a number, and the last two lines of output look alike because they were written by <code>print</code>.</p>
+</section><section id="s-21" class="passage"><h2 class="source-heading">Micro-Learning Insights</h2>
+<p><em>Removable recall sheet • Session 34</em></p>
+<ul>
+<li><strong>Find the line that produced the mystery number.</strong> At 05:00, <code>objId = id(obj)</code> is followed by <code>hex(objId)</code> inside a print. The first operation asks <em>which object</em>; the second changes only how the answer looks. Neither extracts floating-point digits from <code>123.45</code>.</li>
+<li><strong>Use the warehouse question both ways.</strong> The bin location tells a picker where to go; it does not tell you whether the bin holds cookies or keys. Ask whether a number in the program names the location or describes the item.</li>
+<li><strong>Treat a fresh ID as ordinary, not random.</strong> Do not use a change of address between runs as evidence that the float changed, the source was edited, or <code>id()</code> is a random-number generator.</li>
+<li><strong>Name the unit before allocating.</strong> The width reported in the classroom is 64 <strong>bits</strong>; <code>bytearray</code> takes a count of <strong>bytes</strong>. The result starts with eight zero-valued slots, not 64 slots or eight printable zero characters.</li>
+<li><strong>Use one byte to check both directions.</strong> Slot 1 holds <code>ad</code>. When unpacking the ID, move that byte down eight bits; when rebuilding the integer, move it back up eight. If your low pair does not end in <code>adf0</code>, inspect the order.</li>
+<li><strong>Do not diagnose type from printout alone.</strong> Both <code>print(a)</code> and <code>print(b)</code> display <code>64</code>. At the REPL, compare <code>type(a)</code> and <code>type(b)</code> before deciding whether <code>bin</code> can use the object.</li>
+<li><strong>Advance one token, not one glyph.</strong> In <code>\xf3X</code>, consume exactly <code>\xf3</code>, then consume <code>X</code>. In <code>\xaaa</code>, the same rule gives <code>aa</code> followed by <code>61</code>. Neither example needs another backslash to mark the printable byte.</li>
+<li><strong>Ask two questions of an ASCII chart.</strong> Is the byte in the seven-bit range? If yes, is it printable? <code>f3</code> fails the first test, <code>02</code> fails the second, and <code>58</code> passes both. The class’s <em>ASCII TABLE</em> displayed decimal, hex and character columns for precisely this lookup.</li>
+<li><strong>Keep storage and display separate when counting.</strong> The final array has eight bytes even though the displayed spellings have different lengths. For a self-check, compare <code>len(octet)</code> with the number of groups in <code>octet.hex(&#39; &#39;)</code>, not the number of <code>\x</code> prefixes.</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

@@ -1,0 +1,472 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 28 · Bits Trust and Program Interfaces · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 28</div><header class="reader-head"><span class="eyebrow">Session 28 · Comprehensive</span><h1>Bits Trust and Program Interfaces</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_28_Bits_Trust_and_Program_Interfaces_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_28_Bits_Trust_and_Program_Interfaces_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> </div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">What do these bits mean?</option><option value="s-2">1 · What problem are you preparing to solve? 0:00:00–0:12:12</option><option value="s-3">An adviser, a program, and a mismatch</option><option value="s-4">Security today, security tomorrow</option><option value="s-5">2 · Start with the sprint, then generalize 0:12:13–0:20:01</option><option value="s-6">How many behaviors can a black box have?</option><option value="s-7">How many boxes? • save as boxes.py</option><option value="s-8">3 · How should data be arranged for the work? 0:20:01–0:30:21</option><option value="s-9">4 · Build the word before building the ledger 0:30:22–0:35:59</option><option value="s-10">5 · “I thought I gave you the $200 itself” 0:36:00–0:49:35</option><option value="s-11">What if the check value matches?</option><option value="s-12">6 · Linked history is not the same as trusted history 0:49:35–0:58:02</option><option value="s-13">Could I call a grade record Ethereum?</option><option value="s-14">7 · Choose an interface before choosing a language 0:58:03–1:16:00</option><option value="s-15">What transfers from Python to C?</option><option value="s-16">8 · Show the destination, then choose what to open up 1:16:00–1:22:59</option><option value="s-17">9 · How does Unix know what kind of file this is? 1:23:01–1:28:54</option><option value="s-18">A signature without a filename clue • save as signature.py</option><option value="s-19">What language is the tool itself written in?</option><option value="s-20">10 · Calling a program is not calling a function 1:28:54–1:36:01</option><option value="s-21">A child program without a second terminal • save as exchange.py</option><option value="s-22">11 · What makes a measurement useful? 1:36:01–1:44:18</option><option value="s-23">12 · What can a device do, and what do we actually know? 1:44:19–1:53:47</option><option value="s-24">The ceiling box, the thermostat, and the reported smoke detector</option><option value="s-25">Syntax and interfaces to remember</option><option value="s-26">Knowledge check</option><option value="s-27">Answer key</option><option value="s-28">Library of definitions</option><option value="s-29">Historical screen record: a resource, not a code listing</option><option value="s-30">Micro-Learning Insights — removable appendix</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=28">Search session 28</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">What do these bits mean?</h1>
+<p>CSCS1240F26 · Session 28 · Worked teaching companion</p>
+<p>A student asks what actually passes between two people when one pays the other digitally. Sending a copy of the bits for 200 does not erase the sender&#39;s copy. Nor does seeing those bits tell the recipient who sent them, whether they were entitled to spend anything, or even whether 200 is a price. Those are separate questions about <strong>representation</strong>, <strong>integrity</strong>, and <strong>trust</strong>. Keep them separate and the later discussions of GPS units, file types, and programs exchanging data become easier to follow.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Representation</strong> — the rule that makes a bit pattern mean an amount, a grade, or something else.</li>
+<li><strong>Integrity</strong> — whether a record or history still matches what was recorded or independently expected.</li>
+<li><strong>Trust</strong> — why a person or program should accept a record or a particular version of history.</li>
+</ul>
+<p><strong>How to use this companion.</strong> Read the discussions in class order. The timestamps are elapsed recording times. The worked checks give independently tested examples for ideas that were discussed but not run on screen; the screen record explains exactly what the pictures establish.</p>
+<p><strong>Recording and coverage.</strong> <a href="https://www.youtube.com/watch?v=kkYVXBrP4c8">CSCS1240F26 28, JoesTA</a>. The automatic English transcript contains 3,053 cues, starting at 0:00:00.08; its last cue ends at 1:53:48.48, slightly beyond the video duration of 1:53:47.15. The 123 full-screen samples include every whole minute from 0:00:00 through 1:53:00, eight additional discussion targets, and 1:53:46. A screen sample is not continuous footage. No classroom code listing, shell invocation, or program output was recoverable from these samples. Speaker names and caption spellings are not assumed where unclear.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">1 · What problem are you preparing to solve? 0:00:00–0:12:12</h2>
+</section><section id="s-3" class="passage"><h3 class="source-heading">An adviser, a program, and a mismatch</h3>
+<p>The instructor put an informal conversation on the record because it could help students who were not in the room. Spring registration had opened. A student choosing classes could use the registration fair, register online, or consult their assigned adviser. But the person on the roster might not be the best match for the student&#39;s current goal. A computing instructor&#39;s advising roster might be full; a student who started undecided might have changed programs without a corresponding adviser change. The useful step was to check the actual assignment, not assume that a change of major had updated everything.</p>
+<p>The instructor suggested contacting the enrollment advising center in the commons or by email to request a particular adviser, and offered informal advice regardless of the assignment. For a student whose interests cross two fields, ask whether directed studies could fit <em>before</em> assuming transfer is the only choice. These were options discussed that semester, not guarantees of approval or a statement of current registration policy.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li>Assigned adviser — check whether this person still matches the program and goal you have now.</li>
+<li>Directed studies — a possible way to combine interests, subject to the program&#39;s rules and advising review.</li>
+</ul>
+</section><section id="s-4" class="passage"><h3 class="source-heading">Security today, security tomorrow</h3>
+<p>Does cybersecurity belong with computer science or with IT? The instructor initially answered “computer science,” then revised the answer after listening to a student. Think of the person who keeps a service running today: they patch systems, replace failed components, monitor for problems, and respond to incidents. Now think of someone asking whether tomorrow&#39;s systems could protect information differently. Both are doing security work. “Today” versus “tomorrow” distinguishes the <em>problem each person is tackling</em>, not two mutually exclusive professions.</p>
+<p>A student then asked what happens if encryption stops working. The instructor turned the question around: is a particular protection becoming <strong>ineffective</strong>, or has keeping information secret become <strong>unnecessary</strong>? Those are not the same future. A fingerprint, suggested in the discussion, can help answer <em>who is this?</em> It does not by itself stop someone reading a message in transit. The class raised future computing power, AI, and quantum computing as possibilities, not demonstrations of a machine that can defeat every protection. The instructor&#39;s historical cat-and-mouse analogy explained why defenders revise designs; it did not establish a date when encryption will become obsolete.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Ineffective</strong> — the need remains, but the chosen protection no longer meets it.</li>
+<li><strong>Unnecessary</strong> — a stronger claim: the problem itself no longer needs that protection.</li>
+<li>Authentication versus confidentiality — recognizing a person is not the same as concealing their message.</li>
+</ul>
+<p>The hypothetical future led to cryptocurrency. Was each coin a strong cipher? A peer mentioned transactions, blocks, and verification. Rather than settle for a definition containing equally unfamiliar words, the instructor set that question aside long enough to explain <em>how</em> the class might reason its way to an answer.</p>
+</section><section id="s-5" class="passage"><h2 class="source-heading">2 · Start with the sprint, then generalize 0:12:13–0:20:01</h2>
+<p>A student had finished a sprint in a parking lot and wanted to know how far they had run. Imagine a wrist device: press at the start, record a GPS position; press at the finish, record another. Now the distance formula has a job to do. The student wasn&#39;t asking to memorize another formula. They wanted to connect a physical question to inputs a machine could store and an answer it could compute. No coordinates, measured distance, or device run were supplied.</p>
+<table>
+<thead>
+<tr>
+<th>Stage in the proposed design</th>
+<th>What it contributes</th>
+<th>What it cannot establish alone</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start press</td>
+<td>First position; defines one endpoint.</td>
+<td>The route the runner will follow.</td>
+</tr>
+<tr>
+<td>Finish press</td>
+<td>Second position; gives a pair to compare.</td>
+<td>Whether the runner went straight, curved, or doubled back.</td>
+</tr>
+<tr>
+<td>Calculate</td>
+<td>In a common flat coordinate system, square the change along each axis, add those squares, and take the square root.</td>
+<td>Raw latitude/longitude differences are not distances in meters; real GPS positions need a suitable geographic calculation or projection.</td>
+</tr>
+</tbody></table>
+<p>A counterexample makes the measurement issue clear: finish where you started and endpoint separation is zero, even if the sprint was a lap. If the demanded output is <em>distance traveled</em>, the design may need intermediate measurements. That is a guide clarification, not a device the class built.</p>
+<p>The instructor used the student&#39;s idea to argue for numerical methods before, or in closer contact with, abstract calculus. A computer works with finite representations; measured positions can be noisy and real data seldom fit the neat functions of a textbook exercise. The suggestion was to start with what the computer can do to particular numbers, ask where that approach fails, and then generalize. Calculus and clean worked examples still have a purpose. A clean case is a reference against which you can diagnose a messy one. It was a curricular proposal, not an announcement that a degree requirement had changed.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li>Endpoint separation — answers how far apart two positions are; it does not necessarily measure the path.</li>
+<li>Numerical analysis — the concrete question is how to get a useful answer from the numbers a machine can represent, including their limitations.</li>
+<li>Computer as tool — a person can reason about the problem unaided; simulation, calculation, and visualization make ideas easier to test.</li>
+</ul>
+</section><section id="s-6" class="passage"><h3 class="source-heading">How many behaviors can a black box have?</h3>
+<p>Recall the earlier one-input box. Feed in a zero or a one. If you can predict what comes out for both inputs, you know its entire behavior under the class&#39;s assumptions. Adding an input wire doubles the number of input patterns. The class had found four different one-input boxes and sixteen two-input boxes. For three inputs the instructor gave only the hint “powers of two.” The following worked check derives the answer rather than crediting it to the lecture.</p>
+</section><section id="s-7" class="passage"><h3 class="source-heading">How many boxes? • save as <code>boxes.py</code></h3>
+<p>Annotated teaching version — guide-added code and comments; not a classroom run.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>for inputs in (1, 2, 3):          # Try one, two, then three binary input wires.
+    rows = 2 ** inputs            # Each additional wire doubles the input patterns.
+    boxes = 2 ** rows             # Choose a 0 or a 1 independently for each row.
+    print(inputs, rows, boxes)    # Display wires, rows per table, different functions.</code></pre></div>
+<p><code>python boxes.py</code> — independently verified output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>1 2 4
+2 4 16
+3 8 256</code></pre></div>
+<p>With one input, fix the row order as 0, then 1. The four possible output columns are <code>00</code>, <code>01</code>, <code>10</code>, and <code>11</code>: always off, copy the input, invert it, always on. With two inputs, one particular box has <strong>four rows</strong>, not sixteen; sixteen counts the different boxes you could build. This assumes a deterministic, memoryless box with one binary output. It is a counting argument, not a practical instruction to enumerate a million-input device.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>rows</code></strong> — counts the distinct input patterns one box must handle.</li>
+<li><strong><code>boxes</code></strong> — counts the possible complete output columns for those same rows.</li>
+</ul>
+<p>In general, for <em>n</em> binary inputs, there are 2ⁿ input rows. There are two choices for the output of <em>each</em> row, so the number of complete Boolean functions is 2 raised to the power of 2ⁿ. The instructor&#39;s million-input thought experiment highlights a distinction: a rule can describe a space too large to list, even by machine. Neural networks were mentioned as a possible connection; no network was constructed.</p>
+</section><section id="s-8" class="passage"><h2 class="source-heading">3 · How should data be arranged for the work? 0:20:01–0:30:21</h2>
+<p>The student had watched singly linked, doubly linked, and circular lists being explained. The class&#39;s fruit example and a mention of heaps had raised a better question than “Can I implement one?”: <em>given my own problem, which operations should be easy?</em> A forward link helps when you need the next item; a backward link matters if you must move the other way; a circular connection changes what signals the end of a traversal. These contrasts explain the student&#39;s question. No heap-versus-list benchmark or new fruit implementation was demonstrated.</p>
+<p>The instructor placed a data structures course after basic programming: once you can sequence statements, select with an <strong><code>if</code></strong>, and repeat with a loop, you can apply those operations to organized collections. Discrete mathematics supplies another way to describe collections and relationships; the class already knew Python sets, lists, and tuples. They are not interchangeable just because they all collect things. The aim is to choose a representation for the work, not to memorize an inventory of containers.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>if</code></strong>, sequence, loop — ways to decide, order, and repeat the work done to stored data.</li>
+<li>Data structure versus algorithm — how the items are arranged versus what steps you perform on them.</li>
+<li>Clean versus messy problem — use the clean case to learn what should happen, then identify which assumptions fail on your own data. The instructor&#39;s imaginary bridge would not behave like every tidy physics exercise.</li>
+</ul>
+<p>The instructor described a common curriculum they had encountered: several calculus courses, linear algebra and differential equations, with numerical methods later. A weekend search had not turned up their preferred alternative; that was a report of a search, not proof no such program exists. A student&#39;s memory of mostly learning typing in school brought up ACM&#39;s work on K–12 computing education. The instructor did not verify a publication date or adoption rate. The larger question was <em>what is education for?</em> Factory work joining the same two widgets on time illustrated training for a known job. Farming, taxes, and life outside work illustrated problems whose inputs aren&#39;t conveniently specified. The class&#39;s analogy to refactoring was about reorganizing education around those needs, not discarding everything previously learned.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li>ACM — Association for Computing Machinery; cited in discussion of school computing education, not as proof of a local requirement.</li>
+<li>Widget analogy — meeting a repeatable production target is useful but does not teach every form of judgment.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">4 · Build the word before building the ledger 0:30:22–0:35:59</h2>
+<p>When the class returned to blockchain, the instructor asked for everyday uses of <em>block</em> and <em>chain</em>. A city block, a building block, and blocking an opponent do not have one technical meaning. Which sense helps with data? A student offered “some fundamental piece of something.” A bracelet connects links; a chain to tow a truck connects links for a different purpose. The material is not what transfers. The useful idea is that separate pieces stand in a relationship.</p>
+<p>At first, students suggested whole computers or the currencies themselves as the pieces. The instructor moved down a level: here the piece is a <strong>group of bits</strong>. A byte is one possible group; the term <strong>block</strong> does not promise every group is one byte or has any particular length. Link successive groups, and you can represent what was recorded at different times. This is a starting model. It does not yet explain who may add a record or why anyone should believe its history.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Group of bits</strong> — the data-level unit in the analogy, not a physical computer or a coin.</li>
+<li><strong>Block</strong> — a group treated as one unit; <strong>chain</strong> — relationships among units, not a guarantee that a record is true.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">5 · “I thought I gave you the $200 itself” 0:36:00–0:49:35</h2>
+<p>A receipt saying someone gave you $200 is paper. Stealing the receipt does not put $200 in the thief&#39;s hand. But what makes the cash itself acceptable? A recipient checks physical features and relies on others to accept the notes. Cash can be stolen or counterfeited; paper was never a perfectly secure baseline. Digital currency changes the engineering problem. It does not invent the need for trust or guarantee anonymity.</p>
+<p>The student&#39;s objection is worth following in order. The instructor first sent a group of bits that meant <strong>100 in decimal</strong>. Making a copy left two identical encodings of 100. Then the instructor explicitly switched to <strong>200</strong> for a different experiment: the recipient changes a receipt to 300 and claims the other person still owes 100. “I thought that I gave you the $200 itself,” the student objects. Both people are reasoning sensibly, but about different objects: one about a payment, the other about a record that purports to describe it.</p>
+<table>
+<thead>
+<tr>
+<th>Classroom move</th>
+<th>What changes</th>
+<th>What does not follow</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Copy the bits for 100.</td>
+<td>Another copy exists.</td>
+<td>The sender has not thereby transferred ownership or created a second valid spend.</td>
+</tr>
+<tr>
+<td>Write 300 on a receipt for 200.</td>
+<td>The recipient&#39;s local story now differs by 100.</td>
+<td>The payer does not acquire a new debt just because that record was edited.</td>
+</tr>
+<tr>
+<td>Record “you give me $200 today; I give you $50 tomorrow.”</td>
+<td>A series of records can retain amounts, direction, parties, and time.</td>
+<td>It is not the same thing as overwriting the first amount with the second.</td>
+</tr>
+<tr>
+<td>Later claim a previous block said 500 rather than 200.</td>
+<td>A competing version of the past is proposed.</td>
+<td>The rest of the participants need not accept that history.</td>
+</tr>
+</tbody></table>
+<p>The detour through gold, paper dollars, and Fort Knox asked what a holder trusts if not everyone demands redemption at once. The instructor provisionally entertained a question about inflation, then left the economics unresolved. Do not infer that fiat dollars are promises of gold or that inflation is simply the ratio of banknotes to gold reserves. For the ledger question the useful point is simpler: a representation has value in part because of the institutions, rules, and people that accept it.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>100 in decimal</strong> — a copying example, not the initial balance of the later transaction.</li>
+<li><strong>200</strong> — original example payment; 300 and 500 are different proposed alterations, not successive legitimate balances.</li>
+<li>Transaction record — might identify parties, time, and amount; comparing names on a record alone does not authenticate either party.</li>
+</ul>
+</section><section id="s-11" class="passage"><h3 class="source-heading">What if the check value matches?</h3>
+<p>The student wanted to know what prevented them from changing bits on their own machine. Nothing in the idea of a bit prevents a local edit. The stronger question is whether that edit will be <em>accepted elsewhere</em>. Someone suggested adding a checksum. Like checking paper, ink, and the thread embedded in a note, this gives the recipient something to test. It helps if the data change while the expected value stays put. But if both the data and the check value come from the same untrusted copy, agreement may show only that the pair is internally consistent.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li>Checksum — recompute a value from the data and compare; ask where the expected value came from.</li>
+<li>Local edit versus accepted spend — changing your copy is easy; it does not decide what counts as the shared record.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">6 · Linked history is not the same as trusted history 0:49:35–0:58:02</h2>
+<p>A learner supplied a better analogy from familiar work: use <strong><code>git log</code></strong> to look back through commits, or check out an earlier state. A commit ID looks arbitrary, but Git computes it from the commit object; a commit also records its parent or parents when it has them. If an earlier commit is replaced and later commits are rebuilt on that different parent, the new history has different IDs. Compare two supposed copies at the same point and the discrepancy becomes visible. Merely creating a new commit legitimately also changes the tip. A difference is a reason to investigate, not a verdict about who deceived whom. No repository was cloned or edited on screen in this lesson. <a href="https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F">Supplemental: Git&#39;s snapshots and integrity checks</a>.</p>
+<p>The instructor proposed an independent person checking the whole chain. Agreement gives more confidence than consulting only the file you already doubt. A student immediately found the next question: <em>who trusts the third party?</em> A blockchain system adds rules about valid records and accepted histories. In a distributed system, peers need a way to agree. Hash links help expose changes; by themselves they do not confer authority, hide contents, or make an external claim true. The instructor said “be as sure as we can,” not “impossible to alter.” Smart contracts and proof of work were named, not implemented or required of every chain. See <a href="https://csrc.nist.gov/pubs/ir/8202/final">NIST&#39;s Blockchain Technology Overview</a> for the distinction between a tamper-evident ledger and its consensus mechanism.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>git log</code></strong> — familiar history-viewing command a student suggested; no classroom invocation or output was captured.</li>
+<li>Commit ID — computed identifier; a different valid commit is a different object, not the same commit with an arbitrary new name.</li>
+<li>Independent comparison — can uncover disagreement; deciding which history to accept requires more than a matching local check value.</li>
+</ul>
+</section><section id="s-13" class="passage"><h3 class="source-heading">Could I call a grade record Ethereum?</h3>
+<p>The next question exposed a different uncertainty: where in a group of bits does it say which coin it is? The instructor answered on two levels. The physical pattern has bits in a particular order. The reader applies a format that says what fields in that order mean. A student compared it to a word spelled identically in different languages. A type or format field can help choose the reader, but writing “Bitcoin” on a grade record cannot make it a valid Bitcoin transaction.</p>
+<p>The teacher&#39;s example was a transcript: <strong>A, B, A+, B minus</strong>. Read those bits under some other scheme and the would-be amount field might instead be an F in the grade scheme. No actual encoding or conversion between grades and money was specified. When the student imagined giving someone a fake coin, the instructor asked “Will they accept it?” and “Did you win or lose?” You cannot infer a gain from a different label when neither the value nor acceptance has been established. The student said they still didn&#39;t see the connection. A useful way back in: a file reader can accept a sequence of bytes as text even though an image decoder rejects the very same bytes. Neither reader changes a single byte. The utility discussed later applies that idea to real files.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>A, B, A+, B minus</strong> — the same-bit-pattern thought experiment, not a grade-to-currency exchange rate.</li>
+<li>Format — determines how to interpret fields; validation — determines whether the resulting record satisfies the system&#39;s rules.</li>
+</ul>
+</section><section id="s-14" class="passage"><h2 class="source-heading">7 · Choose an interface before choosing a language 0:58:03–1:16:00</h2>
+<p>The student had more interesting problems than time and returned to the sprint. Could a microcontroller they already owned and a purchased GPS module become a prototype? Numerical analysis is part of that project, the instructor said, but the larger skill is breaking a need into parts and deciding how to represent each part. The video shared in Discord prompted the instructor to distinguish computer science from coding. Code expresses an idea so a machine can carry it out; the idea about what is worth measuring and which inputs would suffice comes first. The instructor had seen the beginning of the linked video, not necessarily all of it.</p>
+<p>Treat the GPS unit temporarily as a <strong>black box</strong>. The student need not first learn how satellite positions are calculated. They <em>do</em> need to know what inputs the unit accepts, what outputs it produces, and how the controller should interpret the bits it receives. Outputs of one component are inputs to the other. Start with one successful exchange, then look for what transfers to another sensor. The instructor&#39;s informal word “triangulation” wasn&#39;t a position calculation performed in class; GPS positioning uses estimated ranges, not simply angles. No device protocol or connector was identified.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Black box</strong> — leave the internal mechanism aside for a stated purpose; do not leave the interface unspecified.</li>
+<li>Sprint prototype — personal motivation for choosing and testing an interface, not a completed device or a graded assignment.</li>
+<li>Failed experiment — can reveal a wrong assumption; a project needn&#39;t already promise a marketable product for investigating it to teach something.</li>
+</ul>
+</section><section id="s-15" class="passage"><h3 class="source-heading">What transfers from Python to C?</h3>
+<p>“Which is the best language?” drew a practical answer: the one you know well. That is a starting point, not a rule to ignore a device&#39;s runtime or timing limits. For the imperative styles the class knew in C, C++, Java, Python, and Lua, trace the same operations: evaluate an expression to get a value; ordinarily execute statements in sequence; select a block with <strong><code>if</code></strong>; return to a block in a loop if the condition calls for another pass. The spelling varies; the decisions about data and control still have to be made. A block of statements here is <em>not</em> a blockchain block.</p>
+<p>The instructor had once dismissed Python, then discovered which tedious work it could save. A student replied that doing something the tedious way can still buy <em>understanding</em>. Learning C may pay off when reading an existing C program or working close to microcontroller hardware. By contrast, keeping sprint progress in flat files or a database need not be hand-built at that level. It is possible to split the project: choose a suitable tool for moving bits to and from a device, then another for storing and comparing results. The lesson did not settle on a device, storage schema, or programming language for the finished product.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>if</code></strong> — select which statements execute; a loop repeats a sequence instead of selecting it only once.</li>
+<li>Embedded work — low-level detail may be the lesson or a hardware requirement. For bookkeeping, the same detail may just cost time.</li>
+<li>Language choice — separate “can express this algorithm” from “fits this device, existing code, and programmer.”</li>
+</ul>
+<p>C++ supplied a historical example. Its name plays on the C increment operator <strong><code>++</code></strong>. Classes and methods let a programmer express relationships that could be built more manually in C with structures and function pointers. The instructor found constructing such machinery instructive, not something they wanted to repeat every time. One correction matters if you try switching compilers: C and C++ share much syntax, but C++ is <strong>not</strong> a strict superset of C. Valid C source is not guaranteed to be valid C++ source. The session did not show either compiler running.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>++</code></strong> — increment in C; wordplay in the name C++, not a claim that C++ accepts every C program.</li>
+<li>Class and method — explicit language support can replace repeated manual setup without changing the underlying problem you are solving.</li>
+</ul>
+</section><section id="s-16" class="passage"><h2 class="source-heading">8 · Show the destination, then choose what to open up 1:16:00–1:22:59</h2>
+<p>A learner who took notes as comments while following videos wanted a problem that would give the notes a purpose. Robotics offered another version of the sprint question. Where should the end of a robot arm be, and which way should it face? More than one joint can contribute to the same motion. Its available independent movements are its <strong>degrees of freedom</strong>. Even a sequence of joint positions that reaches the right point might hit an obstacle on the way. Seeing how fluidly a newer arm moves makes the numerical work less obvious, not less necessary. The class mentioned matrices as a way to work with these quantities; it did not supply a matrix or compute a trajectory.</p>
+<p>The instructor normally starts from the bottom. In another course, students worked from AND, OR, and NOT gates toward a virtual CPU. A student&#39;s request to see where it was all going changed the teaching: show the previous semester&#39;s finished machine, then inspect individual pieces. The instructor worried that someone shown the view from 20,000 feet might never go down to ten. The converse risk is spending weeks on gates without knowing why they are being assembled. The same tension applies when learning Python: building your own structures exposes mechanisms; importing a library can show what is possible and give you a reason to investigate its internals. A temporary course restriction on imports is not a restriction of the language.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Degrees of freedom</strong> — independent ways a mechanism can move; the arm&#39;s position, orientation, and path matter to the task.</li>
+<li>AND, OR, NOT → virtual CPU — the destination that gave the bottom-up work a purpose; no CPU was built in this session.</li>
+<li>Representation choice — before complicating an operation, ask whether organizing the data differently would simplify it.</li>
+</ul>
+</section><section id="s-17" class="passage"><h2 class="source-heading">9 · How does Unix know what kind of file this is? 1:23:01–1:28:54</h2>
+<p>In the Unix/Linux puzzle-box exercise, the student might have compressed data, an image, or something else. The instructor asked not just what <strong><code>file</code></strong> says but <em>how it could know</em>. Look for recognizable evidence in the bytes. A format may specify particular leading bytes, often called a <strong>magic number</strong> or signature. A header may carry further information needed to interpret the body. The real utility uses several kinds of tests; it doesn&#39;t simply read a filename extension, and not every format has a decisive signature. See the <a href="https://man7.org/linux/man-pages/man1/file.1.html"><code>file(1)</code> manual, Description</a>. No filename, options, or output were demonstrated in class.</p>
+</section><section id="s-18" class="passage"><h3 class="source-heading">A signature without a filename clue • save as <code>signature.py</code></h3>
+<p>Annotated teaching version — guide-added code and comments; not a classroom run.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from pathlib import Path                           # Work with a path, not a guess from its suffix.
+from tempfile import TemporaryDirectory            # Keep this check away from existing files.
+with TemporaryDirectory() as folder:               # Create a disposable workspace for this example.
+    item = Path(folder) / &#39;puzzle.dat&#39;              # The suffix does not say PNG.
+    item.write_bytes(bytes.fromhex(&#39;89504e470d0a1a0a&#39;))  # Write only the PNG signature.
+    header = item.read_bytes()[:8]                 # Read these eight bytes, with no decoding as text.
+    print(header.hex())                            # Display the bytes in hexadecimal.</code></pre></div>
+<p><code>python signature.py</code> — independently verified output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>89504e470d0a1a0a</code></pre></div>
+<p>That is the PNG signature, <strong>not a working image</strong>. The exercise deliberately omits the image chunks: a matching prefix is a useful clue, not proof that every remaining byte is valid. The instructor proposed investigating an existing utility; this tiny check is not its implementation. Supplemental reference: <a href="https://www.w3.org/TR/png-3/#5PNG-file-signature">PNG specification, file signature</a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>file</code></strong> and <strong>magic number</strong> — the utility looks for format clues such as signatures; this snippet examines just one clue.</li>
+<li><strong><code>puzzle.dat</code></strong> — a deliberately uninformative name; examine contents rather than relying on the extension.</li>
+<li><strong><code>[:8]</code></strong> — take the first eight bytes, not eight text characters decoded from the file.</li>
+</ul>
+</section><section id="s-19" class="passage"><h3 class="source-heading">What language is the tool itself written in?</h3>
+<p>Wanting to read the implementation of <code>file</code> led to the distinction between a <em>language</em> and a <em>program that implements that language</em>. A learner can write Python while CPython does much of the interpreter&#39;s work in C. Jython is an implementation for the Java platform. The instructor was referring to <strong>CPython</strong>, not Cython. Which language implements an interpreter is separate from how that interpreter represents and executes the user&#39;s program.</p>
+<p>Would a Python version of <code>file</code> be shorter? The instructor expected high-level facilities to save work but did not measure a line count. Python&#39;s slicing can select a range of bytes with one expression. A <strong><code>for</code></strong> loop can request one item after another because an iterable supplies an iterator and that iterator knows how to produce the next item. Those behaviors did not come for free; a library or type implements them. Recall the earlier custom-class work: <strong><code>__iter__</code></strong> supplies an iterator; <strong><code>__next__</code></strong> on the iterator supplies successive items or signals exhaustion. The benefit is being able to reuse this interface rather than rebuilding the mechanism in every caller.</p>
+<p>The instructor suggested pairing an explanation of the “anatomy” of <code>file</code> with its actual source and sending back a useful link. You can look for branches and comparisons you recognize from Python before you know every piece of C syntax. Another candidate is <strong><code>ls</code></strong>: to list directory entries and distinguish files from directories it consults filesystem information. Listing entries is not the same as reading every file&#39;s contents, and <code>ls</code> is not a Python built-in. Neither tool was run on screen.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>CPython</strong> — an implementation of Python; Jython demonstrates that implementation language and user language need not be the same.</li>
+<li><strong><code>for</code></strong>, <strong><code>__iter__</code></strong>, <strong><code>__next__</code></strong> — the loop requests values through a protocol, rather than having to know each collection&#39;s storage layout.</li>
+<li><strong><code>ls</code></strong> — second proposed source-reading exercise: ask what directory information the program needs.</li>
+</ul>
+</section><section id="s-20" class="passage"><h2 class="source-heading">10 · Calling a program is not calling a function 1:28:54–1:36:01</h2>
+<p>The student imagined telling Python to go to a directory and run a C file. The instructor accepted the direction and asked the missing design question: <em>how will the two exchange data?</em> A compiled executable can accept command-line arguments when it starts, read a stream such as standard input, and write a reply to standard output. A socket is another possible communication channel. A raw C source file is not normally the executable. Nor does launching the executable let the parent invoke any arbitrary internal function by name.</p>
+<p>Then the student asked whether two terminals had to be open. A <strong>process</strong> is a running instance of a program. A <strong>shell</strong> such as Bash or PowerShell is itself a program; interactively it accepts a command, arranges for execution and returns to a prompt. A <strong>terminal</strong> provides an interface to it. In batch use the shell takes commands from a script instead. A parent can ask the operating system to start a child directly, much as programs ask the OS to allocate resources. The parent can wait without showing a second window; a child is still a separate process. The spoken “dot slash” was a fragment about familiar shell usage, not an observed command.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Process</strong> — the running instance; a parent and child can exchange data without sharing an interactive window.</li>
+<li><strong>Shell</strong> — an interpreter of commands; launching an executable does not always require one.</li>
+<li><strong>Terminal</strong> — the interface the user sees; counting terminals does not tell you how many processes exist.</li>
+</ul>
+</section><section id="s-21" class="passage"><h3 class="source-heading">A child program without a second terminal • save as <code>exchange.py</code></h3>
+<p>Annotated teaching version — guide-added code and comments; not a classroom run.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import subprocess                                  # Ask the operating system to run another program.
+import sys                                         # Use the same Python executable for the child.
+child = &#39;print(input().upper())&#39;                    # Child reads one line and prints it in capitals.
+result = subprocess.run(                           # Start the child and wait for completion.
+    [sys.executable, &#39;-c&#39;, child],                  # Pass executable and arguments directly, no shell.
+    input=&#39;apple\n&#39;, text=True,                     # Send the word and its line ending to child stdin.
+    capture_output=True, check=True,               # Collect the streams; raise if the exit status fails.
+)
+print(result.stdout.strip())                       # Parent now displays the captured word: APPLE.
+print(result.returncode)                           # Separate value: successful process exit status, 0.</code></pre></div>
+<p><code>python exchange.py</code> — independently verified output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>APPLE
+0</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What crosses the boundary?</th>
+<th>Who receives it?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start</td>
+<td>Executable and arguments identify the child and its work.</td>
+<td>Operating system starts another Python process.</td>
+</tr>
+<tr>
+<td>Send</td>
+<td>The parent supplies <code>apple</code> plus a newline.</td>
+<td>The child&#39;s <code>input()</code> reads one line from standard input.</td>
+</tr>
+<tr>
+<td>Collect</td>
+<td>The child writes <code>APPLE</code> plus a newline and exits successfully.</td>
+<td>The parent collects standard output and the separate exit status.</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>The parent prints the stripped word, then the status.</td>
+<td>Two lines appear in the parent&#39;s terminal.</td>
+</tr>
+</tbody></table>
+<p>A compiled C executable that reads and writes the same streams can play the child&#39;s role. This demonstrates a stream interface, not a call to an arbitrary C function inside that executable. Supplemental reference: <a href="https://docs.python.org/3/library/subprocess.html">Python subprocess management</a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>input=</code></strong> — supplies the child&#39;s standard input; not the same thing as a command-line argument.</li>
+<li><strong><code>result.stdout</code></strong> — text the child wrote; <strong><code>result.returncode</code></strong> — process status, not the text or a C function&#39;s return value.</li>
+</ul>
+<p>A different route is to expose a compiled library function to Python. Then the caller passes arguments across a binding in the same process, and the function returns a value; this is not text written to a child&#39;s standard output. The lecture moved between these models in conversation. Choose one before drawing your data flow.</p>
+<p>The instructor offered a reading strategy for C source: at the top level look for <em>declarations</em> and <em>function definitions</em>. A declaration supplies information such as a name and type. A function definition has a body, with statements that perform work and possibly parameters that receive arguments. This is a point about the grammar of a translation unit, not a claim that C lacks loops, assignments, or statements. Assigning a new value to an existing variable isn&#39;t the same as declaring it. It gives the student something specific to look for when reading <code>file</code>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li>Executable versus library — exchange data with a running program, or call an exposed function; pick the mechanism that matches the intended interface.</li>
+<li>C declaration versus function body — first locate what names are introduced, then where the work is implemented.</li>
+</ul>
+</section><section id="s-22" class="passage"><h2 class="source-heading">11 · What makes a measurement useful? 1:36:01–1:44:18</h2>
+<p>The learner wanted the power to solve problems without necessarily spending a career at a terminal. The instructor&#39;s answer was that technical knowledge helps evaluate feasibility, choose a starting point, and collaborate with someone who may implement or maintain the solution. A person who knows syntax still needs a problem worth solving. A person with an idea still needs a way to test whether it can work. The instructor&#39;s view that AI raises the bar for routine coding was career advice, not labor-market data. The discussion of open source, proprietary code, and license keys returned to the same distinction: the value isn&#39;t explained merely by noting that a program is represented by bits. What does <em>this</em> program do for someone?</p>
+<p>Take the proposed athlete wearable. Fitbits in a drawer illustrated why features alone do not guarantee a useful design. The student wanted something affordable and easy to wear that could produce a heat map after a game. At least three jobs hide in that request: make the device practical to wear, collect usable observations, and turn a stream of measurements into a map that changes a decision. NFL players and NASCAR or Formula One vehicles and drivers supplied examples. The test is whether someone can use the result in the <em>next</em> game or race. No sensor selection, performance result, or prototype was demonstrated. The instructor proposed starting simple, not building an entire sports analytics system at once.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li>Heat map — a desired interpretation of location observations, not the raw stream itself.</li>
+<li>Feasibility — ask whether the project can collect suitable data and whether its result supports a real decision.</li>
+<li>Open source versus proprietary — a discussion about how value and access are organized; it does not make software licensing irrelevant.</li>
+</ul>
+</section><section id="s-23" class="passage"><h2 class="source-heading">12 · What can a device do, and what do we actually know? 1:44:19–1:53:47</h2>
+<p>Speculation about neural interfaces and cloud services led to a more immediate example: giving an AI agent access to utility bills and a bank account. Seeing a bill and paying it are different powers. So are remembering a conversation and making it visible to someone else. Before authorizing a convenience, ask which data the service needs, what action it may take, who can review it, and whether the user should confirm a financial transaction. The class raised these risks; it did not document a bank integration or a disclosure.</p>
+<p>The instructor imagined a computer buried at an unknown spot in the woods. It might be hard for anyone to get at, including its owner. That makes the cost of unusability vivid. It doesn&#39;t establish that every improvement to usability weakens security. A useful design question is how to preserve the legitimate action without granting unnecessary authority.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li>Read access versus payment authority — different permissions with different consequences.</li>
+<li>Buried computer — an extreme analogy: keeping everybody out defeats the owner&#39;s purpose as well.</li>
+</ul>
+</section><section id="s-24" class="passage"><h3 class="source-heading">The ceiling box, the thermostat, and the reported smoke detector</h3>
+<p>A blinking box in the room invites an explanation. Resist collapsing three different sources of evidence into one story. The instructor said the wall thermostat was controlled remotely by buildings and grounds. The ceiling device was a <em>different</em> object: a reported <code>W-100</code> sticker and a blinking light did not establish a microphone, a Wi-Fi link, or a connection to building management. Asking the authorized facilities owner for the model and documentation would test those claims without treating speculation as observation.</p>
+<p>A student separately recalled a conference talk about a school bathroom device said to detect smoking and signs of verbal aggression. The important distinction is between sensing sound, classifying it in real time, retaining a conversation, and being able to change behavior in a future update. Each needs different evidence. The anecdote and a separate story about a television do not establish what the classroom device did. Likewise a device <em>could</em> process locally, or it <em>could</em> send data for analysis; the room discussion did not verify either architecture. For connected devices, useful follow-up questions are what leaves the device, who can receive it, and who authorizes software changes.</p>
+<p>The instructor&#39;s closing question was simple: <em>Why is it blinking?</em> Keep that observation separate from the most dramatic explanation you can imagine. The learner planned to narrow the investigation, share a useful link, and continue the challenges. The closing conversation did not establish a definitive challenge count or deadline.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li>Observation versus inference — a blink can be observed; recording, transmission, or server-side analysis require independent evidence.</li>
+<li>Internet of Things — networked embedded devices can sense useful parameters, but the purpose of the device does not settle every question about the resulting data.</li>
+<li>Update authority — a device&#39;s present behavior, possible future features, and the party allowed to change it are separate questions.</li>
+</ul>
+</section><section id="s-25" class="passage"><h2 class="source-heading">Syntax and interfaces to remember</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Meaning in this lesson</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>2 ** rows</code></td>
+<td>Two possible outputs per input row; count whole output columns.</td>
+<td>Guide calculation based on the spoken black boxes.</td>
+</tr>
+<tr>
+<td><code>file</code> / <code>ls</code></td>
+<td>Classify an object / list directory entries. Different questions about filesystem objects.</td>
+<td>Spoken research suggestions, no historical run.</td>
+</tr>
+<tr>
+<td><code>[:8]</code></td>
+<td>Take a prefix of the fixture&#39;s bytes without interpreting the rest.</td>
+<td>Independent signature example.</td>
+</tr>
+<tr>
+<td><code>subprocess.run(...)</code></td>
+<td>Launch a child and wait for it.</td>
+<td>Independent process example, not an API named in class.</td>
+</tr>
+<tr>
+<td><code>stdout</code> / <code>returncode</code></td>
+<td>Captured output data / process termination status.</td>
+<td>Independent process example.</td>
+</tr>
+</tbody></table>
+</section><section id="s-26" class="passage"><h2 class="source-heading">Knowledge check</h2>
+<ol>
+<li>A box has two binary inputs and one binary output. A student says, “I need a sixteen-row table.” What two counts have been confused?</li>
+<li>You receive a string of bits representing 200. You copy it and both copies have matching checksums. What have you learned, and what have you <em>not</em> learned about a payment?</li>
+<li>Two people compare Git history and their tips differ. Why is that useful evidence but not proof that someone cheated?</li>
+<li>Why can a sprint-timer project proceed before its author understands how satellite navigation works? What still has to be understood?</li>
+<li>A file is named <code>puzzle.dat</code>. Its opening bytes match those of PNG files. What may you infer, and what stronger claim would require more evidence?</li>
+<li>A child program prints <code>APPLE</code> and exits successfully. Which result would you inspect to recover the word? Do you need another terminal window?</li>
+<li>You see a light blink on a ceiling-mounted device. Name an observation, a plausible hypothesis, and a way to check it without treating the hypothesis as fact.</li>
+</ol>
+</section><section id="s-27" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li><strong>Four rows, sixteen possible functions.</strong> There are four input pairs: <code>00</code>, <code>01</code>, <code>10</code>, <code>11</code>. For each row you can independently choose one of two outputs. Sixteen counts the possible filled-in output columns, not the rows needed by one box.</li>
+<li><strong>The copies agree; ownership has not been established.</strong> A checksum can agree on two copies of the same record, including two copies of an incorrect record. It cannot by itself establish who authorized the transfer, whether the sender had the funds, or which transaction history is accepted.</li>
+<li><strong>You have discovered a discrepancy, not its cause.</strong> Someone might simply have added a legitimate commit. Compare the relevant histories against a trusted reference before interpreting a difference. A computed identifier is not a witness to somebody&#39;s intent.</li>
+<li><strong>Use the device&#39;s interface.</strong> The project can treat the GPS unit as a black box if it knows which requests it accepts and how to interpret its replies. That does not settle whether the returned measurements are frequent or precise enough for sprint timing; those are project tests, not facts established in class.</li>
+<li><strong>The prefix is consistent with PNG.</strong> It is a clue about the format, not proof the file is complete, decodable, or contains a particular picture. The practice fixture supplies a counterexample: it contains only the signature.</li>
+<li><strong>Read standard output; inspect exit status separately.</strong> A parent can launch the child and capture the text without opening an interactive shell or another window. In the practice run, <code>APPLE</code> was the captured data; <code>0</code> was the exit status.</li>
+<li><strong>The light blinked; its meaning is not yet known.</strong> For example, periodic status reporting is one possible explanation. Identify the model through authorized facilities information and check its documentation. A blink alone does not establish that a microphone exists or that a recording is underway.</li>
+</ol>
+</section><section id="s-28" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this session</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Algorithm / data structure</td>
+<td>A method for doing the work / an arrangement of the data the method operates on. An arrangement is useful relative to the operations a problem needs.</td>
+</tr>
+<tr>
+<td>Numerical method</td>
+<td>A procedure for obtaining numerical results, often approximations. The instructor argues for encountering the practical problem before abstracting it.</td>
+</tr>
+<tr>
+<td>Truth table / Boolean function</td>
+<td>A table has one row for each input pattern; the function specifies an output for each row. Changing an output gives a different function.</td>
+</tr>
+<tr>
+<td>Bit / byte / block</td>
+<td>A bit has two possible values. A byte here is eight bits. A block is a grouped portion of data; the word alone does not fix its length or meaning.</td>
+</tr>
+<tr>
+<td>Encoding / interpretation</td>
+<td>Agreed rules for writing information as bit patterns and reading it back. A grade sequence and an amount need not use the same rules.</td>
+</tr>
+<tr>
+<td>Ledger / transaction</td>
+<td>A history of records / an event recorded in it. A record may describe a transfer without being a physical object that changes hands.</td>
+</tr>
+<tr>
+<td>Checksum / cryptographic hash</td>
+<td>A computed check value / a digest designed with stronger resistance to certain kinds of collisions and manipulation. Neither alone establishes who approved a transaction.</td>
+</tr>
+<tr>
+<td>Consensus</td>
+<td>The rules by which participants reach agreement on accepted history. Agreement is distinct from concealment of data or truth of a claim about the outside world.</td>
+</tr>
+<tr>
+<td>Confidentiality / integrity / authentication</td>
+<td>Limiting who can read something / detecting or preventing unauthorized change / establishing the claimed identity or origin. They answer different questions.</td>
+</tr>
+<tr>
+<td>Abstraction / interface</td>
+<td>Setting aside internal details for a purpose / the operations and data conventions a component exposes. A black box must still have an intelligible interface.</td>
+</tr>
+<tr>
+<td>Header / magic number</td>
+<td>A leading region of a file / a recognizable value that helps identify a format. A recognizable value is evidence, not a complete validation.</td>
+</tr>
+<tr>
+<td>Process / shell / terminal</td>
+<td>A running program with operating-system resources / a command interpreter that is itself a program / an interface through which a user interacts with programs.</td>
+</tr>
+<tr>
+<td>Standard input / standard output / exit status</td>
+<td>A conventional incoming stream / a conventional outgoing stream / a separate value reporting how a process finished.</td>
+</tr>
+<tr>
+<td>Declaration / function definition</td>
+<td>A declaration introduces a name and its type or other properties. A function definition supplies the body that implements the function. Declaring a name is not the same as assigning a value to it.</td>
+</tr>
+</tbody></table>
+</section><section id="s-29" class="passage"><h2 class="source-heading">Historical screen record: a resource, not a code listing</h2>
+<p>At <strong>1:01:00</strong>, the class refers to a video a participant shared. Discord shows a YouTube preview from <strong>EO</strong> titled <strong>“Stanford CS Professor: AI Can Code. That’s Why You Should Learn |…”</strong>. The thumbnail reads <strong>“Now is the time to learn to code”</strong> and the post says <strong>“Worth the watch!”</strong>. The same card is legible at <strong>1:28:49</strong> while the discussion has moved on to combining programs. That is why an image alone cannot tell you what is being taught at that minute. The link in the card is a recommended resource, not the Session 28 source. The guide does not attribute the linked video&#39;s unviewed contents to the instructor.</p>
+<p>On a second review of the teaching screen, the post still supplies no editor gutter, executable program, terminal command, or output to transcribe. The opening and closing captures show recording software over the Discord view. Numbering the practice programs as historical lines would falsely attribute them to the instructor. The original full-resolution PNGs are retained in the session workspace.</p>
+</section><section id="s-30" class="passage"><h2 class="source-heading">Micro-Learning Insights — removable appendix</h2>
+<ul>
+<li><p><strong>Use the shared video as a question, not an authority.</strong> The EO preview reads “Stanford CS Professor: AI Can Code. That’s Why You Should Learn”; the instructor had seen its beginning. Ask which part of the sprint project needs a problem definition before it needs code. (1:01:00)</p>
+</li>
+<li><p><strong>Count the choices twice.</strong> For two binary wires, first count four input patterns; then choose between two outputs on <em>each</em> row. That is why four rows and sixteen functions are both right. (0:18:00)</p>
+</li>
+<li><p><strong>Ask which object is moving.</strong> “I gave you 200” can describe a physical handoff, copied data, or a new ledger entry. Following one of those stories while your partner follows another creates the apparent paradox. (0:40:00–0:45:00)</p>
+</li>
+<li><p><strong>Use the class&#39;s question about the verifier.</strong> If an independent copy disagrees, you found a discrepancy. Before accepting one copy, explain why its source or the system&#39;s acceptance rule deserves trust. (0:52:00–0:54:00)</p>
+</li>
+<li><p><strong>A bit pattern needs a reader.</strong> Try the instructor&#39;s grade sequence, <code>A</code>, <code>B</code>, <code>A+</code>, <code>B−</code>. No bit is inherently a grade or a currency amount; interpretation comes from rules outside the individual bit. (0:56:00–0:58:00)</p>
+</li>
+<li><p><strong>Turn “learn GPS” into an interface question.</strong> What do I send, what arrives back, and how do I interpret it? That gives a sprint-timer project a first test without requiring a satellite-navigation textbook first. (1:02:00–1:04:00)</p>
+</li>
+<li><p><strong>Separate the algorithm from its spelling.</strong> Sequence, selection, and repetition still need to be designed when you change languages. Learn the second language for the capability or level of control it adds. (1:07:00–1:14:00)</p>
+</li>
+<li><p><strong>Study a familiar command backwards.</strong> Before reading the source of <code>file</code>, predict what evidence it would need to distinguish compressed data from an image. Then compare your prediction with the documented tests. (1:23:00–1:28:00)</p>
+</li>
+<li><p><strong>Draw the process boundary.</strong> Arguments at launch, bytes on a stream, and an exit status are three different channels. Drawing the arrows prevents confusing a function return with text a child printed. (1:29:00–1:34:00)</p>
+</li>
+<li><p><strong>Let curiosity produce a checkable claim.</strong> “That light blinked” invites investigation; “it is recording us” assumes a capability and an action. Keep the observation even if your first hypothesis turns out to be wrong. (1:48:00–1:52:00)</p>
+</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

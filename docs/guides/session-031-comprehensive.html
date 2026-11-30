@@ -1,0 +1,1938 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 31 · Base64 Kivy and UTF8 · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 31</div><header class="reader-head"><span class="eyebrow">Session 31 · Comprehensive</span><h1>Base64 Kivy and UTF8</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_31_Base64_Kivy_and_UTF8_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_31_Base64_Kivy_and_UTF8_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> </div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">CSCS1240F26 · Session 31 | From text to bytes and back</option><option value="s-2">Why send three bytes as four characters?</option><option value="s-3">Find the alphabet the sender and receiver must share (0:01:49–0:06:45)</option><option value="s-4">Read across the byte boundaries (0:05:40–0:08:51)</option><option value="s-5">Test the converter in both directions (0:09:00–0:12:00)</option><option value="s-6">Why one letter produces two letters and two equals signs (0:12:01–0:15:16)</option><option value="s-7">From starting the app to seeing a window (0:15:32–0:22:15)</option><option value="s-8">Who calls the first method?</option><option value="s-9">The title bar is not the heading</option><option value="s-10">Build the controls in the order the user sees them (0:22:19–0:29:36)</option><option value="s-11">One editable field, two operations on it</option><option value="s-12">Nest a horizontal button row in the vertical window</option><option value="s-13">Make room for a status message and a long result</option><option value="s-14">Follow a press from the input field to the result (0:29:38–0:32:59)</option><option value="s-15">The app handles the event; the conversion class handles the data</option><option value="s-16">Copy the result, not the prompt or an error</option><option value="s-17">Inside the Base64 button: three bytes in, four symbols out (0:33:00–0:46:59)</option><option value="s-18">Start with the text, not its printed appearance</option><option value="s-19">Take at most three bytes; pack them in their original order</option><option value="s-20">Use six bits as an alphabet index; choose padding from the actual byte count</option><option value="s-21">What the Base64 decoder checks, and what it returns</option><option value="s-22">Why does one uppercase A become QQ==? (0:47:00–1:00:07)</option><option value="s-23">Find the input byte before looking up the output letter</option><option value="s-24">The character zero is not the number zero</option><option value="s-25">Follow A through the one-byte branch</option><option value="s-26">Read the two masks one column at a time</option><option value="s-27">From a CSV import to the bytes behind a character (1:00:30–1:15:50)</option><option value="s-28">A CSV file arrives with a mark at the beginning</option><option value="s-29">Why these details mattered at work</option><option value="s-30">Why one pound sign produces wqM=</option><option value="s-31">One Armenian letter, five byte layouts</option><option value="s-32">How the decoder knows whether to read another byte</option><option value="s-33">From a character to its bytes and back: the UTF-8 app</option><option value="s-34">One message, two lengths (1:15:55–1:17:32)</option><option value="s-35">How the encoder packs the bits (1:16:35–1:17:29)</option><option value="s-36">How the decoder recognizes the first byte (1:17:34–1:21:53)</option><option value="s-37">Two meanings of AND, and two meanings people give “equals”</option><option value="s-38">Start with the question, then choose the operator (1:21:53–1:26:24)</option><option value="s-39">Assignment has a direction (1:26:24–1:29:39)</option><option value="s-40">Closing: resources and what to take into the next class (1:29:49–1:32:58)</option><option value="s-41">Syntax to remember | Choose by the job</option><option value="s-42">Knowledge check | Follow the data without running the app</option><option value="s-43">Answer key</option><option value="s-44">Library of definitions</option><option value="s-45">Reference desk | Where to check a rule</option><option value="s-46">Sources</option><option value="s-47">Historical screen evidence | Code, interface states, and scratch work</option><option value="s-48">Opening demonstration: shell evidence and the converter window</option><option value="s-49">base64App.py : the converter window and its handlers (editor lines 88–214)</option><option value="s-50">base64App.py — complete Base64 conversion class (editor lines 1–87)</option><option value="s-51">Sublime Text scratchpad: two ways to select six bits (0:56:00–1:00:07)</option><option value="s-52">Sublime Text scratchpad: from the A masks to the pound sign</option><option value="s-53">utf8.py : the encoder, decoder and start of the GUI (editor lines 1–96)</option><option value="s-54">Continuing in the same file: Utf8.build (editor lines 67–96)</option><option value="s-55">Screen switch: base64App.py , 1:18:00</option><option value="s-56">Scratchpad states: bit masks, conditions and assignment (1:20:00–1:32:19)</option><option value="s-57">Micro-Learning Insights | A detachable review sheet</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=31">Search session 31</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">CSCS1240F26 · Session 31 | From text to bytes and back</h1>
+<p><strong>Worked teaching companion · Base64, Kivy callbacks, and reading UTF-8 by its leading bits</strong></p>
+<p>In the converter, typing <code>A</code> and pressing <strong>Encode to Base64</strong> produces <code>QQ==</code>. Typing <code>£</code> and pressing the same button produces <code>wqM=</code>. Both inputs look like one character. Why does only the first output end in two equals signs? Follow the data below the button: the app reads text, UTF-8 turns that text into bytes, and Base64 groups the bits of those <strong>bytes</strong>, not the characters you typed. The answer links the RFC diagram at the start of class to the handwritten bit trace and the second app near the end.</p>
+<p><strong>How to use the companion.</strong> Start with the converter as a user, then follow one button press through the interface and the encoder. Work through <code>A</code> on paper before moving on to <code>£</code>. The knowledge check asks you to explain both without looking at the code. The historical appendix preserves what could actually be read on screen; its line numbers are not instructions to type.</p>
+<p><strong>Source and coverage.</strong> <a href="https://www.youtube.com/watch?v=o5G3UsVnEGs">CSCS1240F26 31 — JoesTA</a>. The full returned English auto-caption track contains 1,887 cues, from the greeting at 0:00:01.520 to the farewell beginning at 1:32:58.560. The last cue nominally ends at 1:33:01.800; the independently probed video stream ends at 1:33:01.350. Caption-free intervals do not establish silence. Visual evidence comprises 94 whole-minute frames (0:00:00–1:33:00) and 46 event frames, including four targeted captures that resolved partially visible decoder and encoder lines. Time references identify cues or requested frame targets, not proof of every intervening keystroke, save, or run. The transcript and original frames, not previous guides, are the lesson evidence.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">Why send three bytes as four characters?</h2>
+<p>Suppose a sender has three bytes of data, but the receiving system can carry only plain text. Sending the bytes as they stand is risky: not every eight-bit value is a printable character. <strong>Base64</strong> keeps the bits in order but changes how they are grouped. It represents a complete three-byte group with four printable characters. A receiver that knows the same alphabet can reverse the process. This is why the class moved from its earlier discussion of byte order to an application that both encodes and decodes.</p>
+</section><section id="s-3" class="passage"><h3 class="source-heading">Find the alphabet the sender and receiver must share (0:01:49–0:06:45)</h3>
+<p>The instructor mentioned ISOC and the IETF, then turned to the <a href="https://www.rfc-editor.org/">RFC Editor</a>, whose home page calls itself “The official home of RFCs.” The search field showed <strong><code>base</code></strong> as the instructor asked about Base64. An <strong>RFC</strong> is a Request for Comments; the site includes Internet standards as well as historical and informational material. The document chosen here, <a href="https://www.rfc-editor.org/info/rfc4648/#page-5">RFC 4648</a>, is marked <em>Standards Track</em>, October 2006. The instructor pointed out the header identifying an older document this one obsoletes, then passed over most of the document to study its Base64 section. It also covers Base16 and Base32: the numbers name alphabet sizes, not numbers of input bytes.</p>
+<p>Read “Table 1: The Base 64 Alphabet” as a lookup, not a list of bytes to transmit verbatim. Six bits select one of 64 values. A value of 0 selects the letter <strong><code>A</code></strong>, not the digit zero; 52 selects <strong><code>0</code></strong>. The exact ordering matters when working backward.</p>
+<table>
+<thead>
+<tr>
+<th>Six-bit value (decimal)</th>
+<th>Standard Base64 output character</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–25</td>
+<td>Uppercase <code>A</code> through <code>Z</code></td>
+</tr>
+<tr>
+<td>26–51</td>
+<td>Lowercase <code>a</code> through <code>z</code></td>
+</tr>
+<tr>
+<td>52–61</td>
+<td>Digits <code>0</code> through <code>9</code></td>
+</tr>
+<tr>
+<td>62, 63</td>
+<td><code>+</code>, <code>/</code>, respectively</td>
+</tr>
+<tr>
+<td>Not an index</td>
+<td><code>=</code> marks padding at the end</td>
+</tr>
+</tbody></table>
+<p>Why have another alphabet? A slash in a filename can be read as a path separator; the RFC also notes that some older text-search tools treat plus and slash as word breaks. Its URL- and filename-safe alphabet keeps positions 0–61, but uses <strong><code>-</code></strong> at 62 and <strong><code>_</code></strong> at 63. The symbols change, not the bit values. This is a reason to check which alphabet an application expects rather than substituting characters by eye.</p>
+<p>Key items to scan:</p>
+<ul>
+<li><strong>Base64</strong> — carries binary data as printable text; decoding reverses the representation.</li>
+<li><strong>RFC</strong>, <strong><code>base</code></strong> — the RFC Editor search leads to the relevant specification, RFC 4648; section 4 and Table 1 give the standard Base64 mapping.</li>
+<li><strong><code>A</code></strong>, <strong><code>0</code></strong> — alphabet positions 0 and 52; the printed character is not the position number.</li>
+<li><strong><code>+</code></strong>, <strong><code>/</code></strong> — standard symbols for 62 and 63; <strong><code>-</code></strong>, <strong><code>_</code></strong> fill those positions in the URL- and filename-safe variant.</li>
+<li><strong><code>=</code></strong> — fills an unused position in a padded final quartet. It is not an alphabet index and need not appear at all.</li>
+</ul>
+</section><section id="s-4" class="passage"><h3 class="source-heading">Read across the byte boundaries (0:05:40–0:08:51)</h3>
+<p>Five input bytes present a puzzle: the first three fit the rule, but what about the remaining two? Start with the complete group. An <em>octet</em> is eight bits. Lay three octets end to end, keep all 24 bits, then read six at a time. Each six-bit number is an <em>index</em>: look up its printable character in the alphabet. The second index takes two bits from the first octet and four from the second. Thus an output character need not stand for a single input byte. In this guide diagram, each letter stands for one bit from its named input byte, not for a literal letter being encoded:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Input octets:   aaaaaaaa bbbbbbbb cccccccc
+Lookup groups:  aaaaaa   aabbbb   bbbbcc   cccccc
+Output:         index 1  index 2  index 3  index 4</code></pre></div>
+<p>If a final group runs short, two different things happen. First, put zero <strong>bits</strong> on the right of the last partial six-bit index so there is a number to look up. Then fill any unused <em>character positions</em> of the four-character output with <strong><code>=</code></strong>. The receiver does not get extra zero bytes at the end of the original message. This distinction is easy to miss in the spoken shorthand about “adding bytes”; the RFC states the zero-bit rule on screen at 0:06:00.</p>
+<table>
+<thead>
+<tr>
+<th>Bytes left in the last group</th>
+<th>What supplies the last data character?</th>
+<th>Final quartet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3</td>
+<td>All 24 bits are real; no partial index</td>
+<td>Four data characters, no padding</td>
+</tr>
+<tr>
+<td>2</td>
+<td>16 real bits: two full indexes, then four bits plus two zero bits</td>
+<td>Three data characters, then <code>=</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>8 real bits: one full index, then two bits plus four zero bits</td>
+<td>Two data characters, then <code>==</code></td>
+</tr>
+</tbody></table>
+<p>So five bytes leave <strong>two</strong>, not one, after the first three. The first discussion gets this right; the later spoken recap briefly says one. Seven bytes, the other length the instructor proposed, leave <strong>one</strong> after two complete groups. The strings therefore end in one and two equals signs respectively.</p>
+<p>The RFC’s ASCII-art figures make the boundary crossing visible. Read the figure caption before counting: the highlighted figure at 0:08:00 and 0:08:08 is <strong>Base32</strong>, not Base64. Five octets make 40 bits here. Each of its eight output characters uses five bits. As the highlight moves from the first character to the second, the second spans the first octet boundary. The same principle applies to Base64, but its groups are six bits wide. The instructor moved past further RFC examples to see what the app actually does.</p>
+<p>Key items to scan:</p>
+<ul>
+<li><strong>Octet / index</strong> — eight bits arrive together; a Base64 lookup reads six bits at a time without resetting at the octet boundary.</li>
+<li><strong><code>=</code></strong> — with two bytes left use one padding character; with one byte left use two. Zero bits complete a lookup, not an input byte.</li>
+<li><strong>Five versus seven bytes</strong> — <code>3 + 2</code> ends in <code>=</code>; <code>3 + 3 + 1</code> ends in <code>==</code>.</li>
+<li><strong>Base32</strong> — the highlighted eight-character figure uses five bits per lookup, not the Base64 rule.</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">Test the converter in both directions (0:09:00–0:12:00)</h2>
+<p>The instructor chose to test the app before reading its logic. The previous class had experimented with enlarging the Kivy interface, and the instructor reported that the version committed to the F26 demo repository and announced on Discord included a breakage. The instructor referred students to the end of the previous session for the change; no specific repair was established here. That report is separate from the deliberate invalid-input test below.</p>
+<p>On the classroom machine, PowerShell showed the <strong><code>Numerical</code></strong> environment and <strong><code>.\src\base64App.py</code></strong>. The converter window was titled <em>Base64 Encoder / Decoder</em>. Under <em>Base64 Converter</em>, the upper field was labeled <em>Input Text / Base64 String:</em>; <em>Output Result:</em> appeared above the lower field. Both buttons read the <strong>upper</strong> field. Producing an encoded result below does not replace the original text above.</p>
+<table>
+<thead>
+<tr>
+<th>Classroom action</th>
+<th>Observed result in the lower field</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Enter <code>I don&#39;t know</code> above; choose <strong>Encode to Base64</strong> (0:10:33).</td>
+<td><code>SSBkb24ndCBrbm93</code></td>
+</tr>
+<tr>
+<td>Encode the same upper field again (0:11:00).</td>
+<td><code>SSBkb24ndCBrbm93</code> again. The input was not changed.</td>
+</tr>
+<tr>
+<td>Leave <code>I don&#39;t know</code> above; choose <strong>Decode from Base64</strong> (0:11:10).</td>
+<td><code>Decoding Error: Invalid Base64 character encountered: &#39; &#39;</code></td>
+</tr>
+<tr>
+<td>Encode again; use <strong>Copy Output to Clipboard</strong>, paste the result into the upper field, then choose <strong>Decode from Base64</strong> (0:11:37).</td>
+<td>With <code>SSBkb24ndCBrbm93</code> above, the lower field reads <code>I don&#39;t know</code>.</td>
+</tr>
+</tbody></table>
+<p>You can account for every character in the first result. Split the phrase into three-byte groups, keeping both spaces and the apostrophe: <code>I d</code> → <code>SSBk</code>, <code>on&#39;</code> → <code>b24n</code>, <code>t k</code> → <code>dCBr</code>, <code>now</code> → <code>bm93</code> (guide breakdown, independently checked). Join the four outputs without separators and you get exactly the string below the buttons. There is no partial group to pad.</p>
+<p>In the error message, the two quotes enclose a space. The first space in the phrase is already outside this decoder’s alphabet. The decoder did not fail to reverse its own output: it had been handed the original <strong>plain text</strong> instead. Copying the encoded result into the input changes the question. Recovering the original phrase, spaces and apostrophe included, completes a <strong>round trip</strong>. In a real transfer the encoded text would travel to the other end before that final step.</p>
+<p>Key items to scan:</p>
+<ul>
+<li><strong><code>Numerical</code></strong>, <strong><code>.\src\base64App.py</code></strong> — classroom environment and script visible in PowerShell; the test results were displayed by the GUI, not printed by that prompt.</li>
+<li><strong>Encode to Base64</strong> — turns the upper field’s plain text into <code>SSBkb24ndCBrbm93</code> below.</li>
+<li><strong>Decode from Base64</strong> — expects encoded text above; a literal space in the original phrase triggers the error observed here.</li>
+<li><strong>Copy Output to Clipboard</strong> — copies the lower result; pasting it above makes that result the next input.</li>
+<li><strong>Round trip</strong> — encoding, then decoding the encoded result, restores the <strong>plain text</strong> <code>I don&#39;t know</code>.</li>
+</ul>
+</section><section id="s-6" class="passage"><h3 class="source-heading">Why one letter produces two letters and two equals signs (0:12:01–0:15:16)</h3>
+<p>The instructor entered lowercase <strong><code>a</code></strong>. A student reasoned that the character has eight bits, a full block has 24, and the output might need four positions. The screen confirms the four positions: <strong><code>YQ==</code></strong>. But why two <em>letters</em>? The first six bits of <code>a</code> select <code>Y</code>; the last two bits still carry information. They start a second index. Filling its right side with four zero bits selects <code>Q</code>. The two remaining positions hold padding.</p>
+<table>
+<thead>
+<tr>
+<th>Observed GUI: upper field</th>
+<th>Observed GUI: lower field</th>
+<th>Guide explanation of the bits (independently checked)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>a</code> (0:13:00, 0:14:00)</td>
+<td><code>YQ==</code></td>
+<td><code>01100001</code> → <code>011000</code> (24, <code>Y</code>), <code>010000</code> (16, <code>Q</code>); two unused positions.</td>
+</tr>
+<tr>
+<td><code>ab</code> (0:14:40)</td>
+<td><code>YWI=</code></td>
+<td>Split 16 bits as <code>011000</code>, <code>010110</code>, <code>0010</code> + <code>00</code> → 24, 22, 8 → <code>YWI</code>; one unused position.</td>
+</tr>
+<tr>
+<td><code>abc</code> visible on the first line (0:14:51, 0:15:00)</td>
+<td><code>YWJjCg==</code></td>
+<td><code>YWJj</code> represents the three letters; <code>Cg==</code> represents one further byte, a line feed.</td>
+</tr>
+</tbody></table>
+<p>The last row is a useful diagnostic, not an exception to the three-byte rule. The instructor wondered aloud whether the line ending had been stripped. An independent decode of <strong><code>YWJjCg==</code></strong> gives the bytes <strong><code>b&#39;abc\n&#39;</code></strong>. As a control, encoding just <strong><code>b&#39;abc&#39;</code></strong> gives <strong><code>YWJj</code></strong>, with no padding. The result identifies the extra byte, but the stills do not establish how it got there. When padding looks wrong, examine the actual bytes before changing the encoding rule.</p>
+<p>Annotated teaching version — guide-added comments. This independent Python check compares the two possible inputs; it does not run the classroom app.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import base64                              # Use a separate Base64 implementation.
+print(base64.b64encode(b&#39;abc&#39;).decode())   # Show the encoding of just three bytes.
+print(repr(base64.b64decode(&#39;YWJjCg==&#39;)))  # Make the recovered line feed visible as \n.</code></pre></div>
+<p>Independently verified output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>YWJj
+b&#39;abc\n&#39;</code></pre></div>
+<p>Key items to scan:</p>
+<ul>
+<li><strong><code>a</code></strong>, <strong><code>YQ==</code></strong> — eight bits need two six-bit lookups; two output positions remain for padding.</li>
+<li><strong><code>ab</code></strong>, <strong><code>YWI=</code></strong> — sixteen bits need three lookups; just one position remains.</li>
+<li><strong><code>b&#39;abc&#39;</code></strong>, <strong><code>YWJj</code></strong> — the three-byte control needs no padding; this was independently checked, not the displayed result.</li>
+<li><strong><code>YWJjCg==</code></strong>, <strong><code>b&#39;abc\n&#39;</code></strong> — the displayed result decodes to four bytes, including the line feed. Its last quartet therefore has two padding characters.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">From starting the app to seeing a window (0:15:32–0:22:15)</h2>
+<p>The converter has two different jobs. One class knows how to turn text into Base64 and back. Another puts controls on a screen and decides when to call the first class. For the second job the program uses Kivy: the instructor names the application class, box layout, label, text input, button, scroll view and clipboard as framework facilities, not things the converter author had to implement. The editor shows the application class in <strong><code>base64App.py</code></strong>.</p>
+</section><section id="s-8" class="passage"><h3 class="source-heading">Who calls the first method?</h3>
+<p>At the bottom of the file, <strong><code>Base64App().run()</code></strong> creates one new application object and calls an inherited method on it. The class name <strong><code>Base64App</code></strong> was the programmer’s choice; the method name <strong><code>build</code></strong> is not arbitrary. This is where the application supplies its own version of the method Kivy looks for. The programmer does not need a second call to build the window or a loop that continually checks the buttons.</p>
+<p><em>Annotated teaching version — guide-added comments; lifecycle outline with the intervening widget construction omitted.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Base64App(App):                         # Use Kivy&#39;s App behavior, including run().
+    def build(self):                          # Kivy calls this on the app being started.
+        self.title = &quot;Base64 Encoder / Decoder&quot;  # Set the outer window&#39;s title bar.
+        rootLayout = BoxLayout(orientation=&quot;vertical&quot;, padding=15, spacing=10)  # A new column.
+        # The real build adds labels, fields, rows and buttons here.
+        return rootLayout                     # Give Kivy the whole assembled interface.
+
+if __name__ == &quot;__main__&quot;:                   # Start only when this module is run as the program.
+    Base64App().run()                         # Construct, then start; don&#39;t call build() here.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What happens</th>
+<th>What the user gets</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start the file as the program</td>
+<td>The guard is true; the new app’s inherited <strong><code>run()</code></strong> starts it.</td>
+<td>Kivy starts the application.</td>
+</tr>
+<tr>
+<td>Kivy requests its contents</td>
+<td><strong><code>build</code></strong> constructs the widgets, attaches them and returns the root widget.</td>
+<td>One window displaying the assembled tree. Returning is not printing.</td>
+</tr>
+<tr>
+<td>While the window is open</td>
+<td>Kivy’s event loop dispatches events to the controls and their registered handlers.</td>
+<td>The same window can accept many presses, edits and resizes.</td>
+</tr>
+<tr>
+<td>Close the window</td>
+<td>The loop ends in the instructor’s lifecycle account.</td>
+<td>A closed app need not keep asking whether a button was pressed.</td>
+</tr>
+</tbody></table>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>base64App.py</code></strong> — file containing the GUI subclass as well as the course’s conversion code.</li>
+<li><strong><code>Base64App</code></strong> and <strong><code>App</code></strong> — the course’s class and the Kivy class it inherits from.</li>
+<li><strong><code>Base64App().run()</code></strong> — first construct the application; then call its inherited <strong><code>run()</code></strong> method.</li>
+<li><strong><code>build</code></strong> — framework hook that supplies the root widget; the spelling matters because Kivy calls it.</li>
+<li><strong><code>return rootLayout</code></strong> — return the interface object, not a result string; the event loop handles what happens next.</li>
+</ul>
+</section><section id="s-9" class="passage"><h3 class="source-heading">The title bar is not the heading</h3>
+<p>At 0:21:21–0:21:43 the instructor corrects a pointer-level mix-up. <strong><code>self.title</code></strong> puts “Base64 Encoder / Decoder” in the window frame. “Base64 Converter” is a separate <strong><code>Label</code></strong> <em>inside</em> the black content area. A label ordinarily identifies something rather than accepting typed text or acting like a button. The second label identifies the field into which a person can enter either ordinary text or Base64.</p>
+<p><em>Annotated teaching version — guide-added comments; build fragment, compacted line breaks.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>rootLayout.add_widget(                      # The outer call accepts ONE widget.
+    Label(text=&quot;Base64 Converter&quot;,          # First construct that widget: the interior heading.
+          font_size=&quot;20sp&quot;, bold=True,      # Make the heading larger and bold.
+          size_hint_y=None, height=40)      # Use height 40 rather than a share of flexible height.
+)
+rootLayout.add_widget(                      # Add another child below the heading.
+    Label(text=&quot;Input Text / Base64 String:&quot;,  # Describe what the entry box accepts.
+          size_hint_y=None, height=25,      # Reserve a shorter, fixed-height row.
+          halign=&quot;left&quot;, valign=&quot;middle&quot;)   # Requested text alignments for this label.
+)</code></pre></div>
+<p>Read the parentheses from the inside out. The several keyword arguments configure one new label; they are not separate widgets passed to <strong><code>add_widget</code></strong>. Naming that label in an intermediate assignment and then adding it would split the same operation into two easier-to-read steps, a possibility the instructor mentions. The vertical root uses 15 of padding around its contents and 10 of spacing between children. For controls that should go <em>across</em>, the later code actually uses a horizontal box, resolving a verbal slip about the orientation.</p>
+<p><strong>Observed interface (0:24:15):</strong> title bar “Base64 Encoder / Decoder”; bold heading “Base64 Converter”; field caption “Input Text / Base64 String:”. These are three different strings.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>self.title</code></strong> — names the window frame, not the first control in it.</li>
+<li><strong><code>Label</code></strong> — constructs display text: one for the heading, another for the input caption.</li>
+<li><strong><code>add_widget</code></strong> — attaches the single widget returned by the inner constructor to this parent.</li>
+<li><strong><code>orientation=&quot;vertical&quot;</code></strong> — makes the root a column; padding is at its edges and spacing separates its children.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">Build the controls in the order the user sees them (0:22:19–0:29:36)</h2>
+</section><section id="s-11" class="passage"><h3 class="source-heading">One editable field, two operations on it</h3>
+<p>The caption is not the place you type. <strong><code>self.inputText</code></strong> keeps a reference to the actual editable <strong><code>TextInput</code></strong> on this app, so a button handler can read it later. In contrast with a typical one-line password field, this converter accepts text containing line breaks. The instructor recalls increasing the font size because the original display was hard to read on the classroom TV.</p>
+<p><em>Annotated teaching version — guide-added comments; build fragment.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>self.inputText = TextInput(                 # Keep the new input widget on the app.
+    multiline=True,                         # Allow a line break instead of forcing one line.
+    hint_text=&quot;Enter text to encode or Base64 string to decode...&quot;,  # Prompt, not input data.
+    size_hint_y=0.25,                       # Give the layout a relative vertical sizing hint.
+    font_size=&quot;24sp&quot;,                       # Make typed text easier to see.
+    background_normal=&quot;&quot;,                   # Do not use the default normal background image.
+    background_color=(0.1, 0.1, 0.1, 1),    # Dark background, fully opaque.
+    foreground_color=(0.9, 0.9, 0.9, 1)     # Light text against it.
+)
+rootLayout.add_widget(self.inputText)        # Show this same editable widget in the column.</code></pre></div>
+<p><strong>Observed interface (0:24:15):</strong> before entry, the dark box displays “Enter text to encode or Base64 string to decode...”. The prompt describes the two possible uses; it is not a prefilled message the encoder will convert.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>self.inputText</code></strong> — app-chosen name for the field; its <strong><code>.text</code></strong> holds the user’s current contents.</li>
+<li><strong><code>TextInput</code></strong> — Kivy widget that accepts the typing; <strong><code>multiline=True</code></strong> allows more than one line.</li>
+<li><strong><code>hint_text</code></strong> — visible prompt while the field is empty; <strong><code>font_size=&quot;24sp&quot;</code></strong> improves classroom legibility.</li>
+<li><strong><code>size_hint_y=0.25</code></strong> — relative input-field sizing, not a promise that it takes a quarter of the entire screen.</li>
+</ul>
+</section><section id="s-12" class="passage"><h3 class="source-heading">Nest a horizontal button row in the vertical window</h3>
+<p>A button’s label tells the <em>person</em> what to expect. It does not tell Kivy what calculation to perform. Build the button, connect its press event to a method, and put it in the layout. These are three distinct acts: creating, binding and displaying. In particular, <strong><code>on_press=self.encode</code></strong> hands Kivy the method to call <em>later</em>; adding parentheses to call the method during setup would not register it in this way.</p>
+<p><em>Annotated teaching version — guide-added comments; line wrapping compacted.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>encodeLayout = BoxLayout(orientation=&quot;horizontal&quot;, spacing=10,  # Start a new row, not a new window.
+                         size_hint_y=None, height=45)           # Keep this row 45 high.
+encodeButton = Button(text=&quot;Encode to Base64&quot;,                 # Make the left action button.
+                      background_color=(0.2, 0.6, 1.0, 1.0))   # Blue tint.
+encodeButton.bind(on_press=self.encode)                        # Register the GUI encode handler.
+decodeButton = Button(text=&quot;Decode from Base64&quot;,               # Make a separate right button.
+                      background_color=(0.2, 0.8, 0.4, 1.0))   # Green tint.
+decodeButton.bind(on_press=self.decode)                        # Register the other direction.
+encodeLayout.add_widget(encodeButton)                          # First child of the row.
+encodeLayout.add_widget(decodeButton)                          # Second child, next to the first.
+rootLayout.add_widget(encodeLayout)                            # The column receives ONE assembled row.</code></pre></div>
+<p>A student asks whether the programmer is defining the size. Not every size, and not the position of each button: there <em>are</em> a 45-high row, margins, spacing and relative sizing hints in the source. The layout manager allocates the remaining space when the window changes dimensions. This saves the programmer from calculating absolute pixel positions for every screen size, orientation and platform. At 0:24:15 and 0:29:03 the converter is visible with different proportions; the blue and green controls still share one row. The instructor likens the nested containers to Russian nesting dolls.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>encodeLayout</code></strong> — horizontal box inside the vertical root; its two children stay together on resize.</li>
+<li><strong><code>on_press=self.encode</code></strong> — bind the blue button to the app’s encode method without calling it during construction.</li>
+<li><strong><code>decodeButton.bind(on_press=self.decode)</code></strong> — connect the green button to the opposite operation.</li>
+<li><strong><code>rootLayout.add_widget(encodeLayout)</code></strong> — add the entire row once; the buttons do not become two independent rows.</li>
+</ul>
+</section><section id="s-13" class="passage"><h3 class="source-heading">Make room for a status message and a long result</h3>
+<p>The next row has a permanent caption, “Output Result:”, and room for changing feedback. <strong><code>self.statusLabel</code></strong> starts with the empty string: the widget exists even when there is nothing to read. The result itself goes in a separate widget called <strong><code>self.outputLabel</code></strong>. Despite that name it is a read-only text input, <em>not</em> a Kivy label. The program can set its contents; the user is not meant to type over them.</p>
+<p><em>Annotated teaching version — guide-added comments. Adapted output-header constructor: the argument after <code>size_hint_y=None</code> runs off screen. It is omitted here, so this fragment does not reproduce the original geometry exactly.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>outputHeaderLayout = BoxLayout(orientation=&quot;horizontal&quot;, size_hint_y=None)  # Header row.
+outputHeaderLayout.add_widget(Label(text=&quot;Output Result:&quot;,     # Permanent caption.
+                                    halign=&quot;left&quot;, valign=&quot;middle&quot;))
+self.statusLabel = Label(text=&quot;&quot;, color=(0.3, 1.0, 0.3, 1.0),  # Create an initially blank green label.
+                         halign=&quot;right&quot;, valign=&quot;middle&quot;)      # Request right/middle alignment.
+outputHeaderLayout.add_widget(self.statusLabel)                # Room for feedback beside the caption.
+rootLayout.add_widget(outputHeaderLayout)                      # Add both labels as one row.
+
+outputScroll = ScrollView(size_hint_y=0.3)                      # A new viewport; it isn&#39;t the result.
+self.outputLabel = TextInput(readonly=True, multiline=True,    # Result can span lines but isn&#39;t editable.
+    hint_text=&quot;Result will appear here...&quot;, font_size=&quot;24sp&quot;,  # Hint before any result exists.
+    background_normal=&quot;&quot;, background_color=(0.1, 0.1, 0.1, 1), # Same dark backing as input.
+    foreground_color=(0.9, 0.9, 0.9, 1))                       # Light result text.
+outputScroll.add_widget(self.outputLabel)                      # Put the result field inside the viewport.
+rootLayout.add_widget(outputScroll)                            # Put the viewport inside the root.
+
+copyButton = Button(text=&quot;Copy Output to Clipboard&quot;,           # Make the bottom action button.
+                    size_hint_y=None, height=45,               # Keep a fixed-height row.
+                    background_color=(0.9, 0.6, 0.1, 1.0))    # Amber tint.
+copyButton.bind(on_press=self.copyOutput)                       # Register what the press should do.
+rootLayout.add_widget(copyButton)                              # Put Copy below the result area.
+return rootLayout                                              # End of build: hand the whole tree to Kivy.</code></pre></div>
+<p>The class tests what happens when more text exists than fits. The instructor mentions <strong><code>Ctrl+A</code></strong>, puts a long string in the upper field, and encodes again to get more content. At 0:29:03, the upper field ends in a visible line <code>93</code>; the lower field shows wrapped encoded text with a final visible line <code>ibTkz</code>. Those are <em>visible portions</em>, not the complete strings. The instructor expected to see a scrollbar, did not see the expected bar and reported scrolling through the text with the mouse wheel. Neither the stills nor that report establish which nested widget handled the wheel, or why a bar wasn’t visible. No scrollbar repair is demonstrated here.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>self.statusLabel</code></strong> — blank initially; later reports copy success or that there is nothing valid to copy.</li>
+<li><strong><code>self.outputLabel</code></strong> — read-only result <em>field</em>; <strong><code>readonly=True</code></strong> prevents user editing, not programmatic updates.</li>
+<li><strong><code>outputScroll</code></strong> — <strong><code>ScrollView(size_hint_y=0.3)</code></strong> that contains the result field; the root contains the scroll view.</li>
+<li><strong><code>Ctrl+A</code></strong> — Select All during the long-text test; distinguish the presence of scrollable content from a visible scrollbar.</li>
+<li><strong><code>copyButton</code></strong> — bottom action bound to the copy handler, not another conversion button.</li>
+</ul>
+</section><section id="s-14" class="passage"><h2 class="source-heading">Follow a press from the input field to the result (0:29:38–0:32:59)</h2>
+</section><section id="s-15" class="passage"><h3 class="source-heading">The app handles the event; the conversion class handles the data</h3>
+<p>Suppose a person presses the blue button. Kivy calls the previously registered <strong><code>self.encode</code></strong>. Here <strong><code>self</code></strong> means the running app; <strong><code>instance</code></strong> receives the button that sent this event. The code does not use that button as input data. It reads the <em>current</em> text field, calls the course’s separate conversion method and displays the returned string in the existing output widget. No terminal print or new window is needed.</p>
+<p><em>Annotated teaching version — guide-added comments; these are separate methods on the GUI class.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def encode(self, instance):                     # Kivy supplies the pressing button as instance.
+    source = self.inputText.text                # Read the input NOW, not when bind() ran.
+    try:                                        # Attempt the conversion and display update.
+        encoded = Base64.encode(source)         # Pass that string to the course&#39;s encoder.
+        self.outputLabel.text = encoded         # Replace the previous on-screen result.
+        self.statusLabel.text = &quot;&quot;              # Clear old status, such as a prior copy notice.
+    except Exception as e:                      # If the protected code raises an exception ...
+        self.outputLabel.text = f&quot;Encoding Error: {str(e)}&quot;  # Show the failure in the result field.
+        self.statusLabel.text = &quot;&quot;              # Do not leave a stale success notice visible.
+
+def decode(self, instance):                     # A press of the green button follows this path.
+    source = self.inputText.text                # Read the same upper field, NOT the last result.
+    try:                                        # Try interpreting that text as Base64.
+        decoded = Base64.decode(source)         # Conversion method returns decoded text on success.
+        self.outputLabel.text = decoded         # Overwrite the lower field, not the input.
+        self.statusLabel.text = &quot;&quot;              # Reset old status on success.
+    except Exception as e:                      # Keep a conversion failure inside the interface.
+        self.outputLabel.text = f&quot;Decoding Error: {str(e)}&quot;  # Include the reason supplied by e.
+        self.statusLabel.text = &quot;&quot;              # Also clear old status on failure.</code></pre></div>
+<p><strong>Observed interface:</strong> the long-input encode demonstration shows different text in the two fields. <strong>Expected from source:</strong> either handler leaves the upper field untouched; each updates the lower field and clears the status. An exception produces a message prefixed with the direction-specific error text, not a successful conversion. In the discussion the instructor is unsure whether an earlier error was an <em>encoding</em> error. Do not infer from that aside that encoding already-encoded text is inherently illegal: the blue button still treats its input as text. To reverse a result, the encoded string must become the upper field’s contents before pressing Decode.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>self.encode</code></strong> — GUI callback; it reads and updates widgets. <strong><code>Base64.encode(source)</code></strong> converts the string it is given.</li>
+<li><strong><code>self</code></strong> — running application object; <strong><code>instance</code></strong> — event sender, not the text to encode.</li>
+<li><strong><code>source</code></strong> — local value read from <strong><code>self.inputText.text</code></strong> on this press.</li>
+<li><strong><code>Base64.decode(source)</code></strong> — the course’s decoding operation, not a method of the green button.</li>
+<li><strong><code>except Exception as e</code></strong> — intercept an exception; the GUI puts “Encoding Error:” or “Decoding Error:” plus its message into the result field.</li>
+</ul>
+</section><section id="s-16" class="passage"><h3 class="source-heading">Copy the result, not the prompt or an error</h3>
+<p>The copy handler reads the result field rather than the input. The screen shows a guard that checks for nonempty data, rejects an “Encoding Error” prefix and begins a second prefix check with “D”; the rest of that test is clipped. The version below explicitly illustrates the likely intended <em>decoding-error</em> check, consistent with the two strings written by the handlers. It is an adaptation, not a recovery of that clipped text.</p>
+<p><em>Annotated teaching version — guide-added comments; second prefix supplied for illustration.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def copyOutput(self, instance):                     # A press of the bottom button calls this.
+    data = self.outputLabel.text                    # Read actual result text, not its empty-field hint.
+    if data and not data.startswith(&quot;Encoding Error&quot;) and not data.startswith(&quot;Decoding Error&quot;):
+        Clipboard.copy(data)                        # Copy nonempty text that passed the prefix tests.
+        self.statusLabel.text = &quot;Copied to clipboard!&quot;  # Report success beside Output Result:.
+    else:                                           # Empty text or a rejected error prefix ...
+        self.statusLabel.text = &quot;Nothing valid to copy!&quot;  # Give feedback without copying.</code></pre></div>
+<p><strong>Expected from the visible branches:</strong> with no result, the false branch sets “Nothing valid to copy!”; with ordinary result data that passes the checks, the true branch copies that text and sets “Copied to clipboard!”. Neither branch writes over the result field. These are code-supported consequences, not two additional observed clicks.</p>
+<p><strong>Independent handler check, not a classroom run.</strong> To isolate the GUI logic, a small in-memory test supplied pretend text fields, a clipboard that remembered its last value, and a converter set to map <code>A</code> to <code>QQ==</code> and back. It exercised the teaching handlers without launching Kivy or testing the course’s conversion algorithm. The actual sequence shows why the result and status need separate widgets:</p>
+<table>
+<thead>
+<tr>
+<th>Action in the check</th>
+<th>Result field after action</th>
+<th>Status after action</th>
+<th>Copied value after action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Copy before entering anything</td>
+<td>Empty</td>
+<td>Nothing valid to copy!</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Encode input <code>A</code></td>
+<td><code>QQ==</code></td>
+<td>Empty</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Copy that result</td>
+<td><code>QQ==</code></td>
+<td>Copied to clipboard!</td>
+<td><code>QQ==</code></td>
+</tr>
+<tr>
+<td>Replace input with <code>QQ==</code>; decode</td>
+<td><code>A</code></td>
+<td>Empty</td>
+<td><code>QQ==</code></td>
+</tr>
+<tr>
+<td>Replace input with <code>?</code>; decoder raises the fixture’s error</td>
+<td><code>Decoding Error: test rejection</code></td>
+<td>Empty</td>
+<td><code>QQ==</code></td>
+</tr>
+<tr>
+<td>Press Copy with that error displayed (adapted guard)</td>
+<td>Error remains</td>
+<td>Nothing valid to copy!</td>
+<td>Still <code>QQ==</code></td>
+</tr>
+</tbody></table>
+<p>The next question is where <strong><code>Base64</code></strong> comes from: there is no import for that class in the instructor’s account. The course program defines its own class with the alphabet and conversion methods so the class can study the mechanism rather than just use a ready-made module.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>data = self.outputLabel.text</code></strong> — snapshot of the result to be copied; placeholder text is not data.</li>
+<li><strong><code>Clipboard.copy(data)</code></strong> — sends a valid result to the clipboard; the separate status assignment is what tells the user.</li>
+<li><strong><code>startswith</code></strong> — inspect a text prefix, not the provenance of the data. The second prefix is only partially visible in this source view.</li>
+<li><strong><code>Base64</code></strong> — course-defined conversion class, distinct from <strong><code>Base64App</code></strong>, the Kivy window and button handler class.</li>
+</ul>
+</section><section id="s-17" class="passage"><h2 class="source-heading">Inside the Base64 button: three bytes in, four symbols out (0:33:00–0:46:59)</h2>
+</section><section id="s-18" class="passage"><h3 class="source-heading">Start with the text, not its printed appearance</h3>
+<p>The <strong><code>Encode to Base64</code></strong> button supplies the text from the box to <strong><code>Base64.encode</code></strong>. The class is named <strong><code>Base64</code></strong>, not <code>B64</code>; its <strong><code>alphabet</code></strong> is an ordered lookup string. Index zero means uppercase A, not the character for the digit zero. The final two positions are plus and slash. An equals sign is not in this alphabet: the method adds it separately when the last group is short. (Editor: 0:33:00 and 0:33:08.)</p>
+<p>The instructor uses Ctrl+A and Delete to empty the box, crediting Kivy for handling the text editing. Asking the app to encode now produces no error and no encoded text. The spoken explanation mentions <strong><code>None</code></strong>, but an empty text box supplies an empty string, not necessarily <strong><code>None</code></strong>. The test <strong><code>if not text:</code></strong> covers both. It returns an empty string; it does not return the Python value <strong><code>None</code></strong>. The screenshots later show the placeholder “Result will appear here...”, not a literal message produced by the encoder.</p>
+<p><strong>Annotated teaching version — guide-added comments; opening of the class, not the entire method:</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Base64:                         # Holds the conversion methods and their shared lookup string.
+    alphabet = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&quot;
+    # Positions 0–25: A–Z; 26–51: a–z; 52–61: 0–9; 62: +; 63: /.
+
+    @classmethod                      # Python supplies Base64 as cls for a call on the class.
+    def encode(cls, text: str) -&gt; str: # Takes text; the annotation describes a string result.
+        if not text:                  # An empty box has nothing to convert.
+            return &quot;&quot;                 # Return a real string of length zero; print nothing.
+        octets = text.encode(&quot;utf-8&quot;) # Turn the input string into bytes before doing bit arithmetic.
+        encoded = []                  # Create a fresh list of output pieces for this call.</code></pre></div>
+<p>The two operations named <strong><code>encode</code></strong> do different jobs. Python&#39;s <strong><code>text.encode(&quot;utf-8&quot;)</code></strong> decides which bytes represent the characters. The classroom method then expresses <em>those bytes</em> with the Base64 alphabet. The instructor deliberately borrows Python&#39;s string encoding here and postpones writing a UTF-8 encoder/decoder. An ordinary ASCII letter occupies one byte in UTF-8, but a “fancy A” need not. <strong>Separate check:</strong> the single character <code>Á</code> gives the two bytes <code>c3 81</code> in hexadecimal. Count the bytes after conversion, not the letters before it. (Transcript: 0:33:46–0:34:43 and 0:38:50–0:39:44.)</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Encode to Base64</code></strong> — sends the current input text down the encoding path.</li>
+<li><strong><code>Base64</code></strong>, <strong><code>Base64.encode</code></strong> — class and class method for converting the text; calling the method does not itself print its return value.</li>
+<li><strong><code>alphabet</code></strong> — 64 positions, ending in <code>+/</code>; padding is separate.</li>
+<li><strong><code>@classmethod</code></strong>, <strong><code>cls</code></strong> — let the method obtain the alphabet from the class rather than requiring a converter instance.</li>
+<li><strong><code>if not text:</code></strong>, <strong><code>None</code></strong> — guard tests for a false value; blank input returns <code>&quot;&quot;</code>, not <code>None</code>.</li>
+<li><strong><code>encode</code></strong>, <strong><code>text.encode(&quot;utf-8&quot;)</code></strong> — distinguish the custom Base64 encoder from the string method that supplies its input bytes.</li>
+<li><strong><code>octets</code></strong> — the resulting bytes; <strong><code>encoded</code></strong> — a new list for output pieces, not an initially empty string.</li>
+</ul>
+</section><section id="s-19" class="passage"><h3 class="source-heading">Take at most three bytes; pack them in their original order</h3>
+<p>At 0:39:49 the instructor describes the first three letters of a keyboard sequence. The box at 0:40:00–0:43:00 reads lowercase <strong><code>qwerty</code></strong>; changing the case would change the bytes. The first outer pass takes <strong><code>b&#39;qwe&#39;</code></strong>, the next <strong><code>b&#39;rty&#39;</code></strong>. A slice stops <em>before</em> its right endpoint, just as <strong><code>range(1, 10)</code></strong> reaches 9, not 10. The instructor corrects “indices 0 through three” to 0 through 2. A slice extending past the end gives what is available. That&#39;s different from requesting a single nonexistent position: <strong><code>b&#39;q&#39;[0:3]</code></strong> returns <code>b&#39;q&#39;</code>, whereas <strong><code>b&#39;q&#39;[4]</code></strong> raises <code>IndexError</code> (separate check). No exception handling is needed just to take the last short slice.</p>
+<p><strong>Annotated teaching version — guide-added comments; inside the method:</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>i = 0                                 # First unread byte is at position 0.
+while i &lt; len(octets):                # Another group exists only if at least one byte remains.
+    chunk = octets[i:i+3]             # First take positions 0, 1, 2; the end at 3 is excluded.
+    i += 3                            # Next start is 3; this does not change the slice already taken.
+    integer = 0                       # Start a fresh packed value for THIS group, not the whole message.
+    for octet in chunk:               # For b&#39;qwe&#39; the byte values are 113, 119, 101.
+        integer = (integer &lt;&lt; 8) + octet  # Make eight empty low bits; add the incoming byte there.
+    # The length-dependent output branch runs here before the next while pass.</code></pre></div>
+<p>The class asks whether the unfamiliar operator is a shift, and whether shifting left “makes it bigger.” Think in places: the one in the ones place moves to the twos place, then the fours place. Shifting an integer left eight places moves its existing bits up one whole byte. Shifting <em>zero</em> still gives zero. That&#39;s why the first pass looks wasteful; on the second pass it preserves the first byte, now in bits 8–15, and puts the new byte in bits 0–7. Python evaluates the right side using the <strong>old</strong> value of <strong><code>integer</code></strong> before assigning the new one. The addition does not mix the bytes: the eight low positions receiving the incoming byte were cleared by the shift. (0:36:29–0:38:08; 0:40:02–0:43:35.)</p>
+<p><strong>Separate execution trace on the on-screen input; hexadecimal shows the byte boundaries.</strong> No result from encoding <code>qwerty</code> is displayed in the cited frames.</p>
+<table>
+<thead>
+<tr>
+<th>Outer pass / inner step</th>
+<th>Byte</th>
+<th>Before → shifted left 8</th>
+<th>After adding the byte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>First group, 1</td>
+<td><code>q</code> = <code>0x71</code></td>
+<td><code>0x00</code> → <code>0x00</code></td>
+<td><code>0x71</code></td>
+</tr>
+<tr>
+<td>First group, 2</td>
+<td><code>w</code> = <code>0x77</code></td>
+<td><code>0x71</code> → <code>0x7100</code></td>
+<td><code>0x7177</code></td>
+</tr>
+<tr>
+<td>First group, 3</td>
+<td><code>e</code> = <code>0x65</code></td>
+<td><code>0x7177</code> → <code>0x717700</code></td>
+<td><code>0x717765</code></td>
+</tr>
+<tr>
+<td>Second group, 1–3</td>
+<td><code>r</code>, <code>t</code>, <code>y</code></td>
+<td>Reset to <code>0</code>; do not carry <code>qwe</code> forward</td>
+<td><code>0x72</code> → <code>0x7274</code> → <code>0x727479</code></td>
+</tr>
+<tr>
+<td>Next outer test</td>
+<td>No byte left</td>
+<td><code>i</code> is 6; length is 6</td>
+<td>Stop; the results list survives both groups</td>
+</tr>
+</tbody></table>
+<p>The instructor compares the at-most-24-bit payload to what would fit in a 32- or 64-bit word. The useful point is that three eight-bit bytes fit without loss. <strong>Python clarification:</strong> a Python <code>int</code> is not limited to the machine&#39;s 32- or 64-bit word size; a separate check of <code>(1 &lt;&lt; 100).bit_length()</code> returned <code>101</code>. Here it is the <strong>three-byte slice</strong>, not the system architecture, that bounds the packed value.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>qwerty</code></strong>, <strong><code>b&#39;qwe&#39;</code></strong>, <strong><code>b&#39;rty&#39;</code></strong> — visible text and its two successive three-byte slices; lowercase matters.</li>
+<li><strong><code>range(1, 10)</code></strong> — course analogy for an excluded stop value.</li>
+<li><strong><code>b&#39;q&#39;[0:3]</code></strong>, <strong><code>b&#39;q&#39;[4]</code></strong> — shortened slice succeeds; the out-of-range single index raises <code>IndexError</code>.</li>
+<li><strong><code>octets[i:i+3]</code></strong>, <strong><code>i += 3</code></strong> — take up to three bytes, then advance to the next unread position.</li>
+<li><strong><code>integer</code></strong>, <strong><code>integer = 0</code></strong> — holds the packed bytes of one group; resets before the next group&#39;s inner loop.</li>
+<li><strong><code>(integer &lt;&lt; 8) + octet</code></strong> — shift old bytes to more significant positions, then place the new byte at the right.</li>
+<li><strong>Three-byte slice</strong> — bounds each input group to 24 bits even though Python can represent larger integers.</li>
+</ul>
+</section><section id="s-20" class="passage"><h3 class="source-heading">Use six bits as an alphabet index; choose padding from the actual byte count</h3>
+<p>With lowercase <strong><code>q</code></strong> alone in the box (0:44:00), the slice has one byte. Where do four output positions come from? Eight data bits are not an exact number of six-bit groups. The code adds four <strong>zero bits</strong> at the right to make twelve bits, looks up two symbols, then appends <strong>two equals signs</strong> to finish the four-character output. Those zero bits are part of an index calculation; the equals signs are characters in the returned <em>string</em>, not zero bits that were added to the input. A final two-byte group needs only two zero bits and one equals sign. A full three-byte group already has 24 bits, enough for four complete lookups.</p>
+<p>To read <strong><code>cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F]</code></strong>, work from the inside out. Shift the desired group to the right edge, keep only its six bits with bitwise AND, then use the resulting number as a position in the alphabet. Hexadecimal makes the mask legible: each hex digit describes four bits, so <code>3</code> means <code>0011</code>, <code>F</code> means <code>1111</code>, and <strong><code>0x3F</code></strong> means <code>00111111</code> (63). AND with that pattern preserves bits 0–5 and clears everything higher. The one-byte case therefore uses <em>two different directions</em>: <strong><code>integer &lt;&lt;= 4</code></strong> shifts left to align the data; <strong><code>integer &gt;&gt; 6</code></strong> shifts right to extract the higher group. The editor resolves the direction where the spoken description says “left.” (0:43:42–0:46:34; mask selected at 0:45:00.)</p>
+<p><strong>Annotated teaching version — guide-added comments; branch inside the outer loop, return after it:</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    if len(chunk) == 1:               # One byte: make two usable six-bit groups.
+        integer &lt;&lt;= 4                 # q: append four zero bits to its eight data bits.
+        encoded.append(cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F])  # High six: index 28, &#39;c&#39;.
+        encoded.append(cls.alphabet[integer &amp; 0x3F])         # Low six: index 16, &#39;Q&#39;.
+        encoded.append(&quot;==&quot;)          # One list element containing both pad characters.
+    elif len(chunk) == 2:             # Two bytes: make three usable six-bit groups.
+        integer &lt;&lt;= 2                 # Append two zero bits to complete the third group.
+        encoded.append(cls.alphabet[(integer &gt;&gt; 12) &amp; 0x3F]) # Highest six bits.
+        encoded.append(cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F])  # Middle six bits.
+        encoded.append(cls.alphabet[integer &amp; 0x3F])         # Lowest six, including the zeros.
+        encoded.append(&quot;=&quot;)           # A single pad marker fills the fourth output position.
+    else:                             # Exactly three bytes: all four groups are data-bearing.
+        encoded.append(cls.alphabet[(integer &gt;&gt; 18) &amp; 0x3F]) # First/highest six bits.
+        encoded.append(cls.alphabet[(integer &gt;&gt; 12) &amp; 0x3F]) # Next six bits.
+        encoded.append(cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F])  # Next six bits.
+        encoded.append(cls.alphabet[integer &amp; 0x3F])         # Last/lowest six bits.
+return &quot;&quot;.join(encoded)               # After ALL chunks, join the pieces without separators.</code></pre></div>
+<p><strong>Separate checks, not historical GUI output.</strong> The middle row is a guide-created short input; the other two use text visible in the box. The result column gives strings, not a transcript of a terminal run.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Indices, high group first</th>
+<th>Returned string</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>q</code></td>
+<td>28, 16; append <code>==</code></td>
+<td><code>cQ==</code></td>
+</tr>
+<tr>
+<td><code>qw</code></td>
+<td>28, 23, 28; append <code>=</code></td>
+<td><code>cXc=</code></td>
+</tr>
+<tr>
+<td><code>qwerty</code></td>
+<td><code>qwe</code>: 28, 23, 29, 37; <code>rty</code>: 28, 39, 17, 57</td>
+<td><code>cXdlcnR5</code></td>
+</tr>
+</tbody></table>
+<p>Only the original byte count tells the method which branch to take. This is why a message that is longer than three bytes can still need padding: a message of length three plus one has a complete first group and a one-byte <em>last</em> group. The class next turns to identifying an individual input letter&#39;s bits by hand.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>q</code></strong> — one byte here; its first two output symbols are lowercase <code>c</code> and uppercase <code>Q</code>.</li>
+<li><strong>Zero bits</strong> — complete the last six-bit index; <strong>two equals signs</strong> — occupy the unused <em>character</em> positions for a one-byte tail.</li>
+<li><strong><code>integer &lt;&lt;= 4</code></strong> — align eight bits into twelve; <strong><code>integer &lt;&lt;= 2</code></strong> — align sixteen bits into eighteen.</li>
+<li><strong><code>integer &gt;&gt; 6</code></strong> — move the next higher six-bit group to the low end; shifts of 12 or 18 select still higher groups.</li>
+<li><strong><code>0x3F</code></strong> — six low one-bits; <code>&amp; 0x3F</code> gives a lookup index from 0 through 63.</li>
+<li><strong><code>cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F]</code></strong> — shift, mask, then choose the symbol at that index.</li>
+<li><strong><code>encoded.append(...)</code></strong> — add a piece to the existing list; <strong><code>&quot;&quot;.join(encoded)</code></strong> — build and return one string without extra separators.</li>
+</ul>
+</section><section id="s-21" class="passage"><h3 class="source-heading">What the Base64 decoder checks, and what it returns</h3>
+<p>At 0:11:10 the converter rejects <code>I don&#39;t know</code>; at 0:11:37 it gives that same sentence back. The difference is <strong>where the sentence goes</strong>. Pressing Decode with the sentence in the upper field asks <strong><code>Base64.decode</code></strong> to treat its letters, spaces and apostrophe as Base64 symbols. The first internal space fails the alphabet test. Pressing Decode with <code>SSBkb24ndCBrbm93</code> in the upper field gives the method four groups of valid symbols instead. Their alphabet indices recover bytes; interpreting those bytes as UTF-8 recovers the sentence.</p>
+<p>The code first uses <strong><code>strip()</code></strong> to discard whitespace at the <em>ends</em>. If nothing remains, it returns <code>&quot;&quot;</code>. Otherwise it counts equals signs but never reads that count. It uses <strong><code>rstrip(&quot;=&quot;)</code></strong> to remove them from the <em>right end only</em>: an internal space or equals sign still has to pass the alphabet test. After lookup, the decoder groups the numeric indices in fours. Each index occupies six bits. Two indices supply twelve bits: discard the four low pad bits to recover one whole byte. Three indices supply eighteen bits: discard two to recover two bytes. Four indices supply 24 bits, exactly three bytes. The decoder collects the bytes across all groups <strong>before</strong> interpreting them as text.</p>
+<p><strong>Annotated teaching version — runnable without Kivy.</strong> The alphabet and decoder statements are transcribed from the editor. The overlapping recovery frames <code>00-32-53.000_base64-guard.png</code> (guard and cleanup) and <code>00-32-54.800_base64-unpack.png</code> (exception, packing and byte extraction) show the whole method. Only the right-side notes and test driver are guide additions; the unrelated imports, encoder and GUI are omitted. The complete numbered class is in <code>decoder-historical-final.md</code>.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Base64:
+    alphabet = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&quot;
+
+    @classmethod
+    def decode(cls, base64String: str) -&gt; str:
+        base64String = base64String.strip()        # Trim the ends, not the middle.
+        if not base64String:
+            return &quot;&quot;                              # Empty or whitespace-only input: no bytes to read.
+
+        padding = base64String.count(&quot;=&quot;)          # Count every equals sign; padding is never read.
+        cleanedString = base64String.rstrip(&quot;=&quot;)   # cQ== becomes cQ in cleanedString.
+
+        values = []                                # New list of six-bit indices for this call.
+        for char in cleanedString:
+            if char not in cls.alphabet:           # An internal space is not an alphabet symbol.
+                raise ValueError(f&quot;Invalid Base64 character encountered: &#39;{char}&#39;&quot;)  # Literal quotes surround the character.
+            values.append(cls.alphabet.index(char))  # c gives 28, Q gives 16.
+
+        octetArray = bytearray()                   # One growing collection for the entire message.
+        i = 0                                      # Next unread alphabet index.
+        while i &lt; len(values):
+            chunk = values[i:i+4]                  # Take up to four indices, not four bytes.
+            i += 4                                 # Advance even if this slice was short.
+            integer = 0                            # Reset for this slice only.
+            for value in chunk:                    # Read each six-bit index in order.
+                integer = (integer &lt;&lt; 6) + value   # Open six low bits, then add the next index.
+
+            if len(chunk) == 2:
+                integer &gt;&gt;= 4                      # cQ: drop four pad bits from 0x710.
+                octetArray.append(integer &amp; 0xFF)  # Append 0x71, the byte for q.
+            elif len(chunk) == 3:
+                integer &gt;&gt;= 2                      # wqM: drop two pad bits, leaving 0xC2A3.
+                octetArray.append((integer &gt;&gt; 8) &amp; 0xFF)  # Take the higher byte, C2.
+                octetArray.append(integer &amp; 0xFF)         # Then the lower byte, A3.
+            elif len(chunk) == 4:
+                octetArray.append((integer &gt;&gt; 16) &amp; 0xFF) # First byte of the 24-bit group.
+                octetArray.append((integer &gt;&gt; 8) &amp; 0xFF)  # Middle byte, in stream order.
+                octetArray.append(integer &amp; 0xFF)         # Last byte; no pad bits to remove.
+
+        return octetArray.decode(&quot;utf-8&quot;)          # Convert the completed byte sequence to text once.
+
+for label, source in [(&quot;blank&quot;, &quot; \n&quot;), (&quot;q&quot;, &quot;  cQ==\n&quot;), (&quot;pound&quot;, &quot;wqM=&quot;),
+                      (&quot;phrase&quot;, &quot;SSBkb24ndCBrbm93&quot;)]:
+    print(f&quot;{label}: {Base64.decode(source)!r}&quot;)   # repr makes the empty result and spaces inspectable.
+try:
+    Base64.decode(&quot;I don&#39;t know&quot;)                  # Plain text, not the encoded result.
+except ValueError as error:
+    print(f&quot;Decoding Error: {error}&quot;)              # Driver adds the same prefix as the GUI handler.</code></pre></div>
+<p><strong>Independently verified output from that block</strong> (not a classroom terminal):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>blank: &#39;&#39;
+q: &#39;q&#39;
+pound: &#39;£&#39;
+phrase: &quot;I don&#39;t know&quot;
+Decoding Error: Invalid Base64 character encountered: &#39; &#39;</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Encoded input</th>
+<th>Six-bit indices and packed value (separate trace)</th>
+<th>What survives as bytes, in order</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cQ==</code></td>
+<td><code>c</code> → 28, <code>Q</code> → 16. Start at 0; insert 28 to get <code>0x1C</code>, then insert 16 to get <code>0x710</code>.</td>
+<td><code>0x710 &gt;&gt; 4</code> gives <code>71</code> hex: lowercase <code>q</code>. This decoder run is independent; the classroom <code>q</code> frame at 0:44:00 shows the input, not this output.</td>
+</tr>
+<tr>
+<td><code>wqM=</code></td>
+<td><code>48, 42, 12</code> → <code>0x30A8C</code>.</td>
+<td><code>&gt;&gt; 2</code> leaves <code>C2 A3</code>: <strong>one</strong> UTF-8 character, <code>£</code>. Class showed the <em>encoding</em> <code>£ → wqM=</code> at 1:10:05; the reverse direction here is independently verified.</td>
+</tr>
+<tr>
+<td><code>SSBkb24ndCBrbm93</code></td>
+<td>First <code>SSBk</code>: <code>18, 18, 1, 36</code> → <code>0x492064</code>. Reset the integer for each of the following quartets, not the byte array.</td>
+<td><code>49 20 64</code> = <code>I d</code>; the next groups recover <code>on&#39;</code>, <code>t k</code>, <code>now</code>. Joining these bytes and decoding gives the phrase also seen in the GUI at 0:11:37.</td>
+</tr>
+</tbody></table>
+<p>There are two distinct failure points. The classroom space error occurs <strong>before any byte reconstruction</strong>. Line 61 puts literal single quotes around the offending character; the GUI handler, not the method, supplies the <code>Decoding Error:</code> prefix. By contrast, <code>/w==</code> passes lookup and produces the byte <code>FF</code>, which raises <strong><code>UnicodeDecodeError</code></strong> at the final UTF-8 conversion. This converter returns text, not arbitrary binary data.</p>
+<p><strong>Additional independent runs — not classroom output.</strong> For <code>&quot; TQ== &quot;</code>, trimming and removing trailing equals signs leaves <code>TQ</code>. The accumulator starts at 0, adds 19 for <code>T</code>, then shifts 19 left six places and adds 16 for <code>Q</code>, reaching 1232. Discarding the low four bits gives byte 77, the letter <code>M</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Input (Python literal)</th>
+<th>Return or exception</th>
+<th>What the case shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot; TQ== &quot;</code></td>
+<td><code>&quot;M&quot;</code></td>
+<td>Two symbols yield one byte.</td>
+</tr>
+<tr>
+<td><code>&quot;TWE=&quot;</code></td>
+<td><code>&quot;Ma&quot;</code></td>
+<td>Three symbols yield two bytes.</td>
+</tr>
+<tr>
+<td><code>&quot;TWFu&quot;</code></td>
+<td><code>&quot;Man&quot;</code></td>
+<td>Four symbols yield three bytes.</td>
+</tr>
+<tr>
+<td><code>&quot;w6k=&quot;</code></td>
+<td><code>&quot;é&quot;</code></td>
+<td>Two bytes can encode one text character.</td>
+</tr>
+<tr>
+<td><code>&quot;T?==&quot;</code></td>
+<td><code>ValueError: Invalid Base64 character encountered: &#39;?&#39;</code></td>
+<td>A nonalphabet character stops lookup.</td>
+</tr>
+<tr>
+<td><code>&quot;/w==&quot;</code></td>
+<td><code>UnicodeDecodeError</code></td>
+<td>The bytes, not the symbols, fail the text check.</td>
+</tr>
+</tbody></table>
+<p><strong>What the decoder accepts without checking.</strong> <code>TQ</code>, <code>TQ==</code> and <code>TQ=====</code> all return <code>M</code>: the number of trailing equals signs is never checked against the group length. <code>T=Q</code> instead fails on the internal <code>=</code>. A lone <code>T</code> returns <code>&quot;&quot;</code>, and <code>TWFuT</code> returns <code>Man</code>: the one-index tail is packed but no branch appends a byte for it. <code>TR==</code> also returns <code>M</code>; the decoder discards the low four bits without checking that they are zero. These are behaviors of this code, not instructions for writing valid Base64.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Base64.decode</code></strong> — the conversion class method; the GUI callback reads the field and displays either its returned text or an error.</li>
+<li><strong><code>strip()</code></strong>, <strong><code>if not base64String:</code></strong> — trim outside whitespace, then return an empty string immediately if no text remains.</li>
+<li><strong><code>count(&quot;=&quot;)</code></strong>, <strong><code>rstrip(&quot;=&quot;)</code></strong> — count equals signs without using the result, then remove every trailing equals sign. An equals sign in the middle is not removed.</li>
+<li><strong><code>cls.alphabet.index(char)</code></strong>, <strong><code>ValueError</code></strong> — turn each valid symbol into an index; reject a nonalphabet symbol rather than silently skipping it.</li>
+<li><strong><code>values[i:i+4]</code></strong>, <strong><code>(integer &lt;&lt; 6) + value</code></strong> — take up to four indices; shift the existing bits left six places, then add the next index in those six positions.</li>
+<li><strong><code>&amp; 0xFF</code></strong>, <strong><code>octetArray.append(...)</code></strong> — isolate one byte at a time and keep it in transmission order across groups.</li>
+<li><strong><code>octetArray.decode(&quot;utf-8&quot;)</code></strong>, <strong><code>UnicodeDecodeError</code></strong> — interpret the recovered bytes as text; valid Base64 alone cannot guarantee valid UTF-8.</li>
+</ul>
+</section><section id="s-22" class="passage"><h2 class="source-heading">Why does one uppercase A become QQ==? (0:47:00–1:00:07)</h2>
+</section><section id="s-23" class="passage"><h3 class="source-heading">Find the input byte before looking up the output letter</h3>
+<p>The converter first has a lowercase <strong><code>q</code></strong> in its input box. The instructor switches examples: use uppercase <strong><code>A</code></strong>, a character whose number is easy to build by hand. The converter eventually shows <strong><code>QQ==</code></strong>. There are two different lookups to explain here: <strong>ASCII</strong> tells us which number represents the <em>input</em> letter, and the <strong>Base64 alphabet</strong> tells us which <em>output</em> letter to write for a group of six bits. Looking up the ASCII code for Q will not explain why the encoder chose Q.</p>
+<p>At 0:48:00 the decimal table on <a href="https://www.asciitable.com/">asciitable.com</a> puts A beside 65. On the <a href="http://sticksandstones.kstrom.com/appen.html">ASCII - Binary Character Table</a> at 0:49:25, the same row reads <strong><code>065</code></strong> and <strong><code>01000001</code></strong>. The first is decimal with a leading zero for display. The second is the same value written in eight bit positions. Start at the right: position 0 contributes one, position 1 would contribute two, and each move left doubles the weight. Only the positions marked 1 contribute to the sum.</p>
+<table>
+<thead>
+<tr>
+<th>Read left to right</th>
+<th align="right">Bit 7</th>
+<th align="right">Bit 6</th>
+<th align="right">Bit 5</th>
+<th align="right">Bit 4</th>
+<th align="right">Bit 3</th>
+<th align="right">Bit 2</th>
+<th align="right">Bit 1</th>
+<th align="right">Bit 0</th>
+<th>Sum of the occupied places</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Place weight</td>
+<td align="right">128</td>
+<td align="right">64</td>
+<td align="right">32</td>
+<td align="right">16</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td></td>
+</tr>
+<tr>
+<td>Uppercase A</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td>64 + 1 = 65</td>
+</tr>
+<tr>
+<td>Lowercase a</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td>64 + 32 + 1 = 97</td>
+</tr>
+</tbody></table>
+<p>Look down the columns of the letter table. Uppercase B and C are 64 + 2 and 64 + 3. Lowercase b and c are 96 + 2 and <strong>96 + 3</strong>, respectively; the table resolves a repeated “plus two” in the captions. For the 26 letter pairs, the low five bits count from 1 to 26, and the 32-place bit distinguishes the cases. Don&#39;t treat a prefix alone as proof that a byte is a letter: a five-bit field has 32 possibilities, not just the 26 used for letters. Other codes, including punctuation, occur around the letter ranges.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>q</code></strong> — the first visible input, not the byte used for the worked result.</li>
+<li><strong><code>A</code></strong>, <strong>ASCII</strong> — the input character has decimal code 65; <strong><code>065</code></strong> is the table’s display of that number.</li>
+<li><strong><code>01000001</code></strong> — for uppercase A, the 64-place and the 1-place are on; lowercase a also turns on the 32-place.</li>
+<li><strong>96 + 3</strong> — lowercase c is 99, after a = 97 and b = 98.</li>
+<li><strong>Base64 alphabet</strong>, <strong><code>QQ==</code></strong> — this alphabet supplies the two Qs in the output, not the ASCII lookup table. The equals signs mark padding.</li>
+</ul>
+</section><section id="s-24" class="passage"><h3 class="source-heading">The character zero is not the number zero</h3>
+<p>What number does a file contain when it contains the printed digit <strong><code>&#39;0&#39;</code></strong>? The instructor points out that the first ASCII codes, 0 through 31, are nonprinting control characters. The printable digits start later. At 0:52:00 the <a href="https://openreplay.com/tools/ascii-table/">OpenReplay ASCII table</a> highlights the character zero: decimal <strong><code>48</code></strong>, hexadecimal <strong><code>30</code></strong>, binary <strong><code>00110000</code></strong>. The two ones occupy the 32-place and the 16-place; no units are added. Keep those places and add one to get the character <code>&#39;1&#39;</code> (49, binary <code>00110001</code>), or two to get <code>&#39;2&#39;</code> (50, binary <code>00110010</code>). This is why the instructor corrects “48” to “65” when returning to uppercase A at 0:53:08–0:53:14: 48 belonged to the digit example.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>&#39;0&#39;</code></strong> — a printable character, not the zero-valued control code.</li>
+<li><strong><code>48</code></strong>, hexadecimal <strong><code>30</code></strong>, binary <strong><code>00110000</code></strong> — three representations of the same digit character code; 32 + 16 = 48.</li>
+<li><strong><code>&#39;1&#39;</code></strong> and <strong><code>&#39;2&#39;</code></strong> — neighboring digit characters at 48 + 1 and 48 + 2.</li>
+</ul>
+</section><section id="s-25" class="passage"><h3 class="source-heading">Follow A through the one-byte branch</h3>
+<p>At 0:53:00 the Base64 Converter shows <strong><code>A</code></strong> above the buttons and <strong><code>QQ==</code></strong> under <em>Output Result</em>. Follow that single byte through the earlier encoder listing. The guard <strong><code>if not text:</code></strong> does not return early: the string is nonempty. <strong><code>text.encode(&quot;utf-8&quot;)</code></strong> produces one byte here, whose integer value is 65. Asking for up to three bytes does not manufacture two more: the slice contains just that byte.</p>
+<p>Annotated teaching version — guide-added comments. This runnable excerpt specializes the earlier encoder to its one-byte path, names the two indices so they can be inspected, and prints the joined result in place of the method’s return. It is not a second classroom implementation.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>text = &quot;A&quot;                                  # Start with the converter&#39;s actual input.
+alphabet = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&quot;  # Index 0 is A.
+octets = text.encode(&quot;utf-8&quot;)               # b&#39;A&#39;: exactly one byte with value 65.
+encoded = []                                # New, empty list for the output pieces.
+i = 0                                       # Start at the first byte.
+chunk = octets[i:i+3]                       # Take up to three; only b&#39;A&#39; is available.
+i += 3                                      # Next slice would start at 3, past the input.
+integer = 0                                 # Reset the number for this chunk.
+for octet in chunk:                         # A single iteration: octet is 65.
+    integer = (integer &lt;&lt; 8) + octet        # Make room for a byte; (0 &lt;&lt; 8) + 65 = 65.
+if len(chunk) == 1:                         # Exactly one byte, so this branch runs.
+    integer &lt;&lt;= 4                           # 01000001 becomes 010000010000 (1040).
+    high = (integer &gt;&gt; 6) &amp; 0x3F            # Move the upper six bits down; retain 16.
+    low = integer &amp; 0x3F                    # No shift this time; the lower six also give 16.
+    encoded.append(alphabet[high])          # Index 16 is Q; list now [&#39;Q&#39;].
+    encoded.append(alphabet[low])           # Same index again; list now [&#39;Q&#39;, &#39;Q&#39;].
+    encoded.append(&quot;==&quot;)                    # Add one string containing two padding signs.
+print(&quot;&quot;.join(encoded))                     # Join the three pieces and print QQ==.</code></pre></div>
+<p>Independently verified output; the same text is visible in the converter, not in a classroom terminal:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>QQ==</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>A</code></strong>, <strong><code>if not text:</code></strong> — this nonempty input gets past the early return.</li>
+<li><strong><code>text.encode(&quot;utf-8&quot;)</code></strong>, <strong><code>octets[i:i+3]</code></strong> — the first produces <code>b&#39;A&#39;</code>; the slice has one real byte, not three.</li>
+<li><strong><code>(integer &lt;&lt; 8) + octet</code></strong> — the code shifts <strong>left</strong>, despite “right” in the captions at 0:54:56. With an initial zero either direction would still yield zero before adding 65; the code establishes the direction.</li>
+<li><strong><code>integer &lt;&lt;= 4</code></strong> — reassigns the number to 1040; the original input bytes are unchanged.</li>
+<li><strong><code>encoded.append(&quot;==&quot;)</code></strong> — appends one list element, not two; the encoder returns <strong><code>QQ==</code></strong> after joining the pieces.</li>
+</ul>
+</section><section id="s-26" class="passage"><h3 class="source-heading">Read the two masks one column at a time</h3>
+<p>Four appended zero bits turn the eight input bits into two six-bit groups: <strong><code>010000 010000</code></strong>. Why four? The first group takes six real bits. The second starts with the remaining two real bits, <code>01</code>, and needs four zeros on the right to reach six. These are zero <em>bits in the arithmetic</em>, not the literal equals signs in the output string.</p>
+<p>The editor next lines up the right edges of two bit strings. The <strong>mask</strong> is <strong><code>0x3F</code></strong>: hexadecimal 3 is binary <code>0011</code> and hexadecimal F is <code>1111</code>, giving <code>00111111</code>, or 63. Its six low ones keep the six corresponding places; every higher place is cleared. With bitwise <strong><code>&amp;</code></strong>, a bit survives only when both bits in that column are one. A one in the mask <em>copies</em> the input bit; it doesn&#39;t force a one into the answer.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Which value is being used?</th>
+<th>Operation and result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Position the upper group</td>
+<td><code>010000010000</code> (1040)</td>
+<td><code>1040 &gt;&gt; 6</code> drops the low six bits. Written in the editor’s 12 columns, the result is <code>000000010000</code>. The saved <code>integer</code> is still 1040.</td>
+</tr>
+<tr>
+<td>2. Mask the upper group</td>
+<td><code>000000010000</code></td>
+<td>AND with <code>000000111111</code> gives <code>000000010000</code> (16). <code>alphabet[16]</code> supplies the first Q.</td>
+</tr>
+<tr>
+<td>3. Mask the lower group</td>
+<td>Start again with <code>010000010000</code>, <strong>not</strong> the shifted result</td>
+<td>AND with <code>000000111111</code> gives <code>000000010000</code> (16). The 1 at the 1024-place is blocked; the 1 at the 16-place passes. This supplies the second Q.</td>
+</tr>
+<tr>
+<td>4. Finish the group</td>
+<td>The list was <code>[&#39;Q&#39;, &#39;Q&#39;]</code></td>
+<td>Append <code>&quot;==&quot;</code> for the two positions with no further input. The next loop check is <code>3 &lt; 1</code>, false; there is no second chunk. Only then does the method join <code>[&#39;Q&#39;, &#39;Q&#39;, &#39;==&#39;]</code> and return <code>QQ==</code>.</td>
+</tr>
+</tbody></table>
+<p>The matching indices are a property of this byte, not a rule that the two output letters must match. A useful check is to count the alphabet from zero: A occupies index 0, so Q occupies index 16. Neither masked result is the ASCII code for the character Q. The completed handwritten-style editor calculation is visible at 1:00:07; the 12-column leading zeros just make corresponding positions easier to compare.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>010000 010000</code></strong> — the two six-bit groups after extending A&#39;s eight bits on the right.</li>
+<li><strong>Mask</strong>, <strong><code>0x3F</code></strong> — decimal 63, six low ones. Right-align it with the number before comparing columns.</li>
+<li><strong><code>&amp;</code></strong> — <code>0 &amp; 1</code> gives 0, <code>1 &amp; 1</code> gives 1; any bit ANDed with 0 gives 0.</li>
+<li><strong><code>(integer &gt;&gt; 6) &amp; 0x3F</code></strong> — isolate the upper group without changing <code>integer</code>.</li>
+<li><strong><code>integer &amp; 0x3F</code></strong> — isolate the lower group from the original 1040. It independently yields 16.</li>
+<li><strong><code>alphabet[16]</code></strong> — select Q, not the ASCII character whose numeric code is 16. Two Qs plus two padding signs give <code>QQ==</code>.</li>
+</ul>
+</section><section id="s-27" class="passage"><h2 class="source-heading">From a CSV import to the bytes behind a character (1:00:30–1:15:50)</h2>
+</section><section id="s-28" class="passage"><h3 class="source-heading">A CSV file arrives with a mark at the beginning</h3>
+<p>A participant who receives CSV files at work asks whether the preceding Base64 exercise explains a difficult “binary decode” step in their workflow. The clue is the abbreviation <strong>BOM</strong>. After a brief detour through “bill of material,” the class identifies the intended meaning: <strong>byte order mark</strong>. The instructor places the problem one step <em>before</em> the Base64 exercise. To read comma-separated values, the importing program first needs to turn the incoming bytes into the intended text. Only if someone also wrapped those bytes in Base64 would a Base64 decoding step be needed. No workplace file or failing import was shown.</p>
+<p>The instructor connects the mark to the earlier big-endian/little-endian discussion. For example, when a UTF-16 stream includes a BOM, initial hex bytes <strong><code>FE FF</code></strong> signal big-endian order; <strong><code>FF FE</code></strong> signal little-endian order. In UTF-8 the optional initial <strong><code>EF BB BF</code></strong> can identify the encoding, but cannot signal an order choice: UTF-8 has only one byte order. The instructor mentions generally assuming little-endian without a mark. That is not a portable rule: use the declared encoding or the file format’s agreement. If the encoding is entirely unknown, an absent mark does not identify it. For plain Unicode text known to use UTF-16 or UTF-32 but lacking an endian declaration, BOM, or higher-level convention, the Unicode default is big-endian. <a href="https://unicode.org/faq/utf_bom.html">Supplemental: Unicode Consortium, <em>UTF-8, UTF-16, UTF-32 &amp; BOM</em></a>.</p>
+<p>Here is a small independently tested CSV-header example, <strong>not the participant’s file</strong>. Start with the UTF-8 signature followed by the ordinary text <code>name,price</code>. Decode it two ways before reading the first field:</p>
+<table>
+<thead>
+<tr>
+<th>Decoder</th>
+<th>First header as Python’s escaped representation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>utf-8</code></td>
+<td><code>&#39;\ufeffname&#39;</code></td>
+<td>The first header includes an invisible extra character. A lookup for exactly <code>name</code> will not match it.</td>
+</tr>
+<tr>
+<td><code>utf-8-sig</code></td>
+<td><code>&#39;name&#39;</code></td>
+<td>The initial signature is consumed; the comma and the actual field names are unchanged.</td>
+</tr>
+</tbody></table>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>BOM / byte order mark</strong> — the initial signature at issue, not a bill of materials or a Base64 padding character.</li>
+<li><strong><code>FE FF</code> / <code>FF FE</code></strong> — opposite byte orders of the UTF-16 mark; do not guess from the file extension.</li>
+<li><strong><code>EF BB BF</code></strong> — UTF-8’s optional signature, not an instruction to reverse bytes.</li>
+<li><strong><code>utf-8-sig</code></strong> — in the separate header example, reads <code>name</code> instead of leaving <code>\ufeff</code> attached to it.</li>
+</ul>
+</section><section id="s-29" class="passage"><h3 class="source-heading">Why these details mattered at work</h3>
+<p>The participant uses Power Apps with SharePoint and connects the earlier Kivy layout example to time spent resizing or repositioning controls. This is a different kind of “size” from the number of bytes in a file: a layout manager can place controls for you, whereas an importer still needs to interpret the bytes it receives. The instructor’s point is practical: you may not work at the bit level every day, but a business workflow can still expose its consequences.</p>
+<p>The participant had heard more about Java, HTML and SQL than Python at work; even a mentor wanted to learn Python. Now dashboards, queries, Power BI and especially Databricks training were making Python visible. The team was moving more work toward Databricks. The instructor suggests that comparable training might once have used Java, offers to compare the languages if useful, and favors Python for this learner’s immediate needs. That was advice about this workplace, not a prediction that every team will drop Java. The participant likens noticing Python everywhere to spotting the same car after buying one.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Power Apps and SharePoint</strong> — the participant’s setting for the layout and workflow questions; neither product was demonstrated here.</li>
+<li><strong>Kivy</strong> — automatic sizing and positioning offered a concrete reason to care about the earlier app layout.</li>
+<li><strong>Power BI and Databricks</strong> — analytics work and training where the participant was encountering Python.</li>
+<li><strong>Java comparison</strong> — offered if relevant later, not a second implementation performed in class.</li>
+</ul>
+</section><section id="s-30" class="passage"><h3 class="source-heading">Why one pound sign produces <code>wqM=</code></h3>
+<p>The instructor invites questions about the Base64 shifts and suggests trying UTF-8 next, then returning to Base64. The converter still gives <strong><code>QQ==</code></strong> for one uppercase <strong><code>A</code></strong>. What if the input still looks like one character, but it is <strong><code>£</code></strong>? The instructor first tries <a href="https://home.unicode.org/"><em>Unicode – The World Standard</em></a>, whose home page pairs symbols with their numbers, then finds a copyable pound sign on <a href="https://symbl.cc/en/unicode-table/#latin-1-supplement">SYMBL’s Latin-1 Supplement table</a>. The <a href="https://symbl.cc/en/00A3/"><em>Pound £</em> entry</a> lists <code>Pound Sign</code>, <strong><code>U+00A3</code></strong>, and the HTML entity <code>&amp;pound;</code>. The instructor copies the character, not the text of its identifier or its HTML spelling.</p>
+<table>
+<thead>
+<tr>
+<th>Requested frame</th>
+<th>Input field</th>
+<th>Output field</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1:08:56</td>
+<td><code>A</code></td>
+<td><code>QQ==</code></td>
+<td>Starting result for the earlier ASCII example.</td>
+</tr>
+<tr>
+<td>1:10:00</td>
+<td><code>£</code></td>
+<td><code>QQ==</code></td>
+<td>New input, old output. Pasting alone has not updated the result.</td>
+</tr>
+<tr>
+<td>1:10:05</td>
+<td><code>£</code></td>
+<td><code>wqM=</code></td>
+<td><strong>Encode to Base64</strong> has produced the result for the pound sign.</td>
+</tr>
+</tbody></table>
+<p>On the scratchpad the instructor writes <strong><code>10100011</code></strong>: hex <code>A</code> contributes <code>1010</code> and <code>3</code> contributes <code>0011</code>. This gives the <em>number</em> assigned to the pound sign, decimal 163. Its high bit is set, so it cannot be an ASCII value. The spoken “first 127” is an off-by-one shorthand: ASCII uses <strong><code>U+0000</code></strong> through <strong><code>U+007F</code></strong>, or 128 values, and UTF-8 leaves every one unchanged. The spoken “byte for it” is also worth qualifying: <code>A3</code> alone is not the UTF-8 representation of <code>£</code>. Nor do all Unicode characters require multiple bytes in UTF-8: the <code>A</code> example needed only one. These claims concern the bytes supplied to the encoder, not how Python or the editor stores text internally. <a href="https://www.rfc-editor.org/info/rfc3629/">Supplemental: RFC 3629, §§1, 3</a>.</p>
+<p>The converter’s first step is <strong><code>text.encode(&quot;utf-8&quot;)</code></strong>. That produces <code>C2 A3</code>, <em>two</em> bytes for one pound sign. The same two-byte branch of the Base64 algorithm now explains the change from two padding signs to one. The following trace uses the observed input and output; the intermediate calculations were independently checked, not printed by the classroom app. <a href="https://www.rfc-editor.org/info/rfc4648/">Base64 alphabet and padding: RFC 4648, §4</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Value</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Encode <code>£</code> as UTF-8</td>
+<td><code>11000010 10100011</code></td>
+<td>These are the input bits for Base64, not the printed characters <code>C2 A3</code>.</td>
+</tr>
+<tr>
+<td>Group from the left</td>
+<td><code>110000 · 101010 · 0011</code></td>
+<td>Six bits select each Base64 symbol; only four bits remain for the third one.</td>
+</tr>
+<tr>
+<td>Add two zero bits on the right</td>
+<td><code>110000 · 101010 · 001100</code></td>
+<td>The resulting indices are 48, 42, 12: lowercase <code>w</code>, lowercase <code>q</code>, uppercase <code>M</code>.</td>
+</tr>
+<tr>
+<td>Complete the four-character group</td>
+<td><code>wqM=</code></td>
+<td>One padding sign denotes that this final group came from two bytes.</td>
+</tr>
+</tbody></table>
+<p>A useful check: if the encoder really had received only the byte <code>A3</code>, the Base64 output would have been <code>ow==</code> (independently verified), not the result on screen. To reverse the actual process, Base64-decode <code>wqM=</code> to recover bytes; then interpret those bytes as UTF-8 to recover the character.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>A</code> → <code>QQ==</code></strong> — one ASCII input byte; also the stale output immediately after pasting the pound sign.</li>
+<li><strong><code>£</code> / <code>U+00A3</code> / <code>10100011</code></strong> — glyph, Unicode number in hex notation, and binary spelling of that number. None by itself specifies a file’s byte encoding.</li>
+<li><strong><code>U+0000</code> through <code>U+007F</code></strong> — inclusive ASCII range; each code point has the same one-byte value in UTF-8.</li>
+<li><strong><code>text.encode(&quot;utf-8&quot;)</code></strong> — supplies two bytes, <code>C2 A3</code>, to Base64 for this input.</li>
+<li><strong>Encode to Base64 / <code>wqM=</code></strong> — updated converter output for <code>£</code>; <code>=</code> pads the final group.</li>
+</ul>
+</section><section id="s-31" class="passage"><h3 class="source-heading">One Armenian letter, five byte layouts</h3>
+<p>The next selection is <strong><code>Ք</code></strong>, Armenian Capital Letter Keh. The instructor wants its number but reports that copying from the character site pastes the letter itself into the editor. That surprise separates three things: the <em>character</em> copied, the <em>glyph</em> the editor draws, and the <em>code point</em> written <strong><code>U+0554</code></strong>. The paste is reported in speech; the captured scratchpad at 1:13:00 does not display the pasted letter. The identity and number are supported by the <a href="https://symbl.cc/en/0554/">SYMBL page for Armenian Capital Letter Keh</a>.</p>
+<p>At 1:14:00 the page’s <strong>Encoding</strong> tab shows different ways to send that same number. Read the <code>hex</code> column below as bytes in transmission order; the values were transcribed from the screen and independently checked. These are just the letter’s bytes, without a BOM.</p>
+<table>
+<thead>
+<tr>
+<th>Encoding</th>
+<th>Bytes (hex)</th>
+<th>Bytes (decimal)</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UTF-8</td>
+<td><code>D5 94</code></td>
+<td><code>213 148</code></td>
+<td>Two bytes carry the letter’s bits plus UTF-8 prefix bits.</td>
+</tr>
+<tr>
+<td>UTF-16BE</td>
+<td><code>05 54</code></td>
+<td><code>5 84</code></td>
+<td>More significant byte of the 16-bit unit first.</td>
+</tr>
+<tr>
+<td>UTF-16LE</td>
+<td><code>54 05</code></td>
+<td><code>84 5</code></td>
+<td>Same unit, less significant byte first.</td>
+</tr>
+<tr>
+<td>UTF-32BE</td>
+<td><code>00 00 05 54</code></td>
+<td><code>0 0 5 84</code></td>
+<td>Four bytes, more significant end first.</td>
+</tr>
+<tr>
+<td>UTF-32LE</td>
+<td><code>54 05 00 00</code></td>
+<td><code>84 5 0 0</code></td>
+<td>Same four-byte unit in the opposite order.</td>
+</tr>
+</tbody></table>
+<p>The site also has a column labeled <code>dec</code>. Why does the UTF-8 row show <strong>54676</strong>, while the letter’s Unicode number is <strong>1364</strong>? Reading <code>D5 94</code> as one unsigned big-endian integer gives 54676. <em>Decoding</em> it as UTF-8 instead gives 1364. Likewise, reading <code>54 05</code> in displayed order as a big-endian integer gives 21509; interpreting it according to its actual UTF-16LE label gives 1364 again. Changing the byte layout does not assign a new number to the letter.</p>
+<p>The instructor calls UTF-8 the common encoding and recalls early Unicode as 16-bit. The precise distinction is that early Unicode had a 16-bit code space; today the highest code point is <code>U+10FFFF</code>, <strong>not</strong> a move to a full 32-bit code space. What can take one to four bytes is a scalar value <em>encoded in UTF-8</em>. UTF-16 uses one or two 16-bit units, and UTF-32 uses one 32-bit unit per scalar value. These are alternatives, not a series of upgrades a file undergoes. <a href="https://unicode.org/faq/utf_bom.html">Supplemental: Unicode Consortium, <em>UTF-8, UTF-16, UTF-32 &amp; BOM</em></a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Ք</code> / <code>U+0554</code></strong> — Armenian Capital Letter Keh, decimal <strong>1364</strong>, regardless of encoding.</li>
+<li><strong>Encoding</strong> — the SYMBL tab comparing UTF-8, UTF-16 and UTF-32; <code>dec (bytes)</code> lists each byte individually.</li>
+<li><strong>54676</strong> — decimal interpretation of the packed bytes <code>D5 94</code>, <em>not</em> the code point for Keh.</li>
+<li><strong>BE / LE</strong> — most-significant or least-significant byte first within a multibyte unit, not a reversal of the bits inside each byte.</li>
+</ul>
+</section><section id="s-32" class="passage"><h3 class="source-heading">How the decoder knows whether to read another byte</h3>
+<p>Suppose the reader is handed just <strong><code>11010101 10010100</code></strong>, the UTF-8 row for Keh. The instructor asks how it can find the end of the character. At 1:15:00 the page has the five trailing bits of the first byte highlighted. Compare what tells the reader <em>how many bytes to read</em> with what supplies the letter’s <em>value</em>:</p>
+<table>
+<thead>
+<tr>
+<th>On screen</th>
+<th>Separate prefix from data</th>
+<th>Meaning in this example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>11010101</code></td>
+<td><code>110</code> + <code>10101</code></td>
+<td>The lead prefix announces a two-byte sequence. Keep its five data bits.</td>
+</tr>
+<tr>
+<td><code>10010100</code></td>
+<td><code>10</code> + <code>010100</code></td>
+<td>A continuation byte. Keep its six data bits.</td>
+</tr>
+<tr>
+<td>Join only the data bits</td>
+<td><code>10101</code> + <code>010100</code> = <code>10101010100</code></td>
+<td>Decimal 1364, hex <code>554</code>: the reader recovers Keh.</td>
+</tr>
+</tbody></table>
+<p>That trace is an independently checked explanation of the displayed bits, not execution of a classroom decoder. In valid UTF-8 a first byte shaped like <code>0xxxxxxx</code> is already a complete ASCII character. Valid leads beginning <code>110</code>, <code>1110</code>, or <code>11110</code> announce sequences of two, three, or four bytes, respectively; each required continuation begins <code>10</code>. Thus a high bit of 1 alone does <strong>not</strong> mean “start of a character,” and the next bit is not an independent “last byte” flag. The lead establishes the length; the rest must match. Not every combination of a prefix and data bits is legal. <a href="https://www.rfc-editor.org/info/rfc3629/">Supplemental: RFC 3629, §§3–4</a>.</p>
+<p>A participant jokes about encryption. Neither the character encoding nor Base64 requires a secret key: the point here is to recover the same text, not keep it secret. The instructor now turns from the Base64 app to look for the UTF-8 app, as a preview of work to revisit in the next class.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>11010101 10010100</code></strong> — two UTF-8 bytes, one Armenian letter; remove the prefixes before interpreting the value.</li>
+<li><strong><code>0xxxxxxx</code></strong> — a complete ASCII value; no continuation follows for this character.</li>
+<li><strong><code>110</code> / <code>1110</code> / <code>11110</code></strong> — leading patterns that announce a total length of two, three or four bytes in valid UTF-8.</li>
+<li><strong><code>10</code></strong> — marks a continuation byte; it is not a new character or a final-byte flag.</li>
+</ul>
+</section><section id="s-33" class="passage"><h2 class="source-heading">From a character to its bytes and back: the UTF-8 app</h2>
+</section><section id="s-34" class="passage"><h3 class="source-heading">One message, two lengths (1:15:55–1:17:32)</h3>
+<p>The new app opens with <strong><code>Hello, 🌍! Café 🚀</code></strong> already in its entry field. Its counter reads <strong><code>Characters: 16 | UTF-8 Bytes: 23</code></strong> before the results area is filled. Why aren&#39;t the counts equal? Most of the message takes one byte per character, including each space; the accented <strong><code>é</code></strong> takes two, and each emoji takes four. The GUI font shows small placeholder boxes for the emoji. That is a display issue, not evidence that their bytes were lost: the editor shows the characters themselves and the byte stream identifies them.</p>
+<p>At 1:15:57 the GUI says <strong><code>Results will appear here...</code></strong>. At 1:16:16 the <strong><code>Process Full UTF-8 Breakdown</code></strong> control is still visible, now above four results: original text, hexadecimal byte stream, binary byte stream and decoded result. Hex and binary are two ways of writing the <em>same</em> bytes; the app hasn&#39;t encoded the message twice. Encoding here is a public representation of text, not encryption with a secret key.</p>
+<p>Observed hexadecimal byte stream (line breaks added between character groups):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x48 0x65 0x6C 0x6C 0x6F 0x2C 0x20
+0xF0 0x9F 0x8C 0x8D 0x21 0x20
+0x43 0x61 0x66 0xC3 0xA9 0x20
+0xF0 0x9F 0x9A 0x80</code></pre></div>
+<p>Observed binary byte stream, regrouped at the same character boundaries as the hexadecimal stream:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>01001000 01100101 01101100 01101100 01101111 00101100 00100000
+11110000 10011111 10001100 10001101 00100001 00100000
+01000011 01100001 01100110 11000011 10101001 00100000
+11110000 10011111 10011010 10000000</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Part of original message</th>
+<th>What the GUI&#39;s bytes represent</th>
+<th>What the decoded text preserves</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Hello, </code></td>
+<td>Seven single-byte characters, starting with <code>01001000</code></td>
+<td>Capitalization, comma and trailing space</td>
+</tr>
+<tr>
+<td><code>🌍! </code></td>
+<td><code>F0 9F 8C 8D</code> for the globe, then <code>21 20</code></td>
+<td>One globe, one exclamation mark, one space</td>
+</tr>
+<tr>
+<td><code>Café </code></td>
+<td>Three ASCII letters, <code>C3 A9</code> for <code>é</code>, then <code>20</code></td>
+<td>The accent is part of the text, not stripped off</td>
+</tr>
+<tr>
+<td><code>🚀</code></td>
+<td><code>F0 9F 9A 80</code>; the final byte displays as <code>10000000</code></td>
+<td>One rocket, not four separate characters</td>
+</tr>
+</tbody></table>
+<p>The instructor describes a Kivy app class with a <strong><code>build</code></strong> method. The visible editor shows <em>how the initial display is constructed</em>, not a console printout. The correction in the narration matters: the GUI is class-based, but the encoding and decoding operations in this project are functions; there need not be a separate codec object to create. Compare the earlier Base64 program, where the encoder was explicitly a class method.</p>
+<p>Annotated teaching version — guide-added comments; selected lines from the GUI construction in <strong><code>utf8.py</code></strong>, with calls condensed. This fragment belongs inside the app&#39;s build method; it is not a standalone app.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>rootLayout = BoxLayout(orientation=&#39;vertical&#39;, padding=15, spacing=15)  # Stack controls with space around and between them.
+rootLayout.add_widget(Label(text=&quot;[b]UTF-8 Encoding &amp; Decoding[/b]&quot;, markup=True,
+                            font_size=20, size_hint_y=None, height=40))  # Add a fixed-height bold heading.
+rootLayout.add_widget(Label(text=&quot;Enter text (try emojis, accents, or symbols):&quot;,
+                            size_hint_y=None, height=25))  # Add the prompt above the text field.
+self.messageText = TextInput(text=&quot;Hello, 🌍! Café 🚀&quot;, multiline=False,
+                             size_hint_y=None, height=45)  # Create a new one-line field containing the sample.
+self.messageText.bind(text=self.messageChange)  # Register the handler for later text changes; do not call it here.
+rootLayout.add_widget(self.messageText)         # Put that same field into the vertical layout.</code></pre></div>
+<p>The next visible construction starts a statistics label with empty text and markup enabled. The running GUI <em>does</em> display the counts, but the code that fills the label and handles the breakdown button is not in this view.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Hello, 🌍! Café 🚀</code></strong> — the editor&#39;s starting string; <strong><code>Characters: 16 | UTF-8 Bytes: 23</code></strong> counts characters and encoded bytes respectively.</li>
+<li><strong><code>é</code></strong> — a single character in this sample, represented by two bytes, <code>C3 A9</code>.</li>
+<li><strong><code>Results will appear here...</code></strong> — initial status; <strong><code>Process Full UTF-8 Breakdown</code></strong> — the action associated with the four-part display.</li>
+<li><strong><code>utf8.py</code></strong>, <strong><code>build</code></strong> — the app&#39;s layout code creates widgets; it is distinct from the functions that transform the data.</li>
+<li><strong><code>BoxLayout</code></strong>, <strong><code>add_widget</code></strong> — create the vertical container, then place each control in it. <strong><code>TextInput</code></strong> is the editable field; <strong><code>bind</code></strong> connects its text changes to a handler.</li>
+</ul>
+</section><section id="s-35" class="passage"><h3 class="source-heading">How the encoder packs the bits (1:16:35–1:17:29)</h3>
+<p>Start with <code>é</code>. The character has one code point, U+00E9, but its value 233 does not fit in the seven data bits of a one-byte UTF-8 character. The <strong><code>for char in text</code></strong> loop obtains that value with <strong><code>ord(char)</code></strong>. The first matching branch selects the width; the shifts and masks divide the value into payload groups. The encoder adds the lead prefix to the highest group and <code>10</code> to each six-bit group that follows. A four-byte character such as the globe uses the same rule with two more groups than <code>é</code>.</p>
+<p><strong>Screen code with guide-added comments:</strong> the entire standalone <strong><code>encode(text)</code></strong> function is visible at <code>01-16-35.200_utf8-encoder.png</code>. Only the last two calls below are guide fixtures. <code>€</code> and <code>😀</code> are not part of the class GUI string.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def encode(text):  # Return bytes for the whole string, not one printed line per character.
+    encodedOctets = []  # Start one empty list per call; keep it across iterations.
+    for char in text:  # Visit one character at a time.
+        codePoint = ord(char)  # Get its integer code point: 233 for é.
+        if codePoint &lt;= 0x7F:  # ASCII fits in seven bits.
+            encodedOctets.append(codePoint)  # A: add the single value 0x41.
+        elif codePoint &lt;= 0x7FF:  # Up to eleven bits: use two bytes.
+            b1 = 0xC0 | (codePoint &gt;&gt; 6)  # é: prefix 110 plus the top five bits gives C3.
+            b2 = 0x80 | (codePoint &amp; 0x3F)  # Prefix 10 plus the low six bits gives A9.
+            encodedOctets.extend([b1, b2])  # Add two integers to the same list.
+        elif codePoint &lt;= 0xFFFF:  # Use three bytes in this range; this test includes surrogates.
+            b1 = 0xE0 | (codePoint &gt;&gt; 12)  # €: prefix 1110 plus its high four bits gives E2.
+            b2 = 0x80 | ((codePoint &gt;&gt; 6) &amp; 0x3F)  # Middle six bits with prefix 10 give 82.
+            b3 = 0x80 | (codePoint &amp; 0x3F)  # Low six with prefix 10 give AC.
+            encodedOctets.extend([b1, b2, b3])  # Extend the list in stream order.
+        elif codePoint &lt;= 0x10FFFF:  # Remaining Python code points take four bytes here.
+            b1 = 0xF0 | (codePoint &gt;&gt; 18)  # 🌍: prefix 11110 plus its high bits gives F0.
+            b2 = 0x80 | ((codePoint &gt;&gt; 12) &amp; 0x3F)  # Next six payload bits with prefix 10 give 9F.
+            b3 = 0x80 | ((codePoint &gt;&gt; 6) &amp; 0x3F)  # Next six with prefix 10 give 8C.
+            b4 = 0x80 | (codePoint &amp; 0x3F)  # Final six with prefix 10 give 8D.
+            encodedOctets.extend([b1, b2, b3, b4])  # Add all four bytes of the globe; the next character follows.
+    return bytes(encodedOctets)  # After the loop, convert the accumulated integers to bytes.
+
+print(encode(&quot;Aé€😀&quot;).hex(&quot; &quot;))  # Driver: hexadecimal display of all four widths.
+print(encode(&quot;🌍&quot;).hex(&quot; &quot;))     # Driver: check the globe group from the GUI.</code></pre></div>
+<p>Independent fixture output, not classroom console output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>41 c3 a9 e2 82 ac f0 9f 98 80
+f0 9f 8c 8d</code></pre></div>
+<p>On the first call the list gains <code>41</code> for <code>A</code>, then <code>C3 A9</code> for <code>é</code>, then <code>E2 82 AC</code> for <code>€</code>, then <code>F0 9F 98 80</code> for <code>😀</code>. No branch returns early; the function makes one bytes object from all ten integers. With empty text the loop runs zero times and the result is empty bytes. The second call starts a new list.</p>
+<p><strong>Scalar-value limitation:</strong> use Unicode scalar values (code points other than U+D800–U+DFFF) for this encoder. It is <strong>not a validator</strong>: its three-byte test also accepts a surrogate. In an independent check, passing a one-character string made with <code>chr(0xD800)</code> produced <code>ed a0 80</code>; Python&#39;s strict UTF-8 encoder rejected that same string. Matching correct examples does not make those surrogate bytes valid UTF-8.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>encode(text)</code></strong>, <strong><code>for char in text</code></strong>, <strong><code>ord(char)</code></strong> — visit characters and select a width using each integer code point, not its displayed shape.</li>
+<li><strong><code>&gt;&gt;</code></strong>, <strong><code>&amp; 0x3F</code></strong> — shift a payload group into place and retain its low six bits.</li>
+<li><strong><code>|</code></strong>, <strong><code>0xC0</code></strong>, <strong><code>0xE0</code></strong>, <strong><code>0xF0</code></strong> — combine the payload with the two-, three- or four-byte lead prefix; <strong><code>0x80</code></strong> supplies the <code>10</code> continuation prefix.</li>
+<li><strong><code>append</code></strong>, <strong><code>extend</code></strong> — add one integer or several integers to the same list in order; <strong><code>return bytes(encodedOctets)</code></strong> converts the finished list once. <code>.hex(&quot; &quot;)</code> is a separate display operation.</li>
+</ul>
+</section><section id="s-36" class="passage"><h3 class="source-heading">How the decoder recognizes the first byte (1:17:34–1:21:53)</h3>
+<p>The standalone <strong><code>decode(octetStream)</code></strong> function faces the reverse problem: it accepts a byte stream with no separators between characters. The GUI shows text, bytes and a decoded result; the wiring that passes data between its controls and the function is not visible here. This function is neither the earlier Base64 class method nor its Kivy button callback. Start at the first unread byte. The instructor looks up uppercase <strong><code>H</code></strong> on <a href="https://www.ascii-code.com/">the ASCII table shown in class</a>: decimal 72, octal 110, hexadecimal 48, binary <code>01001000</code> (1:19:27). To find out whether that byte already represents a complete character, test just its highest bit. Hexadecimal <strong><code>0x80</code></strong> is binary <code>10000000</code>: the <code>8</code> stands for <code>1000</code> and the <code>0</code> for <code>0000</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Write the bytes in matching columns</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>01001000</code></td>
+<td><code>H</code> has a zero in its highest position.</td>
+</tr>
+<tr>
+<td><code>10000000</code></td>
+<td>The mask keeps only that position.</td>
+</tr>
+<tr>
+<td><code>00000000</code></td>
+<td>Bitwise AND finds no column in which both operands have a one.</td>
+</tr>
+</tbody></table>
+<p>A student asks whether a one on the <em>top</em> row carries down. It does not: swapping the rows gives the same result. AND examines each column independently. No bits are added or carried. Since the masked result is zero, the decoder uses <strong>the original byte, 72</strong>, as the code point, not the zero returned by the mask. This is how an ASCII character can be read directly from UTF-8; ASCII characters are also Unicode characters.</p>
+<p>For <strong><code>0xE0</code></strong>, the first hex digit is E (14, one below F), so the mask starts <code>111</code>. The decoder compares the masked byte with <strong><code>0xC0</code></strong>, which starts <code>110</code>: it is asking for a particular lead pattern, not just any set high bit. The next guard asks whether <em>enough</em> bytes remain, not whether the next byte is <em>valid</em>. For instance, <code>C3 41</code> has the right length but <code>41</code> does not start <code>10</code>. The teaching adaptation below returns <code>Á</code> for this malformed pair, whereas strict UTF-8 rejects it. Use valid sequences for character reconstruction.</p>
+<p><strong>Annotated teaching adaptation, not the original function or a classroom run.</strong> The one-, two- and three-byte cases, length guards, unmatched-byte handling, shared append and return are transcribed operations. The four-byte branch also visibly loads all three following bytes, starts calculating the code point (line 58) and then advances <strong><code>i += 4</code></strong> (59). Since the end of that expression is outside the recorded desktop, this fixture deliberately <em>stops</em> on a complete four-byte group instead of guessing it. A truncated four-byte group still follows the displayed guard. The changed function name, explicit stop, comments and print calls are guide additions.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def read_visible_paths(octetStream):  # Teaching adaptation: only complete one-, two- and three-byte characters are decoded here.
+    chars = []  # New list of characters for this call.
+    i = 0  # Start at the first unread byte.
+    while i &lt; len(octetStream):  # Stop when no byte remains.
+        b = octetStream[i]  # Bytes indexing returns an integer.
+        if (b &amp; 0x80) == 0:  # High bit clear? This is ASCII.
+            codePoint = b  # Keep the original 72 for H, not the masked zero.
+            i += 1  # Consume one byte.
+        elif (b &amp; 0xE0) == 0xC0:  # High bits 110? Two bytes total.
+            if i + 1 &gt;= len(octetStream):  # Is the second byte missing?
+                break  # Leave the loop; keep the text already collected.
+            b2 = octetStream[i+1]  # Read the next integer; no check for the 10 prefix.
+            codePoint = ((b &amp; 0x1F) &lt;&lt; 6) | (b2 &amp; 0x3F)  # C3 A9: (3 &lt;&lt; 6) | 41 = 233.
+            i += 2  # Consume both bytes.
+        elif (b &amp; 0xF0) == 0xE0:  # High bits 1110? Three bytes total.
+            if i + 2 &gt;= len(octetStream):  # Check that both later positions exist.
+                break  # Stop on the unfinished character.
+            b2 = octetStream[i+1]  # For € read 82 hex.
+            b3 = octetStream[i+2]  # Then read AC hex.
+            codePoint = ((b &amp; 0x0F) &lt;&lt; 12) | ((b2 &amp; 0x3F) &lt;&lt; 6) | (b3 &amp; 0x3F)  # Join the 4-, 6- and 6-bit payloads.
+            i += 3  # Advance past the entire three-byte character.
+        elif (b &amp; 0xF8) == 0xF0:  # High bits 11110? Four bytes total.
+            if i + 3 &gt;= len(octetStream):  # Check that the fourth position exists before any read.
+                break  # Truncated: stop and return the prefix below.
+            b2 = octetStream[i+1]  # Read the second byte.
+            b3 = octetStream[i+2]  # Read the third byte.
+            b4 = octetStream[i+3]  # Read the fourth byte.
+            raise NotImplementedError(&quot;line 58 clipped&quot;)  # Guide-only stop, not a classroom exception.
+        else:  # No lead pattern matched.
+            i += 1  # Skip one unrecognized byte.
+            continue  # Do not append a character for it.
+        chars.append(chr(codePoint))  # All completed branches meet here, once per character.
+    return &quot;&quot;.join(chars)  # Outside the loop: return the accumulated text, even after a break.
+
+print(read_visible_paths(bytes.fromhex(&quot;48 C3 A9&quot;)))        # H and é side by side.
+print(read_visible_paths(bytes.fromhex(&quot;48 C3 A9 E2 82 AC&quot;)))  # Add € to exercise three bytes.
+print(read_visible_paths(bytes.fromhex(&quot;48 FF 21 F0 9F&quot;)))  # Skip FF; stop on the incomplete four-byte group.</code></pre></div>
+<p>Independent fixture output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Hé
+Hé€
+H!</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Next index in <code>48 C3 A9 E2 82 AC</code></th>
+<th>Test and reconstruction (hex unless noted)</th>
+<th>Character and next index</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td><code>48 &amp; 80 = 00</code>; retain the original <code>48</code>.</td>
+<td><code>H</code> → 1</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>C3 &amp; E0 = C0</code>. Shift the five-bit payload <code>03</code> left by six, then join the six-bit payload <code>29</code>: <code>C0</code> OR <code>29</code> = <code>E9</code>.</td>
+<td><code>é</code> → 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>E2 &amp; F0 = E0</code>. From <code>E2 82 AC</code>, the shifted first two contributions are <code>2000</code> and <code>80</code>; the last is <code>2C</code>. Their OR is <code>20AC</code> (8364 decimal).</td>
+<td><code>€</code> → 6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>No byte remains; join the three collected characters.</td>
+<td><code>Hé€</code></td>
+</tr>
+</tbody></table>
+<p>The third call illustrates the difference between <strong><code>continue</code></strong> and <strong><code>break</code></strong>. After <code>H</code>, <code>FF</code> takes the unmatched-lead <strong><code>else</code></strong>: increment the index and continue without appending, so <code>21</code> is still read as <code>!</code>. At <code>F0</code> only one following byte remains. The guard breaks out; <strong><code>return &quot;&quot;.join(chars)</code></strong> returns <code>H!</code>, without trying to read missing positions. These are properties of this teaching implementation, not a recommended malformed-input policy. In contrast, the <em>recorded GUI</em> displayed a decoded result for the full sample, including the positions occupied by both emoji. That display does not supply the missing source suffix or demonstrate any of these malformed-input tests.</p>
+<p>At 1:18:00 the editor briefly switches to <strong><code>base64App.py</code></strong>: its <strong><code>text.encode(&quot;utf-8&quot;)</code></strong> supplies the bytes for Base64&#39;s earlier three-byte chunk loop. A Base64 chunk boundary is not a UTF-8 character boundary; the earlier Base64 walkthrough shows the packing step.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>decode(octetStream)</code></strong> — standalone function from bytes to text; callback wiring is separate.</li>
+<li><strong><code>H</code></strong>, <strong><code>0x80</code></strong> — <code>01001000</code> has a clear high bit, so the ASCII branch retains code point 72.</li>
+<li><strong><code>0xE0</code></strong>, <strong><code>0xC0</code></strong> — mask the top three bits, then require <code>110</code> for the two-byte case.</li>
+<li><strong><code>0x1F</code></strong>, <strong><code>0x3F</code></strong>, <strong><code>&lt;&lt; 6</code></strong> — retain five lead bits and six following bits, shifting to join them. The three-byte case keeps four lead bits and joins two six-bit groups.</li>
+<li><strong><code>i</code></strong>, <strong><code>i += 4</code></strong> — track the next unread position; the historical four-byte branch consumes four bytes when complete.</li>
+<li><strong><code>else</code></strong>, <strong><code>continue</code></strong>, <strong><code>chars.append(chr(codePoint))</code></strong> — an unmatched lead skips one byte without appending; a completed character reaches the common append.</li>
+<li><strong><code>i + 3 &gt;= len(octetStream)</code></strong>, <strong><code>break</code></strong>, <strong><code>return &quot;&quot;.join(chars)</code></strong> — an unfinished four-byte group stops the scan; the return preserves the completed prefix.</li>
+<li><strong><code>Hé</code></strong>, <strong><code>Hé€</code></strong>, <strong><code>H!</code></strong> — results of separate fixtures, not classroom console output.</li>
+<li><strong><code>base64App.py</code></strong>, <strong><code>text.encode(&quot;utf-8&quot;)</code></strong> — the earlier program consumes UTF-8 bytes as input to Base64.</li>
+</ul>
+</section><section id="s-37" class="passage"><h2 class="source-heading">Two meanings of AND, and two meanings people give “equals”</h2>
+</section><section id="s-38" class="passage"><h3 class="source-heading">Start with the question, then choose the operator (1:21:53–1:26:24)</h3>
+<p>A student compares this work with writing a long Excel formula using IF, AND and OR. Can a condition be expressed more clearly? The instructor first separates two different questions a program might ask. “Are these values equal <strong>and</strong> is the first less than a limit?” combines the outcomes of comparisons. “Which bit positions do these two integers share?” produces an <em>integer bit pattern</em>. Excel is a spoken point of comparison here; the screen shows an editor, not an Excel workbook or a tested spreadsheet formula. The suggestion about running a condition “circular” is not established as a technique.</p>
+<p>Annotated teaching version — guide-added comments and values; runnable versions of the two headers in the scratchpad (1:24:56). The class did not supply bodies or run these examples on screen.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>a, b, c = 2, 3, 3                   # Guide fixture: binary a=10, b=11.
+print(a == b and a &lt; c)             # False: 2 is not 3, so Python need not test 2 &lt; 3.
+print(a &amp; b)                        # 10 AND 11 in binary gives 10: integer 2.
+if a &amp; b:                           # The integer result is nonzero, so this body runs.
+    print(&#39;shared bit&#39;)             # Displays a message, not the bit pattern itself.
+b = 2                               # Change b only; a and c are still 2 and 3.
+print(a == b and a &lt; c)             # Now 2 == 2 and 2 &lt; 3 are both true.</code></pre></div>
+<p>Independently verified fixture output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>False
+2
+shared bit
+True</code></pre></div>
+<p>Both comparisons in this example yield Boolean values. Python&#39;s <strong><code>and</code></strong> tests the left operand first and skips the right operand when the left is false; more generally it returns an operand, not necessarily a Boolean. Integer <strong><code>&amp;</code></strong> instead applies the one-column rule from the mask demonstration. In <strong><code>if a &amp; b:</code></strong>, the conditional tests whether that integer result is nonzero. Neither operation means “check whether the two integers are equal.”</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>and</code></strong> — joins conditions; in <code>a == b and a &lt; c</code> the second comparison matters only if the first is true.</li>
+<li><strong><code>&amp;</code></strong> — intersects integer bit positions: <code>2 &amp; 3</code> yields <code>2</code>, not <code>True</code> or <code>False</code> as a comparison result.</li>
+<li><strong><code>if a &amp; b:</code></strong> — takes the body when the integers share at least one set bit; no equality is required.</li>
+</ul>
+</section><section id="s-39" class="passage"><h3 class="source-heading">Assignment has a direction (1:26:24–1:29:39)</h3>
+<p>The student singles out double equals as a habit that is difficult to learn after years of writing mathematical equations. If <strong><code>x = 3</code></strong> means “let the name point to the value on the right,” reversing the two sides does not express the same action. A literal like <code>3</code> is not a place where Python can store a new binding. By contrast, <strong><code>x == 3</code></strong> asks a question about values. For these integers, <code>3 == x</code> asks the same question; neither comparison changes the name. Equality here does not mean Python&#39;s object-identity test.</p>
+<p>Annotated teaching version — guide-added comments and driver:</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>x = 3              # Bind the name x to the integer 3. The assignment prints nothing.
+print(x == 3)      # Compare by value, then print True.
+print(3 == x)      # Reverse the integer comparison; still True.</code></pre></div>
+<p>Independent fixture output: two lines, <code>True</code> followed by <code>True</code>.</p>
+<p>The scratchpad then deliberately shows <strong><code>3 = x</code></strong> and <strong><code>if a = b and a &lt; c:</code></strong>. These are valuable mistakes to recognize, <strong>not valid Python to emulate</strong>. The instructor warns that a mistaken assignment in a test can produce a surprising branch. In the Python syntax actually shown, the consequence is earlier: the parser raises <strong><code>SyntaxError</code></strong>, so there is <em>no assignment, comparison or branch at all</em>. A separate compile check of each invalid form confirms that failure; no classroom traceback is visible. With the valid double-equals header and a body, both comparisons must be true for the body to run.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>x = 3</code></strong> — assigns the right-hand value to a writable name; produces no printed output.</li>
+<li><strong><code>x == 3</code></strong> — asks whether the current value is equal to 3; the result here is <code>True</code>.</li>
+<li><strong><code>3 = x</code></strong> — invalid assignment target. <strong><code>if a = b and a &lt; c:</code></strong> — invalid ordinary assignment in a Python condition. Both fail with <strong><code>SyntaxError</code></strong> before execution.</li>
+</ul>
+</section><section id="s-40" class="passage"><h3 class="source-heading">Closing: resources and what to take into the next class (1:29:49–1:32:58)</h3>
+<p>The instructor welcomes the questions because they reveal what not to assume about a learner&#39;s background. The class informally estimates roughly ten or eleven sessions remaining; the estimate before break shifts from three to perhaps four. This exchange is not a syllabus, a confirmed calendar or an assignment deadline. The instructor had said the UTF-8 app would be revisited. A student describes learning from the videos, W3Schools, practice and a book referred to in speech as “teach yourself visually in Python,” drawing on a similar approach to SQL. The exact edition is not identified. A second, more descriptive book is mentioned but not identified; the invitation is to post the title later, not a confirmed reading assignment.</p>
+<p>A closing Discord view (1:32:38) also shows historical links: the <a href="https://github.com/kivy/">Kivy account</a>, <a href="https://github.com/kivy/kivy">main Kivy repository</a>, and <a href="https://github.com/kivy/kivy/blob/master/kivy/uix/button.py">button widget source</a>. The displayed note explains the path: the repository contains the <code>kivy</code> source folder; <code>uix</code> holds interface elements; inside is <code>button.py</code>. Another dated post names <a href="https://github.com/joes-ta/F26Demo">the course demo repository</a>, says <code>binOp.py</code> and <code>base64App.py</code> were pushed, and warns that the committed Base64 example was left broken at the end of that earlier session. These are screen-only resource notes, not a new commit, a present-day repository check or a claim that the UTF-8 GUI failed.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>W3Schools, class videos and the visual Python reference</strong> — student-described ways to revisit syntax and try examples, not prescribed textbook requirements.</li>
+<li><strong><code>kivy/uix/button.py</code></strong> — follow the account → repository → source folder → interface folder → actual widget implementation.</li>
+<li><strong><code>binOp.py</code></strong>, <strong><code>base64App.py</code></strong> — names in the earlier repository post; saving a historical checkpoint does not guarantee that the code worked.</li>
+</ul>
+<p>The student leaves saying the discussion got them thinking. The technical question to carry forward is specific: when a familiar symbol appears, ask what goes in and what comes back. Here the same <code>H</code> can be a character, the byte <code>0x48</code>, or the input to a mask that returns zero. Knowing which value a line produces is what makes the next decoding step predictable.</p>
+</section><section id="s-41" class="passage"><h2 class="source-heading">Syntax to remember | Choose by the job</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What it does here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bind(on_press=...)</code></td>
+<td>Give the button a callable Kivy can invoke later; calling it during setup would read the input too early.</td>
+</tr>
+<tr>
+<td><code>text.encode(&quot;utf-8&quot;)</code> / <code>octetArray.decode(&quot;utf-8&quot;)</code></td>
+<td>Move in opposite directions between Python text and UTF-8 bytes. Neither call by itself converts to or from Base64.</td>
+</tr>
+<tr>
+<td><code>strip()</code> / <code>rstrip(&quot;=&quot;)</code></td>
+<td>Remove surrounding whitespace first; remove trailing padding separately. Neither removes a space in the middle.</td>
+</tr>
+<tr>
+<td><code>&amp; 0x3F</code> / <code>&amp; 0xFF</code></td>
+<td>Keep six low bits for a Base64 alphabet index, or eight low bits for a decoded byte.</td>
+</tr>
+<tr>
+<td><code>and</code> / <code>&amp;</code></td>
+<td>Combine truth tests, or intersect the set bits of two integers. <code>&amp;</code> does not ask whether the whole operands are equal.</td>
+</tr>
+<tr>
+<td><code>=</code> / <code>==</code></td>
+<td>Assign to a target, or compare two values. A quoted <code>&quot;=&quot;</code> is data, not either operation.</td>
+</tr>
+</tbody></table>
+</section><section id="s-42" class="passage"><h2 class="source-heading">Knowledge check | Follow the data without running the app</h2>
+<ol>
+<li>The converter displays <code>SSBkb24ndCBrbm93</code> as input and <code>I don&#39;t know</code> as output. Which direction did the conversion take? Why would clicking Decode on the original sentence not test the round trip?</li>
+<li>You drag the app window wider, then press Encode. Which job belongs to the layout and which belongs to the callback? Where must the callback look for the <em>current</em> input?</li>
+<li>Trace <code>A</code> from UTF-8 byte to both Base64 alphabet positions. When does <code>=</code> enter the calculation?</li>
+<li>A student predicts that <code>£</code> will also produce two padding characters because it is one symbol. Identify the first wrong assumption and use the classroom result to check it.</li>
+<li>The UTF-8 app shows 16 characters but 23 bytes. How can a decoder recognize that the first byte, <code>0x48</code>, stands alone? Why would a logical truth test on <code>0x48</code> not tell you the same thing?</li>
+<li>A colleague says a CSV is “UTF with a BOM.” What has the colleague told you, and what would you inspect before deciding how to read it? Would Base64 decoding be the first step?</li>
+</ol>
+</section><section id="s-43" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li><strong>Base64 to text.</strong> The encoded string is the input; the sentence is the recovered output. A round trip feeds the <em>encoder&#39;s result</em>, not its original input, to the decoder. The sentence contains spaces and an apostrophe that are not symbols of the standard Base64 alphabet. How a particular decoder treats invalid input is a separate question.</li>
+<li><strong>Layout handles geometry; the callback handles the press.</strong> A layout can redistribute the space around its child widgets without converting any text. The bound handler reads the input widget&#39;s current text, invokes the conversion in the selected direction, and updates the result. Reading once during construction would capture the initial text rather than the learner&#39;s later edit.</li>
+<li><strong><code>A</code> → <code>0x41</code> → <code>01000001</code>.</strong> The one-byte branch shifts left four places, giving <code>010000 010000</code>. Both six-bit groups are 16; with <code>A</code> at index zero, index 16 is <code>Q</code>. The app appends <code>==</code> to complete the four-position output, giving <code>QQ==</code>. Neither <code>=</code> is looked up in the alphabet or stored in the input byte.</li>
+<li><strong>Count encoded bytes, not visible symbols.</strong> <code>£</code> is U+00A3. In UTF-8 it occupies two bytes, <code>C2 A3</code>, so the final group needs three alphabet symbols and one padding character. The observed result <code>wqM=</code> fits that prediction. Using <code>A3</code> alone would start the Base64 calculation with the wrong bytes.</li>
+<li><strong>Test the leading bit.</strong> The first byte is <code>01001000</code>. Bitwise <code>0x48 &amp; 0x80</code> gives zero, so it matches the single-byte UTF-8 form <code>0xxxxxxx</code>: <code>H</code>. A truth test on <code>0x48</code> only tells you it is nonzero; it does not isolate one position. Later multibyte sequences account for the extra bytes in the displayed message.</li>
+<li><strong>Inspect the bytes and the file&#39;s declared encoding.</strong> BOM means <em>byte order mark</em>, not a Base64 wrapper. A leading signature can help identify the encoding and, for UTF-16 or UTF-32, the byte order. UTF-8 has no endian choice; its optional BOM acts as a signature. A <code>.csv</code> extension tells you about the intended tabular text format, not how its text was encoded. Only add a Base64 step if the data actually has that outer encoding.</li>
+</ol>
+</section><section id="s-44" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this lesson</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Octet / byte</td>
+<td>An eight-bit unit. The Base64 encoder groups up to three input bytes at a time.</td>
+</tr>
+<tr>
+<td>ASCII</td>
+<td>The seven-bit character set in which uppercase <code>A</code> has value 65. UTF-8 preserves these characters as single bytes.</td>
+</tr>
+<tr>
+<td>Unicode code point</td>
+<td>A number assigned to a character, such as U+00A3 for <code>£</code>. It is not itself the sequence of bytes in a UTF-8 file.</td>
+</tr>
+<tr>
+<td>UTF-8</td>
+<td>A variable-length Unicode encoding. For the same text, “how many code points?” and “how many encoded bytes?” may have different answers.</td>
+</tr>
+<tr>
+<td>Base64</td>
+<td>A binary-to-text encoding. Each six-bit group selects a printable alphabet character; encoding does not make the content secret.</td>
+</tr>
+<tr>
+<td>Alphabet / index</td>
+<td>An ordered lookup sequence and a zero-based position in it. In the standard alphabet, index 16 selects <code>Q</code>.</td>
+</tr>
+<tr>
+<td>Padding</td>
+<td>Terminal <code>=</code> markers in padded Base64. They distinguish the shortened final input groups; they do not encode extra input bytes.</td>
+</tr>
+<tr>
+<td>Slice / chunk</td>
+<td><code>octets[i:i+3]</code> takes the available bytes starting at <code>i</code> and stopping before <code>i+3</code>. The last slice can be short.</td>
+</tr>
+<tr>
+<td>Accumulator</td>
+<td>In the encoder, the integer that combines successive input bytes before six-bit fields are selected.</td>
+</tr>
+<tr>
+<td>Shift</td>
+<td>Moving bits left creates room on the right; moving right brings a higher field down to the positions a mask will examine.</td>
+</tr>
+<tr>
+<td>Bit mask</td>
+<td>A bit pattern used to keep or test selected positions; <code>0x3F</code> preserves the low six bits under <code>&amp;</code>.</td>
+</tr>
+<tr>
+<td>Hexadecimal</td>
+<td>Base-16 notation; one hexadecimal digit represents four bits. A leading <code>0x</code> marks a Python hexadecimal integer literal.</td>
+</tr>
+<tr>
+<td>Lead / continuation byte</td>
+<td>The first byte of a UTF-8 sequence announces its length. Following bytes in a multibyte sequence have the prefix <code>10</code>.</td>
+</tr>
+<tr>
+<td>Endianness / BOM</td>
+<td>Endianness orders bytes of a multibyte unit. A byte order mark is an initial text-encoding signature; these are related but not interchangeable terms.</td>
+</tr>
+<tr>
+<td>Widget / layout</td>
+<td>A widget is an interface object such as a button or text field. A layout is a widget that positions its children.</td>
+</tr>
+<tr>
+<td>Event / callback</td>
+<td>A button press is an event. The bound callback is the callable Kivy invokes when that event occurs.</td>
+</tr>
+<tr>
+<td>Round trip</td>
+<td>Encode a known input, then decode <strong>that result</strong> and compare the recovered value with the original.</td>
+</tr>
+<tr>
+<td>Assignment / equality</td>
+<td><code>=</code> assigns a value to a target in Python; <code>==</code> compares values and produces a Boolean result. Neither is the <code>=</code> padding character inside a Base64 string.</td>
+</tr>
+</tbody></table>
+</section><section id="s-45" class="passage"><h2 class="source-heading">Reference desk | Where to check a rule</h2>
+<p>These references clarify technical behavior; they are not independent evidence of a classroom edit or run.</p>
+<ul>
+<li><strong>Base64 alphabet and final groups:</strong> <a href="https://www.rfc-editor.org/rfc/rfc4648#section-4">RFC 4648 §§3–4</a>. Distinguish the added zero bits used to form a six-bit index from the <code>=</code> characters printed as padding.[1]</li>
+<li><strong>UTF-8 byte structure and signature:</strong> <a href="https://www.rfc-editor.org/rfc/rfc3629#section-3">RFC 3629 §§3, 6</a>. Prefix bits identify sequence forms; no endian choice is needed for UTF-8.[2]</li>
+<li><strong>Python&#39;s text encodings:</strong> <a href="https://docs.python.org/3/library/codecs.html#encodings-and-unicode">Python <code>codecs</code> documentation</a> distinguishes encoding text into bytes from decoding bytes back to text.[3]</li>
+<li><strong>Kivy&#39;s application lifecycle:</strong> <a href="https://kivy.org/doc/stable/api-kivy.app.html">Kivy <code>App</code> documentation</a> explains the <code>build()</code> override and the root widget used by the application.[4]</li>
+</ul>
+</section><section id="s-46" class="passage"><h3 class="source-heading">Sources</h3>
+<p>[1] <a href="https://www.rfc-editor.org/info/rfc4648">https://www.rfc-editor.org/info/rfc4648</a></p>
+<p>[2] <a href="https://www.rfc-editor.org/info/rfc3629">https://www.rfc-editor.org/info/rfc3629</a></p>
+<p>[3] <a href="https://docs.python.org/3/library/codecs.html">https://docs.python.org/3/library/codecs.html</a></p>
+<p>[4] <a href="https://kivy.org/doc/stable/api-kivy.app.html">https://kivy.org/doc/stable/api-kivy.app.html</a></p>
+</section><section id="s-47" class="passage"><h2 class="source-heading">Historical screen evidence | Code, interface states, and scratch work</h2>
+<p>Read numbered listings as records of the editor or scratchpad, not as standalone programs. Do not type the gutter numbers. The headings and frame targets identify the state; a later display cannot prove what was saved or run in an earlier window.</p>
+</section><section id="s-48" class="passage"><h3 class="source-heading">Opening demonstration: shell evidence and the converter window</h3>
+<p>The strongest historical record here is the interface itself, not a complete listing of its implementation. The following line numbers are editorial and are not part of the commands. In <code>00-01-00_minute.png</code>, the instructor leaves the prior environment, enters the project directory and activates its virtual environment. The changed prompt confirms which environment was active.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>1  (venv) PS C:\com\joesta&gt; deactivate
+2  PS C:\com\joesta&gt; cd .\Numerical\
+3  PS C:\com\joesta\Numerical&gt; .\venv\Scripts\activate
+4  (Numerical) PS C:\com\joesta\Numerical&gt;</code></pre></div>
+<p>In <code>00-02-00_minute.png</code>, the Kivy and Python messages above the script command are already in scrollback. A new prompt is visible immediately below the command. These lines establish the historical environment and script path, not that this particular command produced the later GUI results. The editor behind the shell is <code>base64App.py</code>; its top imports and an <code>if len(chunk) == 1:</code> line are visible, but the shell and later converter cover most of the implementation in these opening views.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>1  [INFO   ] [Base        ] Start application main loop
+2  [INFO   ] [Base        ] Leaving application in progress...
+3  (Numerical) PS C:\com\joesta\Numerical&gt; .\src\base64App.py
+4  (Numerical) PS C:\com\joesta\Numerical&gt;</code></pre></div>
+<p>What to match to the source: <code>00-10-00_minute.png</code> shows the hints <code>Enter text to encode or Base64 string to decode...</code> and <code>Result will appear here...</code>. <code>00-10-33_event.png</code> and <code>00-11-10_event.png</code> have the same plain-text input but different lower fields; the latter reports <code>&#39; &#39;</code> as the invalid character. <code>00-11-37_event.png</code> has the encoded value in the upper field and the original phrase below. The three short-input tests appear in <code>00-13-00_minute.png</code>, <code>00-14-40_event.png</code> and <code>00-14-51_event.png</code>; the last is <strong>not</strong> a screen showing the no-padding control <code>YWJj</code>.</p>
+</section><section id="s-49" class="passage"><h3 class="source-heading"><code>base64App.py</code>: the converter window and its handlers (editor lines 88–214)</h3>
+<p><strong>Assembled visual reconstruction.</strong> These overlapping views of the same-named editor tab show the app subclass from its declaration to its launcher. The gutter numbers are for reference, not Python to type. The visible overlaps agree; the stills do not establish a file save or uninterrupted execution. Two right-edge omissions remain at lines 143 and 206. Source anchors below are requested frame times, not precise edit times.</p>
+<p><strong>Window and input (88–121).</strong> Frames <code>00-16-00_minute.png</code>, <code>00-18-00_minute.png</code>, <code>00-20-00_minute.png</code>, <code>00-22-00_minute.png</code>, <code>00-23-00_minute.png</code>. The end of line 92 is visible at 0:16:00 and 0:18:00 despite a webcam overlay in other views. Line 114 is recovered from 0:23:00 where the full hint is above that overlay.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 88 | class Base64App(App):
+ 89 |     def build(self):
+ 90 |         self.title = &quot;Base64 Encoder / Decoder&quot;
+ 91 |
+ 92 |         rootLayout = BoxLayout(orientation=&quot;vertical&quot;, padding=15, spacing=10)
+ 93 |         rootLayout.add_widget(
+ 94 |             Label(
+ 95 |                 text=&quot;Base64 Converter&quot;,
+ 96 |                 font_size=&quot;20sp&quot;,
+ 97 |                 size_hint_y=None,
+ 98 |                 height=40,
+ 99 |                 bold=True,
+100 |             )
+101 |         )
+102 |
+103 |         rootLayout.add_widget(
+104 |             Label(
+105 |                 text=&quot;Input Text / Base64 String:&quot;,
+106 |                 size_hint_y=None,
+107 |                 height=25,
+108 |                 halign=&quot;left&quot;,
+109 |                 valign=&quot;middle&quot;,
+110 |             )
+111 |         )
+112 |         self.inputText = TextInput(
+113 |             multiline=True,
+114 |             hint_text=&quot;Enter text to encode or Base64 string to decode...&quot;,
+115 |             size_hint_y=0.25,
+116 |             font_size=&quot;24sp&quot;,
+117 |             background_normal=&quot;&quot;,
+118 |             background_color=(0.1, 0.1, 0.1, 1),
+119 |             foreground_color=(0.9, 0.9, 0.9, 1)
+120 |         )
+121 |         rootLayout.add_widget(self.inputText)</code></pre></div>
+<ol>
+<li>Lines 88–92 set the window title and construct the vertical container. At 0:20:00 the selection covers <strong><code>Label(...)</code></strong> at 94–100: it is one argument inside the outer call, not one widget per keyword.</li>
+<li>Lines 103–121 place a caption above the persistent input field. At 0:24:15 the title bar and both labels are distinguishable; the empty input shows the hint, not a conversion result.</li>
+</ol>
+<p><strong>Two action buttons, then the feedback row (122–158).</strong> Frames <code>00-23-00_minute.png</code>, <code>00-26-00_minute.png</code>, <code>00-27-00_minute.png</code>, <code>00-30-00_minute.png</code>. The editor cuts off line 143 immediately after the visible <code>h</code>; its remaining argument text is not reconstructed.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>122 |
+123 |         encodeLayout = BoxLayout(
+124 |             orientation=&quot;horizontal&quot;, spacing=10, size_hint_y=None, height=45
+125 |         )
+126 |
+127 |         encodeButton = Button(
+128 |             text=&quot;Encode to Base64&quot;,
+129 |             background_color=(0.2, 0.6, 1.0, 1.0)
+130 |         )
+131 |         encodeButton.bind(on_press=self.encode)
+132 |
+133 |         decodeButton = Button(
+134 |             text=&quot;Decode from Base64&quot;,
+135 |             background_color=(0.2, 0.8, 0.4, 1.0)
+136 |         )
+137 |         decodeButton.bind(on_press=self.decode)
+138 |
+139 |         encodeLayout.add_widget(encodeButton)
+140 |         encodeLayout.add_widget(decodeButton)
+141 |         rootLayout.add_widget(encodeLayout)
+142 |
+143 |         outputHeaderLayout = BoxLayout(orientation=&quot;horizontal&quot;, size_hint_y=None, h[remainder not visible]
+144 |         outputHeaderLayout.add_widget(
+145 |             Label(
+146 |                 text=&quot;Output Result:&quot;,
+147 |                 halign=&quot;left&quot;,
+148 |                 valign=&quot;middle&quot;,
+149 |             )
+150 |         )
+151 |         self.statusLabel = Label(
+152 |             text=&quot;&quot;,
+153 |             color=(0.3, 1.0, 0.3, 1.0),
+154 |             halign=&quot;right&quot;,
+155 |             valign=&quot;middle&quot;,
+156 |         )
+157 |         outputHeaderLayout.add_widget(self.statusLabel)
+158 |         rootLayout.add_widget(outputHeaderLayout)</code></pre></div>
+<ol>
+<li>Lines 123–141 lay out and bind two distinct controls, then add their common parent to the root. In the foreground app at 0:24:15, Encode is on the left and Decode on the right.</li>
+<li>Lines 143–158 put a fixed caption and an initially blank status in another row. The later callbacks keep a reference to the status label; they do not have to construct it again.</li>
+</ol>
+<p><strong>Result viewport, copy button and return (159–183).</strong> Frames <code>00-28-00_minute.png</code>, <code>00-28-12_event.png</code>, <code>00-24-00_minute.png</code>, <code>00-31-18_event.png</code>.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>159 |
+160 |         outputScroll = ScrollView(size_hint_y=0.3)
+161 |         self.outputLabel = TextInput(
+162 |             readonly=True,
+163 |             multiline=True,
+164 |             hint_text=&quot;Result will appear here...&quot;,
+165 |             font_size=&quot;24sp&quot;,
+166 |             background_normal=&quot;&quot;,
+167 |             background_color=(0.1, 0.1, 0.1, 1),
+168 |             foreground_color=(0.9, 0.9, 0.9, 1)
+169 |         )
+170 |         outputScroll.add_widget(self.outputLabel)
+171 |         rootLayout.add_widget(outputScroll)
+172 |
+173 |         copyButton = Button(
+174 |             text=&quot;Copy Output to Clipboard&quot;,
+175 |             size_hint_y=None,
+176 |             height=45,
+177 |             background_color=(0.9, 0.6, 0.1, 1.0)
+178 |         )
+179 |         copyButton.bind(on_press=self.copyOutput)
+180 |         rootLayout.add_widget(copyButton)
+181 |
+182 |         return rootLayout
+183 |</code></pre></div>
+<ol>
+<li>Lines 160–171 create two objects: the output text field is the child of the viewport, which is a child of the root. The result widget’s name ends in <strong><code>Label</code></strong>, but its constructor is <strong><code>TextInput</code></strong>.</li>
+<li>Lines 173–182 add the bottom button and return the tree. At 0:29:03, a foreground app shows long text in both fields; discussion distinguishes scrolling with the wheel from seeing a scrollbar.</li>
+</ol>
+<p><strong>Press handlers and launch guard (184–214).</strong> Frames <code>00-24-00_minute.png</code>, <code>00-31-00_minute.png</code>, <code>00-31-18_event.png</code>, <code>00-32-00_minute.png</code>. The partial prefix at 206 is all that the right edge shows; the message displayed by the exception handler above it does not recover its missing suffix.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>184 |     def encode(self, instance):
+185 |         source = self.inputText.text
+186 |         try:
+187 |             encoded = Base64.encode(source)
+188 |             self.outputLabel.text = encoded
+189 |             self.statusLabel.text = &quot;&quot;
+190 |         except Exception as e:
+191 |             self.outputLabel.text = f&quot;Encoding Error: {str(e)}&quot;
+192 |             self.statusLabel.text = &quot;&quot;
+193 |
+194 |     def decode(self, instance):
+195 |         source = self.inputText.text
+196 |         try:
+197 |             decoded = Base64.decode(source)
+198 |             self.outputLabel.text = decoded
+199 |             self.statusLabel.text = &quot;&quot;
+200 |         except Exception as e:
+201 |             self.outputLabel.text = f&quot;Decoding Error: {str(e)}&quot;
+202 |             self.statusLabel.text = &quot;&quot;
+203 |
+204 |     def copyOutput(self, instance):
+205 |         data = self.outputLabel.text
+206 |         if data and not data.startswith(&quot;Encoding Error&quot;) and not data.startswith(&quot;D[remainder not visible]
+207 |             Clipboard.copy(data)
+208 |             self.statusLabel.text = &quot;Copied to clipboard!&quot;
+209 |         else:
+210 |             self.statusLabel.text = &quot;Nothing valid to copy!&quot;
+211 |
+212 |
+213 | if __name__ == &quot;__main__&quot;:
+214 |     Base64App().run()</code></pre></div>
+<ol>
+<li>Lines 184–202 both read the upper field, invoke the appropriate conversion class method, and update the lower field. A caught exception replaces the result with a direction-specific error message. Either path clears the status label.</li>
+<li>Lines 204–210 instead read the <em>lower</em> field. Depending on the guard, they copy its contents and show success, or leave the clipboard alone and report that nothing valid is available. These are branches in the editor, not evidence of two additional runs.</li>
+<li>Lines 213–214, although written last, start the app when the file is the main program. The shell partly exposed at 0:18:00 shows Kivy v2.3.1 and Python v3.12.7 log entries and a PowerShell prompt; the command line for opening the window is not legible in these views. No shell invocation is reconstructed from that prompt.</li>
+</ol>
+</section><section id="s-50" class="passage"><h3 class="source-heading"><code>base64App.py</code> — complete Base64 conversion class (editor lines 1–87)</h3>
+<p>The numbered listing assembles overlapping editor views: Kivy imports at lines 1–7, the conversion class at 10–85, and two blank lines before the interface class. The numbers and bars identify editor positions; they are not program text. The GUI press handlers are outside this listing.</p>
+<p><strong>Frame provenance (requested seek targets, not run times):</strong></p>
+<ul>
+<li><code>00-33-00_minute.png</code> supplies the imports, class, guard and start of the loop; <code>00-33-08_event.png</code> makes the end of the alphabet clear. <code>00-34-00_minute.png</code> and <code>00-36-00_minute.png</code> corroborate the slice/packing overlap. <code>00-44-00_minute.png</code> shows lines 30–40 without the webcam hiding the lookup expressions. The right end of line 42 is readable at the bottom of <code>00-35-00_minute.png</code>; lines 43–45 are readable beneath the overlay in <code>00-35-34_event.png</code>. <code>00-37-00_minute.png</code>, <code>00-38-00_minute.png</code> and <code>00-46-00_minute.png</code> show the join, method boundary and trimming statement.</li>
+<li><code>00-15-42_event.png</code> overlaps the encoder/decoder boundary and shows the start of the decoder; <code>00-17-00_minute.png</code> and <code>00-17-10_event.png</code> show the byte-extraction branches and UTF-8 return during discussion of Kivy. Those frames are editor evidence, not a narrated decoder run.</li>
+<li>In <code>snapshots/recovery31_events/</code>, <code>00-32-53.000_base64-guard.png</code> shows lines 49–60; <code>00-32-54.800_base64-unpack.png</code> overlaps at line 58 and continues through blank lines 86–87. The second frame shows the entire exception at 61, the shift and addition at 70–71, and blank line 72. These two views establish the decoder text independently of any test result.</li>
+</ul>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from kivy.app import App
+ 2 | from kivy.uix.boxlayout import BoxLayout
+ 3 | from kivy.uix.label import Label
+ 4 | from kivy.uix.textinput import TextInput
+ 5 | from kivy.uix.button import Button
+ 6 | from kivy.uix.scrollview import ScrollView
+ 7 | from kivy.core.clipboard import Clipboard
+ 8 |
+ 9 |
+10 | class Base64:
+11 |     alphabet = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&quot;
+12 |
+13 |     @classmethod
+14 |     def encode(cls, text: str) -&gt; str:
+15 |         if not text:
+16 |             return &quot;&quot;
+17 |
+18 |         octets = text.encode(&quot;utf-8&quot;)
+19 |         encoded = []
+20 |
+21 |         i = 0
+22 |         while i &lt; len(octets):
+23 |             chunk = octets[i:i+3]
+24 |             i += 3
+25 |
+26 |             integer = 0
+27 |             for octet in chunk:
+28 |                 integer = (integer &lt;&lt; 8) + octet
+29 |
+30 |             if len(chunk) == 1:
+31 |                 integer &lt;&lt;= 4
+32 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F])
+33 |                 encoded.append(cls.alphabet[integer &amp; 0x3F])
+34 |                 encoded.append(&quot;==&quot;)
+35 |             elif len(chunk) == 2:
+36 |                 integer &lt;&lt;= 2
+37 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 12) &amp; 0x3F])
+38 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F])
+39 |                 encoded.append(cls.alphabet[integer &amp; 0x3F])
+40 |                 encoded.append(&quot;=&quot;)
+41 |             else:
+42 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 18) &amp; 0x3F])
+43 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 12) &amp; 0x3F])
+44 |                 encoded.append(cls.alphabet[(integer &gt;&gt; 6) &amp; 0x3F])
+45 |                 encoded.append(cls.alphabet[integer &amp; 0x3F])
+46 |
+47 |         return &quot;&quot;.join(encoded)
+48 |
+49 |     @classmethod
+50 |     def decode(cls, base64String: str) -&gt; str:
+51 |         base64String = base64String.strip()
+52 |         if not base64String:
+53 |             return &quot;&quot;
+54 |
+55 |         padding = base64String.count(&quot;=&quot;)
+56 |         cleanedString = base64String.rstrip(&quot;=&quot;)
+57 |
+58 |         values = []
+59 |         for char in cleanedString:
+60 |             if char not in cls.alphabet:
+61 |                 raise ValueError(f&quot;Invalid Base64 character encountered: &#39;{char}&#39;&quot;)
+62 |             values.append(cls.alphabet.index(char))
+63 |
+64 |         octetArray = bytearray()
+65 |         i = 0
+66 |         while i &lt; len(values):
+67 |             chunk = values[i:i+4]
+68 |             i += 4
+69 |             integer = 0
+70 |             for value in chunk:
+71 |                 integer = (integer &lt;&lt; 6) + value
+72 |
+73 |             if len(chunk) == 2:
+74 |                 integer &gt;&gt;= 4
+75 |                 octetArray.append(integer &amp; 0xFF)
+76 |             elif len(chunk) == 3:
+77 |                 integer &gt;&gt;= 2
+78 |                 octetArray.append((integer &gt;&gt; 8) &amp; 0xFF)
+79 |                 octetArray.append(integer &amp; 0xFF)
+80 |             elif len(chunk) == 4:
+81 |                 octetArray.append((integer &gt;&gt; 16) &amp; 0xFF)
+82 |                 octetArray.append((integer &gt;&gt; 8) &amp; 0xFF)
+83 |                 octetArray.append(integer &amp; 0xFF)
+84 |
+85 |         return octetArray.decode(&quot;utf-8&quot;)
+86 |
+87 |</code></pre></div>
+<p><strong>Walkthrough</strong></p>
+<ol>
+<li><strong>Lines 1–24:</strong> Kivy supplies the interface components, but the conversion class works with its own alphabet. The encoder immediately returns an empty string for empty text; otherwise it converts the text to UTF-8 bytes, creates an output list and takes slices of up to three bytes.</li>
+<li><strong>Lines 26–47:</strong> A fresh integer accumulates each group of bytes. One input byte needs two alphabet symbols and <code>==</code>; two need three symbols and <code>=</code>; three need four symbols and no padding. The encoder selects high bits first and joins the output pieces only after the loop.</li>
+<li><strong>Lines 49–62:</strong> Strip the ends and return early if empty. The count of equals signs is assigned to <code>padding</code> but never read. Strip all trailing equals signs; reject any remaining nonalphabet character. Line 61 inserts the character itself inside literal single quotes.</li>
+<li><strong>Lines 64–85:</strong> Keep one byte array for the whole message. For each slice of up to four indices, reset the integer to zero, shift it six bits left and add the next index. The two-, three- and four-index branches append one, two and three bytes respectively; a lone index appends nothing. Interpret the complete byte array as UTF-8 only after the loop.</li>
+</ol>
+<p><strong>Classroom GUI evidence:</strong> At 0:40:00 the input is <code>qwerty</code>; at 0:44:00 it is <code>q</code>. The result box shows a placeholder, not <code>cXdlcnR5</code> or <code>cQ==</code>. At <code>00-11-10_event.png</code> the GUI reports the invalid space in <code>I don&#39;t know</code>. At <code>00-11-37_event.png</code>, the GUI shows <code>SSBkb24ndCBrbm93</code> above and <code>I don&#39;t know</code> below.</p>
+<p><strong>Independent Python run (no Kivy or GUI):</strong> The recovered class encoded <code>qwerty</code> as <code>cXdlcnR5</code> and <code>q</code> as <code>cQ==</code>; it decoded both back to their inputs. The companion <code>decoder-test-final.txt</code> records the checks against the annotated decoder, including exact exception messages. These runs verify behavior, not which editor state was running in a classroom frame.</p>
+</section><section id="s-51" class="passage"><h3 class="source-heading">Sublime Text scratchpad: two ways to select six bits (0:56:00–1:00:07)</h3>
+<p>These are manual editor notes, not Python code, debugger values, or terminal output. The earlier historical listing of <strong><code>base64App.py</code></strong> contains the unchanged encoder. At 0:53:59–0:54:00 the selection is within the input annotation on line 14 (<code>text: str</code>); the class does not change the signature. In the 0:55:00 frame line 28 shifts the running number left by eight before adding the octet. At 0:56:18, line 31 has the four-place left shift selected beside the 12-digit scratch value. At 0:59:16 the editor selection is within <code>append</code> on line 32; the scratch result beside it is a <strong>number</strong>. The program uses that number to look up a <strong>letter</strong> before appending it.</p>
+<p><strong>Changes in the working, in capture order.</strong> Each entry describes a separate sampled state. In particular, a row of six zeros with the caret at its end was an unfinished line, not a reported result of zero.</p>
+<table>
+<thead>
+<tr>
+<th>Requested frame</th>
+<th>Visible editor state</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>00-56-00_minute.png</code></td>
+<td>Scratch line 1 is <code>01000001</code>, the eight bits for uppercase A.</td>
+</tr>
+<tr>
+<td><code>00-56-18_event.png</code></td>
+<td>Line 1 is now <code>010000010000</code>, with four zeros on the right. The program window shows <code>integer &lt;&lt;= 4</code>.</td>
+</tr>
+<tr>
+<td><code>00-57-00_minute.png</code></td>
+<td>Line 1 still holds all twelve bits. Line 2 is blank; line 3 reads <code>010000</code>, the upper group by itself.</td>
+</tr>
+<tr>
+<td><code>00-57-48_event.png</code></td>
+<td>Line 3 now reads <code>000000010000</code>, the same six-bit value aligned to the right in twelve columns. Line 4 is <code>000000111111</code>, the mask.</td>
+</tr>
+<tr>
+<td><code>00-58-00_minute.png</code></td>
+<td>Line 5 labels the operation <code>AND</code>; line 6 contains only <code>000000</code> so far.</td>
+</tr>
+<tr>
+<td><code>00-59-00_minute.png</code> and <code>00-59-16_event.png</code></td>
+<td>Line 6 has the full <code>000000010000</code>. The last six digits of line 3 are selected in the first frame; the next shows the program alongside the scratchpad.</td>
+</tr>
+<tr>
+<td><code>01-00-00_minute.png</code></td>
+<td>The lower calculation has been set up with the <strong>unshifted</strong> twelve-bit operand on line 8. Line 11 contains only <code>000000</code> at this point.</td>
+</tr>
+<tr>
+<td><code>01-00-07_event.png</code></td>
+<td>Both result lines are complete. The listing below comes from this frame alone.</td>
+</tr>
+</tbody></table>
+<p><strong>Final observed scratch state — editor gutter numbers at left are not text to type.</strong> The active tab is labeled <code>010000010000</code>; the frame does not establish a saved filename. The hyphens and <code>AND</code> are typed notation.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1  010000010000
+ 2
+ 3  000000010000
+ 4  000000111111
+ 5  ------------ AND
+ 6  000000010000
+ 7
+ 8  010000010000
+ 9  000000111111
+10  ------------ AND
+11  000000010000</code></pre></div>
+<p>Lines 3–6 apply the mask <em>after</em> moving the upper six bits to the right. Lines 8–11 start from line 1 again and apply the identical mask <em>without shifting</em>. The different first operands give the same low six bits, <code>010000</code>. The actual text result appears in a different place and earlier in time: the converter’s <em>Output Result</em> field already shows <code>QQ==</code> in <code>00-53-00_minute.png</code>. The later scratch edits explain that output; they did not produce it.</p>
+</section><section id="s-52" class="passage"><h3 class="source-heading">Sublime Text scratchpad: from the <code>A</code> masks to the pound sign</h3>
+<p>Historical hand-worked notation, not executable code or terminal output. Requested frame <code>01-11-14_event.png</code>; the left numbers reproduce the editor gutter and are not part of the text. The two mask examples already occupy lines 1–11. The new work is line 13: the eight bits of the pound sign’s code-point value, not its two UTF-8 bytes.</p>
+<p>Lines 1–11 are unchanged from the preceding worksheet. The added rows are:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>12
+13  10100011
+14</code></pre></div>
+<p>Line 13 starts a different calculation: <code>1010</code> and <code>0011</code> spell hex <code>A3</code>. At <code>01-13-00_minute.png</code> line 13 still reads <code>10100011</code>, with lines 14 and 15 blank. The instructor’s account of pasting the Armenian character is not a basis for adding that character to this listing.</p>
+</section><section id="s-53" class="passage"><h3 class="source-heading"><code>utf8.py</code>: the encoder, decoder and start of the GUI (editor lines 1–96)</h3>
+<p>Read the gutter numbers as locations in the editor; do not type the numbers or bars. These overlapping views establish the displayed code, not a saved revision or a console run. The encoder (8–29) is visible in one frame, <code>01-16-35.200_utf8-encoder.png</code>. The views at <code>01-17-29_event.png</code> and <code>01-17-55_event.png</code> cover the transition from encoder to decoder. <code>01-16-44.000_utf8-decode-tail.png</code> shows the full three-byte expression at 50, the decoder ending and the app class header at 66. Only the right-hand suffix of <strong>line 58</strong> is clipped in this span; the bracketed notice is editorial, not Python.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | from kivy.app import App
+ 2 | from kivy.uix.boxlayout import BoxLayout
+ 3 | from kivy.uix.textinput import TextInput
+ 4 | from kivy.uix.button import Button
+ 5 | from kivy.uix.label import Label
+ 6 | from kivy.uix.scrollview import ScrollView
+ 7 |
+ 8 | def encode(text):
+ 9 |     encodedOctets = []
+10 |     for char in text:
+11 |         codePoint = ord(char)
+12 |         if codePoint &lt;= 0x7F:
+13 |             encodedOctets.append(codePoint)
+14 |         elif codePoint &lt;= 0x7FF:
+15 |             b1 = 0xC0 | (codePoint &gt;&gt; 6)
+16 |             b2 = 0x80 | (codePoint &amp; 0x3F)
+17 |             encodedOctets.extend([b1, b2])
+18 |         elif codePoint &lt;= 0xFFFF:
+19 |             b1 = 0xE0 | (codePoint &gt;&gt; 12)
+20 |             b2 = 0x80 | ((codePoint &gt;&gt; 6) &amp; 0x3F)
+21 |             b3 = 0x80 | (codePoint &amp; 0x3F)
+22 |             encodedOctets.extend([b1, b2, b3])
+23 |         elif codePoint &lt;= 0x10FFFF:
+24 |             b1 = 0xF0 | (codePoint &gt;&gt; 18)
+25 |             b2 = 0x80 | ((codePoint &gt;&gt; 12) &amp; 0x3F)
+26 |             b3 = 0x80 | ((codePoint &gt;&gt; 6) &amp; 0x3F)
+27 |             b4 = 0x80 | (codePoint &amp; 0x3F)
+28 |             encodedOctets.extend([b1, b2, b3, b4])
+29 |     return bytes(encodedOctets)
+30 |
+31 | def decode(octetStream):
+32 |     chars = []
+33 |     i = 0
+34 |     while i &lt; len(octetStream):
+35 |         b = octetStream[i]
+36 |         if (b &amp; 0x80) == 0:
+37 |             codePoint = b
+38 |             i += 1
+39 |         elif (b &amp; 0xE0) == 0xC0:
+40 |             if i + 1 &gt;= len(octetStream):
+41 |                 break
+42 |             b2 = octetStream[i+1]
+43 |             codePoint = ((b &amp; 0x1F) &lt;&lt; 6) | (b2 &amp; 0x3F)
+44 |             i += 2
+45 |         elif (b &amp; 0xF0) == 0xE0:
+46 |             if i + 2 &gt;= len(octetStream):
+47 |                 break
+48 |             b2 = octetStream[i+1]
+49 |             b3 = octetStream[i+2]
+50 |             codePoint = ((b &amp; 0x0F) &lt;&lt; 12) | ((b2 &amp; 0x3F) &lt;&lt; 6) | (b3 &amp; 0x3F)
+51 |             i += 3
+52 |         elif (b &amp; 0xF8) == 0xF0:
+53 |             if i + 3 &gt;= len(octetStream):
+54 |                 break
+55 |             b2 = octetStream[i+1]
+56 |             b3 = octetStream[i+2]
+57 |             b4 = octetStream[i+3]
+58 |             codePoint = ((b &amp; 0x07) &lt;&lt; 18) | ((b2 &amp; 0x3F) &lt;&lt; 12) | ((b3 &amp; 0x3F) &lt;&lt; [remainder not visible]
+59 |             i += 4
+60 |         else:
+61 |             i += 1
+62 |             continue
+63 |         chars.append(chr(codePoint))
+64 |     return &quot;&quot;.join(chars)
+65 |
+66 | class Utf8(App):</code></pre></div>
+<ol>
+<li>Lines 1–6 import Kivy&#39;s app and widgets. The functions below them are at module scope: neither takes a GUI instance or class as its first argument.</li>
+<li>Lines 8–29 visit each character, obtain its code point, and choose the first matching size. <code>append</code> adds one byte value, <code>extend</code> adds several in order, and the dedented return converts the whole list to bytes <strong>after</strong> the loop. The range checks do not exclude surrogates.</li>
+<li>Lines 31–51 read one leading byte, select a width and reconstruct a code point. Line 50 is readable through its final <code>(b3 &amp; 0x3F)</code>: <code>E2 82 AC</code> contributes <code>0x2000</code>, <code>0x80</code> and <code>0x2C</code>, yielding <code>€</code>. Each multibyte branch checks the available length, not the continuation prefixes.</li>
+<li>Lines 52–64 guard the four-byte read, load three more bytes and begin reconstructing their payload. Line 59 advances by four. An unmatched lead instead advances by one and continues without reaching the append. A length guard breaks without appending the unfinished character. The common append at 63 is inside the loop but outside the branch chain; the return at 64 joins the accumulated text once, outside the loop. The displayed GUI result is separate evidence from this partial line of source.</li>
+</ol>
+</section><section id="s-54" class="passage"><h4 class="source-heading">Continuing in the same file: <code>Utf8.build</code> (editor lines 67–96)</h4>
+<p><code>01-17-00_minute.png</code> continues below <code>class Utf8(App):</code>. The statistics-label constructor continues below this excerpt; it is not closed here by editorial guesswork.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>67 |     def build(self):
+68 |         rootLayout = BoxLayout(orientation=&#39;vertical&#39;, padding=15, spacing=15)
+69 |
+70 |         rootLayout.add_widget(Label(
+71 |             text=&quot;[b]UTF-8 Encoding &amp; Decoding[/b]&quot;,
+72 |             markup=True,
+73 |             font_size=20,
+74 |             size_hint_y=None,
+75 |             height=40
+76 |         ))
+77 |
+78 |         rootLayout.add_widget(Label(
+79 |             text=&quot;Enter text (try emojis, accents, or symbols):&quot;,
+80 |             size_hint_y=None,
+81 |             height=25
+82 |         ))
+83 |
+84 |         self.messageText = TextInput(
+85 |             text=&quot;Hello, 🌍! Café 🚀&quot;,
+86 |             multiline=False,
+87 |             size_hint_y=None,
+88 |             height=45
+89 |         )
+90 |         self.messageText.bind(text=self.messageChange)
+91 |         rootLayout.add_widget(self.messageText)
+92 |
+93 |         self.statisticLabel = Label(
+94 |             text=&quot;&quot;,
+95 |             markup=True,
+96 |             size_hint_y=None,</code></pre></div>
+<ol>
+<li>Lines 67–82 build a vertical container, then add a title and prompt. Title markup is explicitly enabled; the specified heights, 40 and 25, are not fractions of the available height.</li>
+<li>Lines 84–91 create the sample field, register its text-change callback and add it to the same layout. The editor glyphs and GUI hex bytes agree on the globe and rocket even though the GUI font does not draw them correctly.</li>
+<li>Lines 93–96 begin a separate label, initially with empty text. The observed runtime screen (<code>01-16-16_event.png</code>) shows 16 characters and 23 UTF-8 bytes. The unseen handler is not transcribed as if it were on screen.</li>
+</ol>
+</section><section id="s-55" class="passage"><h3 class="source-heading">Screen switch: <code>base64App.py</code>, 1:18:00</h3>
+<p><code>01-18-00_minute.png</code> briefly returns to the earlier Base64 class. See its numbered encoder listing: lines 1–30 are the repeated viewport, not new UTF-8 code. Its <code>text.encode(&quot;utf-8&quot;)</code> supplies bytes for Base64 grouping; the earlier views show the encoder return at line 47. No new run is visible in this switch.</p>
+</section><section id="s-56" class="passage"><h3 class="source-heading">Scratchpad states: bit masks, conditions and assignment (1:20:00–1:32:19)</h3>
+<p>This editor tab is a manual worksheet, not an executable Python file or a transcript of printed output. At <code>01-20-00_minute.png</code> lines 15–18 contain the H mask example without the later <code>AND</code> label on line 16. The shorter condition below is from <code>01-24-56_event.png</code>, <strong>before</strong> a single equals sign was substituted:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>20 | if a == b and a &lt; c:
+21 |
+22 | if a &amp; b:</code></pre></div>
+<p>The longest final visible worksheet from <code>01-32-19_event.png</code> follows. Its earlier binary rows remain visible above the subsequent examples. The line with only an insertion caret contains no statement. Selected-text highlights and carets are not characters in the listing.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | 010000010000
+ 2 |
+ 3 | 000000010000
+ 4 | 000000111111
+ 5 | ------------ AND
+ 6 | 000000010000
+ 7 |
+ 8 | 010000010000
+ 9 | 000000111111
+10 | ------------ AND
+11 | 000000010000
+12 |
+13 | 10100011
+14 |
+15 | 01001000
+16 | 10000000 AND
+17 | ---------
+18 | 00000000
+19 |
+20 | if a = b and a &lt; c:
+21 |
+22 |
+23 | if a &amp; b:
+24 |
+25 | x = 3
+26 | 3 = x
+27 |</code></pre></div>
+<ol>
+<li>Lines 3–11 apply the same six-low-bit mask twice; the different high bits in the first operands do not change the retained low-bit result. Line 13 stands separately; it is not the first byte of the <code>H</code> calculation below it.</li>
+<li>Lines 15–18 isolate the high bit of <code>01001000</code>. Neither operand supplies a one in a column where the other has a one, so the worksheet result is eight zeros.</li>
+<li>At 1:24:00 line 20 uses <code>==</code>; at 1:24:56 line 22 adds the distinct <code>&amp;</code> test. At 1:27:00, line 20 has the <strong>single</strong> <code>=</code> and line 24 holds <code>x = 3</code>. By 1:28:00 the next line shows <code>3 = x</code>. The late extra blank line shifts the bitwise header and assignments down one gutter line; it does not supply a body or execute them.</li>
+<li>In Python the double-equals version tests values; the single-equals conditional and the reversed literal assignment are syntax errors. This recording shows editing and discussion, not a resulting traceback or successful run.</li>
+</ol>
+</section><section id="s-57" class="passage"><h2 class="source-heading">Micro-Learning Insights | A detachable review sheet</h2>
+<ul>
+<li><strong>Read the RFC diagram across byte borders.</strong> Draw three eight-bit boxes, then mark divisions every six bits. A Base64 index can use the end of one input byte and the beginning of the next. This is why looking up each input character separately does not work (0:07:00–0:09:00; RFC 4648 §4).</li>
+<li><strong>For a round trip, pass the result forward.</strong> In the converter, <code>SSBkb24ndCBrbm93</code> belongs in the <em>input</em> field when decoding. Leaving <code>I don&#39;t know</code> there asks the app to solve a different problem (0:11:37).</li>
+<li><strong>For a GUI, trace two timelines.</strong> During setup the app creates widgets and binds handlers. On a later press it reads the text that is in the field <em>then</em>. A binding should arrange a future call, not perform the conversion during construction (0:15:00–0:32:00).</li>
+<li><strong>Give a bit shift a job.</strong> In <code>(integer &lt;&lt; 8) + octet</code>, the shift clears space for the next whole byte. In <code>(integer &gt;&gt; 6) &amp; 0x3F</code>, the shift brings a field into reach and the mask discards the rest. Both shifts change positions, for different reasons (0:37:00–1:00:00).</li>
+<li><strong>Check which alphabet you are reading.</strong> The two <code>Q</code>s in <code>QQ==</code> are Base64 alphabet entries at index 16, not two copies of the input byte, not ASCII code 16, and not a demand to look up the ASCII bits of <code>Q</code> (0:47:00–1:00:00).</li>
+<li><strong>Let the padding diagnose your byte count.</strong> <code>A → QQ==</code> but <code>£ → wqM=</code>. The input field shows one symbol in both cases. The differing suffixes are a clue to inspect the UTF-8 bytes <em>before</em> the Base64 step (1:09:00–1:11:00).</li>
+<li><strong>A missing glyph need not mean missing data.</strong> In the UTF-8 app, the byte stream still distinguishes the multibyte characters even where the field draws a box. Check the actual bytes and the decoded result before blaming the encoding (1:16:16).</li>
+<li><strong>Ask what kind of answer a test produces.</strong> <code>byte &amp; 0x80</code> isolates one bit; <code>byte == 0x80</code> asks whether the entire value equals one particular number. Testing the truth of <code>byte</code> asks only whether the whole number is nonzero (1:17:00–1:27:00).</li>
+<li><strong>When a file opens incorrectly, name the layer.</strong> CSV describes the fields; UTF-8 describes the text bytes; a BOM can be a signature; Base64 would be a separate outer representation. Identifying the layer narrows the fix without guessing (1:00:00–1:03:00).</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

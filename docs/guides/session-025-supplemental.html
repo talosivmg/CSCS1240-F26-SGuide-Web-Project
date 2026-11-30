@@ -1,0 +1,952 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 25 · Counting and Indexing a Doubly Linked List · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 25</div><header class="reader-head"><span class="eyebrow">Session 25 · Supplemental</span><h1>Counting and Indexing a Doubly Linked List</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Supplemental.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_25_Counting_and_Indexing_a_Doubly_Linked_List_Supplemental.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> <a href="session-025-comprehensive.html">Read comprehensive edition</a></div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">Counting and indexing a doubly linked list</option><option value="s-2">1. Build the three states a counter must distinguish</option><option value="s-3">item.py · practice scaffold</option><option value="s-4">item.py · classroom count method, lines 135–146</option><option value="s-5">count_driver.py · classroom count driver</option><option value="s-6">2. What limits the count?</option><option value="s-7">3. Read the proposed interface from the caller&#39;s side</option><option value="s-8">expressions.py · classroom expressions, isolated for practice</option><option value="s-9">collections_demo.py · supplemental collection checks</option><option value="s-10">4. Implement the walk to index n</option><option value="s-11">item.py · classroom at method, lines 148–158</option><option value="s-12">5. Follow the exception through the driver</option><option value="s-13">lookup_driver.py · classroom driver through line 15</option><option value="s-14">probes.py · supplemental independent requests</option><option value="s-15">6. Where does traversal remember its position?</option><option value="s-16">item.py · classroom callback and iterator methods, lines 114–133</option><option value="s-17">traversal.py · supplemental call sites</option><option value="s-18">7. Distinguish walking a link from rewriting it</option><option value="s-19">detach_demo.py · reconstruct only the visible branch</option><option value="s-20">8. Read the revision before interpreting the output</option><option value="s-21">Visible membership search · classroom prefix only</option><option value="s-22">interfaces.py · supplemental complete alternatives</option><option value="s-23">9. Syntax reference and library of definitions</option><option value="s-24">Nodes, ownership and traversal</option><option value="s-25">Expressions, types, failures and tools</option><option value="s-26">10. Knowledge check</option><option value="s-27">Answer key</option><option value="s-28">Official technical references</option></select><p>Source edition<br><b>Supplemental</b></p><a href="../search.html?session=25">Search session 25</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">Counting and indexing a doubly linked list</h1>
+<p><strong>CSCS1240F26 · Session 25 · Compressed technical companion · v1.2</strong></p>
+<p>Apple is already one stored item, but reaching apple from the head takes zero moves. Count the items in apple → banana → grape and the answer is <strong>3</strong>. Ask for index <strong>2</strong> and the answer is the <strong>grape node</strong>. Read its stored value with <code>.object()</code>. This difference explains both counters and both stopping conditions.</p>
+<p><strong>Practice setup.</strong> Use an empty practice folder. Collect the blocks headed <strong>item.py</strong> in order in one file, keeping the indentation under <code>class Item</code>. Save each named driver beside it and run it with <code>py filename.py</code>. Each driver starts fresh. The constructor, link-building helpers and practice drivers identified as supplemental are teaching code. The classroom algorithms retain their decisions and return behavior with normalized spacing and guide-added comments. Only the count driver&#39;s three lines are reported classroom terminal output.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">1. Build the three states a counter must distinguish</h2>
+<p>An empty list in this design has a real head node. Its value and both links are <code>None</code>. A singleton also lacks neighbors, but its value is <code>&quot;apple&quot;</code>. A test of the next link alone gives the same answer for both. A populated middle node, by contrast, can lead you to either neighbor.</p>
+</section><section id="s-3" class="passage"><h3 class="source-heading">item.py · practice scaffold</h3>
+<p>These support methods provide the minimum construction, navigation and value access needed for this lesson. The original implementations are outside the supplied excerpts. This practice <code>append</code> fills an empty head or attaches a new tail. The demonstrations use fruit strings and reserve <code>None</code> for the empty representation.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                            # One node can be the entry point to the chain.
+    def __init__(self, obj=None):      # Item() supplies None; Item(&quot;apple&quot;) supplies apple.
+        self._object = obj             # Store the payload on this particular node.
+        self._prev = None              # A new node has no predecessor.
+        self._next = None              # It has no successor either.
+
+    def first(self):                   # Can be called on apple, banana or grape.
+        node = self                    # Local cursor begins on the receiving node.
+        while node._prev is not None:  # Keep going while a predecessor exists.
+            node = node._prev          # Read the old node&#39;s link, then rebind node.
+        return node                    # The head&#39;s backward link is None.
+
+    def object(self):                  # Read the payload of the receiving node.
+        return self._object            # The caller gets &quot;apple&quot; or, on empty, None.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def append(self, obj):             # Reconstructed helper; attach one payload.
+        tail = self.first()            # Start at the shared head.
+        if tail._object is None:       # The empty placeholder can hold the first value.
+            tail._object = obj         # Fill that same node without adding a link.
+            return tail                # End this branch and give back the filled node.
+        while tail._next is not None:  # Find the last node reachable from the head.
+            tail = tail._next          # Only the local cursor changes on this line.
+        added = Item(obj)              # Allocate, for example, the banana node.
+        added._prev = tail             # Banana&#39;s backward link points to apple.
+        tail._next = added             # Apple&#39;s forward link now points to banana.
+        return added                   # Driver can ignore this node; the links persist.</code></pre></div>
+</section><section id="s-4" class="passage"><h3 class="source-heading">item.py · classroom count method, lines 135–146</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def count(self):                   # Count values in the chain containing self.
+        iter = self.first()            # Even a call on banana begins at the head.
+        if iter._object == None:       # Classroom equality check on the stored value.
+            count = 0                  # A placeholder contributes no stored fruit.
+        else:                          # The first node already contains a value.
+            count = 1                  # Credit apple before following any links.
+        while True:                    # Both starting cases reach this loop.
+            if iter._next == None:     # Tail reached; its contribution is settled.
+                break                  # Leave this loop and proceed to the return.
+            iter = iter._next          # Read apple&#39;s successor, then rebind to banana.
+            count += 1                 # Equivalent here to count = count + 1.
+                                       # Credit the successful move only once.
+        return count                   # Return one integer to the caller.</code></pre></div>
+</section><section id="s-5" class="passage"><h3 class="source-heading">count_driver.py · classroom count driver</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item                  # Load the class from the neighboring module.
+fruit = Item()                         # Case 1: one physical node, zero fruit.
+print(fruit.count())                   # count returns 0; print displays 0.
+fruit = Item(&quot;apple&quot;)                   # Case 2: bind fruit to a new singleton.
+print(fruit.count())                   # The first node contributes 1.
+fruit = Item(&quot;apple&quot;)                   # Case 3: start from another fresh singleton.
+fruit.append(&quot;banana&quot;)                 # Mutate this chain; discard the helper&#39;s result.
+print(fruit.count())                   # Apple and banana contribute 2 together.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Operation</th>
+<th>Cursor / counter after</th>
+<th>Next action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Empty</td>
+<td>Inspect head payload</td>
+<td>Empty node / 0</td>
+<td>Enter shared loop</td>
+</tr>
+<tr>
+<td>Empty</td>
+<td>Test successor → absent</td>
+<td>Empty node / 0</td>
+<td>Break, return 0, display 0</td>
+</tr>
+<tr>
+<td>Singleton</td>
+<td>Inspect head payload</td>
+<td>Apple / 1</td>
+<td>Enter shared loop</td>
+</tr>
+<tr>
+<td>Singleton</td>
+<td>Test successor → absent</td>
+<td>Apple / 1</td>
+<td>Break, return 1, display 1</td>
+</tr>
+<tr>
+<td>Pair</td>
+<td>Inspect head payload</td>
+<td>Apple / 1</td>
+<td>Enter shared loop</td>
+</tr>
+<tr>
+<td>Pair</td>
+<td>Follow apple&#39;s successor</td>
+<td>Banana / 1</td>
+<td>Credit the move</td>
+</tr>
+<tr>
+<td>Pair</td>
+<td>Increment</td>
+<td>Banana / 2</td>
+<td>Test successor again</td>
+</tr>
+<tr>
+<td>Pair</td>
+<td>Test successor → absent</td>
+<td>Banana / 2</td>
+<td>Break, return 2, display 2</td>
+</tr>
+</tbody></table>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>_object</code> answers “is there a stored value?” and <code>_next</code> answers “can I move forward?”</li>
+<li><code>iter</code> here is a local variable. Rebinding it leaves both links intact.</li>
+<li><strong>Empty, singleton, pair</strong> exercise two different initial counts and the first successful move. The reported output was <code>0</code>, <code>1</code>, <code>2</code> on separate lines.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">2. What limits the count?</h2>
+<p>A million-item experiment gives one measurement. To reason about a billion or a trillion, first ask what the counter represents. In <code>count = 2</code>, <strong>count</strong> is a name, <strong>2</strong> is its value and <strong>int</strong> is the value&#39;s type. A memory address concerns the location of a particular object. Width concerns how many binary choices a representation can encode.</p>
+<table>
+<thead>
+<tr>
+<th>Fixed width</th>
+<th>Number of patterns</th>
+<th>Unsigned range starting at zero</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8 bits</td>
+<td>2⁸ = 256</td>
+<td>0 through 255</td>
+</tr>
+<tr>
+<td>16 bits</td>
+<td>2¹⁶ = 65,536</td>
+<td>0 through 65,535</td>
+</tr>
+<tr>
+<td>32 bits</td>
+<td>2³² = 4,294,967,296</td>
+<td>0 through 4,294,967,295</td>
+</tr>
+<tr>
+<td>64 bits</td>
+<td>2⁶⁴ = 18,446,744,073,709,551,616</td>
+<td>0 through 18,446,744,073,709,551,615</td>
+</tr>
+</tbody></table>
+<p>Each bit doubles the number of possible patterns. Eight bits give <strong>256 choices</strong>. Including 0 through 256 would require <strong>257</strong>. Assigning some patterns to negative values changes their interpretation. A capacity adequate for one account can be inadequate for aggregate transaction counts.</p>
+<p>Python integers can grow to use additional storage. Common fixed-width integer types in C, C++ and Java illustrate a different representation choice. Growing an integer takes resources, allocating a chain takes memory per node, and counting still visits each node. The class posed the large cases as questions. It reported no timing benchmark. Arrays and stacks were mentioned as possible later settings for representing large numbers.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><strong>Patterns versus largest value</strong> — subtract one from the number of patterns for a zero-based unsigned maximum.</li>
+<li><strong>Representation versus traversal</strong> — integer capacity, available node memory and time to follow links answer three different questions.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">3. Read the proposed interface from the caller&#39;s side</h2>
+<p>The commit message <code>at(index)</code> invites a prediction about what a caller receives. The list already supports navigation from either end. A convenience method can package the forward walk behind one positional request. For built-in colors, the equivalent idea is already familiar.</p>
+</section><section id="s-8" class="passage"><h3 class="source-heading">expressions.py · classroom expressions, isolated for practice</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>color = [&#39;red&#39;, &#39;white&#39;, &quot;blue&quot;]       # A list display creates three slots, 0 to 2.
+color[1]                              # Read &#39;white&#39;; a bare script expression is quiet.
+fav = color[1]                        # Bind the selected string; color stays intact.
+n = 2 + 3                             # Apply binary + to 2 and 3; bind n to 5.
+r = (2 + 3)                           # Group a single sum; r is the integer 5.
+r = (2 + 3) * 4                       # Grouping gives 5 first, then 5 * 4 = 20.
+r = 2 + 3 * 4                         # Multiply first: 3 * 4 = 12, then 2 + 12 = 14.
+m = (2, 3)                            # The comma builds a two-entry tuple.
+p = [2, 3]                            # A list display builds a separate mutable pair.
+p[1] = 6                              # Write the second slot; same list becomes [2, 6].
+m[1] = 6                              # At runtime the tuple rejects this slot write.</code></pre></div>
+<p>These were distinct editor revisions and discussion alternatives. This isolated sequence lets you run them together. Before the last line, nothing prints. Left uncaught, that line ends the script with <code>TypeError: &#39;tuple&#39; object does not support item assignment</code>. The tuple stays <code>(2, 3)</code>. The source literal in the editor still reads <code>[2, 3]</code> after the list in memory changes.</p>
+<p>The punctuation tells you what to do only in context. In <code>fruit.append(&quot;banana&quot;)</code>, parentheses call a method and the string is an <strong>argument</strong>. In <code>(2 + 3)</code>, they group an expression. In <code>color[1]</code>, the brackets request subscription and <code>1</code> is the index operand. In <code>2 + 3</code>, the operator sits between its two operands, hence <strong>binary infix</strong>. Prefix and postfix notation were mentioned for later. The incomplete editor states <code>n ==</code> and <code>r = (2 + 3 * 4</code> were typing snapshots. The completed assignment uses one equals sign, and the discussed ungrouped expression is valid Python.</p>
+</section><section id="s-9" class="passage"><h3 class="source-heading">collections_demo.py · supplemental collection checks</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>members = {2, 2, 3}                   # A set retains two distinct elements.
+labels = {&#39;first&#39;: 2, &#39;second&#39;: 2}    # Unique keys can map to duplicate values.
+print(members == {3, 2})              # Membership matches regardless of order: True.
+print(len(members), len(labels))      # Two members and two key/value pairs: 2 2.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What identifies an entry?</th>
+<th>Repetition</th>
+<th>Can this collection change?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>List</td>
+<td>Integer position in order</td>
+<td>Values may repeat</td>
+<td>Yes, replace a slot with <code>p[1] = 6</code></td>
+</tr>
+<tr>
+<td>Tuple</td>
+<td>Integer position in order</td>
+<td>Values may repeat</td>
+<td>Slots are fixed; a name can still be rebound</td>
+</tr>
+<tr>
+<td>Set</td>
+<td>Membership, without an ordinal index</td>
+<td>Equal members collapse</td>
+<td>A set&#39;s membership can change</td>
+</tr>
+<tr>
+<td>Dictionary</td>
+<td>Key; insertion order is preserved</td>
+<td>Keys are unique, values may repeat</td>
+<td>A key can be assigned a new value</td>
+</tr>
+</tbody></table>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>color[1]</code> yields white. Changing the expression to <code>color[11]</code> raises built-in <code>IndexError</code> before a new value can bind to <code>fav</code>.</li>
+<li><code>=</code> binds or assigns; <code>==</code> compares. The operation <code>m[1] = 6</code> is valid syntax whose receiver rejects it at runtime.</li>
+<li>Ask three separate questions about a collection: how entries are located, whether duplicates survive, and whether existing entries can change.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">4. Implement the walk to index n</h2>
+<p>Index zero means “stay at the head.” Index two means “take two forward links.” The method returns the reached <strong>node</strong>, so the caller can decide whether to read its value or keep navigating. The implementation uses its own position counter and can stop as soon as it reaches the target.</p>
+</section><section id="s-11" class="passage"><h3 class="source-heading">item.py · classroom at method, lines 148–158</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def at(self, n):                   # n is the requested index; self may be banana.
+        iter = self.first()            # Follow predecessors back to apple first.
+        if iter._object != None:       # Only a populated head enters the search.
+            count = 0                  # Already at apple; zero forward moves so far.
+            while count &lt; n:           # Does the target still lie ahead?
+                if iter._next == None: # Is another move required at a node with no next?
+                    iter = None        # Clear this local name; grape still exists.
+                    raise Exception(&quot;Index beyond end.&quot;)  # Exit through the handler.
+                iter = iter._next      # On success, rebind to the successor node.
+                count += 1             # Record one completed move; test again.
+        return iter                    # Return the reached node, including an empty head.</code></pre></div>
+<p><strong>Trace separate calls.</strong> Start each call on apple → banana → grape. During a successful iteration there is a moment after rebinding and before incrementing when the cursor has moved but the count has yet to catch up. Each row below describes one transition. The shared rows apply identically to the listed requests.</p>
+<table>
+<thead>
+<tr>
+<th>Request n</th>
+<th>Operation</th>
+<th>Cursor / count after</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0, 2, 3, 11</td>
+<td>Find head, test its payload, initialize</td>
+<td>Apple / 0</td>
+<td>First loop test</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Test <code>0 &lt; 0</code> → false</td>
+<td>Apple / 0</td>
+<td>Return apple node; no link test</td>
+</tr>
+<tr>
+<td>2, 3, 11</td>
+<td>Test <code>0 &lt; n</code>, then follow available link</td>
+<td>Banana / 0</td>
+<td>Increment pending</td>
+</tr>
+<tr>
+<td>2, 3, 11</td>
+<td><code>count += 1</code></td>
+<td>Banana / 1</td>
+<td>Back to loop test</td>
+</tr>
+<tr>
+<td>2, 3, 11</td>
+<td>Test <code>1 &lt; n</code>, then follow available link</td>
+<td>Grape / 1</td>
+<td>Increment pending</td>
+</tr>
+<tr>
+<td>2, 3, 11</td>
+<td><code>count += 1</code></td>
+<td>Grape / 2</td>
+<td>Back to loop test</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Test <code>2 &lt; 2</code> → false</td>
+<td>Grape / 2</td>
+<td>Return grape node; no tail-link test</td>
+</tr>
+<tr>
+<td>3, 11</td>
+<td>Test <code>2 &lt; n</code> → true; inspect absent link</td>
+<td>Grape / 2</td>
+<td>Enter failure branch</td>
+</tr>
+<tr>
+<td>3, 11</td>
+<td><code>iter = None</code></td>
+<td>None / 2</td>
+<td>Chain remains intact</td>
+</tr>
+<tr>
+<td>3, 11</td>
+<td>Raise <code>Exception</code></td>
+<td>Call exits</td>
+<td>No increment or normal return</td>
+</tr>
+</tbody></table>
+<p><strong>Two unchecked boundaries.</strong> For an empty <code>Item()</code>, the payload guard fails. Even <code>empty.at(11)</code> returns that very same empty node; <code>.object()</code> then returns <code>None</code>. On a populated list, <code>at(-1)</code> never enters the loop and returns apple. Built-in lists use a negative index to count back from the end. The classroom method establishes neither built-in negative indexing nor general index validation.</p>
+<p><strong>Micro-learning.</strong> Predict the failure by stating <em>all</em> its conditions: a populated head, a requested position farther ahead, and a current node with no successor. A tail node is therefore a legitimate success at 2 and the site of failure at 3 or 11. Starting at banana first walks back to apple, then walks forward. Neither method changes a link.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>!= None</code> checks the stored object in the source. The practice scaffold uses identity tests <code>is None</code> and <code>is not None</code> for the singleton sentinel.</li>
+<li><code>count &lt; n</code> measures remaining forward progress. An already-satisfied request can run the loop body zero times.</li>
+<li><code>break</code> in <code>count</code> reaches its method&#39;s return. <code>raise</code> in <code>at</code> bypasses that method&#39;s return and searches callers for a matching handler.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">5. Follow the exception through the driver</h2>
+<p>Python evaluates the nested expression from the receiver outward. First <code>fruit.at(0)</code> returns the apple node. That node receives <code>.object()</code> and returns the string. Only then can <code>print</code> display apple. At 11, the first call raises, so neither later call takes place for that line.</p>
+</section><section id="s-13" class="passage"><h3 class="source-heading">lookup_driver.py · classroom driver through line 15</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item                  # Use the assembled sibling module.
+fruit = Item(&quot;apple&quot;)                  # Position 0 holds apple.
+fruit.append(&quot;banana&quot;)                 # Add position 1; keep fruit bound to apple.
+fruit.append(&quot;grape&quot;)                  # The last reachable position is now 2.
+try:                                  # All four requests share this handler.
+    print(fruit.at(0).object())        # Node -&gt; payload -&gt; display apple.
+    print(fruit.at(11).object())       # at raises at grape; no payload or print.
+    print(fruit.at(2).object())        # Skipped even though this position exists.
+    print(fruit.at(3).object())        # Skipped too; no second exception here.
+except Exception as e:                # Bind the raised object to e in this handler.
+    print(e)                          # Display its message: Index beyond end.
+fruit = Item()                        # Rebind to a new empty node after the handler.
+print(fruit.at(0).object())            # Empty node -&gt; None payload -&gt; display None.</code></pre></div>
+<p><strong>Independent output from the practice implementation</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>apple
+Index beyond end.
+None</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Driver location</th>
+<th>Result of evaluating that line</th>
+<th>Next line that executes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7 · index 0</td>
+<td>Prints apple</td>
+<td>8 · index 11</td>
+</tr>
+<tr>
+<td>8 · index 11</td>
+<td>Raises in <code>item.py</code>, line 155 in the source listing</td>
+<td>11 · matching handler</td>
+</tr>
+<tr>
+<td>11–12 · handler</td>
+<td>Binds exception; displays just its message</td>
+<td>14 · new empty item</td>
+</tr>
+<tr>
+<td>14–15 · reset and lookup</td>
+<td>New receiver; prints its stored <code>None</code></td>
+<td>17 if running the scratchpad</td>
+</tr>
+<tr>
+<td>17 · <code>lunch = fruit[2]</code></td>
+<td>Unsupported subscription on the fresh receiver</td>
+<td>Unhandled failure; lines 20 onward unreachable in that run</td>
+</tr>
+</tbody></table>
+<p>The final row describes the later buffer line, intentionally outside the runnable driver above. It was a proposed spelling. On the practice <code>Item</code>, trying it independently raises <code>TypeError: &#39;Item&#39; object is not subscriptable</code>. The later color and tuple failures need <strong>isolated</strong> tests. A <code>try</code> covering the earlier four calls cannot catch an exception after that block.</p>
+</section><section id="s-14" class="passage"><h3 class="source-heading">probes.py · supplemental independent requests</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item                  # Same revision behavior, fresh setup.
+fruit = Item(&quot;apple&quot;)                  # Keep the head of the new chain.
+banana = fruit.append(&quot;banana&quot;)        # Practice helper also gives us its new node.
+fruit.append(&quot;grape&quot;)                  # Complete the three-item setup.
+for n in (0, 11, 2, 3):               # Try the classroom requests in order.
+    try:                              # A new protected request every iteration.
+        node = banana.at(n)           # Even from banana, position 0 is apple.
+        print(n, node.object())       # On success print the index and stored fruit.
+    except Exception as e:            # Handle this one lookup, then continue the loop.
+        print(n, e)                   # 3 and 11 fail at the same missing successor.
+empty = Item()                        # One empty placeholder for the identity check.
+print(empty.at(11) is empty)          # True: lookup returned that exact object.
+print(fruit.at(-1).object())           # 0 &lt; -1 is false; the value is apple.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0 apple
+11 Index beyond end.
+2 grape
+3 Index beyond end.
+True
+apple</code></pre></div>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><strong>Handler placement</strong> determines coverage. Put one handler around four requests to stop on the first failure, or one inside a loop to observe every outcome.</li>
+<li><strong>Return type</strong> matters at each dot. Returning the string directly from <code>at</code> would make a successful caller ask a string for <code>.object()</code>.</li>
+<li><strong>Two different 11s</strong> appear in the source. The custom <code>at(11)</code> raises the general <code>Exception</code>. Built-in <code>color[11]</code> raises <code>IndexError</code> if independently reached.</li>
+</ul>
+</section><section id="s-15" class="passage"><h2 class="source-heading">6. Where does traversal remember its position?</h2>
+<p>Counting and indexing need a cursor only until their method returns. A callback can consume each value during one traversal. By contrast, a Python iterator must remember its next position <em>between</em> requests. The classroom version uses the head node as both the iterator and the owner of its saved cursor.</p>
+</section><section id="s-16" class="passage"><h3 class="source-heading">item.py · classroom callback and iterator methods, lines 114–133</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def forEach(self, caller):         # caller supplies an object with a withItem method.
+        iter = self.first()            # Begin at the head, even from a middle node.
+        while True:                    # Deliver before checking for a successor.
+            caller.withItem(iter._object)  # Read this payload, then pass it to caller.
+            if iter._next == None:     # The last payload has now been delivered.
+                break                  # Leave the loop; implicit return is None.
+            iter = iter._next          # Advance this call&#39;s local position only.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def __iter__(self):                # iter(fruit) asks the type to start traversal.
+        head = self.first()            # Locate the node that owns the saved position.
+        head._iter = head              # Next request should deliver apple.
+        return head._iter              # Return the head node as the iterator.
+
+    def __next__(self):                # next(position) asks for a single value.
+        head = self.first()            # All requests read the same head&#39;s field.
+        if head._iter == None:         # Is there no node left to deliver?
+            raise StopIteration        # Tell the consumer that iteration is finished.
+        target = head._iter._object    # Read the payload of the saved current node.
+        head._iter = head._iter._next  # Read old cursor&#39;s successor; overwrite
+                                       # the head&#39;s cursor field with that reference.
+        return target                  # Deliver the value saved before the advance.</code></pre></div>
+</section><section id="s-17" class="passage"><h3 class="source-heading">traversal.py · supplemental call sites</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item                  # Callback and protocol methods live on Item.
+class Printer:                        # Supply the interface that forEach expects.
+    def withItem(self, value):         # forEach supplies one node&#39;s payload.
+        print(value)                  # Show the delivered value, once per visit.
+fruit = Item(&quot;apple&quot;)                  # Start with the first classroom value.
+fruit.append(&quot;banana&quot;)                 # Build the two-node iterator example.
+fruit.forEach(Printer())               # Callback prints apple, then banana.
+position = iter(fruit)                 # __iter__ returns the head with cursor at apple.
+print(next(position))                  # __next__ saves apple, advances, returns apple.
+print(next(position))                  # Saves banana, advances to None, returns banana.
+try:                                  # Probe the protocol&#39;s termination explicitly.
+    next(position)                    # Third request raises before returning a value.
+except StopIteration:                 # A for loop consumes this signal automatically.
+    print(&quot;finished&quot;)                 # Teaching output for the exhaustion branch.</code></pre></div>
+<p><strong>Output</strong> (one line per delivery): <code>apple</code>, <code>banana</code>, <code>apple</code>, <code>banana</code>, <code>finished</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Saved cursor before</th>
+<th>Action and saved cursor after</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>iter(fruit)</code></td>
+<td>No previous traversal required</td>
+<td>Set head&#39;s cursor to apple</td>
+<td>Head node</td>
+</tr>
+<tr>
+<td>First <code>next</code></td>
+<td>Apple</td>
+<td>Save apple&#39;s value; set cursor to banana</td>
+<td>String apple</td>
+</tr>
+<tr>
+<td>Second <code>next</code></td>
+<td>Banana</td>
+<td>Save banana&#39;s value; set cursor to None</td>
+<td>String banana</td>
+</tr>
+<tr>
+<td>Third <code>next</code></td>
+<td>None</td>
+<td>Guard raises; cursor stays None</td>
+<td><code>StopIteration</code></td>
+</tr>
+</tbody></table>
+<p><strong>Boundary insight.</strong> This revision resets the same head cursor whenever <code>iter(fruit)</code> runs. Two consumers of the same chain therefore interfere. Also, an empty head is an actual node: <code>forEach</code> delivers its <code>None</code> once and the iterator yields <code>None</code> once before exhaustion, even though <code>count()</code> returns 0. Both behaviors follow from where the guards occur.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><strong>Callback</strong> — <code>caller.withItem</code> receives each payload during one method call, including the tail&#39;s.</li>
+<li><strong>Protocol</strong> — <code>iter</code> initializes and <code>next</code> requests. <code>StopIteration</code> signals ordinary exhaustion; <code>None</code> can be an actual delivered value.</li>
+<li><strong>Ownership</strong> — <code>head._iter</code> persists after a call. Local <code>iter</code> in <code>count</code> and <code>at</code> disappears when the call ends.</li>
+</ul>
+</section><section id="s-18" class="passage"><h2 class="source-heading">7. Distinguish walking a link from rewriting it</h2>
+<p>In the cropped classroom branch at lines 106–112, the current node has two neighbors. The enclosing method name and earlier cases are missing. The following <strong>supplemental middle-node-only function</strong> makes that branch runnable with banana in the middle. Its precondition is a node with both neighbors.</p>
+</section><section id="s-19" class="passage"><h3 class="source-heading">detach_demo.py · reconstruct only the visible branch</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item                  # Use the practice scaffold for the setup.
+def detach_middle(self):               # Teaching function; pass the middle node.
+    self._prev._next = self._next      # Apple owns the _next being written.
+                                       # Grape&#39;s backward link still points to banana.
+    self._next._prev = self._prev      # Grape owns the _prev; point it back to apple.
+    rest = self._prev                  # Save apple before clearing banana&#39;s links.
+    self._prev = None                  # Banana no longer points back to apple.
+    self._next = None                  # Banana no longer points forward to grape.
+    return rest                        # Caller receives the saved apple node.
+head = Item(&quot;apple&quot;)                   # Build a fresh chain for this mutation.
+middle = head.append(&quot;banana&quot;)         # Hold banana even after it is detached.
+tail = head.append(&quot;grape&quot;)            # Hold grape to inspect its backward link.
+rest = detach_middle(middle)           # Rewire the neighbors; keep the returned node.
+print(rest is head, tail._prev is head)  # Both identity checks display True.
+print(head.count(), middle.count())    # Remaining chain has 2; detached banana has 1.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>After operation</th>
+<th>Apple.next</th>
+<th>Grape.prev</th>
+<th>Banana.prev / next</th>
+<th>Saved rest</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Before removal</td>
+<td>Banana</td>
+<td>Banana</td>
+<td>Apple / grape</td>
+<td>Unbound</td>
+</tr>
+<tr>
+<td>Write predecessor&#39;s next</td>
+<td>Grape</td>
+<td>Banana</td>
+<td>Apple / grape</td>
+<td>Unbound</td>
+</tr>
+<tr>
+<td>Write successor&#39;s prev</td>
+<td>Grape</td>
+<td>Apple</td>
+<td>Apple / grape</td>
+<td>Unbound</td>
+</tr>
+<tr>
+<td>Save previous node</td>
+<td>Grape</td>
+<td>Apple</td>
+<td>Apple / grape</td>
+<td>Apple</td>
+</tr>
+<tr>
+<td>Clear banana&#39;s prev</td>
+<td>Grape</td>
+<td>Apple</td>
+<td>None / grape</td>
+<td>Apple</td>
+</tr>
+<tr>
+<td>Clear banana&#39;s next</td>
+<td>Grape</td>
+<td>Apple</td>
+<td>None / None</td>
+<td>Apple</td>
+</tr>
+<tr>
+<td>Return rest</td>
+<td>Grape</td>
+<td>Apple</td>
+<td>None / None</td>
+<td>Caller receives apple</td>
+</tr>
+</tbody></table>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li>For <code>self._prev._next</code>, resolve <code>self._prev</code> first to identify the <strong>owner</strong> of the destination field. The assigned value comes from <code>self._next</code>.</li>
+<li>Saving <code>rest</code> preserves a reference. Moving the save below the first clear would return <code>None</code> in this branch.</li>
+</ul>
+</section><section id="s-20" class="passage"><h2 class="source-heading">8. Read the revision before interpreting the output</h2>
+<p>The same editor and terminal displayed several revisions. Match the saved driver, active revision, executed command and the output <strong>immediately below that command</strong>. A previous run stays in scrollback after checkout. An editor tooltip pointing to <code>item.py:23</code> helped locate <code>append</code>; it supplied no runtime value.</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>What the supplied Markdown establishes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>master~11</code> · <code>3907fbe count</code></td>
+<td>After returning here from <code>master~10</code>, <code>py .\test\fruit.py</code> displayed 0, 1, 2 on separate lines.</td>
+</tr>
+<tr>
+<td><code>master~10</code> · <code>91be848 at(index)</code></td>
+<td>The next checkout exposes the positional method. The earlier count output remains visible. No corresponding index-driver run is reported.</td>
+</tr>
+<tr>
+<td><code>master~9</code> · <code>0ec6bc1 has(object)</code></td>
+<td>Final checkout exposes the start of a value search. Its return and a call result are outside the available evidence.</td>
+</tr>
+</tbody></table>
+<p><code>HEAD</code> identifies the checked-out Git position. The node called <code>head</code> is the first item in memory. In Git, <code>master~10</code> follows ten first-parent steps from <code>master</code>. Checking out a commit can put the worktree in detached-HEAD state. Git suggested <code>git switch -c &lt;new-branch-name&gt;</code> to keep work on a new branch, or <code>git switch -</code> to return to the previous checkout. These were suggestions in the terminal; no checkout is needed for the practice files.</p>
+</section><section id="s-21" class="passage"><h3 class="source-heading">Visible membership search · classroom prefix only</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def has(self, obj):                # Search by stored value; the return is off-screen.
+        if self._object != None:       # The guard checks the RECEIVER&#39;s payload.
+            iter = self.first()        # Then restart the search at the head.
+            while iter != None:        # A node, including the tail, is available.
+                if iter._object == obj:  # Compare this payload with the requested value.
+                    break              # Leave the loop on the first match.
+                iter = iter._next      # Otherwise advance, eventually reaching None.</code></pre></div>
+<p>The fragment establishes what stops the scan. A <code>break</code> alone cannot tell you whether the finished method returns a node, a Boolean, or something else. Keep it out of the runnable module.</p>
+</section><section id="s-22" class="passage"><h3 class="source-heading">interfaces.py · supplemental complete alternatives</h3>
+<p>The class left a choice for later: search by value or support brackets. Here are two small, <strong>guide-added</strong> interfaces on a subclass. The membership method explicitly promises a Boolean. For brackets this example deliberately chooses to return the <strong>payload</strong>, delegating navigation to <code>at</code>. This minimal adapter inherits <code>at</code>&#39;s unusual empty and negative-index behavior.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item                  # Inherit the assembled classroom algorithms.
+class PracticeItem(Item):              # Add practice interfaces to the head&#39;s type.
+    def contains_value(self, obj):     # Specify a Boolean result for this alternative.
+        node = self.first()            # Begin at apple, even from another position.
+        while node is not None:        # Examine the current node before advancing.
+            # Test for a payload first; an empty head skips the equality test.
+            if node._object is not None and node._object == obj:  # Both must hold.
+                return True           # First matching payload settles the search.
+            node = node._next          # A mismatch advances to the next node.
+        return False                  # All reachable nodes have been exhausted.
+
+    def __getitem__(self, n):          # Python routes head[n] to this special method.
+        return self.at(n).object()     # First get the node; then return its payload.
+                                       # A failed at(n) skips the accessor and return.
+fruit = PracticeItem(&quot;apple&quot;)          # This head supports the new bracket interface.
+fruit.append(&quot;banana&quot;)                 # Attach ordinary nodes through inherited append.
+fruit.append(&quot;grape&quot;)                  # Three payloads now occupy positions 0 to 2.
+print(fruit[2])                        # Two forward links; display grape.
+print(fruit.contains_value(&quot;banana&quot;))  # First match occurs on the second node: True.
+print(fruit.contains_value(&quot;pear&quot;))    # Walk past grape; no match: False.</code></pre></div>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><strong>Interface versus implementation</strong> — <code>fruit[2]</code> becomes available when its type implements subscription. Spelling it with brackets still entails the linked walk.</li>
+<li><strong>Method contract</strong> — classroom <code>at</code> returns a node. The practice adapter returns a payload. The visible <code>has</code> prefix establishes no return contract.</li>
+<li><strong>Separate evidence</strong> — a method on screen, a completed save, a driver invocation and displayed output are distinct observations.</li>
+</ul>
+</section><section id="s-23" class="passage"><h2 class="source-heading">9. Syntax reference and library of definitions</h2>
+</section><section id="s-24" class="passage"><h3 class="source-heading">Nodes, ownership and traversal</h3>
+<table>
+<thead>
+<tr>
+<th>Syntax or concept</th>
+<th>Definition and purpose</th>
+<th>Lesson example</th>
+<th>Important consequence or distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Node / doubly linked list</td>
+<td>One object stores a payload and references to its two neighbors.</td>
+<td>Apple ↔ banana ↔ grape</td>
+<td>Positions are determined by walking links.</td>
+</tr>
+<tr>
+<td>Head / empty sentinel</td>
+<td>The first node may represent an empty chain.</td>
+<td><code>Item()</code></td>
+<td>No successor describes both an empty node and a singleton.</td>
+</tr>
+<tr>
+<td><code>class</code> / inheritance</td>
+<td>Define a type or extend a base type.</td>
+<td><code>PracticeItem(Item)</code></td>
+<td>The subclass inherits <code>at</code> and adds bracket support.</td>
+</tr>
+<tr>
+<td><code>from … import</code></td>
+<td>Bind a class from another module in this file.</td>
+<td><code>from item import Item</code></td>
+<td>Drivers need the sibling module and its completed methods.</td>
+</tr>
+<tr>
+<td><code>__init__</code> / default</td>
+<td>Initialize a new instance; omitted argument uses the default.</td>
+<td><code>obj=None</code></td>
+<td>The constructor call yields an instance; the initializer sets fields.</td>
+</tr>
+<tr>
+<td><code>def</code>, <code>self</code></td>
+<td>Define a method with a receiver parameter.</td>
+<td><code>def at(self, n)</code></td>
+<td>In <code>fruit.at(2)</code>, Python supplies fruit as self and 2 as n.</td>
+</tr>
+<tr>
+<td>Parameter / argument</td>
+<td>A parameter names a formal input; an argument supplies its value.</td>
+<td><code>n</code> / <code>11</code></td>
+<td>The commit message&#39;s “index” corresponds to parameter n.</td>
+</tr>
+<tr>
+<td>Attribute / underscore</td>
+<td>Dot lookup accesses a field or method on its owner; a leading underscore signals internal use.</td>
+<td><code>iter._object</code></td>
+<td>Reading a payload and reading a link ask different questions.</td>
+</tr>
+<tr>
+<td>Reference / rebinding</td>
+<td>Assign a name to another existing object.</td>
+<td><code>iter = iter._next</code></td>
+<td>Read the old node&#39;s link first; rebinding leaves links intact.</td>
+</tr>
+<tr>
+<td>Mutation</td>
+<td>Write a field or slot on an existing object.</td>
+<td><code>tail._next = added</code></td>
+<td>Other references to that tail see the new link.</td>
+</tr>
+<tr>
+<td>Method call</td>
+<td>Parentheses invoke a callable with its arguments.</td>
+<td><code>fruit.append(&quot;banana&quot;)</code></td>
+<td>Ignoring a returned node leaves mutations in place.</td>
+</tr>
+<tr>
+<td><code>first()</code></td>
+<td>Walk backward until no predecessor exists.</td>
+<td><code>banana.first()</code></td>
+<td>Counting and indexing use the same origin.</td>
+</tr>
+<tr>
+<td><code>object()</code></td>
+<td>Return a node&#39;s stored payload.</td>
+<td><code>fruit.at(2).object()</code></td>
+<td>The receiver of the accessor is the node returned by at.</td>
+</tr>
+<tr>
+<td><code>if</code> / <code>else</code></td>
+<td>Select a branch based on a condition.</td>
+<td><code>if iter._object == None</code></td>
+<td>Empty count starts at 0; populated count starts at 1.</td>
+</tr>
+<tr>
+<td><code>while</code> / <code>True</code></td>
+<td>Repeat while the condition holds; True stays true.</td>
+<td><code>while True</code></td>
+<td>The count loop needs an explicit exit at the tail.</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Test whether another forward move is needed.</td>
+<td><code>count &lt; n</code></td>
+<td>Equality at the target stops the lookup before inspecting the next link.</td>
+</tr>
+<tr>
+<td><code>+=</code></td>
+<td>Augmented assignment adds to this integer and rebinds its name.</td>
+<td><code>count += 1</code></td>
+<td>Credit one successful advance.</td>
+</tr>
+<tr>
+<td><code>break</code></td>
+<td>Exit the nearest enclosing loop.</td>
+<td>Tail test in count</td>
+<td>Execution resumes after the loop.</td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>Finish this call and hand a value back to its caller.</td>
+<td><code>return iter</code></td>
+<td>Returning a node makes a chained method call possible.</td>
+</tr>
+<tr>
+<td>Identity / sentinel</td>
+<td>Test whether references denote the same object.</td>
+<td><code>empty.at(11) is empty</code></td>
+<td><code>is None</code> and <code>is not None</code> test the singleton&#39;s identity.</td>
+</tr>
+<tr>
+<td><code>and</code></td>
+<td>Test the right operand only if the left is truthy.</td>
+<td>Empty guard in contains_value</td>
+<td>An empty placeholder skips the payload comparison.</td>
+</tr>
+<tr>
+<td>Callback</td>
+<td>Supply an object whose method receives a value.</td>
+<td><code>caller.withItem</code></td>
+<td>The traversal controls when the callback runs.</td>
+</tr>
+<tr>
+<td><code>iter()</code> / <code>__iter__</code></td>
+<td>Get an iterator through the type&#39;s protocol.</td>
+<td><code>iter(fruit)</code></td>
+<td>This implementation resets a cursor on the head.</td>
+</tr>
+<tr>
+<td><code>next()</code> / <code>__next__</code></td>
+<td>Request one value or signal exhaustion.</td>
+<td><code>next(position)</code></td>
+<td>Save the old payload before advancing the shared cursor.</td>
+</tr>
+<tr>
+<td><code>StopIteration</code></td>
+<td>Exception marking exhausted iteration.</td>
+<td>Third request on a pair</td>
+<td>A for loop ends normally on this signal.</td>
+</tr>
+<tr>
+<td><code>for … in</code></td>
+<td>Request successive values from an iterable.</td>
+<td><code>for n in (0, 11, 2, 3)</code></td>
+<td>Each loop body runs a fresh independent lookup.</td>
+</tr>
+</tbody></table>
+</section><section id="s-25" class="passage"><h3 class="source-heading">Expressions, types, failures and tools</h3>
+<table>
+<thead>
+<tr>
+<th>Syntax or concept</th>
+<th>Definition and purpose</th>
+<th>Lesson example</th>
+<th>Important consequence or distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>=</code></td>
+<td>Evaluate the right side, then bind or write the target.</td>
+<td><code>fav = color[1]</code></td>
+<td>Failed lookup prevents the new binding.</td>
+</tr>
+<tr>
+<td><code>==</code> / <code>!=</code></td>
+<td>Compare for equality or inequality.</td>
+<td><code>iter._object == obj</code></td>
+<td>Equality can compare distinct objects by value.</td>
+</tr>
+<tr>
+<td><code>+</code> / infix operator</td>
+<td>Combine two operands using addition.</td>
+<td><code>2 + 3</code></td>
+<td>Infix places the operation between the values.</td>
+</tr>
+<tr>
+<td><code>*</code> / precedence</td>
+<td>Multiply; multiplication binds more tightly than addition.</td>
+<td><code>2 + 3 * 4</code></td>
+<td>The intermediate product is 12 and the sum is 14.</td>
+</tr>
+<tr>
+<td>Grouping parentheses</td>
+<td>Evaluate a parenthesized expression as a unit.</td>
+<td><code>(2 + 3) * 4</code></td>
+<td>The grouped sum is 5 and the product is 20.</td>
+</tr>
+<tr>
+<td>Tuple / comma</td>
+<td>Pack ordered entries into a fixed sequence of slots.</td>
+<td><code>(2, 3)</code></td>
+<td>A comma distinguishes this pair from grouping a scalar.</td>
+</tr>
+<tr>
+<td>List display</td>
+<td>Create a mutable ordered sequence.</td>
+<td><code>[2, 3]</code></td>
+<td><code>p[1] = 6</code> replaces the second slot in place.</td>
+</tr>
+<tr>
+<td>Subscription / index</td>
+<td>Use a key or zero-based position on an object.</td>
+<td><code>color[1]</code></td>
+<td>Returns white; <code>[2, 3]</code> by itself constructs a list.</td>
+</tr>
+<tr>
+<td><code>__getitem__</code></td>
+<td>Supply the type&#39;s item-reading operation.</td>
+<td><code>fruit[2]</code></td>
+<td>A regular method named at is insufficient on its own.</td>
+</tr>
+<tr>
+<td>Set / membership</td>
+<td>Retain distinct elements without ordinal slots.</td>
+<td><code>{2, 2, 3}</code></td>
+<td>Equals <code>{3, 2}</code> even though the written order differs.</td>
+</tr>
+<tr>
+<td>Dictionary / mapping</td>
+<td>Associate each unique key with a value.</td>
+<td><code>{&#39;first&#39;: 2}</code></td>
+<td>A second key can also map to 2.</td>
+</tr>
+<tr>
+<td><code>len()</code></td>
+<td>Request the number of entries in a supported object.</td>
+<td><code>len(members)</code></td>
+<td>Counts distinct set members; here the result is 2.</td>
+</tr>
+<tr>
+<td>Type / bit width</td>
+<td>Type governs supported operations; a fixed width limits distinct patterns.</td>
+<td>8 bits, 256 patterns</td>
+<td>Python int can grow; the chain still consumes memory.</td>
+</tr>
+<tr>
+<td><code>raise</code> / <code>Exception</code></td>
+<td>Construct or raise an exception and transfer control.</td>
+<td>Index beyond end.</td>
+<td>No result flows into the outer accessor or print.</td>
+</tr>
+<tr>
+<td><code>try</code> / <code>except</code></td>
+<td>Protect a suite; handle a matching failure.</td>
+<td>Four driver requests</td>
+<td>First failure skips the rest of that suite.</td>
+</tr>
+<tr>
+<td><code>as</code></td>
+<td>Bind the caught exception object within its handler.</td>
+<td><code>except Exception as e</code></td>
+<td><code>print(e)</code> displays its message.</td>
+</tr>
+<tr>
+<td><code>print()</code></td>
+<td>Display its evaluated arguments.</td>
+<td><code>print(n, e)</code></td>
+<td>Multiple arguments have a space between them by default.</td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td>Operation unsupported for this receiver or operand type.</td>
+<td><code>m[1] = 6</code></td>
+<td>The tuple write fails at runtime despite a valid index.</td>
+</tr>
+<tr>
+<td><code>IndexError</code></td>
+<td>Built-in sequence position falls outside the available range.</td>
+<td><code>color[11]</code></td>
+<td>The custom at instead explicitly raises base Exception.</td>
+</tr>
+<tr>
+<td>Git <code>HEAD</code> / revision</td>
+<td>Name the currently checked-out position in recorded history.</td>
+<td><code>91be848</code></td>
+<td>Old terminal output can belong to a different revision.</td>
+</tr>
+<tr>
+<td><code>~n</code> / checkout</td>
+<td>Follow n first-parent steps; checkout selects a revision.</td>
+<td><code>master~10</code></td>
+<td>Inspect the resulting commit and the actual command that ran.</td>
+</tr>
+</tbody></table>
+</section><section id="s-26" class="passage"><h2 class="source-heading">10. Knowledge check</h2>
+<ol>
+<li>An empty head and apple alone both have no successor. What distinguishes their counts, and where does the empty case return?</li>
+<li>Holding the banana node, you call <code>at(2)</code>. Name the starting node, the two moves, the returned object and the operation that displays its value.</li>
+<li>Why does the call for 11 fail at the same node as 3? Which calls actually run in the classroom driver&#39;s single try?</li>
+<li>Predict <code>empty.at(11) is empty</code>, <code>fruit.at(-1).object()</code> on three fruit, and the third <code>next</code> on apple → banana.</li>
+<li>Which gives 14: <code>(2 + 3) * 4</code> or <code>2 + 3 * 4</code>? Why does changing the second slot of <code>[2, 3]</code> succeed while the identical write on <code>(2, 3)</code> fails?</li>
+<li>What are the largest ordinary unsigned eight-bit value and the number of patterns? What still limits counting a trillion nodes?</li>
+<li>After only the first neighbor write in the detach branch, which link is still wrong? What might be lost if you clear banana&#39;s predecessor before saving it?</li>
+<li>Why is the presence of <code>at</code> insufficient for <code>fruit[2]</code>, and how would you establish which driver produced an old line of terminal output?</li>
+</ol>
+</section><section id="s-27" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>Inspect the head&#39;s payload. Empty starts at 0, apple at 1. Both enter the loop, break on the missing successor and reach the shared return.</li>
+<li><code>first()</code> walks back to apple. Forward moves reach banana and then grape. <code>at</code> returns the grape node. <code>print(banana.at(2).object())</code> reads its payload and displays grape.</li>
+<li>Both requests need another step at grape, whose successor is absent. The driver runs 0 and 11; the failure at 11 skips 2 and 3. The handler prints the message before the empty-head test runs.</li>
+<li>The identity test is True, the negative request yields apple, and the third next raises StopIteration. An empty node, a stored None, and exhaustion describe different states.</li>
+<li>The ungrouped expression multiplies 3 by 4 before adding 2. The grouped expression yields 20. A list permits slot reassignment. A tuple preserves its slot references and raises TypeError.</li>
+<li>Largest 255; 256 patterns. Python&#39;s growing integers remove the fixed eight-bit cutoff. Allocating nodes and visiting them still cost memory and time.</li>
+<li>Grape still points backward to banana until its predecessor is rewritten to apple. Clearing banana&#39;s predecessor prematurely loses that route to apple and would make the later save produce None.</li>
+<li>Subscription looks for the special method on the type. Match the revision, saved driver and invocation, then read the lines following that invocation. In this session the only reported fruit-driver output in the classroom shell was the count run.</li>
+</ol>
+</section><section id="s-28" class="passage"><h3 class="source-heading">Official technical references</h3>
+<ul>
+<li><a href="https://docs.python.org/3/library/stdtypes.html">Python built-in types: numeric types, sequences, sets and mappings</a> · <a href="https://docs.python.org/3/library/stdtypes.html#iterator-types">Iterator protocol</a></li>
+<li><a href="https://docs.python.org/3/reference/expressions.html#subscriptions">Python expressions: subscriptions</a> · <a href="https://docs.python.org/3/reference/expressions.html#operator-precedence">Operator precedence</a></li>
+<li><a href="https://docs.python.org/3/reference/datamodel.html#object.__getitem__">Python data model: item access</a> · <a href="https://docs.python.org/3/tutorial/errors.html#handling-exceptions">Handling exceptions</a></li>
+<li><a href="https://git-scm.com/docs/gitrevisions">Git revision notation</a> · <a href="https://git-scm.com/docs/git-checkout">Checking out a revision</a></li>
+</ul>
+<p><strong>Source boundary.</strong> Classroom claims come from the supplied Session 25 Markdown, including its historical and micro-learning appendices. The reconstructed scaffold, isolated runs and alternative interfaces demonstrate behavior independently. The original removal method&#39;s other branches and the final return of the historical membership method remain unknown.</p>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

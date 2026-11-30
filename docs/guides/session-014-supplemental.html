@@ -1,0 +1,1085 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 14 · Pseudorandom Generators and Linked Lists · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 14</div><header class="reader-head"><span class="eyebrow">Session 14 · Supplemental</span><h1>Pseudorandom Generators and Linked Lists</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_14_Pseudorandom_Generators_and_Linked_Lists_Supplemental.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_14_Pseudorandom_Generators_and_Linked_Lists_Supplemental.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> <a href="session-014-comprehensive.html">Read comprehensive edition</a></div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">Pseudorandom generators and linked lists</option><option value="s-2">1. Build the next integer from the previous one</option><option value="s-3">Worked calculation · practice input</option><option value="s-4">2. Remainders, cycles and the limits of a pattern test</option><option value="s-5">Trace the three classroom cycles · practice driver</option><option value="s-6">3. Run one method with two possible state owners</option><option value="s-7">Scale the return without changing the stored integer</option><option value="s-8">4. Match seven calls to six displayed fractions</option><option value="s-9">Lettered run · read one row per call</option><option value="s-10">Module found, class name missing</option><option value="s-11">5. Find the file and the revision the driver actually uses</option><option value="s-12">Read the Git history as a sequence of changes</option><option value="s-13">6. Build three nodes and keep the first one reachable</option><option value="s-14">Diagnose the second reference before and after the move</option><option value="s-15">7. Wire the return path and locate the first failing lookup</option><option value="s-16">Overshoot peach · two historical edits</option><option value="s-17">Append cherry and walk to the boundary · complete practice extension</option><option value="s-18">8. Change the construction contract</option><option value="s-19">9. Consolidated syntax reference and library of definitions</option><option value="s-20">Expressions and generator state</option><option value="s-21">Objects, calls and names</option><option value="s-22">Nodes, failures and tools</option><option value="s-23">10. Knowledge check</option><option value="s-24">Answer key</option><option value="s-25">Technical references</option></select><p>Source edition<br><b>Supplemental</b></p><a href="../search.html?session=14">Search session 14</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">Pseudorandom generators and linked lists</h1>
+<p><strong>CSCS1240F26 · Session 14 · Compressed technical companion</strong></p>
+<p>Jenny and Genny are different generators. Why do they return the same number? Apple and peach are different nodes. Why do two expressions eventually reach the same peach? For each assignment, predict <strong>what the right side reads</strong> and <strong>where the left side puts the result</strong>. That distinction explains both demonstrations.</p>
+<p>Classroom values and historical line numbers below come from the supplied Session 14 Markdown. All code comments are instructional. Examples marked <strong>practice</strong> use controlled inputs or altered code. Run each named driver in a fresh Python process. Addresses vary between processes.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">1. Build the next integer from the previous one</h2>
+<p>In <code>lcg.py</code>, the first line begins with <code>#</code>. The phrase “object/class call” is a comment. The first executable action is <code>import time</code>. Read <code>int(time.time())</code> from the inside out. The first <code>time</code> names a module, the dot selects its <code>time</code> function, and <code>()</code> calls it. The result counts seconds from the Unix epoch (January 1, 1970, UTC). <code>int</code> truncates toward zero. A timestamp needs both a unit and a reference point, just as “28 minutes since our 9 a.m. start” identifies 9:28.</p>
+<p>A <strong>linear congruential generator (LCG)</strong> carries an integer forward. For current state <code>x</code>, multiplier <code>a</code>, increment <code>c</code> and modulus <code>m</code>, its successor is <code>(a * x + c) % m</code>. The subscript in the mathematical notation Xₙ₊₁ counts steps. The parameter table discussed in class uses <code>m &gt; 0</code>, <code>0 &lt; a &lt; m</code> and <code>0 ≤ c &lt; m</code>, with an initial residue between 0 and m − 1. The Python class can start with a whole-second count because its first update reduces it modulo m.</p>
+</section><section id="s-3" class="passage"><h3 class="source-heading">Worked calculation · practice input</h3>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>stamp = 2.75                   # Teaching clock reading in seconds.
+x = int(stamp)                 # Drops .75. The seed is 2.
+a = 1103515245                 # Multiplier from the classroom program.
+c = 12345                      # Increment applied after multiplying.
+m = 2**31                      # Exponentiation gives 2147483648.
+x = (a * x + c) % m            # Read old x before rebinding the name.
+                               # The next recurrence reads 59559187.
+print(x)                       # Displays 59559187.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Input</th>
+<th>Result</th>
+<th>What is stored in x?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Truncate</td>
+<td>2.75</td>
+<td>2</td>
+<td>Seed 2</td>
+</tr>
+<tr>
+<td>Multiply</td>
+<td>1103515245 × 2</td>
+<td>2207030490</td>
+<td>Still 2</td>
+</tr>
+<tr>
+<td>Add</td>
+<td>2207030490 + 12345</td>
+<td>2207042835</td>
+<td>Still 2</td>
+</tr>
+<tr>
+<td>Reduce</td>
+<td>2207042835 % 2147483648</td>
+<td>59559187</td>
+<td>Still 2 during evaluation</td>
+</tr>
+<tr>
+<td>Assign</td>
+<td>Completed right side</td>
+<td>Name rebound</td>
+<td>59559187</td>
+</tr>
+</tbody></table>
+<p>In the actual module this update executes <strong>inside the class body</strong>, once as the class is defined in the driver’s fresh process. It precedes every call to the generator method. Starting twice within one second can repeat a sequence. For example, 1234.2 and 1234.9 both truncate to 1234. A fixed seed makes a code change easier to test. With seed 1, the class-body update gives 1103527590 and the first method update gives 377401575.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>_x</code> first receives the seed, then immediately receives its successor. A diagnostic below the second assignment displays the successor.</li>
+<li><code>class Lcg:</code> starts an indented body. Capitalization and the leading underscore in <code>_x</code> are PEP 8 naming conventions. Python still permits attribute access.</li>
+<li>A stored time count and a running clock have different requirements. Volatile memory can lose contents without power. Flash can retain a count, but retention alone cannot advance it. Year interpretation (Y2K) and exhausting a fixed-width count are different representation limits.</li>
+</ul>
+</section><section id="s-4" class="passage"><h2 class="source-heading">2. Remainders, cycles and the limits of a pattern test</h2>
+<p>At 14:00, <code>14 % 12</code> leaves 2. The quotient counts complete groups and the remainder says how much is left. On a clock face the residue 0 is commonly labeled 12. In the generator the stored residue stays an integer from 0 through m − 1.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>print(5 % 1)                   # Five whole groups of one leave 0.
+print(8 % 2)                   # Even: four complete pairs, prints 0.
+print(9 % 2)                   # Odd: one left over, prints 1.
+print(5 % 0)                   # Raises ZeroDivisionError before print runs.</code></pre></div>
+<p>A <strong>prime</strong> has exactly two distinct positive divisors. Seven is prime, one is not, and six and twelve have additional factors. The possible remainders modulo 7 are still 0 through 6: try dividends 7 through 13. In the special multiplicative case <code>c = 0</code> with prime m, a suitable multiplier and nonzero seed can give a period of m − 1. Primality alone cannot promise that period.</p>
+</section><section id="s-5" class="passage"><h3 class="source-heading">Trace the three classroom cycles · practice driver</h3>
+<p>The source describes these as diagram values. The runnable version below emits the states one per line, including the first repeated seed. The stopping test is appropriate for these three known cycles, all of which return to their seed.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def cycle(seed, a, c, m):      # Accept the start and the three rule inputs.
+    x = seed                   # Keep seed for comparison as x changes.
+    print(x)                   # Display the starting state before moving.
+    while True:                # Take at least one step, even at the seed.
+        x = (a * x + c) % m    # From 8, doubling modulo 9 gives 7.
+        print(x)               # Include the state that closes the cycle.
+        if x == seed:          # Test after moving to count a real return.
+            break              # Leave the loop. The function ends here.
+
+cycle(1, 2, 0, 9)              # First column below, period 6.
+cycle(3, 2, 0, 9)              # Same rule, different orbit, period 2.
+cycle(0, 4, 1, 9)              # Mixed generator visits all nine residues.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Update</th>
+<th>Seed 1, double mod 9</th>
+<th>Seed 3, double mod 9</th>
+<th>Seed 0, multiply by 4 and add 1 mod 9</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>6</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>3 · stop</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td>Finished</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>7</td>
+<td>Finished</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5</td>
+<td>Finished</td>
+<td>8</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1 · stop</td>
+<td>Finished</td>
+<td>6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Finished</td>
+<td>Finished</td>
+<td>7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Finished</td>
+<td>Finished</td>
+<td>2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Finished</td>
+<td>Finished</td>
+<td>0 · stop</td>
+</tr>
+</tbody></table>
+<p>An <strong>increment of zero</strong> gives a multiplicative generator (Lehmer generator). A nonzero increment gives a mixed generator, technically an affine update. A full period alone is a weak test of apparent randomness. With a = c = 1 and m = 9, a counter visits every residue in numerical order. The class also saw paired values that concealed a relationship when the lists were read separately. X began 233, 232, 75, 2, 61, 108 and Y began 0, 1, 158, 231, 172, 125. Every corresponding sum leaves 233 modulo 256.</p>
+<p>The glibc row labeled “used by GCC” supplied the classroom constants. With the same modulus, Borland C/C++ listed a = 22695477 and c = 1. The table describes parameters in use. Its glibc output column names bits 30 through 0, whereas the Python driver returns a fraction. RANDU was mentioned in the displayed material as a poor parameter choice. GCC stands for GNU Compiler Collection.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><strong>Period</strong> counts transitions. The written sequence 3, 6, 3 has period two. A seed change can select an entirely different cycle.</li>
+<li><strong>Determinism</strong> means the same inputs give the same sequence. Surprise, lack of control and sensitivity to the starting state do not establish randomness. A game-world seed illustrates reproducibility.</li>
+<li><strong>Probability</strong> assigns chances and <strong>statistics</strong> examines observed patterns. Neither equal frequencies nor an unfamiliar clock seed establishes unpredictability. Deterministic hashing also supplies no fresh randomness; the class used it as a comparison.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">3. Run one method with two possible state owners</h2>
+<p><strong>Classroom reconstruction · <code>src/lcg.py</code>.</strong> This complete file uses the early listing for the bounded branches and the later class-body diagnostic. The source could not read the right ends of two later scaling expressions. The grouping below uses parentheses for continuation, so comments can accompany each step. The original had explicit backslashes. Copy the following two blocks consecutively into one file, preserving the method’s four-space indentation.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import time                         # Bind the module in lcg.py.
+
+class Lcg:                          # Execute this body at class definition.
+    _x = int(time.time())           # Call the clock, truncate, store the seed.
+    _multiplier = 1103515245        # Shared coefficient a.
+    _increment = 12345              # Shared additive constant c.
+    _modulus = 2**31                # Shared modulus m.
+    _x = (_multiplier * _x + _increment) % _modulus  # First update.
+    print(f&quot;_x: {_x}&quot;)              # Once per definition, before driver IDs.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def next(self=None, min=None, max=None):  # Ordinary method with defaults.
+        if self == None:                      # Class call supplied no receiver.
+            print(f&quot;class id: {id(Lcg)}&quot;)      # Format the class ID, then print.
+            Lcg._x = (Lcg._multiplier * Lcg._x       # Read old class state.
+                      + Lcg._increment) % Lcg._modulus  # Write class residue.
+            if min == None or max == None:    # Missing min skips the max test.
+                return Lcg._x / Lcg._modulus  # One missing bound: fraction.
+            else:                             # Both bounds supplied.
+                span = max - min              # Width, e.g. 30 - (-10) = 40.
+                minmax = Lcg._x / Lcg._modulus * span + min  # Stretch, shift.
+                return minmax                 # The class keeps integer _x.
+        else:                                 # self is Jenny or Genny here.
+            print(f&quot;object id: {id(self)}&quot;)    # Diagnostic precedes any return.
+            self._x = (self._multiplier * self._x       # May read class _x.
+                       + self._increment) % self._modulus  # Write on self.
+            if min == None or max == None:    # If min exists, check max.
+                return self._x / self._modulus  # Return this object&#39;s fraction.
+            else:                             # Both endpoints exist.
+                span = max - min              # Compute the requested width.
+                minmax = self._x / self._modulus * span + min  # Scale result.
+                return minmax                 # self._x stays an integer.</code></pre></div>
+<p><code>jenny.next()</code> supplies Jenny as the first argument automatically. <code>Lcg.next()</code> supplies no instance, so the explicit default <code>self=None</code> survives and the method names <code>Lcg</code> itself. This unusual signature is an ordinary method. There is no <code>@classmethod</code> decorator. A standalone function with a parameter called <code>self</code> receives only what the caller supplies. The method named <code>next</code> is also distinct from Python’s iterator hook <code>__next__</code>. For <code>None</code> tests, <code>is None</code> is the usual identity spelling; the class used <code>== None</code>.</p>
+</section><section id="s-7" class="passage"><h3 class="source-heading">Scale the return without changing the stored integer</h3>
+<p><strong>Practice · <code>src/bounds.py</code>.</strong> Run with <code>py .\src\bounds.py</code> from the practice project root. Names <code>min</code> and <code>max</code> are parameters here and shadow the built-in functions of those names. Use keyword arguments on the class call: a first positional number would bind to <code>self</code>. On an instance call Python already supplies that first argument.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from lcg import Lcg                  # Import also runs the class diagnostic.
+Lcg._x = 1103527590                  # Teaching reset before each comparison.
+print(Lcg.next())                    # Class ID, then 0.1757413032464683.
+Lcg._x = 1103527590                  # Restore the same input state.
+print(Lcg.next(min=10))              # Missing max: same fraction.
+Lcg._x = 1103527590                  # Each call advances first.
+print(Lcg.next(max=20))              # Missing min: skip the right comparison.
+Lcg._x = 1103527590                  # Reuse the identical numerator.
+print(Lcg.next(min=10, max=20))      # Class ID, then 11.757413032464683.
+print(Lcg._x)                        # Displays 377401575, still an integer.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Temperature calculation</th>
+<th>Result</th>
+<th>Why this step matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Normalize an updated state, <code>x / m</code></td>
+<td>Fraction in [0, 1) for these constants</td>
+<td>Zero is possible. The greatest state is m − 1.</td>
+</tr>
+<tr>
+<td>Use teaching fraction 0.25, limits −10 and 30</td>
+<td>Width = 40</td>
+<td>Subtract the lower endpoint, including its sign.</td>
+</tr>
+<tr>
+<td>Multiply by width</td>
+<td>0.25 × 40 = 10</td>
+<td>Distance above the lower endpoint.</td>
+</tr>
+<tr>
+<td>Add the lower endpoint</td>
+<td>10 + (−10) = 0</td>
+<td>Result on the temperature scale [−10, 30).</td>
+</tr>
+</tbody></table>
+<p>For the ordered classroom limits, the lower endpoint is included and the upper is excluded. Choosing a negative minimum exposes a forgotten shift that a test with zero would hide. Giving <code>span</code> a name makes the arithmetic easier to inspect. Scaling the return never alters the integer used by the next update.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>self._x</code> on the right can find the class attribute. The assignment on the left creates or updates an attribute on the receiving instance. Jenny’s first write leaves Genny’s lookup unchanged.</li>
+<li><code>or</code> short-circuits. If the minimum is missing, Python already knows the result. The scaling branch needs <strong>both</strong> endpoints.</li>
+<li><strong>Print / return</strong> serve different readers. The method prints an ID as deliberate instrumentation. Its numeric return goes to the caller, who may display it, store it or discard it.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">4. Match seven calls to six displayed fractions</h2>
+<p><strong>Classroom driver with one practice reset · <code>src/view.py</code>.</strong> Save beside <code>lcg.py</code> and run <code>py .\src\view.py</code>. In the reported lettered run the class body printed <code>_x: 1007915657</code>. That was an already-updated integer. The reset below reproduces the rest of that run from this known point. The first clock-derived line on your machine will vary.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import lcg                         # Bind the module; class body has run.
+lcg.Lcg._x = 1007915657            # Practice only: replay after initialization.
+jenny = lcg.Lcg()                   # Construct J, initially without local _x.
+genny = lcg.Lcg()                   # Construct independent instance G.
+lenny = lcg.Lcg                     # No (): alias the existing class.
+print(f&quot;id jenny: {id(jenny)}&quot;)     # Identify J in this process.
+print(f&quot;id genny: {id(genny)}&quot;)     # A different live object.
+print(f&quot;id lenny: {id(lenny)}&quot;)     # This is the class ID.
+print(f&quot;id lcg: {id(lcg)}&quot;)         # Module object has its own ID.
+print(f&quot;id lcg.Lcg: {id(lcg.Lcg)}&quot;)  # Matches lenny within the same run.
+
+print(f&quot;a   {lenny.next()}&quot;)        # Inner call prints ID before a appears.
+print(f&quot;b   {jenny.next()}&quot;)        # J reads class state, writes J&#39;s state.
+print(f&quot;c   {genny.next()}&quot;)        # G makes the same first local update.
+jenny.next()                       # Advances J. Only the object&#39;s ID prints.
+print(f&quot;d   {lenny.next()}&quot;)        # Class now makes the step J made at b.
+print(f&quot;e   {jenny.next()}&quot;)        # Advances from the unprinted return&#39;s state.
+print(f&quot;f   {genny.next()}&quot;)        # Reaches J&#39;s earlier undisplayed value.</code></pre></div>
+</section><section id="s-9" class="passage"><h3 class="source-heading">Lettered run · read one row per call</h3>
+<p>In the source, class ID <strong>2021985949376</strong> also identified Lenny; the module ID was <strong>2021984147136</strong>. Jenny’s ID <strong>2021984535952</strong> and Genny’s <strong>2021984486736</strong> distinguish the receivers. Each method call printed its receiver’s ID. Fractions at letters a–f are classroom-reported. Intermediate integers and the bare return follow from replay. A dash under J or G means that instance still reads the current class value.</p>
+<table>
+<thead>
+<tr>
+<th>Step / old integer read</th>
+<th align="right">Class after</th>
+<th align="right">J local after</th>
+<th align="right">G local after</th>
+<th>Return and display</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Initial, before calls</td>
+<td align="right">1007915657</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>Class body displayed its state</td>
+</tr>
+<tr>
+<td>a · class 1007915657</td>
+<td align="right">703681166</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>0.32767707761377096</td>
+</tr>
+<tr>
+<td>b · class 703681166</td>
+<td align="right">703681166</td>
+<td align="right">1253808815</td>
+<td align="right">—</td>
+<td>0.5838502268306911</td>
+</tr>
+<tr>
+<td>c · class 703681166</td>
+<td align="right">703681166</td>
+<td align="right">1253808815</td>
+<td align="right">1253808815</td>
+<td>0.5838502268306911</td>
+</tr>
+<tr>
+<td>Bare J · 1253808815</td>
+<td align="right">703681166</td>
+<td align="right">224157372</td>
+<td align="right">1253808815</td>
+<td>0.10438141040503979, discarded</td>
+</tr>
+<tr>
+<td>d · class 703681166</td>
+<td align="right">1253808815</td>
+<td align="right">224157372</td>
+<td align="right">1253808815</td>
+<td>0.5838502268306911</td>
+</tr>
+<tr>
+<td>e · J 224157372</td>
+<td align="right">1253808815</td>
+<td align="right">1452920389</td>
+<td align="right">1253808815</td>
+<td>0.6765687786974013</td>
+</tr>
+<tr>
+<td>f · G 1253808815</td>
+<td align="right">1253808815</td>
+<td align="right">1452920389</td>
+<td align="right">224157372</td>
+<td>0.10438141040503979</td>
+</tr>
+</tbody></table>
+<p><strong>Read the original line numbers.</strong> In the earlier corrected, unlettered run, driver lines 13, 14, 15, 17, 18, 19, 20 used the same call order. Its displayed decimals were 0.39060565223917365, 0.029102258384227753, 0.029102258384227753, <strong>no decimal at 17</strong>, 0.029102258384227753, 0.5764116561040282 and 0.7909301412291825. Line 4 bound Genny to an instance. Line 15 printed her first return. Neither line 15 nor line 20 rebound the name <code>genny</code>. Labels make those claims testable across runs whose digits differ.</p>
+</section><section id="s-10" class="passage"><h3 class="source-heading">Module found, class name missing</h3>
+<p><strong>Practice · separate drivers beside <code>lcg.py</code>.</strong> Run each block by itself. The first recreates the line-1 wrong-module experiment. The next recreates the line-23 bare-name failure from <code>view as.py</code>. The last gives both working alternatives.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import lcg1                      # Deliberate misspelling: ModuleNotFoundError.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import lcg                       # Succeeds; lcg.Lcg is available.
+penny = Lcg                      # NameError: no bare Lcg in this driver.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import lcg                       # Bind the module for qualified access.
+penny = lcg.Lcg                  # Alias its class without constructing it.
+from lcg import Lcg              # Bind the very same class by its short name.
+print(penny is Lcg)              # True: two lookup routes, one class.
+penny = Lcg                      # Classroom spelling now succeeds.
+print(f&quot;   {penny.next()}&quot;)       # Class ID, then the returned fraction.</code></pre></div>
+<p>The later completed Penny run began at <code>_x: 394753958</code>. After the original seven calls, Penny’s class call printed <code>class id: 2255015872816</code> followed by <code>0.38841727236285806</code>, matching Genny’s preceding fraction. The short practice driver establishes the same binding; reproducing that decimal also requires the same start and seven preceding updates.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>lcg</code>, <code>lcg.Lcg</code> and <code>lcg.Lcg()</code> select a module, a class and a new instance respectively. In a filename the dot in <code>view.py</code> marks an extension.</li>
+<li>The first lookup through a new instance sees the <strong>current</strong> class state. Construction does not freeze the then-current number.</li>
+<li><code>id</code> identifies an object for its lifetime. Test two live references in one process with <code>is</code>. Similar addresses or equal fractions cannot establish that two names refer to the same object.</li>
+</ul>
+</section><section id="s-11" class="passage"><h2 class="source-heading">5. Find the file and the revision the driver actually uses</h2>
+<p>The generator driver and module both live in <code>src</code>. Running the script adds its own directory to the module search path. The shell prompt can still be one directory higher. The Item project instead puts <code>item.py</code> in <code>src</code> and <code>fruit.py</code> in <code>test</code>. If <code>item</code> cannot be imported, no node code runs. Inspect this environment before debugging links.</p>
+<table>
+<thead>
+<tr>
+<th>PowerShell action</th>
+<th>What it shows or changes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cd ..\Lcg\</code>, then <code>ls</code></td>
+<td>Select the generator project and list its directories. A listing does not launch the driver.</td>
+</tr>
+<tr>
+<td><code>py &#39;.\src\view as.py&#39;</code></td>
+<td>Launch the driver with a space in its filename. Quoting preserves it as one argument.</td>
+</tr>
+<tr>
+<td><code>.\script\path.ps1</code> or <code>&amp; .\script\path.ps1</code></td>
+<td>Execute PowerShell commands in the script. A silent assignment produces no listing.</td>
+</tr>
+<tr>
+<td><code>echo .\script\path.ps1</code></td>
+<td>Display the pathname argument.</td>
+</tr>
+<tr>
+<td><code>cat .\script\path.ps1</code></td>
+<td>Display the contents. In class the file contained the assignment below.</td>
+</tr>
+<tr>
+<td><code>py .\test\fruit.py</code></td>
+<td>Launch the Item driver once its module is findable.</td>
+</tr>
+</tbody></table>
+<div class="listing"><div class="listing-bar"><span>powershell</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>$env:PYTHONPATH=&quot;$env:PYTHONPATH;C:\CSCS1240F26\Item\src&quot;</code></pre></div>
+<p>PowerShell first expands the previous value inside double quotes, appends a Windows path-list separator and the classroom source directory, then assigns the new string to the process environment. Repeated execution appends another entry. Spaces around <code>=</code> are legal in PowerShell. For the separate practice project, run the following from its root in a fresh shell to append <strong>its</strong> source directory. The course also suggested putting a scratch driver beside its module to isolate a path failure. No package installation is needed for sibling files.</p>
+<div class="listing"><div class="listing-bar"><span>powershell</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>$env:PYTHONPATH=&quot;$env:PYTHONPATH;$PWD\src&quot;
+py .\test\fruit.py</code></pre></div>
+</section><section id="s-12" class="passage"><h3 class="source-heading">Read the Git history as a sequence of changes</h3>
+<table>
+<thead>
+<tr>
+<th>Command or revision in the source</th>
+<th>Evidence and consequence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>git status</code> and <code>git log --oneline</code></td>
+<td>Tip <code>843e915</code> was on <code>master</code>. Tracked <code>script/path.ps1</code> was modified. Untracked entries existed and nothing was staged. An untracked file can be present without being ignored.</td>
+</tr>
+<tr>
+<td><code>git rev-list --count HEAD</code> / <code>master</code> / <code>HEAD..master</code></td>
+<td>Historical counts 22, 22, 0 respectively. The range counts commits reachable from master but excluded by HEAD. It does not change the checkout.</td>
+</tr>
+<tr>
+<td><code>master~22</code>, then <code>master~21</code></td>
+<td>First lookup failed with a pathspec error. In this linear history the starting commit is step zero, so 21 first-parent steps reach the oldest of 22 commits.</td>
+</tr>
+<tr>
+<td><code>git checkout 47413b4</code></td>
+<td>Detached HEAD at the early direct-link version. The source reports <code>item.py</code> changed from 5561 bytes at the developed version to 66 bytes here.</td>
+</tr>
+<tr>
+<td><code>master~20</code> → <code>f70c1ad</code></td>
+<td>The driver gained a second reference. The node class stayed the same.</td>
+</tr>
+<tr>
+<td><code>master~19</code> → <code>0203781</code></td>
+<td>First attempt refused to overwrite edits in <code>test/fruit.py</code>. After the instructor restored that file and retried, the driver used <code>prev</code>. The unrelated modified path script remained.</td>
+</tr>
+<tr>
+<td><code>2499ca0</code></td>
+<td>Added optional initialization; the later required-argument edit was a separate state.</td>
+</tr>
+</tbody></table>
+<p><strong>Historical command with a destructive effect.</strong> <code>git restore .\test\fruit.py</code> discarded the instructor’s unstaged edits to that tracked file. <code>Aborting</code> was the result of the preceding failed checkout. To preserve an experiment, copy, commit or stash it before switching. A changed-on-disk editor indicator calls for comparing the buffer with the checked-out file. A traceback above the most recent prompt may belong to an older run. No repository changes are needed to use the examples here.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>__pycache__</code> is generated cache data. In the source listing, <code>d----</code> marked its directory and <code>-a---</code> appeared on files. Edit the Python source for the intended revision.</li>
+<li><code>PYTHONPATH</code> supplements the module search path for the launched process. <code>pip</code> and virtual environments were discussed as other contexts for imports.</li>
+<li>A commit records parents. The linked-list analogy fits a first-parent walk; merges can have multiple parents. Commit messages describe changes for a reader. Python executes the saved driver.</li>
+</ul>
+</section><section id="s-13" class="passage"><h2 class="source-heading">6. Build three nodes and keep the first one reachable</h2>
+<p>A classical array provides indexed access into contiguous element storage. Extending that block can require moving it. The fruit example instead follows references. Apple knows its successor. Adding a reverse link lets banana find its predecessor. Python’s built-in list is a separate structure. The instructor uses one <code>Item</code> class for nodes and keeps a reference to the first node, without a separate list container.</p>
+<p><strong>Classroom · <code>src/item.py</code> at <code>47413b4</code>.</strong> This class also serves the traversal and backward-link revisions. Each attribute initially resolves to the class default until the driver writes one on an instance. <code>object</code> here is an attribute in the class namespace. The built-in <code>object</code> remains available elsewhere.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                     # Define the node type; no node exists yet.
+    object = None               # Payload absent until an instance has a value.
+    next = None                 # No successor by default.
+    prev = None                 # No predecessor by default.</code></pre></div>
+<p><strong>Classroom · direct-access <code>test/fruit.py</code>.</strong> Use the path setup in section 5.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item                # Locate the module, then bind its class.
+fruit = Item()                       # Construct the first node, A.
+fruit.object = &quot;apple&quot;               # Store text on A; fruit still refers to A.
+fruit.next = Item()                  # Create B, then store B in A.next.
+fruit.next.object = &quot;banana&quot;         # Reach B through A.next; write B.object.
+fruit.next.next = Item()             # Create P, then write B.next = P.
+fruit.next.next.object = &quot;peach&quot;     # Follow two links; write P.object.
+print(fruit.object)                  # apple
+print(fruit.next.object)             # banana
+print(fruit.next.next.object)        # peach</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>After operation</th>
+<th>Payload written</th>
+<th>Forward link written</th>
+<th>Other relevant state</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fruit = Item()</code></td>
+<td>None</td>
+<td>None</td>
+<td>Head is A</td>
+</tr>
+<tr>
+<td><code>fruit.object = &quot;apple&quot;</code></td>
+<td>A holds apple</td>
+<td>—</td>
+<td>No B yet</td>
+</tr>
+<tr>
+<td><code>fruit.next = Item()</code></td>
+<td>B still reads None</td>
+<td>A.next → B</td>
+<td>B.prev still None</td>
+</tr>
+<tr>
+<td><code>fruit.next.object = &quot;banana&quot;</code></td>
+<td>B holds banana</td>
+<td>—</td>
+<td>A still holds apple</td>
+</tr>
+<tr>
+<td><code>fruit.next.next = Item()</code></td>
+<td>P still reads None</td>
+<td>B.next → P</td>
+<td>P.prev still None</td>
+</tr>
+<tr>
+<td><code>fruit.next.next.object = &quot;peach&quot;</code></td>
+<td>P holds peach</td>
+<td>—</td>
+<td>P.next and all prev links are None</td>
+</tr>
+</tbody></table>
+</section><section id="s-14" class="passage"><h3 class="source-heading">Diagnose the second reference before and after the move</h3>
+<p><strong>Classroom diagnostic sequence · <code>f70c1ad</code> and subsequent edits.</strong> Retain the import and construction from the direct driver; <strong>replace its three final prints</strong> with this block. The first revision moved and printed the payloads. Later edits added the end comparison, the start comparison and finally the direct route to peach. This listing combines the completed diagnostics.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>iter = fruit                    # Both names now refer to A; no node was copied.
+print(fruit)                    # Node representation, including runtime ID text.
+print(iter)                     # Same representation while both point at A.
+print()                         # Print a blank separator; no state changes.
+print(iter.object)              # apple
+iter = iter.next                # Read A.next, then rebind only iter to B.
+print(iter.object)              # banana
+iter = iter.next                # Now read B.next: the same syntax reaches P.
+print(iter.object)              # peach
+print(fruit)                    # Still the original apple node.
+print(iter)                     # Now the peach node.
+print(fruit.next.next)          # A.next is B, B.next is P: same node as iter.</code></pre></div>
+<p>One historical run showed the same apple representation ending in <code>BC18590&gt;</code> twice at the start. After the walk, apple still ended in <code>BC18590&gt;</code> and peach ended in <code>BC0C690&gt;</code>. In a later run the last two representations both ended in <code>368C690&gt;</code>. Compare within a run. Addresses do not specify adjacency. The student’s suggestion <code>iter = fruit.next</code> works on the first move; repeating it selects banana again because <code>fruit</code> never moved.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>fruit.next</code> is a reference to the banana <strong>node</strong>. <code>fruit.next.object</code> is its <strong>payload</strong>, the string <code>&quot;banana&quot;</code>.</li>
+<li><code>iter = fruit</code> copies a reference. <code>iter = iter.next</code> moves a local name. Writing <code>fruit.next</code> changes a link inside a node.</li>
+<li>Preserve the head. If the only name for apple moves forward and no back link exists, banana supplies no route to recover apple. Here <code>iter</code> is an ordinary variable that shadows the built-in name. No iterator protocol is invoked.</li>
+</ul>
+</section><section id="s-15" class="passage"><h2 class="source-heading">7. Wire the return path and locate the first failing lookup</h2>
+<p><strong>Classroom · <code>0203781</code>.</strong> Keep the four-line <code>Item</code> class. Replace the driver with both blocks below in order. The reverse links belong to the destination nodes; constructing a successor by itself supplies only a forward route.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item                # Same node class as the direct version.
+fruit = Item()                       # A is the head.
+fruit.object = &quot;apple&quot;               # A holds apple.
+fruit.next = Item()                  # Set A.next to B; B.prev still None.
+fruit.next.prev = fruit              # Right side gives A; owner of prev is B.
+fruit.next.object = &quot;banana&quot;         # Fill B&#39;s payload.
+fruit.next.next = Item()             # Set B.next to P; P.prev still None.
+fruit.next.next.prev = fruit.next    # RHS finds B; A.next.next finds P.
+                                     # Assign P.prev = B. Both pairs now link.
+fruit.next.next.object = &quot;peach&quot;     # P has no successor.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>iter = fruit                         # Start at A while fruit retains the head.
+print(iter.object)                   # apple
+iter = iter.next                     # A.next reaches B.
+print(iter.object)                   # banana
+iter = iter.next                     # B.next reaches P.
+print(iter.object)                   # peach
+iter = iter.prev                     # P.prev leads back to B.
+print(iter.object)                   # banana
+iter = iter.prev                     # B.prev leads back to A.
+print(iter.object)                   # apple</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Cursor before</th>
+<th>Link read</th>
+<th>Cursor after</th>
+<th>Following display</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start</td>
+<td>Unbound</td>
+<td>Head reference</td>
+<td>A</td>
+<td>apple</td>
+</tr>
+<tr>
+<td>Forward</td>
+<td>A</td>
+<td>A.next = B</td>
+<td>B</td>
+<td>banana</td>
+</tr>
+<tr>
+<td>Forward</td>
+<td>B</td>
+<td>B.next = P</td>
+<td>P</td>
+<td>peach</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>P</td>
+<td>P.prev = B</td>
+<td>B</td>
+<td>banana</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>B</td>
+<td>B.prev = A</td>
+<td>A</td>
+<td>apple</td>
+</tr>
+</tbody></table>
+</section><section id="s-16" class="passage"><h3 class="source-heading">Overshoot peach · two historical edits</h3>
+<p>For each experiment use a fresh two-way driver and insert one of these blocks <strong>after the peach print, before the first backwards move</strong>. The first three fruit names display in both runs. The original additions began at line 18. An unhandled exception prevents the two backwards moves from running.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>iter = iter.next                     # Historical line 18: P.next yields None.
+print(iter.object)                   # Line 19: lookup fails before print runs.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>iter = iter.next                     # Same legal move to None.
+print(iter)                          # New line 19 displays None by itself.
+print(iter.object)                   # Now line 20 raises the same AttributeError.</code></pre></div>
+<p>The exception text is <code>AttributeError: &#39;NoneType&#39; object has no attribute &#39;object&#39;</code>. Printing the receiver exposed the bug. Three preceding prints establish that this file parsed and started executing. A syntax error in this driver would have prevented those prints. A logic error, such as restarting at <code>fruit.next</code> on both moves, can instead finish with the wrong fruit.</p>
+</section><section id="s-17" class="passage"><h3 class="source-heading">Append cherry and walk to the boundary · complete practice extension</h3>
+<p>Cherry was proposed in class. The implementation below is <strong>supplemental</strong>. Append this block to the successful two-way driver. The guard also works when the starting reference is <code>None</code>. The function assumes a forward chain ending in <code>None</code>.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>peach = fruit.next.next              # Save P, the existing tail.
+cherry = Item()                      # Allocate a fourth node C.
+cherry.object = &quot;cherry&quot;             # Put the text inside C.
+peach.next = cherry                  # Forward edge exists; C.prev still None.
+cherry.prev = peach                  # Now the new pair works in both directions.
+print(cherry.prev is peach)          # True: C leads back to the original P.
+
+def show_forward(current):           # current is a local traversal name.
+    while current is not None:       # Test before reading the payload.
+        print(current.object)        # Displays one value per reachable node.
+        current = current.next       # At C this yields None; head stays at A.
+
+show_forward(fruit)                  # apple, banana, peach, cherry on four lines.
+show_forward(None)                   # Empty start: no iterations and no output.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>New operation</th>
+<th>P.next</th>
+<th>C.prev</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Create C and store its payload</td>
+<td>None</td>
+<td>None</td>
+<td>C is separate from the chain.</td>
+</tr>
+<tr>
+<td><code>peach.next = cherry</code></td>
+<td>C</td>
+<td>None</td>
+<td>Forward traversal reaches C.</td>
+</tr>
+<tr>
+<td><code>cherry.prev = peach</code></td>
+<td>C</td>
+<td>P</td>
+<td>Reverse traversal from C reaches P.</td>
+</tr>
+<tr>
+<td>Cursor reads C.next</td>
+<td>C</td>
+<td>P</td>
+<td>Cursor becomes None; the guard stops before a lookup.</td>
+</tr>
+</tbody></table>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li>The head’s <code>prev</code> and the tail’s <code>next</code> can legitimately remain <code>None</code>. A forward walk can pass even if a reverse link is missing. Test both directions.</li>
+<li>Draw one box per node, one arrow per link and a separate arrow for the cursor. Move only the arrow named on the left side of the assignment.</li>
+<li>Print the object left of the failing dot. <code>print(None)</code> succeeds; asking for <code>None.object</code> is the failure. A guard changes control flow, whereas the historical diagnostic only exposed state.</li>
+</ul>
+</section><section id="s-18" class="passage"><h2 class="source-heading">8. Change the construction contract</h2>
+<p><strong>Classroom · optional-value <code>src/item.py</code> at <code>2499ca0</code>.</strong> Replace the class used in the earlier examples. <code>__new__</code> creates an instance in ordinary construction; <code>__init__</code> receives that instance as <code>self</code> and initializes its state. The caller supplies <code>obj</code>. Merely binding <code>fruit = Item</code> would refer to the class and call neither hook. The source describes that as a temporary editor change with no matching classroom run.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                          # Same node type, revised public interface.
+    object = None                    # Class-level payload default.
+    next = None                      # No forward neighbor until linked.
+    prev = None                      # No backward neighbor until linked.
+
+    def __init__(self, obj=None):    # Allow an omitted payload.
+        self.object = obj            # Write an attribute on this new instance.</code></pre></div>
+<p><strong>Classroom · optional driver.</strong> Follow this setup with the unchanged two-way walk in section 7 and run <code>py .\test\fruit.py</code>. It still prints apple, banana, peach, banana, apple. Building the nodes takes fewer assignments, while traversing them requires the same links.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item                 # Use the optional-value revision.
+fruit = Item()                        # A now owns object = None.
+fruit.object = &quot;apple&quot;                # Replace only A&#39;s initial value.
+fruit.next = Item(&quot;banana&quot;)            # Positional input initializes B.
+fruit.next.prev = fruit               # Still the caller&#39;s job to link B back.
+fruit.next.next = Item(obj=&quot;peach&quot;)    # Keyword obj supplies P&#39;s payload.
+fruit.next.next.prev = fruit.next     # Wire P back to the existing B.</code></pre></div>
+<p><strong>Classroom change · required-value revision.</strong> In the same class replace only its initializer by the following method. This is an indented excerpt. Keep the three class attributes as above.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def __init__(self, obj):          # No default: caller must supply obj.
+        self.object = obj             # Reached only after arguments bind.</code></pre></div>
+<p>The unchanged driver’s first call, <code>fruit = Item()</code> at historical line 3, now raises <code>TypeError</code> before <code>fruit</code> is bound. No fruit prints. An isolated reproduction gives <code>TypeError: Item.__init__() missing 1 required positional argument: &#39;obj&#39;</code>. The source reports that the end of the classroom error was obscured. The later valid <code>Item(obj=&quot;peach&quot;)</code> call cannot rescue line 3. In isolation its right side requires a bound <code>Item</code>, and the assignment target separately needs a working <code>fruit.next</code>.</p>
+<p><strong>Practice · working required-value driver.</strong> This is an independent complete setup. It also distinguishes enforcing an argument from validating a payload.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item                 # Load the class requiring obj.
+fruit = Item(&quot;apple&quot;)                 # Initialize A during construction.
+fruit.next = Item(&quot;banana&quot;)            # Set A.next to the initialized B.
+fruit.next.prev = fruit               # Set B.prev to A.
+fruit.next.next = Item(obj=&quot;peach&quot;)    # Set B.next to the initialized P.
+fruit.next.next.prev = fruit.next     # Set P.prev to B.
+print(fruit.next.next.object)         # peach: the later assignment can now run.
+empty = Item(None)                    # One explicit argument satisfies binding.
+print(empty.object)                   # None: the class accepts this value.</code></pre></div>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>obj=None</code> in a definition sets a default. <code>obj=&quot;peach&quot;</code> in a call supplies a keyword argument. <code>self.object = obj</code> stores the supplied value on one instance.</li>
+<li><code>Item()</code> and <code>Item(None)</code> can produce identical payloads with the optional revision. Only the explicit argument works with the required revision. A value can also be something other than text.</li>
+<li><strong>Future application.</strong> If each symbol in an ordered alphabet stores its successor, the program can navigate symbols by following links. The instructor proposed the idea; no symbolic arithmetic procedure or assignment was demonstrated.</li>
+</ul>
+</section><section id="s-19" class="passage"><h2 class="source-heading">9. Consolidated syntax reference and library of definitions</h2>
+</section><section id="s-20" class="passage"><h3 class="source-heading">Expressions and generator state</h3>
+<table>
+<thead>
+<tr>
+<th>Syntax or concept</th>
+<th>Definition and purpose</th>
+<th>Lesson example</th>
+<th>Important consequence or distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>#</code></td>
+<td>Start a source comment.</td>
+<td><code># object/class call</code></td>
+<td>The words do not invoke anything.</td>
+</tr>
+<tr>
+<td><code>import</code></td>
+<td>Load a module and bind its name.</td>
+<td><code>import time</code></td>
+<td>Its members remain qualified.</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Look up a member on the object to its left.</td>
+<td><code>time.time</code></td>
+<td>Selects the function; the call follows.</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>Call the selected callable.</td>
+<td><code>time.time()</code></td>
+<td>Empty parentheses supply no explicit arguments.</td>
+</tr>
+<tr>
+<td><code>int(...)</code></td>
+<td>Convert a numeric value to an integer.</td>
+<td><code>int(2.75)</code></td>
+<td>Gives 2 by truncation toward zero.</td>
+</tr>
+<tr>
+<td>Epoch</td>
+<td>Reference instant for elapsed time.</td>
+<td>Unix seconds</td>
+<td>Representation needs units and an origin.</td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td>Evaluate the right side, then assign.</td>
+<td><code>x = (a*x+c) % m</code></td>
+<td>Old x participates before x changes.</td>
+</tr>
+<tr>
+<td><code>**</code></td>
+<td>Raise a base to a power.</td>
+<td><code>2**31</code></td>
+<td>Produces 2147483648.</td>
+</tr>
+<tr>
+<td><code>*</code> and <code>+</code></td>
+<td>Multiply, then add the increment.</td>
+<td><code>a*x + c</code></td>
+<td>Interchanging a and c changes the sequence.</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Return the remainder.</td>
+<td><code>9 % 2</code></td>
+<td>Gives 1. With modulus zero, raises <code>ZeroDivisionError</code>.</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>True division.</td>
+<td><code>377401575 / 2**31</code></td>
+<td>Gives a float; the stored state remains an integer.</td>
+</tr>
+<tr>
+<td><code>-</code> and scaling</td>
+<td>Subtract endpoints to find width, then stretch and shift.</td>
+<td><code>30 - (-10)</code></td>
+<td>Width 40; add −10 after multiplying.</td>
+</tr>
+<tr>
+<td>Seed / state</td>
+<td>Initial integer / current integer carried to next update.</td>
+<td><code>_x</code></td>
+<td>The first class print is already one step past the seed.</td>
+</tr>
+<tr>
+<td>PRNG / LCG</td>
+<td>A deterministic sequence generator / one using modular multiply-and-add.</td>
+<td><code>(a*x+c) % m</code></td>
+<td>Same rule and same state give the same successor.</td>
+</tr>
+<tr>
+<td>Cycle / period</td>
+<td>Repeating route / number of transitions per circuit.</td>
+<td>3 → 6 → 3</td>
+<td>Period 2. A long period can still have an obvious pattern.</td>
+</tr>
+<tr>
+<td>Prime / parity</td>
+<td>Two positive divisors / evenness or oddness.</td>
+<td>7 is prime; <code>9 % 2</code> is 1</td>
+<td>Divisors of 7 do not restrict residues to 1 and 7.</td>
+</tr>
+<tr>
+<td><code>while True</code></td>
+<td>Repeat until a statement exits the loop.</td>
+<td><code>cycle(...)</code></td>
+<td>Performs a step before the repeat test.</td>
+</tr>
+<tr>
+<td><code>if</code> / <code>else</code></td>
+<td>Execute the suite selected by a condition.</td>
+<td><code>if x == seed:</code></td>
+<td>Only the selected path runs.</td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>Compare values for equality.</td>
+<td><code>x == seed</code></td>
+<td>A repeated integer closes these example cycles.</td>
+</tr>
+<tr>
+<td><code>break</code></td>
+<td>Exit the innermost loop immediately.</td>
+<td>First return to seed</td>
+<td>The function then ends with implicit <code>None</code>.</td>
+</tr>
+<tr>
+<td><code>or</code></td>
+<td>Evaluate the right operand only if the left is false here.</td>
+<td><code>min == None or max == None</code></td>
+<td>Either missing bound selects the unscaled return.</td>
+</tr>
+</tbody></table>
+</section><section id="s-21" class="passage"><h3 class="source-heading">Objects, calls and names</h3>
+<table>
+<thead>
+<tr>
+<th>Syntax or concept</th>
+<th>Definition and purpose</th>
+<th>Lesson example</th>
+<th>Important consequence or distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>class</code>, <code>:</code>, indentation</td>
+<td>Define a class and group its body.</td>
+<td><code>class Lcg:</code></td>
+<td>Class assignments execute when the class is defined.</td>
+</tr>
+<tr>
+<td><code>def</code></td>
+<td>Define a callable for later invocation.</td>
+<td><code>def next(...):</code></td>
+<td>Its body waits for a call.</td>
+</tr>
+<tr>
+<td><code>_name</code></td>
+<td>Single leading underscore signals internal use.</td>
+<td><code>Lcg._x</code></td>
+<td>Convention permits access for the controlled replay.</td>
+</tr>
+<tr>
+<td><code>self</code> / bound method</td>
+<td>Instance supplied by lookup through that instance.</td>
+<td><code>jenny.next()</code></td>
+<td>Spelling a standalone parameter self does not bind an object.</td>
+</tr>
+<tr>
+<td>Default parameter</td>
+<td>Fallback when the caller omits that argument.</td>
+<td><code>self=None</code></td>
+<td>Enables this unusual zero-argument class call.</td>
+</tr>
+<tr>
+<td>Class attribute</td>
+<td>Value looked up on the class.</td>
+<td><code>Lcg._modulus</code></td>
+<td>Both instances can read shared constants.</td>
+</tr>
+<tr>
+<td>Instance attribute</td>
+<td>Value stored on a particular object.</td>
+<td><code>self._x</code></td>
+<td>A local write shadows the class value for that instance.</td>
+</tr>
+<tr>
+<td><code>None</code> / <code>NoneType</code></td>
+<td>Singleton marking absence / its type.</td>
+<td><code>peach.next</code></td>
+<td>Can be printed; has no fruit payload.</td>
+</tr>
+<tr>
+<td><code>is</code> / <code>is not</code></td>
+<td>Test whether two references designate the same object, or different ones.</td>
+<td><code>penny is Lcg</code></td>
+<td>Identity differs from equality of values.</td>
+</tr>
+<tr>
+<td><code>id(...)</code></td>
+<td>Return an identity integer for a live object.</td>
+<td><code>id(lenny)</code></td>
+<td>Matches the class ID within one run.</td>
+</tr>
+<tr>
+<td><code>f&quot;...{expr}...&quot;</code></td>
+<td>Evaluate the expression and interpolate its result.</td>
+<td><code>f&quot;a   {lenny.next()}&quot;</code></td>
+<td>Inner diagnostic appears before the lettered line.</td>
+</tr>
+<tr>
+<td><code>print(...)</code></td>
+<td>Display arguments and normally end the line.</td>
+<td><code>print(iter.object)</code></td>
+<td><code>print()</code> alone displays a blank line.</td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>End the call and pass a value to the caller.</td>
+<td><code>return minmax</code></td>
+<td>A caller may discard a return after state has changed.</td>
+</tr>
+<tr>
+<td><code>from ... import ...</code></td>
+<td>Bind a selected module member locally.</td>
+<td><code>from lcg import Lcg</code></td>
+<td>Makes bare <code>Lcg</code> valid in the driver.</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td>Context in which Python resolves a name.</td>
+<td><code>lcg.Lcg</code></td>
+<td>Loading a module need not bind its members as bare names.</td>
+</tr>
+<tr>
+<td><code>__new__</code></td>
+<td>Create the instance in ordinary construction.</td>
+<td><code>Item(&quot;banana&quot;)</code></td>
+<td>Creation precedes initialization.</td>
+</tr>
+<tr>
+<td><code>__init__</code></td>
+<td>Initialize the new instance.</td>
+<td><code>self.object = obj</code></td>
+<td>The caller receives the node; its stored fruit is an attribute.</td>
+</tr>
+<tr>
+<td>Positional argument</td>
+<td>Match by argument position.</td>
+<td><code>Item(&quot;banana&quot;)</code></td>
+<td>Supplies obj after Python supplies self.</td>
+</tr>
+<tr>
+<td>Keyword argument</td>
+<td>Match by parameter name.</td>
+<td><code>Item(obj=&quot;peach&quot;)</code></td>
+<td>Distinct from setting a default in a signature.</td>
+</tr>
+<tr>
+<td>Required parameter</td>
+<td>Must receive an argument.</td>
+<td><code>def __init__(self, obj):</code></td>
+<td>Omission fails; explicit None still binds.</td>
+</tr>
+</tbody></table>
+</section><section id="s-22" class="passage"><h3 class="source-heading">Nodes, failures and tools</h3>
+<table>
+<thead>
+<tr>
+<th>Syntax or concept</th>
+<th>Definition and purpose</th>
+<th>Lesson example</th>
+<th>Important consequence or distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Node / payload</td>
+<td>An entry and the data it holds.</td>
+<td><code>fruit</code> / <code>fruit.object</code></td>
+<td>Print a node to inspect its representation, or its payload to see apple.</td>
+</tr>
+<tr>
+<td>Head / alias</td>
+<td>Starting reference / second name for one object.</td>
+<td><code>iter = fruit</code></td>
+<td>Both names initially reach A.</td>
+</tr>
+<tr>
+<td>Rebinding</td>
+<td>Change which object a name refers to.</td>
+<td><code>iter = iter.prev</code></td>
+<td>Moving the cursor changes no node fields.</td>
+</tr>
+<tr>
+<td>Attribute assignment</td>
+<td>Change a field on the selected owner.</td>
+<td><code>fruit.next.prev = fruit</code></td>
+<td>Writes A into B.prev.</td>
+</tr>
+<tr>
+<td>Successor / predecessor</td>
+<td>Next / previous neighboring node.</td>
+<td><code>next</code> / <code>prev</code></td>
+<td>Separate writes establish the two directions.</td>
+</tr>
+<tr>
+<td>Guarded traversal</td>
+<td>Check that a real node exists before reading it.</td>
+<td><code>while current is not None:</code></td>
+<td>Empty chains produce no payloads.</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError</code></td>
+<td>Import cannot locate the requested module.</td>
+<td><code>import lcg1</code></td>
+<td>Fails before creating either generator.</td>
+</tr>
+<tr>
+<td><code>NameError</code></td>
+<td>An unqualified name has no binding.</td>
+<td><code>penny = Lcg</code></td>
+<td>The module can already have loaded successfully.</td>
+</tr>
+<tr>
+<td><code>AttributeError</code></td>
+<td>An object lacks the requested attribute.</td>
+<td><code>iter.object</code></td>
+<td>The receiver is None after the overrun.</td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td>A call violates the required argument contract here.</td>
+<td><code>Item()</code></td>
+<td>Argument binding fails before the initializer body.</td>
+</tr>
+<tr>
+<td><code>PYTHONPATH</code></td>
+<td>Extra search locations supplied to the process.</td>
+<td><code>Item\src</code></td>
+<td>Windows uses a semicolon between entries.</td>
+</tr>
+<tr>
+<td>Working tree / index / commit</td>
+<td>Editable files / staged content / recorded revision.</td>
+<td><code>git status</code></td>
+<td>An editor buffer may differ from all three.</td>
+</tr>
+<tr>
+<td>HEAD / first parent</td>
+<td>Checked-out position / ancestry step.</td>
+<td><code>master~20</code></td>
+<td>Detached HEAD can name a commit directly.</td>
+</tr>
+<tr>
+<td><code>git restore</code> / <code>git stash</code></td>
+<td>Replace tracked working content / set changes aside.</td>
+<td><code>test/fruit.py</code></td>
+<td>Restore discarded this experiment; stash was discussed.</td>
+</tr>
+</tbody></table>
+</section><section id="s-23" class="passage"><h2 class="source-heading">10. Knowledge check</h2>
+<ol>
+<li>With clock reading 2.75, what integer would a diagnostic immediately after the class-body recurrence display? Which value does the first method call read?</li>
+<li>Compare the period of doubling modulo 9 from seeds 3 and 1. Could an obviously predictable rule also have a period of 9?</li>
+<li>At which steps does Jenny actually own an integer? Why does d match b and c, and which result would an extra Genny call after f match?</li>
+<li>Only <code>max=20</code> is passed. Which bound test is skipped, and what changes inside the generator?</li>
+<li>The module imported successfully, but <code>penny = Lcg</code> raises. Give two repairs. How would you test that they designate the same class?</li>
+<li>After the second <code>iter = iter.next</code>, predict <code>iter is fruit.next.next</code>. Which write would let that node return to banana?</li>
+<li>Explain why the overrun printed three fruits but the required-argument failure printed none. What did the additional <code>print(iter)</code> prove?</li>
+<li>Git displays <code>Aborting</code> and the editor still shows your diagnostic prints. Which revision ran? What evidence would you collect before switching?</li>
+</ol>
+</section><section id="s-24" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li><strong>59559187.</strong> The initial seed 2 has already been multiplied, incremented and reduced. The first method call reads 59559187 if no intervening writer changes that state.</li>
+<li><strong>Two and six transitions.</strong> A counter adding one modulo 9 visits every residue in order and has period nine.</li>
+<li><strong>From b onward.</strong> Jenny first reads the class and writes herself. Genny does the same at c. Neither writes the class, leaving it the identical starting integer for d. After f, one more Genny call matches e.</li>
+<li><strong>The maximum test is skipped.</strong> The minimum defaults to None, making the left operand true. The selected owner still advances its integer once and returns a normalized fraction.</li>
+<li><strong>Use <code>lcg.Lcg</code> or bind <code>Lcg</code> with <code>from lcg import Lcg</code>.</strong> Once both names exist, <code>lcg.Lcg is Lcg</code> is true.</li>
+<li><strong>True.</strong> Both routes reach peach. <code>fruit.next.next.prev = fruit.next</code> stores the banana node in peach’s backward link.</li>
+<li><strong>They fail at different stages.</strong> The overrun fails on the payload lookup after the third node has displayed. The new print reveals a legal None reference. The required initializer fails at the first construction attempt, before any payload can display.</li>
+<li><strong>The refusal leaves the checkout unchanged; it runs no Python.</strong> Check status and HEAD, compare the saved driver with the buffer, and associate output with a new invocation. Preserve edits before a checkout that would replace them.</li>
+</ol>
+</section><section id="s-25" class="passage"><h3 class="source-heading">Technical references</h3>
+<p>Classroom attribution throughout comes from the supplied Markdown. These official references clarify the language and tools.</p>
+<ul>
+<li><a href="https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables">Python tutorial · Classes, namespaces and instance variables</a></li>
+<li><a href="https://docs.python.org/3/library/time.html#time.time">Python time · Seconds since the epoch</a></li>
+<li><a href="https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations">Python language reference · Binary arithmetic operations</a></li>
+<li><a href="https://docs.python.org/3/tutorial/modules.html#the-module-search-path">Python tutorial · Module search path</a></li>
+<li><a href="https://peps.python.org/pep-0008/#naming-conventions">PEP 8 · Naming conventions</a></li>
+<li><a href="https://git-scm.com/docs/gitrevisions">Git · Revision ancestry</a> and <a href="https://git-scm.com/docs/git-restore">restoring working-tree files</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables">Microsoft PowerShell · Environment variables</a></li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

@@ -1,0 +1,467 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 15 · Following References in Python · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 15</div><header class="reader-head"><span class="eyebrow">Session 15 · Comprehensive</span><h1>Following References in Python</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_15_Following_References_in_Python_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_15_Following_References_in_Python_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> <a href="session-015-supplemental.html">Read supplemental edition</a></div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">Session 15 · Following references in Python</option><option value="s-2">1 · What makes an Item a link? 00:00–09:00</option><option value="s-3">2 · Name, value, type: what does the call make? 09:00–21:00</option><option value="s-4">3 · Read the assignment at the right moment 21:00–30:00</option><option value="s-5">4 · How do five letters become one value? 30:00–43:00</option><option value="s-6">Count the choices, not just the slots 35:00–39:00</option><option value="s-7">5 · Connect the neighbors, then walk both ways 43:00–48:00</option><option value="s-8">6 · Can another name call the same function? 48:00–56:47</option><option value="s-9">Syntax to remember</option><option value="s-10">Knowledge check</option><option value="s-11">Answer key</option><option value="s-12">Library of definitions</option><option value="s-13">Sources</option><option value="s-14">Appendix A · Historical screen code and run record</option><option value="s-15">A1 · src/item.py — the constructor revision</option><option value="s-16">A2 · test/fruit.py — the matching driver</option><option value="s-17">A3 · test/fruit.py becomes a scratchpad</option><option value="s-18">A4 · PowerShell into the interactive interpreter</option><option value="s-19">Micro-Learning Insights · detachable recall sheet</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=15">Search session 15</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">Session 15 · Following references in Python</h1>
+<p><strong>CSCS1240F26 / Worked teaching companion</strong></p>
+<p>When you write <strong><code>fruit.next.prev = fruit</code></strong>, does Python make another apple? That student question ties the whole class together. If the right side is a name, Python finds the object the name already refers to. If it is a call, Python must perform the call to find out what object comes back. The difference explains both how a linked list holds together and how the same name can first stand for the number seven and later for a function.</p>
+<p><strong>Recording and evidence.</strong> <a href="https://www.youtube.com/watch?v=abrPTt833-c&amp;t=2s">JoesTA · CSCS1240F26 15 · 56:47</a>. Times below are elapsed from the beginning, not from the link’s two-second playback position. The saved English auto-captions run from the OBS opening to the closing exchange (1,175 cues). All 57 whole-minute PNGs from 00:00–56:00, eight event frames, and the 56:45 closing frame were verified against the recording’s capture manifests. Times are seek targets, not exact frame presentation times. Screens establish what was visible; a separately tested program is not evidence of a classroom run.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">1 · What makes an Item a link? 00:00–09:00</h2>
+<p>The opening is a course check-in: the instructor describes <strong>2059</strong> as the last available challenge <em>at the time</em> and says only one person had completed it at his last check. This is historical context, not a current deadline or a statement of the task’s requirements. After opening draw.io by mistake, he returns to the two files that matter: a definition on the left and a program that uses it on the right. He asks what an <strong><code>Item</code></strong> is <em>before</em> explaining any new syntax.</p>
+<p><strong>On the course Discord screen (01:00), not a new in-class solution:</strong> a reply to a question about 2059 says the exception should be caught and sent to standard output for that challenge, while noting this was not the instructor’s preferred practice for the factory example. A separate 2058 post reports a mismatch between <strong><code>None</code></strong> and an expected number, and a rejected exception. These are different challenges: a student’s report is not a verified grader rule. The screenshot does not establish a fix for 2058.</p>
+<p>Think of an apple written on a card. The card has room for two directions: where to find the next card and where to find the previous one. The word “apple” is neither direction. Here each card is an <strong><code>Item</code></strong> instance (one particular node). Its <strong><code>object</code></strong> attribute holds the useful data, or <em>payload</em>. Its <strong><code>next</code></strong> and <strong><code>prev</code></strong> attributes can refer to other nodes. A <em>doubly linked list</em> is the structure those connections make; it is not a built-in Python list, nor does it depend on the nodes sitting next to each other in memory.</p>
+<p>The terminal provides a map of the exercise’s history. PowerShell scrollback from <strong><code>git log --oneline</code></strong> lets the class look back through changes. Earlier messages name direct assignments, a second reference to fruit, use of the backward link, and addition of a constructor. The visible <strong><code>git checkout master~18</code></strong> selects a past revision; the terminal later identifies <strong><code>2499ca0</code></strong> as “Item: addition of constructor.” A detached HEAD means the checkout points directly at a commit rather than following a branch. Entries about later features are history on the screen, not methods taught or executed here.</p>
+<p>Why pick out line 12? In the driver, <strong><code>iter = fruit</code></strong> gives the first node a second name. It does not make a second node or even copy the apple string. Keeping one name at the front makes it possible to move the other from card to card without losing the starting point. This line is discussed early but <strong>executes after</strong> the three nodes have been connected.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Item</code></strong> — one node; several linked instances form the list.</li>
+<li><strong><code>object</code></strong> — the payload attribute; the first node will refer to the string <strong><code>&quot;apple&quot;</code></strong> here.</li>
+<li><strong><code>next</code></strong> — the forward link. <strong><code>prev</code></strong> — the backward link; “previous” in speech is spelled <strong><code>prev</code></strong> in the code.</li>
+<li><strong><code>git log --oneline</code></strong> — short commit IDs and subjects. <strong><code>git checkout master~18</code></strong> — selects the old constructor revision, not the most recent implementation.</li>
+<li><strong><code>iter = fruit</code></strong> — two names, initially one node; useful when one name needs to move.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">2 · Name, value, type: what does the call make? 09:00–21:00</h2>
+<p>A student calls a variable “something that represents something else.” The class refines that: the <strong>name</strong> distinguishes what we want to look up; the <strong>value</strong> is what we get; the <strong>type</strong> tells us what kind of thing we have. In algebra we often assume the value is a number. Here it might be the string <strong><code>&quot;apple&quot;</code></strong>, an <strong><code>Item</code></strong>, or even a function. The name <strong><code>fruit</code></strong> is not permanently typed as any of these. The object it currently denotes has the type.[1][3]</p>
+<p>The instructor offers a category test: a dog is a kind of animal; an individual dog is not the category itself. Likewise <strong><code>Item</code></strong> is a class (and itself a Python object), whereas <strong><code>Item()</code></strong> normally produces one new instance of that class. The class tells us which names the programmer intends to use for a node. It does not decide which other node is this particular apple’s successor.</p>
+<p><strong>Annotated teaching version — guide-added comments. Save as <strong><code>item.py</code></strong>.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                     # Define the kind of node; no fruit nodes exist yet.
+    object = None               # Class default: no payload supplied here.
+    next = None                 # No forward neighbor until a link is assigned.
+    prev = None                 # No backward neighbor until a link is assigned.
+
+    def __init__(self, obj=None):  # obj defaults to None if the caller omits it.
+        self.object = obj       # Set this instance&#39;s payload, not the class default.</code></pre></div>
+<p>Type <strong><code>Item()</code></strong> and ordinary construction has two jobs. <strong><code>__new__</code></strong> creates the instance; if it returns an instance of the requested class, the construction machinery calls <strong><code>__init__</code></strong> on it. <strong><code>self</code></strong> is the instance being initialized, not a number that the programmer must turn back into an object. The caller does not supply <strong><code>self</code></strong>. With <strong><code>Item(&quot;banana&quot;)</code></strong>, <strong><code>obj</code></strong> refers to the string <strong><code>&quot;banana&quot;</code></strong>; the initializer stores that reference on just this node. It need not return the node: it finishes with an implicit return of <strong><code>None</code></strong>. The <em>class call</em> yields the instance.[1]</p>
+<p>There is a useful detail on the left of the screen: the three defaults are indented under the <strong>class</strong>, not inside the method. At the start, reading a new node’s <strong><code>next</code></strong> finds the class value <strong><code>None</code></strong>. Assigning that node’s <strong><code>next</code></strong> creates an attribute on the instance that takes precedence over the default. It does not change every node’s <strong><code>next</code></strong>. The initializer already assigns <strong><code>self.object</code></strong>, so even the no-argument instance starts with its own <strong><code>object</code></strong> attribute.</p>
+<p><strong>Supplemental precision — the memory sketch.</strong> The instructor asks two questions about a type: how much storage is needed, and how is it organized? This helps distinguish a node from a string. Do not turn the sketch into three literal, consecutive memory fields in source order. Python specifies observable attributes and operations, not those offsets. Class methods are not copied into each instance. The ordinary object model gives each object an identity; <strong><code>id()</code></strong> returns an integer representing it. That integer is an address in CPython, not a portable address for reading bytes. Allocation can fail, but CPython manages a private heap: a new node does not require a fresh operating-system request every time.[1][2]</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Name / value / type</strong> — <strong><code>fruit</code></strong> is the name; its bound object is a particular node; that node’s type is <strong><code>Item</code></strong>.</li>
+<li><strong><code>Item()</code></strong> — creates a new node whose payload is initially <strong><code>None</code></strong>. <strong><code>Item(&quot;banana&quot;)</code></strong> — creates a different node holding banana.</li>
+<li><strong><code>__new__</code></strong> — creation. <strong><code>__init__</code></strong> — initialization of the instance already created. <strong><code>self</code></strong> — that instance.</li>
+<li><strong><code>obj=None</code></strong> — omission is allowed; the default is not the text <strong><code>&quot;None&quot;</code></strong>.</li>
+<li><strong>Class default / instance attribute</strong> — <strong><code>Item.next</code></strong> can still be <strong><code>None</code></strong> after the apple node has acquired its own forward link.</li>
+<li><strong><code>id()</code></strong> — identifies a live object; you follow a link with attribute access, not arithmetic on its ID.</li>
+</ul>
+</section><section id="s-4" class="passage"><h2 class="source-heading">3 · Read the assignment at the right moment 21:00–30:00</h2>
+<p>The instructor pauses the program between two lines. On line 3, Python evaluates the call on the right of the assignment and binds <strong><code>fruit</code></strong> to the resulting node. On line 4, therefore, <strong><code>fruit</code></strong> is already known, but its payload is <strong>not yet</strong> <strong><code>&quot;apple&quot;</code></strong>. A student answer that would be right on line 5 is wrong a moment earlier. The instructor insists on saying “is assigned” rather than “equals” to make that direction of change audible.</p>
+<p><strong>Annotated teaching version — guide-added comments. Begin <strong><code>fruit.py</code></strong> beside <strong><code>item.py</code></strong>.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item           # Bring the class from item.py into this module.
+fruit = Item()                  # A new node; its own object attribute is None.
+fruit.object = &quot;apple&quot;          # Evaluate the string, then set that node&#39;s payload.</code></pre></div>
+<p>These lines print nothing. The last one changes an existing node; it neither rebinds <strong><code>fruit</code></strong> nor constructs another <strong><code>Item</code></strong>. Read the dot as “the attribute named … on this particular object.” The instructor points out a naming trap: “the object” might mean the <strong>whole node</strong>, or it might mean the <strong>attribute literally named <code>object</code></strong>. Ask which one before answering what a line evaluates to.</p>
+<p><strong>Supplemental precision — reading versus executing.</strong> Seeing an identifier on the left does not mean Python evaluates that target before the right-hand expression. Similarly, deciding that <strong><code>fruit</code></strong> is not a reserved keyword is a syntax question, not a runtime search through all keywords. For this module’s ordinary name lookup, a binding in the module takes precedence over a built-in. This is why the later assignment to <strong><code>iter</code></strong> works even though Python already has a built-in function named <strong><code>iter</code></strong>. The assigned name hides that built-in in this scope; it does not modify Python’s original function.[3]</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>from item import Item</code></strong> — <strong><code>item</code></strong> names a module; <strong><code>Item</code></strong> names the class brought into this program.</li>
+<li><strong><code>fruit = Item()</code></strong> — binds a name after construction. <strong><code>fruit.object = &quot;apple&quot;</code></strong> — changes a field on the already-bound node.</li>
+<li><strong>Before / after line 4</strong> — payload <strong><code>None</code></strong> / payload <strong><code>&quot;apple&quot;</code></strong>; the identity of the node is unchanged.</li>
+<li><strong><code>=</code></strong> — assignment. The classroom’s “read left to right” is not an instruction to evaluate an assignment target first.</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">4 · How do five letters become one value? 30:00–43:00</h2>
+<p>Before moving to banana, the instructor stops on the literal <strong><code>&quot;apple&quot;</code></strong>. A student calls a string a group of characters. Could it be a bag? Shake a bag and the contents are still the same; shuffle the letters of <em>apple</em> and it may no longer be the same word. <strong>Sequence</strong> is the important improvement: there is a first <strong><code>a</code></strong>, then a <strong><code>p</code></strong>, then another <strong><code>p</code></strong>, followed by <strong><code>l</code></strong> and <strong><code>e</code></strong>. The program can work with this entire ordered value through one reference.</p>
+<p>Suppose you were designing a format for putting characters into storage or sending them over a network. Knowing where to begin is not enough: how does the reader know when to stop? The class considers three designs. These are alternative representations, <strong>not three steps Python performs</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>What the reader does</th>
+<th>What the fruit example reveals</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fixed-width field</td>
+<td>Read exactly the agreed width.</td>
+<td>Five positions fit <code>apple</code>, not <code>banana</code>. Abbreviating everything loses information; reserving thousands of positions wastes space on short names.</td>
+</tr>
+<tr>
+<td>Terminator</td>
+<td>Read until a special end marker, as in a C-style NUL-terminated string.</td>
+<td>The marker cannot also serve as ordinary data under that convention without a different encoding or a separate length. This is not how to find the end of a Python <code>str</code>.</td>
+</tr>
+<tr>
+<td>Stored length</td>
+<td>Carry the extent along with a reference to the data.</td>
+<td>The reader knows how much belongs to this value. A format must specify whether the length counts bytes or characters.</td>
+</tr>
+</tbody></table>
+<p>The instructor’s “address of the first character” sketch explains why one handle can designate a whole sequence. In Python, evaluating <strong><code>&quot;apple&quot;</code></strong> yields a <strong>string object</strong>, not a programmer-visible pointer to its first <strong><code>a</code></strong>. Its identity is not a character-buffer address promised by the language; evaluating the same literal need not allocate a fresh string. Assigning the payload stores a reference to the string, not a duplicate of its five characters inside the node.[1]</p>
+</section><section id="s-6" class="passage"><h3 class="source-heading">Count the choices, not just the slots 35:00–39:00</h3>
+<p>Would a five-character limit give us only 640 labels? That suggestion counts <strong>five lots of 128</strong>, not the number of <em>ordered combinations of choices</em>. The instructor shrinks the problem: use only A, B, C and fill two positions. With A fixed first, there are <strong><code>AA</code></strong>, <strong><code>AB</code></strong>, <strong><code>AC</code></strong>. With B first, there are <strong><code>BA</code></strong>, <strong><code>BB</code></strong>, <strong><code>BC</code></strong>. Those <strong>two groups</strong> account for the six discussed in class. There is still a third group: <strong><code>CA</code></strong>, <strong><code>CB</code></strong>, <strong><code>CC</code></strong>. All nine are possible if a letter can repeat. Asking “are duplicates allowed?” changes the counting rule, not just the final rounding.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Choices, position by position</th>
+<th align="right">Independently calculated total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Two letters from A, B, C; repeats allowed</td>
+<td>3 × 3</td>
+<td align="right">9</td>
+</tr>
+<tr>
+<td>Exactly five symbols from 128; repeats allowed</td>
+<td>128 × 128 × 128 × 128 × 128</td>
+<td align="right">34,359,738,368</td>
+</tr>
+<tr>
+<td>Exactly five symbols from 128; no repeats</td>
+<td>128 × 127 × 126 × 125 × 124</td>
+<td align="right">31,747,968,000</td>
+</tr>
+</tbody></table>
+<p>The classroom estimates of roughly 3.4 and 3.17 times ten to the tenth belong to the last two rows respectively. The figures count <strong>symbol sequences</strong> under the stated rules, not legally valid Python identifiers: the hypothetical alphabet includes nonprinting ASCII values. Enormous is still finite; even billions of possibilities do not let a six-character word fit unchanged in five positions.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong>Sequence</strong> — <strong><code>apple</code></strong> has five ordered characters; a bag metaphor loses their order.</li>
+<li><strong>Fixed width / terminator / stored length</strong> — three distinct answers to “where does the string end?”</li>
+<li><strong><code>128 ** 5</code></strong> — five independent choices if repeats are allowed, not <strong><code>128 * 5</code></strong>.</li>
+<li><strong>No repeats</strong> — after one symbol is used only 127 remain for the second slot; order still matters.</li>
+<li><strong>Node versus payload</strong> — a node can refer to one complete string, another type of object, or later even a function; its links have a different purpose.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">5 · Connect the neighbors, then walk both ways 43:00–48:00</h2>
+<p>Return to the driver with the first node holding apple. There is no reason banana’s node must sit immediately after apple’s in physical memory. To make banana the <em>logical</em> successor, create its node and store a reference to it in the apple node. To make the reverse trip possible, store a reference to the apple node on banana. These are separate writes on <strong>different objects</strong>. Nothing about writing one automatically fills the other.</p>
+<p><strong>Annotated teaching version — guide-added comments. Continue <strong><code>fruit.py</code></strong> without resetting <strong><code>fruit</code></strong>.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>fruit.next = Item(&quot;banana&quot;)          # Make banana, then put it in apple&#39;s next link.
+fruit.next.prev = fruit              # On banana, set prev to the EXISTING apple node.
+fruit.next.next = Item(obj=&quot;peach&quot;)  # Make peach; banana&#39;s next now leads to peach.
+fruit.next.next.prev = fruit.next    # On peach, set prev to the existing banana node.</code></pre></div>
+<p>On the second line the right-hand side is just <strong><code>fruit</code></strong>: no call, no initialization. To find the destination of the assignment, start at apple, follow <strong><code>next</code></strong> to banana, and set <strong>banana’s</strong> <strong><code>prev</code></strong>. At this point there are two routes to the <em>same</em> apple: <strong><code>fruit</code></strong> and <strong><code>fruit.next.prev</code></strong>. The last line repeats the reasoning one node farther along. Naming the <strong><code>obj</code></strong> argument for peach and passing banana by position both initialize a payload; the old separate payload assignments in the editor are <strong>comments</strong>, not extra writes.</p>
+<p>The instructor calls this the “banana object” when discussing its backward link. The recipient of <strong><code>.prev</code></strong> is the <strong>node holding banana</strong>, not the string <strong><code>&quot;banana&quot;</code></strong>. That distinction also explains how the nodes can be scattered in storage while retaining a definite order. To find the next item, follow the reference rather than adding a fixed number of bytes to an address.</p>
+<p><strong>Annotated teaching version — guide-added comments. Finish the same <strong><code>fruit.py</code></strong>; <strong><code>iter</code></strong> is the classroom variable name.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>iter = fruit             # Start at apple; fruit itself stays there.
+print(iter.object)       # Display apple.
+iter = iter.next         # Move the name iter to banana, not the banana string.
+print(iter.object)       # Display banana.
+iter = iter.next         # Move to peach.
+print(iter.object)       # Display peach.
+iter = iter.prev         # Follow peach&#39;s backward link to banana.
+print(iter.object)       # Display banana again.
+iter = iter.prev         # Follow banana&#39;s backward link back to apple.
+print(iter.object)       # Display apple again.</code></pre></div>
+<p><strong>Independent reproduction.</strong> Run <strong><code>python fruit.py</code></strong> with the two files together (on Windows, <strong><code>py fruit.py</code></strong> also works if the launcher is installed). The class reviewed the source; the five-line block below is from a separate execution, not a claimed classroom terminal run.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>apple
+banana
+peach
+banana
+apple</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Starting position</th>
+<th>Operation before display</th>
+<th>Payload printed</th>
+<th>What did not move</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No traversal name yet</td>
+<td>Give <code>iter</code> the same node as <code>fruit</code></td>
+<td>apple</td>
+<td><code>fruit</code> still names apple</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>Follow apple’s <code>next</code></td>
+<td>banana</td>
+<td>Both nodes and their links</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>Follow banana’s <code>next</code></td>
+<td>peach</td>
+<td>The head is still apple</td>
+</tr>
+<tr>
+<td>Peach</td>
+<td>Follow peach’s <code>prev</code></td>
+<td>banana</td>
+<td>The forward link to peach</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>Follow banana’s <code>prev</code></td>
+<td>apple</td>
+<td>The backward link from peach</td>
+</tr>
+</tbody></table>
+<p>This is manual traversal. There is no loop, call to <strong><code>next()</code></strong>, or iterator-protocol exhaustion in the pictured driver. It stops because the last <strong><code>print</code></strong> is the last executable line. If the backward link had been omitted, moving to it could produce <strong><code>None</code></strong>; the subsequent attempt to read <strong><code>.object</code></strong> would then fail. That last case is a prediction, not an error observed in class.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>fruit.next = Item(&quot;banana&quot;)</code></strong> — one allocation and one forward-link assignment; banana’s backward link is still missing.</li>
+<li><strong><code>fruit.next.prev = fruit</code></strong> — no allocation; completes the return path to the existing apple.</li>
+<li><strong><code>Item(obj=&quot;peach&quot;)</code></strong> — supplies the payload by keyword instead of position.</li>
+<li><strong><code>iter = iter.prev</code></strong> — changes the walking name, not the list. <strong><code>print(iter.object)</code></strong> — displays the payload, not the node’s ID.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">6 · Can another name call the same function? 48:00–56:47</h2>
+<p>The question “does that reinitialize?” prompts a different experiment. Suppose the right side were a function call rather than the name <strong><code>fruit</code></strong>. Would the result still be a reference to something already there? <strong>It depends on what the call returns.</strong> The instructor sketches alternatives in the editor, then switches to Python’s interactive prompt to settle the question. The screen spells the variable <strong><code>num</code></strong>, not the auto-caption’s occasional “numbum.”</p>
+<p><strong>Annotated teaching version — guide-added comments. In a fresh Python prompt, enter each statement separately; enter a blank line after the function body.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>def f(x):           # Define a function with one required parameter named x.
+    return 7        # Every successful call returns 7; x is not used in the body.
+
+num = f(0)          # Call f with 0; bind num to the integer result.
+num                 # Interactive display: 7. No print occurs inside f.
+num = f()           # Intentional TypeError: no x. This assignment does not finish.
+num = f             # Do not call anything. Rebind num to the function itself.
+num(0)              # Call the same function via its other name; display 7.
+num                 # Display the function object, still named f, not the number 7.</code></pre></div>
+<p><strong>Observed in the classroom REPL</strong> (50:45 through 55:28): the first lookup displayed <strong><code>7</code></strong>. The failed call reported <strong><code>TypeError: f() missing 1 required positional argument: &#39;x&#39;</code></strong>. The later call through <strong><code>num</code></strong> displayed <strong><code>7</code></strong>; looking up <strong><code>num</code></strong> alone then displayed a function representation beginning <strong><code>&lt;function f at </code></strong>, with a hexadecimal address. See the source record for the session-specific display. An address from one interpreter session is not an expected output for another.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Is the body run?</th>
+<th>Result or error</th>
+<th>What <code>num</code> names afterward</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>num = f(0)</code></td>
+<td>Yes</td>
+<td><code>7</code> returned; assignment itself displays nothing</td>
+<td>Integer <code>7</code></td>
+</tr>
+<tr>
+<td><code>num = f()</code></td>
+<td>No; the required argument is missing</td>
+<td><code>TypeError</code>; no result is assigned</td>
+<td>Still integer <code>7</code></td>
+</tr>
+<tr>
+<td><code>num = f</code></td>
+<td>No</td>
+<td>No display; no error</td>
+<td>The same function as <code>f</code></td>
+</tr>
+<tr>
+<td><code>num(0)</code></td>
+<td>Yes</td>
+<td>REPL displays <code>7</code></td>
+<td>Still the function; the call did not rebind the name</td>
+</tr>
+<tr>
+<td><code>num</code></td>
+<td>No</td>
+<td>REPL displays the function representation</td>
+<td>Still the function</td>
+</tr>
+</tbody></table>
+<p>A student’s “can you call it with <strong><code>num</code></strong> now?” is a precise test. If <strong><code>num</code></strong> were the string <strong><code>&quot;f&quot;</code></strong>, the call would not invoke <strong><code>f</code></strong>. If it were the number <strong><code>7</code></strong>, it would not be callable either. It works because assignment preserved the actual function object. Think back to algebra’s <strong><code>f(x)</code></strong> and <strong><code>g(x)</code></strong>: distinguish the <strong>name</strong>, what goes <strong>in</strong>, what operation occurs and what comes <strong>out</strong>. Here <strong><code>0</code></strong> is an argument even though the operation ignores it. An unused parameter is still required unless its definition supplies a default.</p>
+<p>The class extends the idea to a node’s payload: if the payload can hold a string or a number, why not a function? Store the function <strong>object</strong>, not the text of its name. The instructor proposes the possibility; the screenshots establish the REPL alias experiment, <strong>not</strong> a run of a whole function-valued list. A student also proposes returning an <strong><code>Item</code></strong> and asks about repeated construction. Distinguish the proposals: a function returning <strong><code>Item()</code></strong> would create a new node each time that expression runs; returning <strong><code>fruit</code></strong> would reuse the existing node. The class does not demonstrate a factory implementation.</p>
+<p><strong>Transfer example — independently tested, not classroom code.</strong> This short test uses the <strong><code>Item</code></strong> and <strong><code>f</code></strong> defined above. It answers the question without changing the original fruit list.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>holder = Item(f)                # A NEW node; its payload is the existing function.
+print(holder.object is f)       # True: identity test, not a string-name comparison.
+print(holder.object(0))         # Retrieve f, call it with 0, and display its return: 7.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>True
+7</code></pre></div>
+<p>At the end a student connects this to C pointers. The common intuition is indirection: one value lets you reach something stored elsewhere. The boundary matters: a Python reference is not a C pointer you increment, and <strong><code>id()</code></strong> is not the operation that follows a list link. At the Python level, writing <strong><code>fruit.next</code></strong> is enough.[1]</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>def f(x):</code></strong> — defines the function; <strong><code>x</code></strong> is required. <strong><code>return 7</code></strong> — gives a value to the caller without printing it.</li>
+<li><strong><code>f(0)</code> / <code>f()</code></strong> — a successful call versus a missing-argument error; the unused parameter still counts.</li>
+<li><strong><code>num = f</code></strong> — an alias to the function, not its return value or its name as text.</li>
+<li><strong><code>num(0)</code></strong> — displays <strong><code>7</code></strong> in the REPL and leaves <strong><code>num</code></strong> callable. <strong><code>num</code></strong> — inspects the function without calling it.</li>
+<li><strong><code>holder.object(0)</code></strong> — follows a payload reference and then calls the retrieved function; transfer, not a recorded list run.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">Syntax to remember</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What to ask in this lesson</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Item()</code> versus <code>fruit</code></td>
+<td>Is the program constructing a new node or looking up the one it already has?</td>
+</tr>
+<tr>
+<td><code>fruit.next.prev</code></td>
+<td>Which node does each dot reach? The last name belongs to banana here.</td>
+</tr>
+<tr>
+<td><code>x = y</code> versus <code>x.attr = y</code></td>
+<td>Are we rebinding a name or setting an attribute on an object?</td>
+</tr>
+<tr>
+<td><code>f</code> versus <code>f(0)</code></td>
+<td>Are we retrieving the function or retrieving the result of calling it?</td>
+</tr>
+<tr>
+<td><code>return</code> versus <code>print</code> versus a bare REPL expression</td>
+<td>Give a value to the caller; write text; or let the interactive prompt display a result.</td>
+</tr>
+<tr>
+<td><code>a is b</code></td>
+<td>Do both expressions designate the very same object? Use this for identity, not to compare fruit spellings.</td>
+</tr>
+</tbody></table>
+</section><section id="s-10" class="passage"><h2 class="source-heading">Knowledge check</h2>
+<ol>
+<li>Immediately after <strong><code>fruit = Item()</code></strong>, what would <strong><code>fruit.object</code></strong> and <strong><code>fruit.next</code></strong> each give you? Do they get that value in exactly the same way?</li>
+<li>Stop after <strong><code>fruit.next = Item(&quot;banana&quot;)</code></strong> but before <strong><code>fruit.next.prev = fruit</code></strong>. Is it possible to get from apple to banana? From banana back to apple using <strong><code>prev</code></strong>? Explain the difference.</li>
+<li>A classmate replaces <strong><code>iter = iter.next</code></strong> with <strong><code>fruit = fruit.next</code></strong> and expects both names to move together. Starting with both names at apple, where does each point afterward?</li>
+<li>Why does five times 128 give the wrong count of five-symbol strings? How would prohibiting repeats change your computation?</li>
+<li>If <strong><code>num</code></strong> currently holds <strong><code>7</code></strong>, predict what happens after each separate prompt: <strong><code>num = f()</code></strong>, <strong><code>num = f</code></strong>, <strong><code>num(0)</code></strong>, and finally <strong><code>num</code></strong>. Which statement actually changes the binding?</li>
+<li>Someone proposes storing <strong><code>f()</code></strong> in a node to “save the function for later.” How would you store it instead? What would storing <strong><code>f(0)</code></strong> save?</li>
+</ol>
+</section><section id="s-11" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>Both reads yield <strong><code>None</code></strong>. The initializer assigned <strong><code>self.object</code></strong> on this instance, but the fresh node has no instance-level <strong><code>next</code></strong>; the read finds the class default. Same result, different lookup path.</li>
+<li>Apple’s <strong><code>next</code></strong> already reaches banana. Banana’s <strong><code>prev</code></strong> still resolves to <strong><code>None</code></strong>. A forward assignment changes only the named field; a separate backward assignment is required.</li>
+<li><strong><code>fruit</code></strong> now names banana, <strong><code>iter</code></strong> still names apple. They shared a node, not a rule that keeps their names synchronized. Neither node changed.</li>
+<li>Every choice of first symbol has a whole set of independent possibilities for the remaining positions. Multiply once <strong>per position</strong>: <strong><code>128 ** 5</code></strong>. Without repeats use <strong><code>128 * 127 * 126 * 125 * 124</code></strong> because each chosen symbol is unavailable later.</li>
+<li>First comes a <strong><code>TypeError</code></strong> before any assignment, leaving <strong><code>7</code></strong> intact. Only <strong><code>num = f</code></strong> rebinds <strong><code>num</code></strong>, to the function. <strong><code>num(0)</code></strong> returns <strong><code>7</code></strong> and the prompt displays it. The last <strong><code>num</code></strong> displays the function object; the previous call did not replace it.</li>
+<li>Supply <strong><code>f</code></strong> with no call parentheses, as in <strong><code>Item(f)</code></strong>. <strong><code>f()</code></strong> would fail here because <strong><code>x</code></strong> is required. <strong><code>Item(f(0))</code></strong> would call the function successfully and construct a node holding the <strong>integer</strong> <strong><code>7</code></strong>.</li>
+</ol>
+</section><section id="s-12" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Working definition in this session</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Node / payload</td>
+<td>One <code>Item</code> is a node. Its <code>object</code> attribute refers to the data the node carries.</td>
+</tr>
+<tr>
+<td>Doubly linked list</td>
+<td>Nodes connected by both forward and backward references. The links describe order, not physical adjacency.</td>
+</tr>
+<tr>
+<td>Reference / alias / identity</td>
+<td>A reference lets you reach an object; two names for that object are aliases. Identity distinguishes that particular object from all other objects alive at that time.</td>
+</tr>
+<tr>
+<td>Class / instance / type</td>
+<td><code>Item</code> defines a kind of object; the node carrying apple is an instance; inspecting its type gives the class <code>Item</code>.</td>
+</tr>
+<tr>
+<td>Attribute / default</td>
+<td>A named value obtained through an object, such as <code>.prev</code>; a class default can satisfy a lookup when no instance-specific value has been set.</td>
+</tr>
+<tr>
+<td>Binding / mutation</td>
+<td><code>iter = fruit</code> binds a name. <code>fruit.next = ...</code> changes the state of the node already reached through <code>fruit</code>.</td>
+</tr>
+<tr>
+<td>Initializer / method</td>
+<td><code>__init__</code> is the method that sets up a new instance. A method such as this receives the instance as <code>self</code>.</td>
+</tr>
+<tr>
+<td>Identifier / literal</td>
+<td><code>fruit</code> is a name to resolve. <code>&quot;apple&quot;</code> is source notation for a particular string value; Python does not look up a variable named apple.</td>
+</tr>
+<tr>
+<td>Parameter / argument</td>
+<td><code>x</code> is the parameter written in <code>def f(x):</code>. The <code>0</code> supplied to <code>f(0)</code> is an argument.</td>
+</tr>
+<tr>
+<td>Callable / return value</td>
+<td>A function object can be called. Its return value is what the call produces; here <code>f</code> is callable and <code>7</code> is its return value.</td>
+</tr>
+<tr>
+<td>REPL / traceback</td>
+<td>The interactive read–evaluate–print loop displays expression results. A traceback identifies a failed operation and ends with its exception type and message.</td>
+</tr>
+<tr>
+<td>Fixed width / terminator / length</td>
+<td>Reserve the same space every time, mark the end with a sentinel, or store the extent. The three trade-offs are illustrated in §4.</td>
+</tr>
+<tr>
+<td>Detached HEAD</td>
+<td>Git has checked out a commit directly. The matching historical revision helps interpret what the editor is showing.</td>
+</tr>
+</tbody></table>
+</section><section id="s-13" class="passage"><h2 class="source-heading">Sources</h2>
+<p><strong>Primary lesson evidence:</strong> <a href="https://www.youtube.com/watch?v=abrPTt833-c&amp;t=2s">CSCS1240F26 15, JoesTA</a>, saved timestamped captions and original desktop captures. Time ranges identify where to review the spoken reasoning. The appendix identifies the editor and terminal capture targets. No earlier study guide is a lesson source.</p>
+<p><strong>Supplemental references:</strong> These clarify Python behavior; they do not establish what the class ran.</p>
+<p>[1] <a href="https://docs.python.org/3/reference/datamodel.html">https://docs.python.org/3/reference/datamodel.html</a></p>
+<p>[2] <a href="https://docs.python.org/3/c-api/memory.html">https://docs.python.org/3/c-api/memory.html</a></p>
+<p>[3] <a href="https://docs.python.org/3/reference/executionmodel.html">https://docs.python.org/3/reference/executionmodel.html</a></p>
+</section><section id="s-14" class="passage"><h2 class="source-heading">Appendix A · Historical screen code and run record</h2>
+<p>These are classroom artifacts, not the guide’s annotated code. In the numbered listings, the gutter and <strong><code>│</code></strong> separator are <strong>not Python to type</strong>. Blank numbered lines were visible in the editor. Indentation is represented with spaces; a still image does not distinguish a tab from equivalent spaces. The PowerShell and Python prompts in the terminal record are not file contents.</p>
+</section><section id="s-15" class="passage"><h3 class="source-heading">A1 · <strong><code>src/item.py</code></strong> — the constructor revision</h3>
+<p><strong>Observed, 35:00</strong>, left pane of Sublime Text. Lines 2–4 set class attributes. Line 6 adds an initializer with an optional payload; line 7 assigns it on the instance receiving this call. No append, automatic reciprocal link, or iterator method appears in this version.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 │ class Item:
+ 2 │     object = None
+ 3 │     next = None
+ 4 │     prev = None
+ 5 │
+ 6 │     def __init__(self, obj = None):
+ 7 │         self.object = obj
+ 8 │</code></pre></div>
+</section><section id="s-16" class="passage"><h3 class="source-heading">A2 · <strong><code>test/fruit.py</code></strong> — the matching driver</h3>
+<p><strong>Observed, 35:00</strong>, right pane. Lines 3–10 assemble the list; the <strong><code>#</code></strong> at the start of lines 7 and 10 matters. The constructor now supplies banana and peach, so those older payload assignments do not run. Lines 12–22 use an ordinary name to walk forward and back. The five-line independent output in §5 belongs to this logic, not to the modified buffer in A3.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 │ from item import Item
+ 2 │
+ 3 │ fruit = Item( )
+ 4 │ fruit.object = &quot;apple&quot;
+ 5 │ fruit.next = Item( &quot;banana&quot; )
+ 6 │ fruit.next.prev = fruit
+ 7 │ #fruit.next.object = &quot;banana&quot;
+ 8 │ fruit.next.next = Item( obj = &quot;peach&quot; )
+ 9 │ fruit.next.next.prev = fruit.next
+10 │ #fruit.next.next.object = &quot;peach&quot;
+11 │
+12 │ iter = fruit
+13 │ print( iter.object )
+14 │ iter = iter.next
+15 │ print( iter.object )
+16 │ iter = iter.next
+17 │ print( iter.object )
+18 │
+19 │ iter = iter.prev
+20 │ print( iter.object )
+21 │ iter = iter.prev
+22 │ print( iter.object )
+23 │</code></pre></div>
+</section><section id="s-17" class="passage"><h3 class="source-heading">A3 · <strong><code>test/fruit.py</code></strong> becomes a scratchpad</h3>
+<p>The modified editor buffer is not the REPL. At 49:00, line 3 shows <strong><code>def f(x):</code></strong> and line 4 shows an indented <strong><code>return</code></strong>, with the caret and completion menu visible. At 49:20 the return has the value <strong><code>7</code></strong>, but line 6 shows just <strong><code>num =</code></strong> awaiting a right-hand side. A suggestion in a completion menu is not inserted code. The next two views support the following distinction:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>49:45 · edited prefix
+ 1 │ from item import Item
+ 2 │
+ 3 │ def f(x):
+ 4 │     return 7
+ 5 │
+ 6 │ num = f()
+ 7 │
+ 8 │ fruit = Item( )
+
+49:55 · alternative on the same editor line
+ 6 │ num = f</code></pre></div>
+<p>In the 49:55 view, lines 8–24 reproduce the readable run of A2 lines 3–19, shifted down five rows: the apple assignment is now on line 9, the traversal begins on line 17, and the partly visible line 24 moves backward. The remaining tail is off-screen; A2 supplies the earlier version, not proof of those unseen lines. No editor capture establishes <strong><code>num = f(0)</code></strong> here: that spelling is confirmed in the separate REPL. With line 6 as <strong><code>num = f()</code></strong>, running the file from the start would fail <strong>before line 8</strong>. With <strong><code>num = f</code></strong>, execution could proceed. These are predictions about those editor states. Neither a save nor a run of either modified file is established by these stills.</p>
+</section><section id="s-18" class="passage"><h3 class="source-heading">A4 · PowerShell into the interactive interpreter</h3>
+<p><strong>Observed terminal state</strong>, 50:15–56:00 (overlapping REPL views). The shell still shows the constructor checkout, including <strong><code>M       script/path.ps1</code></strong>; that status denotes a modified path, not a command to run. At 50:15 the gray <strong><code> .\test\fruit.py</code></strong> after the caret is a shell suggestion, not an executed filename. The following prompt confirms a bare <strong><code>py</code></strong> launch. Inside the interpreter the instructor defines the function again. This text identifies which expression caused the traceback and which later call succeeded.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>PS C:\CSCS1240F26\Item&gt; py
+&gt;&gt;&gt; def f(x):
+...     return 7
+...
+&gt;&gt;&gt; num = f(0)
+&gt;&gt;&gt; num
+7
+&gt;&gt;&gt; num = f()
+Traceback (most recent call last):
+  File &quot;&lt;python-input-3&gt;&quot;, line 1, in &lt;module&gt;
+    num = f()
+TypeError: f() missing 1 required positional argument: &#39;x&#39;
+&gt;&gt;&gt; num = f
+&gt;&gt;&gt; num(0)
+7</code></pre></div>
+<p>The banner reads Python 3.14.7 on 64-bit Windows. The error did not end the session. By 55:28, bare <strong><code>num</code></strong> displays the function named <strong><code>f</code></strong>. The pointer partly overlaps the last address digit; it appears to be <strong><code>0</code></strong>. This is a reading of one run, not an expected address.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>&gt;&gt;&gt; num
+&lt;function f at 0x000001DC74268250&gt;</code></pre></div>
+</section><section id="s-19" class="passage"><h2 class="source-heading">Micro-Learning Insights · detachable recall sheet</h2>
+<ul>
+<li><strong>Ask “an address of what?”</strong> At 46:00, “an address” alone is not enough to predict the next line. <strong><code>fruit.next</code></strong> reaches an <strong><code>Item</code></strong> carrying banana; <strong><code>fruit.next.object</code></strong> reaches the string. Only the former has this node’s <strong><code>prev</code></strong> link.</li>
+<li><strong>Freeze the program one line earlier.</strong> Around 29:00, the learner’s answer depends on whether line 4 has run. Before <strong><code>fruit.object = &quot;apple&quot;</code></strong>, the payload is <strong><code>None</code></strong>; after the assignment it is <strong><code>&quot;apple&quot;</code></strong>. The node is the same in both snapshots.</li>
+<li><strong>Read the arrows in both directions.</strong> Say “apple points to banana” and then “banana points back to apple.” The second sentence requires its own assignment. It is not a restatement of the first.</li>
+<li><strong>Keep a landing place.</strong> The reason for <strong><code>iter = fruit</code></strong> at line 12 is practical: you can walk away from apple without losing the name that still takes you straight back there. A second reference buys another starting point, not another copy.</li>
+<li><strong>Look at the indentation before describing the storage.</strong> <strong><code>next = None</code></strong> is in the class body; <strong><code>self.object = obj</code></strong> is in the initializer. The first is a shared default for lookup; the second establishes an attribute on this node.</li>
+<li><strong>Test a counting rule on a small alphabet.</strong> Write the A row, B row and C row before scaling up. Six pairs account for only two rows; nine account for all three. Decide separately whether <strong><code>AA</code></strong> is legal.</li>
+<li><strong>Ask the decoder’s question.</strong> If all you know is where the first character starts, what tells you to stop? “Read five,” “stop at a marker,” and “read the stored length” describe different representations with different costs.</li>
+<li><strong>Read the parentheses last.</strong> <strong><code>num = f</code></strong> keeps the callable. <strong><code>num = f(0)</code></strong> keeps the result. The same distinction tells you whether <strong><code>Item(f)</code></strong> can hold behavior for later use or <strong><code>Item(f(0))</code></strong> already holds an integer.</li>
+<li><strong>Identify the source of a displayed value.</strong> In the driver, <strong><code>print</code></strong> writes each fruit. In the prompt, a bare expression displays <strong><code>7</code></strong> even though <strong><code>f</code></strong> never prints anything. A visible number is not proof the function contained a print statement.</li>
+<li><strong>Separate an editor prediction from a run.</strong> The changed line in <strong><code>fruit.py</code></strong> poses the question; the later <strong><code>&gt;&gt;&gt;</code></strong> prompt is where the class actually tests it. Match a traceback with its prompt, not with whichever buffer is visible behind the terminal.</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

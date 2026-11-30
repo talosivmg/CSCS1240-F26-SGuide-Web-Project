@@ -1,0 +1,1078 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 22 · Doubly Linked List Extraction and Import Guards · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 22</div><header class="reader-head"><span class="eyebrow">Session 22 · Supplemental</span><h1>Doubly Linked List Extraction and Import Guards</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20md/Session_22_Doubly_Linked_List_Extraction_and_Import_Guards_Supplemental.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/supplemental%20pdf/Session_22_Doubly_Linked_List_Extraction_and_Import_Guards_Supplemental.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> <a href="session-022-comprehensive.html">Read comprehensive edition</a></div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">Doubly linked lists in Python</option><option value="s-2">What survives an extraction?</option><option value="s-3">Find an endpoint and add fruit</option><option value="s-4">Insert beside a known receiver</option><option value="s-5">Read the extraction method in execution order</option><option value="s-6">Trace the exact writes</option><option value="s-7">Build and display the classroom fruit chain</option><option value="s-8">Keep the detached node and the remainder</option><option value="s-9">Test the fifth of ten and the empty boundary</option><option value="s-10">Debug a believable but broken chain</option><option value="s-11">Decide which file may print</option><option value="s-12">Diagnose the failed import at line 1</option><option value="s-13">Syntax reference · objects and links</option><option value="s-14">Syntax reference · control flow and diagnostics</option><option value="s-15">Test your understanding</option><option value="s-16">Answer key</option><option value="s-17">Technical references</option></select><p>Source edition<br><b>Supplemental</b></p><a href="../search.html?session=22">Search session 22</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">Doubly linked lists in Python</h1>
+<p><strong>CSCS1240F26 · Session 22 · Compressed technical companion v1.2</strong></p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">What survives an extraction?</h2>
+<p>Keep a reference to the node you want to remove. Call <code>remaining = selected.extract()</code>. After the call, <code>selected</code> still holds its original fruit, with both links cleared. <code>remaining</code> gives you a way into the surviving chain. This return convention is the detail that makes the fruit driver work.</p>
+<table>
+<thead>
+<tr>
+<th>Receiver before the call</th>
+<th>Raw previous</th>
+<th>Raw next</th>
+<th>What the caller gets back</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Empty node or populated singleton</td>
+<td><code>None</code></td>
+<td><code>None</code></td>
+<td>A fresh empty <code>Item()</code> in either case</td>
+</tr>
+<tr>
+<td>Head</td>
+<td><code>None</code></td>
+<td>Successor</td>
+<td>Successor, now the head</td>
+</tr>
+<tr>
+<td>Tail</td>
+<td>Predecessor</td>
+<td><code>None</code></td>
+<td>Predecessor, now the tail</td>
+</tr>
+<tr>
+<td>Interior</td>
+<td>Predecessor</td>
+<td>Successor</td>
+<td>Predecessor, which can reach both surviving segments</td>
+</tr>
+</tbody></table>
+<p>A node with two neighbors proves there are at least three nodes. One neighbor proves there are at least two. With neither neighbor, inspect <code>_object</code> to distinguish an empty representative from a populated singleton. This class reserves <code>None</code> as its empty payload. A conventional design might keep a separate list owner and node type. Here any connected <code>Item</code> can serve as the list handle. A singly linked node offers one direction of travel. This doubly linked node records both.</p>
+<p><strong>Class file for practice.</strong> Copy the six class blocks in reading order into <code>src/item.py</code> with their displayed indentation. The first starts the class. Subsequent blocks continue it. Together they reproduce the executable statements of the source Markdown&#39;s assembled <code>a5c546d</code> class (lines 1–111). All instructional comments are added here. Use the separate driver and launch commands later in this guide.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>class Item:                        # Define the node type; each Item can serve as a list
+                                   # handle.
+    _object = None                 # Default payload for a node with no data.
+    _next = None                   # Default forward link; no successor yet.
+    _prev = None                   # Default backward link; no predecessor yet.
+
+    def __init__(self, obj = None):  # A call such as Item(&quot;apple&quot;) supplies obj =
+                                     # &quot;apple&quot;.
+                                     # Omitting obj supplies None; Python passes the new
+                                     # node as self.
+        self._object = obj         # Store the payload on this instance; leave both link
+                                   # defaults available.
+
+    def object(self):              # Expose the stored value to a caller such as
+                                   # display().
+        return self._object        # Return &quot;apple&quot; for the apple node; this method
+                                   # prints nothing.
+
+    def next(self):                # Take at most one forward step from this receiver.
+        if self._next != None:     # Test the raw link; peach has no successor in the
+                                   # fruit chain.
+            return self._next      # For apple, hand back the banana node.
+        return self                # At peach, hand back peach itself so the caller can
+                                   # detect the tail.
+
+    def prev(self):                # Take at most one backward step.
+        if self._prev != None:     # A populated predecessor permits a move.
+            return self._prev      # For apple after prepending acai, return the acai
+                                   # node.
+        return self                # At acai, return acai itself.</code></pre></div>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>Item()</code> constructs an object even when its payload is <code>None</code>. <code>__new__</code> creates the instance and <code>__init__</code> initializes it.</li>
+<li><code>node.next()</code> and <code>node.prev()</code> return the receiver at an endpoint. Use raw links to ask whether a neighbor exists.</li>
+<li><code>del selected</code> would remove a name. It would perform none of the reciprocal-link repairs required by extraction.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">Find an endpoint and add fruit</h2>
+<p><code>append</code> and <code>prepend</code> accept a receiver anywhere in the chain. They fill an empty representative in place. Once it holds data, insertion at an end requires reaching that end first. The driver appends from apple and later prepends from peach.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def append(self, obj):         # Add obj at the far end, even when self is near the
+                                   # head.
+        if self._object == None:   # Is this node the empty representative?
+            self._object = obj     # Fill its existing payload slot in place.
+            newItem = self         # Keep the original node as the insertion result.
+        else:                      # A populated receiver needs another node.
+            last = self.last()     # Walk from self to the tail; before peach is added,
+                                   # that is banana.
+
+            newItem = Item(obj)    # Build a new node to hold obj, for example &quot;peach&quot;.
+            newItem._prev = last   # Point peach backward to banana.
+            last._next = newItem   # Point banana forward to peach, completing the pair.
+        return newItem             # Return the inserted node on either path.
+
+    def prepend(self, obj):        # Add obj at the front, even when called on peach.
+        if self._object == None:   # An empty representative can be filled directly.
+            self._object = obj     # Write obj into that same node.
+            newItem = self         # Keep its identity as the result.
+        else:                      # A populated chain needs a new head.
+            first = self.first()   # Walk backward from peach to the current head, apple.
+            newItem = Item(obj)    # Create the acai node with no neighbors of its own
+                                   # yet.
+            newItem._next = first  # Set acai&#39;s forward link to apple.
+            first._prev = newItem  # Set apple&#39;s backward link to acai; acai&#39;s backward
+                                   # link stays absent.
+        return newItem             # Hand acai to the caller; ignoring it still leaves
+                                   # the links changed.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def last(self):                # Find the tail from any connected node.
+        iter = self                # Copy the receiver reference into a local cursor; no
+                                   # node is copied.
+        while True:                # Repeat until the raw forward link is absent.
+            if iter._next == None:  # At peach, there is no further forward step.
+                break              # Leave the loop with the cursor still on peach.
+            iter = iter._next      # Otherwise rebind the cursor to its successor, e.g.
+                                   # apple to banana.
+        return iter                # Return the endpoint node.
+
+    def first(self):               # Find the head by following the opposite direction.
+        iter = self                # Start this cursor at the receiver, which may be
+                                   # peach.
+        while True:                # Repeat the backward walk until an endpoint check
+                                   # succeeds.
+            if iter._prev == None:  # At acai, the raw predecessor is absent.
+                break              # Leave the cursor on acai for the return.
+            iter = iter._prev      # Follow one backward link, e.g. peach to mango.
+        return iter                # Return the first node; the caller&#39;s original handle
+                                   # stays put.</code></pre></div>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>return newItem</code> gives the caller the inserted node. An unassigned call still changes the list.</li>
+<li><code>iter = iter._next</code> moves only the local cursor. A caller that wants its own handle moved must assign the returned reference.</li>
+<li><code>while True</code> with <code>break</code> leaves the endpoint available to the following <code>return</code>.</li>
+</ul>
+</section><section id="s-4" class="passage"><h2 class="source-heading">Insert beside a known receiver</h2>
+<p>Compare the two roles of <code>banana</code> when mango is inserted before peach. Its reference must be saved on mango, and its forward link must be redirected to mango. Overwriting peach&#39;s backward link too early would lose the route to banana used by the historical code.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def insertAfter(self, obj):    # Insert immediately after self; obj is the new
+                                   # payload.
+        if self._object == None:   # Test whether the receiver has any data yet.
+            self._object = obj     # Fill the empty receiver.
+            newItem = self         # Retain that receiver for the return.
+        else:                      # A populated receiver needs a separate node.
+            newItem = Item(obj)    # Create it before changing any existing link.
+            if self._next != None:  # Is there an old successor to preserve?
+                newItem._prev = self  # Give the new node a backward link to the
+                                      # receiver.
+                newItem._next = self._next  # Save the old successor in the new node&#39;s
+                                            # forward field.
+                self._next._prev = newItem  # Follow self&#39;s old forward link; redirect
+                                            # that neighbor back to newItem.
+                self._next = newItem  # Only now redirect self forward to newItem.
+            else:                  # At the tail, the new node has no old successor to
+                                   # join.
+                newItem._prev = self  # Link the new tail back to the receiver.
+                self._next = newItem  # Link the receiver forward to the new tail.
+        return newItem             # Return the filled or inserted node.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def insertBefore(self, obj):   # Insert beside the receiver, e.g. immediately before
+                                   # peach.
+        if self._object == None:   # Check the empty-payload convention first.
+            self._object = obj     # Fill the receiver without allocating a second node.
+            newItem = self         # Keep the filled receiver as the result.
+        else:                      # A populated receiver gets a new neighbor.
+            newItem = Item(obj)    # Create mango while peach still knows its old
+                                   # predecessor.
+            if self._prev != None:  # Peach has banana before it, so enter this branch.
+                newItem._next = self  # Give mango a forward link to peach.
+                newItem._prev = self._prev  # Give mango a backward link to banana.
+                self._prev._next = newItem  # Follow peach back to banana; change
+                                            # banana&#39;s forward field to mango.
+                self._prev = newItem  # Now change peach&#39;s backward field to mango.
+            else:                  # At a head there is no former predecessor to repair.
+                newItem._next = self  # Point the new head forward to the receiver.
+                self._prev = newItem  # Point the receiver backward to the new head.
+        return newItem             # Return the inserted node; peach remains the driver&#39;s
+                                   # handle.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Interior insertion before peach</th>
+<th>Banana&#39;s forward field</th>
+<th>Mango&#39;s previous / next</th>
+<th>Peach&#39;s previous field</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mango allocated</td>
+<td>peach</td>
+<td>absent / absent</td>
+<td>banana</td>
+</tr>
+<tr>
+<td><code>newItem._next = self</code></td>
+<td>peach</td>
+<td>absent / peach</td>
+<td>banana</td>
+</tr>
+<tr>
+<td><code>newItem._prev = self._prev</code></td>
+<td>peach</td>
+<td>banana / peach</td>
+<td>banana</td>
+</tr>
+<tr>
+<td><code>self._prev._next = newItem</code></td>
+<td>mango</td>
+<td>banana / peach</td>
+<td>banana</td>
+</tr>
+<tr>
+<td><code>self._prev = newItem</code></td>
+<td>mango</td>
+<td>banana / peach</td>
+<td>mango</td>
+</tr>
+</tbody></table>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>insertBefore</code> and <code>insertAfter</code> work relative to the receiver. <code>prepend</code> and <code>append</code> identify an endpoint first.</li>
+<li>A new head or tail has only one neighbor. Inserting between two nodes requires repairing both old neighbors.</li>
+<li>These routines return a node even when they fill the existing empty representative.</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">Read the extraction method in execution order</h2>
+<p>This is the last class block. Use the indentation to find the next statement that actually runs. In source line 96, <code>rest = Item( )</code> skips all three neighbor-repair branches and resumes at line 109. Clearing the links is redundant on that path and essential on others. The payload is never assigned here.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>    def extract(self):             # Detach the node supplied as self; the caller may
+                                   # keep using it.
+        rest = None                # Reserve a local name for the surviving chain&#39;s entry
+                                   # point.
+        if self._prev == None and self._next == None:  # Test the predecessor first. If
+                                                       # it exists, Python skips the next
+                                                       # test.
+                                                       # Only two absent links enter the
+                                                       # first suite.
+            rest = Item( )         # Allocate a distinct empty remainder; next execute
+                                   # line 109.
+        else:                      # At least one neighbor exists.
+            if self._prev == None:  # With no predecessor, the surviving successor must
+                                    # exist.
+                self._next._prev = None  # Follow self forward; clear the successor&#39;s
+                                         # backward field.
+                rest = self._next  # Save that successor before clearing the receiver&#39;s
+                                   # forward link.
+            else:                  # A predecessor exists, so self is a tail or an
+                                   # interior node.
+                if self._next == None:  # No successor selects the tail branch.
+                    self._prev._next = None  # Clear the predecessor&#39;s forward field; it
+                                             # becomes the tail.
+                    rest = self._prev  # Save that predecessor as the remainder handle.
+                else:              # Both neighbors exist; take the interior branch.
+                    self._prev._next = self._next  # Read node 6 on the right, then write
+                                                   # node 4&#39;s forward field.
+                                                   # Node 6 still points backward to 5 at
+                                                   # this instant.
+                    self._next._prev = self._prev  # Read node 4 on the right, then write
+                                                   # node 6&#39;s backward field.
+                    rest = self._prev  # Save node 4 as the entry to the surviving chain.
+        self._prev = None          # Clear the receiver&#39;s backward link on every path.
+        self._next = None          # Clear its forward link too; its payload survives.
+        return rest                # Return the saved Item to the caller; display is a
+                                   # separate action.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Initial shape</th>
+<th>L95 · both absent</th>
+<th>L98 · previous absent</th>
+<th>L102 · next absent</th>
+<th>Branch result before cleanup</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Isolated</td>
+<td>True</td>
+<td>skipped</td>
+<td>skipped</td>
+<td>L96 creates empty object</td>
+</tr>
+<tr>
+<td>Head</td>
+<td>False</td>
+<td>True</td>
+<td>skipped</td>
+<td>L100 saves successor</td>
+</tr>
+<tr>
+<td>Tail</td>
+<td>False; right operand skipped</td>
+<td>False</td>
+<td>True</td>
+<td>L104 saves predecessor</td>
+</tr>
+<tr>
+<td>Interior</td>
+<td>False; right operand skipped</td>
+<td>False</td>
+<td>False</td>
+<td>L108 saves predecessor</td>
+</tr>
+</tbody></table>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>node.extract()</code> binds <code>self</code> to the selected node. To extract the first node from a second-node handle, call <code>second.first().extract()</code>. Keep the first-node reference separately if you need it.</li>
+<li><code>rest = None</code> initializes a local variable. Every completed branch replaces it with an <code>Item</code>.</li>
+<li><code>self._next._prev</code> is a field on the successor. Its old value can refer to <code>self</code> while its owner is a different object.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">Trace the exact writes</h2>
+<p><strong>Classroom thought experiment.</strong> Remove node 5 from ten linked nodes. Read the right side of each assignment first. On line 106 it gives you 6. Then follow <code>self._prev</code> to 4 and write 4&#39;s <code>_next</code>. Node 5&#39;s original links still exist for line 107. A single forward traversal can already look right after line 106 while a backward traversal still finds 5.</p>
+<table>
+<thead>
+<tr>
+<th>Executed operation</th>
+<th>4.next</th>
+<th>6.prev</th>
+<th>5.prev / 5.next</th>
+<th>Local rest or result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start, after L94</td>
+<td>5</td>
+<td>5</td>
+<td>4 / 6</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>L106 · write predecessor&#39;s forward field</td>
+<td>6</td>
+<td>5</td>
+<td>4 / 6</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>L107 · write successor&#39;s backward field</td>
+<td>6</td>
+<td>4</td>
+<td>4 / 6</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>L108 · save predecessor</td>
+<td>6</td>
+<td>4</td>
+<td>4 / 6</td>
+<td>node 4</td>
+</tr>
+<tr>
+<td>L109 · clear receiver&#39;s previous</td>
+<td>6</td>
+<td>4</td>
+<td>absent / 6</td>
+<td>node 4</td>
+</tr>
+<tr>
+<td>L110 · clear receiver&#39;s next</td>
+<td>6</td>
+<td>4</td>
+<td>absent / absent</td>
+<td>node 4</td>
+</tr>
+<tr>
+<td>L111 · return</td>
+<td>6</td>
+<td>4</td>
+<td>absent / absent</td>
+<td>caller receives 4</td>
+</tr>
+</tbody></table>
+<p>The surviving order is <code>1, 2, 3, 4, 6, 7, 8, 9, 10</code>. From the returned 4 you can go backward to 1 or forward to 10. There is no search for node 5 inside <code>extract()</code>. The caller located it before the method began.</p>
+<p><strong>Endpoint traces.</strong> Each column is a fresh two-node teaching fixture, <code>A ↔ B</code>. A dash denotes an absent link. Follow the columns separately. The single survivor keeps its payload.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Remove head A</th>
+<th>Remove tail B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Before</td>
+<td>A.next = B, B.prev = A</td>
+<td>A.next = B, B.prev = A</td>
+</tr>
+<tr>
+<td>Repair neighbor</td>
+<td>L99 B.prev becomes absent; A.next still B</td>
+<td>L103 A.next becomes absent; B.prev still A</td>
+</tr>
+<tr>
+<td>Save handle</td>
+<td>L100 rest = B</td>
+<td>L104 rest = A</td>
+</tr>
+<tr>
+<td>Clear self._prev</td>
+<td>L109 A.prev stays absent</td>
+<td>L109 B.prev becomes absent</td>
+</tr>
+<tr>
+<td>Clear self._next</td>
+<td>L110 A.next becomes absent</td>
+<td>L110 B.next stays absent</td>
+</tr>
+<tr>
+<td>Return</td>
+<td>L111 yields B; A is isolated</td>
+<td>L111 yields A; B is isolated</td>
+</tr>
+</tbody></table>
+<p><strong>Isolated receiver.</strong> L94 initializes <code>rest</code>. L95 reads two absent links. L96 creates a second, empty node. L109 and L110 each write <code>None</code> to an already absent field. L111 returns the second node. This sequence is identical for an empty receiver and for the only apple in a chain.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li>Hand-trace three identities first: receiver, predecessor, successor. Say whose field changes on every write.</li>
+<li>Repair the neighbors, save a surviving handle, then clear the receiver. Rebinding the local name <code>self</code> cannot repair a field owned by another node.</li>
+<li>The surviving handle is allowed to be a tail or interior node. Call <code>first()</code> if the next operation requires the head.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">Build and display the classroom fruit chain</h2>
+<p><strong>Driver file for practice.</strong> Put this block and the two blocks on the next topic into <code>test/fruit.py</code>, in order. The first two reproduce the source&#39;s recovered driver through line 30. The third is a labeled practice continuation. The class file must be importable as <code>item</code>. In the historical driver <code>list</code> and <code>iter</code> are ordinary local names that shadow Python built-ins. No iterator protocol is used.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item            # Locate module item, execute it on initial load, then
+                                 # bind its Item here.
+
+def display(list):               # Accept a handle at any position; list is a parameter
+                                 # in this function.
+    iter = list.first()          # Find the head; iter now refers to acai on the first
+                                 # call.
+    print(&quot;-----&quot;)               # Print the separator before the payloads.
+    while True:                  # Keep visiting nodes until the tail&#39;s self-return
+                                 # signals completion.
+        print(iter.object())     # Read the current node&#39;s payload first; print that
+                                 # value on its own line.
+        if iter.next() == iter:  # Call next() on the cursor. At peach it returns peach
+                                 # itself.
+                                 # The historical == comparison works by identity for
+                                 # this Item class.
+            break                # Exit here, after printing peach once.
+        iter = iter.next()       # Otherwise move to the returned neighbor; first move is
+                                 # acai to apple.
+
+fruit = Item(&quot;apple&quot;)            # Create apple; fruit holds this node.
+fruit.append(&quot;banana&quot;)           # Append banana; discard the returned banana handle.
+fruit.append(&quot;peach&quot;)            # Append peach; fruit still refers to apple.
+fruit = fruit.last()             # Find peach, then rebind fruit to it; this assignment
+                                 # changes no links.
+fruit.insertBefore(&quot;mango&quot;)      # Insert mango between banana and peach; discard the
+                                 # returned mango.
+fruit.prepend(&quot;acai&quot;)            # Prepend acai from peach; discard the returned acai.
+print(&quot;\nFruit:&quot;)                # Print a blank line followed by Fruit:.
+display(fruit)                   # Print the chain starting at acai; fruit still
+                                 # identifies peach.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Executed call or assignment</th>
+<th>Driver&#39;s fruit handle afterward</th>
+<th>Chain from first to last</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Item(&quot;apple&quot;)</code></td>
+<td>apple</td>
+<td>apple</td>
+</tr>
+<tr>
+<td><code>append(&quot;banana&quot;)</code></td>
+<td>apple</td>
+<td>apple, banana</td>
+</tr>
+<tr>
+<td><code>append(&quot;peach&quot;)</code></td>
+<td>apple</td>
+<td>apple, banana, peach</td>
+</tr>
+<tr>
+<td><code>fruit = fruit.last()</code></td>
+<td>peach</td>
+<td>apple, banana, peach</td>
+</tr>
+<tr>
+<td><code>insertBefore(&quot;mango&quot;)</code></td>
+<td>peach</td>
+<td>apple, banana, mango, peach</td>
+</tr>
+<tr>
+<td><code>prepend(&quot;acai&quot;)</code></td>
+<td>peach</td>
+<td>acai, apple, banana, mango, peach</td>
+</tr>
+</tbody></table>
+<p><strong>First display, iteration by iteration.</strong> <code>display</code> prints the separator once. Each loop prints its current payload before testing the endpoint. On a successful move the historical code calls <code>next()</code> again to advance.</p>
+<table>
+<thead>
+<tr>
+<th>Current payload printed</th>
+<th>Result of current.next()</th>
+<th>Comparison with current</th>
+<th>Next action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>acai</td>
+<td>apple</td>
+<td>False</td>
+<td>Move to apple</td>
+</tr>
+<tr>
+<td>apple</td>
+<td>banana</td>
+<td>False</td>
+<td>Move to banana</td>
+</tr>
+<tr>
+<td>banana</td>
+<td>mango</td>
+<td>False</td>
+<td>Move to mango</td>
+</tr>
+<tr>
+<td>mango</td>
+<td>peach</td>
+<td>False</td>
+<td>Move to peach</td>
+</tr>
+<tr>
+<td>peach</td>
+<td>peach</td>
+<td>True</td>
+<td>Break; display returns <code>None</code> implicitly</td>
+</tr>
+</tbody></table>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>print(iter.object())</code> calls the accessor first and sends its payload to standard output.</li>
+<li>Testing <code>iter.next() == None</code> here would never recognize the tail. Testing before printing would omit the final fruit.</li>
+<li><code>display(fruit)</code> starts at <code>first()</code>, so a tail handle produces the entire chain.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">Keep the detached node and the remainder</h2>
+<p>The class driver uses two names with different lifetimes. First select the target into <code>iter</code>. Then evaluate <code>iter.extract()</code> and rebind <code>fruit</code> to its result. The call detaches the target before that rebinding. Merely dropping the return value would still perform the mutation.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>iter = fruit.first()    # Save acai as the selected node before changing the chain.
+fruit = iter.extract()  # Detach acai, receive apple, then rebind fruit to apple.
+print(&quot;\nIter:&quot;)        # Print a blank line and the detached-item label.
+display(iter)           # Show acai by itself; its next() now returns itself.
+print(&quot;\nFruit:&quot;)       # Label the next report as the remaining fruit.
+display(fruit)          # Start at apple; print apple, banana, mango, peach.
+
+iter = fruit.last()     # From the survivors, select the tail peach.
+fruit = iter.extract()  # Detach peach; fruit now holds mango, the new tail.
+print(&quot;\nIter:&quot;)        # Print the heading for the detached peach.</code></pre></div>
+<p><strong>Practice continuation for the same file.</strong> Exact driver text beyond line 30 is unavailable. These lines complete the display and select the subsequent nodes to match the reported groups. The last survivor display is a tested extension.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>display(iter)                  # Print the detached peach under the existing Iter: label.
+print(&quot;\nFruit:&quot;)              # Label the survivors after removing peach.
+display(fruit)                 # Start at apple even though fruit refers to mango.
+iter = fruit.first().next()    # first() gives apple; one next() gives banana.
+fruit = iter.extract()         # Detach banana; receive its predecessor apple.
+print(&quot;\nIter:&quot;)               # Start the banana report.
+display(iter)                  # Print banana alone.
+print(&quot;\nFruit:&quot;)              # Label the two remaining nodes.
+display(fruit)                 # Print apple, then mango.
+iter = fruit.first()           # Select apple from the two-node chain.
+fruit = iter.extract()         # Detach apple; receive the last survivor, mango.
+print(&quot;\nIter:&quot;)               # Start the apple report.
+display(iter)                  # Print the isolated apple.
+print(&quot;\nFruit:&quot;)              # Practice-only final survivor heading.
+display(fruit)                 # Print mango; its public next() returns itself.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Returned handle</th>
+<th>Detached Iter: display</th>
+<th>Fruit: display from first()</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>acai · head</td>
+<td>apple</td>
+<td>acai</td>
+<td>apple, banana, mango, peach</td>
+</tr>
+<tr>
+<td>peach · tail</td>
+<td>mango</td>
+<td>peach</td>
+<td>apple, banana, mango</td>
+</tr>
+<tr>
+<td>banana · interior</td>
+<td>apple</td>
+<td>banana</td>
+<td>apple, mango</td>
+</tr>
+<tr>
+<td>apple · head</td>
+<td>mango</td>
+<td>apple</td>
+<td>mango (practice prediction, tested)</td>
+</tr>
+</tbody></table>
+<p>The master reports the five-fruit opening and the detached/survivor groups through detached apple. Each heading begins after a blank line, followed by <code>-----</code> and one fruit per line. The original report&#39;s ending is outside the supplied evidence.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>iter</code> still points to the same object after extraction. Its payload survives even after the old neighbor references have been cleared.</li>
+<li><code>fruit.first().next()</code> calls <code>first</code> on the survivor handle and <code>next</code> on the apple it returns.</li>
+<li><code>display</code> prints values and falls through to <code>None</code>. <code>extract</code> returns an object and produces no output.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">Test the fifth of ten and the empty boundary</h2>
+<p><strong>Supplemental program.</strong> Save this block as <code>test/check_links.py</code>. Run it with the same class and search path as the fruit driver. The numbers label nodes in the instructor&#39;s thought experiment. The checks distinguish a correct return, a correct forward link, a correct reverse link, and isolation of the receiver. A failed <code>assert</code> stops an ordinary run at the first false condition.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item          # Load the class for a fresh test chain.
+
+head = Item(1)                 # Keep a handle on the starting node.
+tail = head                    # The tail is initially that same node.
+for value in range(2, 11):     # Visit 2 through 10; 11 is excluded.
+    tail = tail.insertAfter(value)  # Link after the old tail; retain the new tail.
+selected = head                # Begin the search for node 5 at node 1.
+for step in range(4):          # Four forward moves reach position 5.
+    selected = selected.next() # Rebind to nodes 2, 3, 4, then 5.
+left = selected.prev()         # Save node 4 before mutation.
+right = selected.next()        # Save node 6 before mutation.
+rest = selected.extract()      # Remove 5; return an entry on the surviving chain.
+assert rest is left            # Identity check: the returned node is exactly 4.
+assert left.next() is right    # Check the 4-to-6 repair.
+assert right.prev() is left    # Check the independent 6-to-4 repair.
+assert selected._prev is None  # Verify the actual raw backward link is absent.
+assert selected._next is None  # Verify the actual raw forward link is absent.
+print(rest.object(), selected.object(), right.object())  # Print 4 5 6.
+
+for payload in (None, &quot;apple&quot;):  # Exercise empty and populated singleton inputs.
+    selected = Item(payload)     # New isolated receiver for each case.
+    rest = selected.extract()    # Both link tests succeed; create empty remainder.
+    assert rest is not selected  # The returned Item is a distinct instance.
+    assert rest.object() is None # That separate object has an empty payload.
+    assert rest._next is None    # The remainder has no forward neighbor.
+    assert rest._prev is None    # It has no backward neighbor either.
+    print(selected.object())     # The original payload prints: None, then apple.</code></pre></div>
+<p><strong>Expected output, independently reproduced</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>4 5 6
+None
+apple</code></pre></div>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>is</code> checks whether two names identify the same node. Matching payloads would be weaker evidence.</li>
+<li>A successful <code>assert</code> is silent. One-sided repair can satisfy the forward assertion and fail the reverse one.</li>
+<li>A fresh fixture for each boundary keeps a previous extraction from changing the starting conditions.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">Debug a believable but broken chain</h2>
+<p><strong>Supplemental fault demonstration.</strong> Save as <code>test/broken_links.py</code>. This script deliberately performs only the first neighbor repair on a three-fruit chain, then fixes the missing reverse link. It also tries the student&#39;s proposed integer link, 17, on a separate node. The caught exception leaves that damaged node untouched by any later checks.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>from item import Item           # Use the same class in an independent process.
+
+apple = Item(&quot;apple&quot;)           # Build three nodes with banana in the middle.
+banana = apple.append(&quot;banana&quot;) # Keep the inserted node for the extraction test.
+mango = banana.append(&quot;mango&quot;)  # Mango&#39;s predecessor is initially banana.
+apple._next = mango             # Only the forward bypass is repaired.
+print(apple.next().object())    # Follow apple to mango; print mango.
+print(mango.prev().object())    # Reverse still reaches banana; print banana.
+mango._prev = apple             # Repair the missing reverse bypass.
+banana._prev = None             # Detach banana on the backward side.
+banana._next = None             # Detach it on the forward side as well.
+print(mango.prev().object())    # Corrected backward traversal now prints apple.
+
+bad = Item(&quot;apple&quot;)             # New isolated test; keep the good chain intact.
+bad._prev = 17                  # Integer violates the neighbor-type invariant.
+try:                            # Attempt extraction so the fault is observable.
+    bad.extract()               # Tail branch tries to write 17&#39;s _next attribute.
+except AttributeError as error:  # Bind the raised exception inside this handler.
+    print(type(error).__name__) # type gives the class; __name__ gives its name.</code></pre></div>
+<p><strong>Expected output, independently reproduced</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>mango
+banana
+apple
+AttributeError</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First incorrect operation or assumption</th>
+<th>Small discriminating check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Forward display skips banana, reverse still visits it</td>
+<td>Only the predecessor&#39;s forward link changed</td>
+<td>Read <code>mango._prev</code> before clearing banana</td>
+</tr>
+<tr>
+<td>Remainder handle is lost</td>
+<td>Saving <code>self._next</code> after clearing it reads <code>None</code></td>
+<td>Trace the value at the save line</td>
+</tr>
+<tr>
+<td>Integer link fails at source L103</td>
+<td><code>self._prev._next = None</code> tries to write an attribute on integer 17</td>
+<td>Check the type of the immediate field owner; later cleanup cannot run</td>
+</tr>
+</tbody></table>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li>A leading underscore marks an internal field by convention. The class declaration supplies no runtime check against assigning 17.</li>
+<li>The historical routine assumes a valid chain. The <code>except</code> handler above belongs to the practice driver.</li>
+<li>Break one relationship at a time, predict which traversal detects it, then rerun the same check after repair.</li>
+</ul>
+</section><section id="s-11" class="passage"><h2 class="source-heading">Decide which file may print</h2>
+<p>A class definition creates the class and its methods. Their bodies run when called. The historical class-only file therefore produced no output on direct execution. Adding <code>a = Item()</code> and <code>print(a)</code> at module level changed both a direct run and an initial import. To keep that test available for direct execution, add the following <strong>module-level footer</strong> after the class in <code>src/item.py</code>. Start the <code>if</code> at the left margin.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>if __name__ == &quot;__main__&quot;:  # Compare Python&#39;s module variable to a string literal.
+    a = Item()              # Only the entry-point module creates this test node.
+    print(a)                # Display its default representation, including its class.</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Saved footer and launch</th>
+<th>Name inside item.py</th>
+<th>First observable result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Class only, direct run</td>
+<td><code>__main__</code></td>
+<td>Quiet completion</td>
+</tr>
+<tr>
+<td>Unguarded pair, direct run</td>
+<td><code>__main__</code></td>
+<td><code>&lt;__main__.Item object at 0x0000017AD9C986E0&gt;</code></td>
+</tr>
+<tr>
+<td>Guarded pair, direct run</td>
+<td><code>__main__</code></td>
+<td><code>&lt;__main__.Item object at 0x000002243E7386E0&gt;</code></td>
+</tr>
+<tr>
+<td>Guarded pair, driver launch</td>
+<td><code>item</code></td>
+<td>Driver&#39;s <code>Fruit:</code> heading after its leading newline</td>
+</tr>
+<tr>
+<td>Unguarded pair, driver launch</td>
+<td><code>item</code></td>
+<td><code>&lt;item.Item object at 0x0000021A514786E0&gt;</code> before <code>Fruit:</code></td>
+</tr>
+</tbody></table>
+<p>These hexadecimal strings are the master’s reported values from separate runs. Predict the module and class prefix when repeating the test. The number can change. In a fresh process the import loads the class module before control returns to the driver. <code>print(a)</code> prints the default representation. <code>print(a.object())</code> would print the empty payload, <code>None</code>.</p>
+<p><strong>Read an edit as a revision.</strong> The master records a temporary <code>print()</code>, the incomplete header <code>if __name__ =</code>, a commented guard with an indented assignment, and an active guard with a flush-left body. A lone <code>print()</code> would emit a newline. The incomplete header cannot parse. A stray top-level indent or an active header without an indented suite can raise <code>IndentationError</code>. These transient edits have no paired successful classroom runs. The final body was reindented. The master records no fresh run after restoration.</p>
+<p><strong>Challenge 2070.</strong> The described submission is an importable class with <code>next</code>, <code>prev</code>, <code>first</code>, <code>last</code>, <code>append</code>, <code>prepend</code>, <code>insertAfter</code> and <code>insertBefore</code>. The grader supplies its own driver. Unrequested standard output can interfere. The instructor placed <code>extract</code> and later empty-list handling outside this challenge&#39;s earlier scope. The oral overview does not establish the complete grading contract.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li><code>__name__</code> is an unquoted variable. <code>&quot;__main__&quot;</code> is the string assigned to the entry-point module&#39;s name.</li>
+<li>Importing the guarded module still defines <code>Item</code>. Both test statements must sit inside the guard.</li>
+<li>Match terminal output to the saved revision and launch command. Previous scrollback can remain visible after an edit.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">Diagnose the failed import at line 1</h2>
+<p>The classroom layout put <code>item.py</code> in <code>src</code> and <code>fruit.py</code> in a sibling <code>test</code> directory. At the repository prompt, <code>py .\test\fruit.py</code> began with <code>from item import Item</code> and failed at line 1. The traceback named <code>C:\CSCS1240F26\Item\test\fruit.py</code> and ended with <code>ModuleNotFoundError: No module named &#39;item&#39;</code>. No fruit was constructed.</p>
+<table>
+<thead>
+<tr>
+<th>Classroom action at the PowerShell prompt</th>
+<th>What the action established</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>py .\src\item.py</code></td>
+<td>The class file could run directly; this did not test import from the driver.</td>
+</tr>
+<tr>
+<td><code>py .\test\fruit.py</code></td>
+<td>Lookup of module <code>item</code> failed before Python could bind <code>Item</code>.</td>
+</tr>
+<tr>
+<td><code>.\script\path.ps1</code> then repeat the driver command</td>
+<td>Same error. The helper&#39;s successful launch did not validate its path.</td>
+</tr>
+<tr>
+<td><code>cat .\script\path.ps1</code></td>
+<td>Its setting ended in <code>C:\CSCS1240F25\Item\src</code>.</td>
+</tr>
+<tr>
+<td>Append <code>C:\CSCS1240F26\Item\src</code> to the shell&#39;s <code>PYTHONPATH</code>, rerun</td>
+<td>Lookup succeeded. The guarded driver began its fruit report.</td>
+</tr>
+</tbody></table>
+<p>Both paths ended in <code>Item\src</code>. The differing component was <code>F25</code> versus <code>F26</code>. The change was observed in the shell&#39;s environment; a saved edit to the helper was not established. Python normally starts a script&#39;s module search with its directory. It can also search directories on <code>PYTHONPATH</code>. Launching from the repository prompt does not recursively add sibling directories. An IDE can supply search paths through its run configuration. Formal packaging was deferred.</p>
+<p><strong>Practice launch.</strong> In a new PowerShell window, start in the practice project root containing <code>src</code> and <code>test</code>. The first command adds the actual local <code>src</code> for this shell&#39;s child Python processes. The next commands run the named files. These use Windows separators.</p>
+<div class="listing"><div class="listing-bar"><span>powershell</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>$env:PYTHONPATH = &quot;$(Resolve-Path .\src);$env:PYTHONPATH&quot;
+py .\src\item.py
+py .\test\fruit.py
+py .\test\check_links.py
+py .\test\broken_links.py</code></pre></div>
+<p><strong>Revision context.</strong> The master identifies <code>8887c71</code> as the earlier empty-list checkout and <code>a5c546d</code> as the assembled extraction version. The historical <code>git checkout master~9</code> selected a revision nine first-parent steps from <code>master</code> and changed the checked-out working tree. Seeing a revision selected establishes which code was available for inspection. A separate invocation supplies execution evidence.</p>
+<p><strong>Key Items to Scan</strong></p>
+<ul>
+<li>Read the failing line, locate the file it needs, compare the full effective path, change one setting, rerun the identical command.</li>
+<li><code>$env:PYTHONPATH</code> belongs to the PowerShell process. Windows separates entries with <code>;</code>. macOS and GNU/Linux use <code>:</code>.</li>
+<li>A lookup failure precedes class use. A syntax failure occurs when Python parses the file. An <code>AttributeError</code> in <code>extract</code> occurs after the class has loaded and a method has been called.</li>
+</ul>
+</section><section id="s-13" class="passage"><h2 class="source-heading">Syntax reference · objects and links</h2>
+<table>
+<thead>
+<tr>
+<th>Syntax or concept</th>
+<th>Definition and purpose</th>
+<th>Lesson example</th>
+<th>Important consequence or distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>class</code></td>
+<td>Define a type and its namespace.</td>
+<td><code>class Item:</code></td>
+<td>Executing the definition makes methods available.</td>
+</tr>
+<tr>
+<td><code>def</code></td>
+<td>Define a callable with parameters and an indented body.</td>
+<td><code>def extract(self):</code></td>
+<td>The body runs on a call.</td>
+</tr>
+<tr>
+<td><code>self</code> and bound method</td>
+<td>Receive the instance on which a method was called.</td>
+<td><code>selected.extract()</code></td>
+<td>For this class, <code>Item.extract(selected)</code> supplies that instance explicitly.</td>
+</tr>
+<tr>
+<td><code>__new__</code></td>
+<td>Construct an instance during a normal class call.</td>
+<td><code>Item(&quot;apple&quot;)</code></td>
+<td>The inherited creation step precedes initialization.</td>
+</tr>
+<tr>
+<td><code>__init__</code></td>
+<td>Initialize the new object.</td>
+<td><code>self._object = obj</code></td>
+<td>Writes the payload on this instance.</td>
+</tr>
+<tr>
+<td>Default parameter</td>
+<td>Supply a value when the argument is omitted.</td>
+<td><code>obj = None</code></td>
+<td><code>Item()</code> creates an empty representative.</td>
+</tr>
+<tr>
+<td><code>None</code></td>
+<td>Singleton value marking absence.</td>
+<td><code>_prev = None</code></td>
+<td>An absent link and an empty <code>Item</code> are different values.</td>
+</tr>
+<tr>
+<td>Payload and links</td>
+<td>Store data and the two neighboring references separately.</td>
+<td><code>_object</code>, <code>_prev</code>, <code>_next</code></td>
+<td>An isolated receiver keeps its payload.</td>
+</tr>
+<tr>
+<td>Class and instance attributes</td>
+<td>Class attributes provide shared defaults; an instance write sets its own field.</td>
+<td><code>_next = None</code> then <code>last._next = newItem</code></td>
+<td>Other nodes retain their prior links or defaults.</td>
+</tr>
+<tr>
+<td>Reference and alias</td>
+<td>A name or field can identify an existing object.</td>
+<td><code>tail = head</code></td>
+<td>An assignment can add a handle without creating a node.</td>
+</tr>
+<tr>
+<td>Rebinding</td>
+<td>Change which object a name identifies.</td>
+<td><code>fruit = fruit.last()</code></td>
+<td>The links survive the handle move.</td>
+</tr>
+<tr>
+<td>Chained attribute write</td>
+<td>Evaluate the right side, then follow the target to the field owner.</td>
+<td><code>self._prev._next = self._next</code></td>
+<td>Node 4 receives node 6 in its forward field.</td>
+</tr>
+<tr>
+<td>Reciprocal-link invariant</td>
+<td>Adjacent nodes agree in opposite directions.</td>
+<td>4.next is 6 and 6.prev is 4</td>
+<td>Forward success alone cannot prove the reverse repair.</td>
+</tr>
+<tr>
+<td><code>object()</code></td>
+<td>Call the classroom payload accessor.</td>
+<td><code>iter.object()</code></td>
+<td>Returns the fruit value for <code>print</code>.</td>
+</tr>
+<tr>
+<td><code>prev()</code> / <code>next()</code></td>
+<td>Take one step, or return the receiver at the corresponding end.</td>
+<td><code>peach.next()</code></td>
+<td>Returns peach even though its raw forward link is absent.</td>
+</tr>
+<tr>
+<td><code>first()</code> / <code>last()</code></td>
+<td>Follow raw links to an endpoint.</td>
+<td><code>fruit.first()</code></td>
+<td>Produces the head from a tail handle.</td>
+</tr>
+<tr>
+<td><code>append</code> / <code>prepend</code></td>
+<td>Insert at an endpoint, returning the inserted node.</td>
+<td><code>fruit.prepend(&quot;acai&quot;)</code></td>
+<td>Can begin at peach and add before apple.</td>
+</tr>
+<tr>
+<td><code>insertBefore</code> / <code>insertAfter</code></td>
+<td>Insert adjacent to the receiver.</td>
+<td><code>fruit.insertBefore(&quot;mango&quot;)</code></td>
+<td>Banana and peach acquire new neighbor references.</td>
+</tr>
+<tr>
+<td><code>extract()</code> and <code>return</code></td>
+<td>Detach the receiver and send a survivor handle back to the caller.</td>
+<td><code>return rest</code></td>
+<td>The result can be a predecessor or a fresh empty node.</td>
+</tr>
+<tr>
+<td><code>del</code></td>
+<td>Remove a binding in the name-deletion case.</td>
+<td><code>del selected</code></td>
+<td>Other references can keep the node alive.</td>
+</tr>
+</tbody></table>
+</section><section id="s-14" class="passage"><h2 class="source-heading">Syntax reference · control flow and diagnostics</h2>
+<table>
+<thead>
+<tr>
+<th>Syntax or concept</th>
+<th>Definition and purpose</th>
+<th>Lesson example</th>
+<th>Important consequence or distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>if</code> / <code>else</code> and indentation</td>
+<td>Select one suite, then resume at the enclosing indentation.</td>
+<td>L96 → L109</td>
+<td>The common cleanup runs on every normal path.</td>
+</tr>
+<tr>
+<td><code>==</code> / <code>!=</code></td>
+<td>Test equality or inequality.</td>
+<td><code>self._next != None</code></td>
+<td>Historical spelling. With this class&#39;s default equality, <code>iter.next() == iter</code> detects the same object.</td>
+</tr>
+<tr>
+<td><code>and</code></td>
+<td>Evaluate the right operand only if the left is truthy.</td>
+<td>Two missing-link tests at L95</td>
+<td>A present predecessor skips the successor test there.</td>
+</tr>
+<tr>
+<td><code>is</code> / <code>is not</code></td>
+<td>Compare object identity or distinctness.</td>
+<td><code>rest is not selected</code></td>
+<td>Two empty nodes can hold identical data and remain distinct.</td>
+</tr>
+<tr>
+<td><code>while True</code></td>
+<td>Repeat a suite until an explicit exit.</td>
+<td><code>display</code> traversal</td>
+<td>Check the endpoint after printing.</td>
+</tr>
+<tr>
+<td><code>break</code></td>
+<td>Exit the innermost loop immediately.</td>
+<td>Tail reached in <code>last()</code></td>
+<td>Execution continues after the loop.</td>
+</tr>
+<tr>
+<td><code>for ... in</code></td>
+<td>Bind the next element on each iteration.</td>
+<td><code>for payload in (None, &quot;apple&quot;)</code></td>
+<td>Each input receives a fresh test node.</td>
+</tr>
+<tr>
+<td>Tuple</td>
+<td>Collect an ordered group of inputs.</td>
+<td><code>(None, &quot;apple&quot;)</code></td>
+<td>The loop first tests empty, then singleton.</td>
+</tr>
+<tr>
+<td><code>range</code></td>
+<td>Supply successive integers with an exclusive stop.</td>
+<td><code>range(2, 11)</code></td>
+<td>Gives 2 through 10; <code>range(4)</code> gives four moves.</td>
+</tr>
+<tr>
+<td><code>assert</code></td>
+<td>Raise <code>AssertionError</code> if a check is false in a normal run.</td>
+<td><code>assert rest is left</code></td>
+<td>Successful checks produce no output; optimization can disable them.</td>
+</tr>
+<tr>
+<td><code>try</code> / <code>except</code></td>
+<td>Attempt a suite and handle a matching raised exception.</td>
+<td><code>except AttributeError</code></td>
+<td>Only the damaged-link fixture catches this error.</td>
+</tr>
+<tr>
+<td><code>as</code> in a handler</td>
+<td>Bind the caught exception to a local name for the handler.</td>
+<td><code>as error</code></td>
+<td>The handler can inspect the actual exception.</td>
+</tr>
+<tr>
+<td><code>type()</code></td>
+<td>Obtain the class of an object.</td>
+<td><code>type(error)</code></td>
+<td>Produces the exception class.</td>
+</tr>
+<tr>
+<td><code>.__name__</code> on a class</td>
+<td>Read its name string.</td>
+<td><code>type(error).__name__</code></td>
+<td>Produces <code>AttributeError</code> for the integer-link fault.</td>
+</tr>
+<tr>
+<td><code>print()</code> and <code>\n</code></td>
+<td>Write values to standard output; newline escape starts a new line.</td>
+<td><code>print(&quot;\nFruit:&quot;)</code></td>
+<td>Adds a blank line before the heading. A multi-argument print separates values by spaces.</td>
+</tr>
+<tr>
+<td><code>from ... import ...</code></td>
+<td>Load a module and bind a selected name.</td>
+<td><code>from item import Item</code></td>
+<td>Top-level module work can print before driver output.</td>
+</tr>
+<tr>
+<td>Module <code>__name__</code></td>
+<td>Identify the module&#39;s execution role.</td>
+<td><code>if __name__ == &quot;__main__&quot;:</code></td>
+<td>Direct launch runs the guarded suite; import under <code>item</code> skips it.</td>
+</tr>
+<tr>
+<td>Traceback / <code>ModuleNotFoundError</code></td>
+<td>Locate the first failing import and report missing module lookup.</td>
+<td><code>fruit.py</code> line 1</td>
+<td>No fruit method has run at that point.</td>
+</tr>
+<tr>
+<td><code>PYTHONPATH</code></td>
+<td>Add module search directories through the process environment.</td>
+<td><code>C:\CSCS1240F26\Item\src</code></td>
+<td>Match the actual directory containing <code>item.py</code>.</td>
+</tr>
+<tr>
+<td><code>master~9</code></td>
+<td>Identify the ninth first-parent ancestor.</td>
+<td><code>git checkout master~9</code></td>
+<td>Selects repository state; does not run Python.</td>
+</tr>
+</tbody></table>
+</section><section id="s-15" class="passage"><h2 class="source-heading">Test your understanding</h2>
+<ol>
+<li>Two nodes each have absent links. What observation distinguishes an empty representative from a populated singleton? What object comes back when you extract either?</li>
+<li>On <code>A ↔ B ↔ C ↔ D ↔ E</code>, remove D. Write the first two neighbor assignments in terms of C and E. Which identifier must the caller keep to inspect the isolated payload?</li>
+<li>After only the first repair in question 2, predict the result of walking forward from C and backward from E. Why could a printed forward list give false confidence?</li>
+<li>The fruit handle is peach. Predict the return of <code>fruit.insertBefore(&quot;mango&quot;)</code>, the value of <code>fruit.object()</code> immediately afterward, and the first value displayed after <code>fruit.prepend(&quot;acai&quot;)</code>.</li>
+<li>Which part of <code>if self._prev == None and self._next == None</code> does Python skip at node 5 of ten? Which line runs immediately after L96 on the singleton path?</li>
+<li>A driver prints <code>&lt;item.Item object at ...&gt;</code> before <code>Fruit:</code>. Which file produced the extra output? Where should the assignment and print be indented?</li>
+<li>The driver fails at line 1 with <code>No module named &#39;item&#39;</code>. The helper ran, and its path ends in <code>Item\src</code>. Which components would you compare before changing the class?</li>
+</ol>
+</section><section id="s-16" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>Read <code>_object</code>. The empty node has <code>None</code> and the singleton holds its payload. Both calls construct and return a distinct, empty <code>Item</code>. Either original receiver still exists.</li>
+<li>Set <code>C._next = E</code>, then <code>E._prev = C</code>. Keep the caller&#39;s reference to D. The return value is C, through which A, B and E remain reachable.</li>
+<li>From C, <code>next()</code> reaches E. From E, <code>prev()</code> still reaches D. Only the reverse traversal exposes the stale field after that first repair.</li>
+<li>Insertion returns mango. The driver discards that result, so <code>fruit.object()</code> still yields <code>&quot;peach&quot;</code>. Display begins at acai because <code>first()</code> walks back to the new head.</li>
+<li>With a predecessor present, Python skips <code>self._next == None</code> in L95. After L96 on the singleton path, execution continues at L109, which clears <code>self._prev</code>.</li>
+<li><code>item.py</code> printed while loading. Put both <code>a = Item()</code> and <code>print(a)</code> inside the module-level main guard. Keep the class outside that guard so the driver can import it.</li>
+<li>Compare the traceback, saved helper text, current environment value, and actual directory containing <code>item.py</code>. In class the stale component was <code>CSCS1240F25</code>. The working value used <code>CSCS1240F26</code>. Repeat the identical driver command to isolate the effect of that single change.</li>
+</ol>
+</section><section id="s-17" class="passage"><h3 class="source-heading">Technical references</h3>
+<ul>
+<li><a href="https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables">Python class and instance variables</a> · Attribute ownership and lookup.</li>
+<li><a href="https://docs.python.org/3/reference/expressions.html#evaluation-order">Python evaluation order</a> · Right-hand values in chained attribute writes.</li>
+<li><a href="https://docs.python.org/3/reference/simple_stmts.html#the-import-statement">Python import statement</a> · Module loading and name binding.</li>
+<li><a href="https://docs.python.org/3/library/__main__.html#idiomatic-usage">Python top-level environment</a> · Direct execution and guarded tests.</li>
+<li><a href="https://docs.python.org/3/library/sys_path_init.html">Initialization of the module search path</a> · Script directory and <code>PYTHONPATH</code>.</li>
+<li><a href="https://git-scm.com/docs/gitrevisions#_specifying_revisions">Git revision notation</a> · First-parent ancestry.</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>

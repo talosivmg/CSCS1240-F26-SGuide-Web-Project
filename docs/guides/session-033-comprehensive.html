@@ -1,0 +1,920 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A searchable Python study library for CSCS1240 at Corning Community College."><meta name="theme-color" content="#f8f9fb"><title>Session 33 · Object ID Bytes and Floating Point Precision · Python Fieldnotes</title><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-wrap"><a class="brand" href="../index.html" aria-label="Fieldnotes overview"><img width="34" height="34" alt="" src="../assets/mark.svg">Fieldnotes</a><nav aria-label="Primary"><a href="../index.html" >Overview</a><a href="../library.html" aria-current="page">Library</a><a href="../lab.html" >Code lab</a></nav><form action="../search.html" class="searchbox " role="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form></div></header><main id="main" tabindex="-1" class="wrap"><div class="crumb"><a href="../library.html">Guide library</a> / Session 33</div><header class="reader-head"><span class="eyebrow">Session 33 · Comprehensive</span><h1>Object ID Bytes and Floating Point Precision</h1><div class="source-links"><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20md/Session_33_Object_ID_Bytes_and_Floating_Point_Precision_Unified_v2.md"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original Markdown</a><a class="source-link" href="https://github.com/talosivmg/CSCS1240-F26-Study-Guides/blob/feb9ca208236f06ef9da52329f71e04a2b3d1610/sessions%20pdf/Session_33_Object_ID_Bytes_and_Floating_Point_Precision_Unified_v2.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m-1-6L10 14M10 5H4v15h15v-6"/></svg>Original PDF</a> </div></header><div class="reader-grid"><aside class="contents"><label for="jump">In this guide</label><select id="jump"><option value="">Jump to a section</option><option value="s-1">From an object ID to the bits of a float</option><option value="s-2">From Base64 to a question about one integer · 0:00:00–0:04:21</option><option value="s-3">Reserve the byte slots; distinguish the object from its ID · 0:04:21–0:08:28</option><option value="s-4">Why 0xff keeps just the last byte · 0:08:28–0:15:00</option><option value="s-5">Keep the next byte, then move it into range · 0:15:00–0:18:59</option><option value="s-6">Start putting the bytes back: why OR rather than AND? (0:19:00–0:24:31)</option><option value="s-7">The student’s objection: what width are we shifting in? (0:24:31–0:31:07)</option><option value="s-8">Reverse all eight placements, then ask what was recovered (0:31:07–0:34:03)</option><option value="s-9">Reading the run: where is 123.45, and what do the eight bytes contain? (0:34:55–0:38:04)</option><option value="s-10">The brace puzzle: compare whole bytes, not printed characters (0:38:04–0:45:26)</option><option value="s-11">Reproduce the display without using an address</option><option value="s-12">Why does an eight-byte number occupy 24 bytes? (0:46:00–0:54:56)</option><option value="s-13">Read the fields of 12.34 without reading process memory (0:54:56–0:59:11)</option><option value="s-14">What the IEEE diagram explains, and what “precision” measures (0:55:33–1:01:38)</option><option value="s-15">Syntax to remember</option><option value="s-16">Knowledge check</option><option value="s-17">Answer key</option><option value="s-18">Library of definitions</option><option value="s-19">Supplemental references</option><option value="s-20">Historical screen-code appendix</option><option value="s-21">The source file before the hand calculation · 0:02:00 and 0:08:00</option><option value="s-22">Hand calculation: first align the ones places · 0:12:00–0:14:14</option><option value="s-23">Hand calculation: the second mask before and after shifting · 0:17:00–0:18:00</option><option value="s-24">Plain-text scratchpad: the mask, vocabulary, and hand-worked OR (0:20:00–0:32:00)</option><option value="s-25">Earlier scratch states: the meaning changes as the rows are edited (0:24:00–0:30:00)</option><option value="s-26">The brace scratchpad · 0:38:46–0:45:00</option><option value="s-27">floatBytes.py : object-size notes, numeric fields and observed run</option><option value="s-28">The reference actually opened: IEEE 754-2019</option><option value="s-29">Micro-Learning Insights</option></select><p>Source edition<br><b>Unified_v2</b></p><a href="../search.html?session=33">Search session 33</a></aside><article class="prose" aria-label="Complete source guide"><section id="s-1" class="passage"><h1 class="source-heading">From an object ID to the bits of a float</h1>
+<p><strong>CSCS1240F26 · Session 33 · Worked teaching companion</strong><br><a href="https://www.youtube.com/watch?v=0GC7x1ONDFw">JoesTA’s recording, November 16, 2026</a> · Unified v2</p>
+<p>The first program starts with <strong>123.45</strong>, takes its object ID apart one byte at a time, and puts that number back together. The second starts with <strong>12.34</strong> and asks which bytes actually encode the number. Keep those questions separate: the first byte of the ID in this run is <code>f0</code>; the first byte of the second float’s little-endian value is <code>ae</code>. Neither byte makes sense until you know <strong>which number it belongs to, which end comes first, and how to interpret its bits</strong>.</p>
+<p><strong>Find the demonstrations:</strong> <a href="https://www.youtube.com/watch?v=0GC7x1ONDFw&amp;t=474s">select a byte with a mask</a> · <a href="https://www.youtube.com/watch?v=0GC7x1ONDFw&amp;t=1140s">reassemble the bytes</a> · <a href="https://www.youtube.com/watch?v=0GC7x1ONDFw&amp;t=2095s">read the first run and its mysterious brace</a> · <a href="https://www.youtube.com/watch?v=0GC7x1ONDFw&amp;t=2774s">separate the float object from its value</a> · <a href="https://www.youtube.com/watch?v=0GC7x1ONDFw&amp;t=3393s">interpret the exponent and precision</a>.</p>
+<p><strong>Evidence.</strong> The title and recording ID match the requested session. The complete published English auto-caption track (1,128 cues) and the readable page transcript both reach the instructor’s sign-off. The video stream is 1:01:40.48; caption timestamps are approximate. The visual record comprises 62 one-minute samples from 0:00:00 to 1:01:00 and 21 additional samples, ending at 1:01:38. A frame shows an editor or terminal state, not every intervening keystroke or save. Observed output below is classroom output; guide-added comments, worked traces and separately tested examples are identified as such. Runtime addresses are historical data, not addresses to use on another run.</p>
+</section><section id="s-2" class="passage"><h2 class="source-heading">From Base64 to a question about one integer · 0:00:00–0:04:21</h2>
+<p>Last class used Base64 and UTF-8; this class keeps the part underneath those examples: operations on bits. At 0:01:00 the roadmap shows <strong><code>&lt; base64, utf-8</code></strong> immediately above <strong><code>jStruct.py</code></strong>. The actual editor tab at 0:01:36 reads <strong><code>jstruct.py</code></strong>. The question in this file is different from “How do I encode text?” It is “If I have one number, how can I keep its eight-bit pieces separately without losing their positions?”</p>
+<p>The imports prompt a design discussion before any arithmetic. <strong>CPython</strong>, the commonly used implementation of Python written in C, lets a programmer write most of a project for readability and choose a different language for a part that needs it. The instructor imagines a Python doubly linked list with a million items: <em>if</em> it proved too slow, its implementation could be written in C and made available as a Python module. This is a reason to learn more than one language, not a benchmark or a rewrite performed in class. The file imports <strong><code>ctypes</code></strong>, but the byte calculations themselves need only integers and a byte container.</p>
+<p>Why ask about width at all? At the level of a Python name, you need not reserve space for a reference yourself. Once you promise to put a number into a fixed number of byte slots, however, the width matters. The class contrasts 32- and 64-bit systems with a small embedded device; a student suggests an Arduino. The point is not that all these devices run the same Python, but that one desktop&#39;s representation is not a language guarantee.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>&lt; base64, utf-8</code></strong> — the roadmap&#39;s previous topic; bit operations supply the connection, not a new encoding exercise.</li>
+<li><strong><code>jStruct.py</code></strong> / <strong><code>jstruct.py</code></strong> — roadmap spelling and actual tab spelling, respectively.</li>
+<li><strong>CPython</strong> — distinguishes one implementation&#39;s storage choices from rules all Python implementations must follow.</li>
+<li><strong><code>ctypes</code></strong> — visible import that starts the C/Python discussion; not needed to practice masking or shifting.</li>
+<li><strong>Million-item list / Arduino</strong> — two different design questions: where performance matters, and how much storage the target has.</li>
+</ul>
+</section><section id="s-3" class="passage"><h2 class="source-heading">Reserve the byte slots; distinguish the object from its ID · 0:04:21–0:08:28</h2>
+<p>The example binds <strong><code>obj</code></strong> to the floating-point value <strong><code>123.45</code></strong>. The number the code will split is <strong><code>objId</code></strong>, an integer returned by <strong><code>id(obj)</code></strong>. It is <em>not</em> the digits of 123.45, a conversion of that float to an integer, or the float&#39;s binary encoding. The instructor recalls three familiar inspection tools: <strong><code>id()</code></strong> asks which object, <strong><code>type()</code></strong> asks what kind of object, and <strong><code>dir()</code></strong> lists available names. Only the first is used to obtain the integer here. <strong><code>hex(objId)</code></strong> produces a string that makes the integer easier to read in pairs of hex digits; it doesn&#39;t change the integer.</p>
+<p>First the program makes room. On a typical 64-bit build, <strong><code>sys.maxsize</code></strong> is 2⁶³ − 1. Its <strong><code>bit_length()</code></strong> is 63; adding one accounts for the sign position of that platform size type. The variable <strong><code>idSize</code></strong> therefore gets 64 here, and dividing by eight gives eight slots. On a typical 32-bit build the same reasoning gives 32 and four. Despite the classroom print label, this estimates the width of the platform size type; it does not query a universal maximum width for object IDs. Python guarantees that an ID is constant and unique for an object&#39;s lifetime; once lifetimes do not overlap, IDs can be reused. See the supplemental Python references for <a href="https://docs.python.org/3.13/library/sys.html#sys.maxsize">sys.maxsize</a> and <a href="https://docs.python.org/3.13/library/functions.html#id">id</a>.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> Safe excerpt from the visible setup; the independent sample below is not classroom output.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import sys                                 # Provides the platform&#39;s maximum size value.
+idSize = (sys.maxsize.bit_length() + 1)    # Here: 63 + 1 gives a width of 64 bits.
+print(f&quot;Python ID size: {idSize} bits&quot;)    # Display the historical label and calculated width.
+octet = bytearray(int(idSize/8))           # Create a NEW container of eight zero bytes here.
+print(f&quot;Bytes: {octet}&quot;)                  # Display it before filling any slots.
+obj = 123.45                               # Give the floating-point object a name.
+objId = id(obj)                            # Keep its identity integer, not its numeric value.
+print(f&quot;obj id: {hex(objId)}&quot;)             # Format that integer in hex, then display the string.</code></pre></div>
+<p>Independently verified sample output (the third line identifies the object in this one run; do not expect its literal value to recur):</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Python ID size: 64 bits
+Bytes: bytearray(b&#39;\x00\x00\x00\x00\x00\x00\x00\x00&#39;)
+obj id: 0x20718eb6f10</code></pre></div>
+<p>Why <strong><code>bytearray</code></strong> rather than <strong><code>bytes</code></strong>? Each indexed element represents a single byte, an integer from 0 through 255. Both types can hold a sequence of bytes, but only the former lets the program replace an element in place. A list can hold the float itself; a byte slot cannot. To store something larger you must choose a representation across several slots. This is the connection back to packing and regrouping bits in the Base64 discussion, not a claim that an object&#39;s identity stores the object&#39;s contents.</p>
+<p>The instructor uses contiguous storage to explain indexing: in a row of equal-width entries, an index tells you how far along the row to go. Adding room <em>at the same physical location</em> isn&#39;t always possible. That is not a prohibition on growing a Python bytearray: it supports mutable-sequence operations such as appending. The discussion of “only bytes” describes these byte containers, not every Python container or library. <a href="https://docs.python.org/3.13/library/stdtypes.html#bytearray-objects">Supplemental Python reference: bytearray objects</a>.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>obj</code></strong>, <strong><code>123.45</code></strong> — name and floating-point value; neither is the bit pattern the example splits.</li>
+<li><strong><code>id()</code></strong> / <strong><code>id(obj)</code></strong> → <strong><code>objId</code></strong> — the identity operation, the actual call, and the name that holds its integer result.</li>
+<li><strong><code>type()</code></strong> and <strong><code>dir()</code></strong> — contrast knowing the object&#39;s kind or its available names with identifying the object itself; neither is called in the example.</li>
+<li><strong><code>hex(objId)</code></strong> — returns a hexadecimal string for display; leaves the stored identity integer unchanged.</li>
+<li><strong><code>sys.maxsize</code></strong>, <strong><code>bit_length()</code></strong>, <strong><code>idSize</code></strong> — the example turns a platform size limit into a width estimate, not an ID specification.</li>
+<li><strong><code>bytearray</code></strong> — mutable sequence; construction with a length makes that many zero bytes, not one byte containing that length.</li>
+<li><strong><code>bytes</code></strong> — immutable counterpart; its existing positions cannot be assigned new values.</li>
+</ul>
+</section><section id="s-4" class="passage"><h2 class="source-heading">Why <code>0xff</code> keeps just the last byte · 0:08:28–0:15:00</h2>
+<p>The instructor asks why hexadecimal is useful in the first place. Four bits have 16 possible patterns, exactly enough for the symbols 0–9 and a–f. Decimal 15 needs two written digits, but hexadecimal <strong><code>f</code></strong> is one digit: <strong><code>1111</code></strong> in binary, or 8 + 4 + 2 + 1. Put two such digits together and <strong><code>0xff</code></strong> is eight ones. Those ones are instructions for which columns of the <em>other</em> number to preserve when applying bitwise AND, <strong><code>&amp;</code></strong>.</p>
+<p>A student asks about the <em>size</em> of the result. Separate the width of your drawing from the value the drawing represents. On the scratchpad at 0:12:00, eight ones start under the <strong>left</strong> end of a longer number. That is where the text was typed, not where the mask&#39;s ones place belongs. Match ones places at the <strong>right</strong>, then fill unused columns at the left with zeros. Neither leading zeros nor a line wrap change the number. The instructor corrects the group to eight ones and notices spaces causing wrapping while preparing the written calculation.</p>
+<table>
+<thead>
+<tr>
+<th>Column you inspect</th>
+<th>Calculation in that column</th>
+<th>What gets through</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Above the last eight</td>
+<td>Input bit AND 0</td>
+<td>Always 0, whether the input was 0 or 1</td>
+</tr>
+<tr>
+<td>Within the last eight</td>
+<td>Input bit AND 1</td>
+<td>Exactly the input bit: 0 stays 0, 1 stays 1</td>
+</tr>
+<tr>
+<td>All eight selected bits together</td>
+<td>Possible suffixes range from 00000000 to 11111111</td>
+<td>Value 0–255, not necessarily a number that needs eight printed digits</td>
+</tr>
+</tbody></table>
+<p>The scratch number ends in <strong><code>10001000</code></strong>. In the guide&#39;s calculation below, only the 128 and 8 places in that group contribute: the result is 136. The 0:14:14 still shows only the leading zeros of the answer. The completed low-byte result appears later in the scratchpad (0:20:00; see the historical appendix). This calculation checks the legible input, not a classroom terminal run.</p>
+<p><strong>Annotated teaching version — guide-added comments; independently verified.</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>n = 0b1010101010101001101010101010101001010001000  # The scratchpad digits, read as binary.
+low = n &amp; 0xff                                   # Keep its rightmost eight columns.
+print(f&quot;{low:08b}&quot;, low)                         # Display the eight-bit pattern and its value.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>10001000 136</code></pre></div>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>f</code></strong>, <strong><code>1111</code></strong> — one hexadecimal digit and its four-bit spelling, both worth 15.</li>
+<li><strong><code>0xff</code></strong> — eight low ones; higher positions are effectively zero in this mask.</li>
+<li><strong><code>&amp;</code></strong> — bitwise AND: one mask bit passes the corresponding input bit, zero blocks it.</li>
+<li><strong><code>10001000</code></strong> — low byte of the handwritten input, worth 136; it fits in one slot regardless of the length of the input.</li>
+<li><strong>Least significant bit</strong> — the ones place, at the right; line up place values before doing any column arithmetic.</li>
+</ul>
+</section><section id="s-5" class="passage"><h2 class="source-heading">Keep the next byte, then move it into range · 0:15:00–0:18:59</h2>
+<p>The next source line is <strong><code>octet[1] = (objId &amp; 0xff00) &gt;&gt; 8</code></strong>. Instead of eight low ones, <strong><code>0xff00</code></strong> has eight ones followed by eight zeros. The ones keep the second-lowest group; the zeros blank out the first group. Masking alone is only half the job: those eight selected bits still have their old place values. <strong><code>&gt;&gt; 8</code></strong> discards the eight low positions, bringing the selected group down to a number from 0 through 255. The parentheses make the intended order explicit: evaluate the AND first, then shift its result.</p>
+<table>
+<thead>
+<tr>
+<th>Step using the class scratch digits</th>
+<th>Relevant bit positions</th>
+<th>Result and why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Take the low 16 input bits</td>
+<td><code>01010010 10001000</code></td>
+<td>First byte to store is at the right; second is immediately to its left.</td>
+</tr>
+<tr>
+<td>AND with the second mask</td>
+<td><code>11111111 00000000</code></td>
+<td>At 0:17:00 the scratch result ends <code>01010010 00000000</code>: hex <code>0x5200</code>, still in the second-byte position.</td>
+</tr>
+<tr>
+<td>Right-shift eight places</td>
+<td><code>00000000 01010010</code></td>
+<td>At 0:17:54 the result ends <code>01010010</code>: decimal 82, now small enough for one slot.</td>
+</tr>
+<tr>
+<td>Assign element 1</td>
+<td>Slot 0: <code>10001000</code>; slot 1: <code>01010010</code></td>
+<td>The second write changes slot 1, not the first byte or the original integer.</td>
+</tr>
+</tbody></table>
+<p>For the third group the code uses <strong><code>0xff0000</code></strong> and shifts right 16. Each additional pair of zero hex digits moves the window one byte further up; the shift then removes those positions again. In the visible file, eight explicit assignments handle shifts from 0 to 56. That is a 64-bit example, not a width-independent program: a four-slot allocation cannot accept a write to index 4. Choosing the least significant byte first is a decision about the array&#39;s order; it does not require knowing the machine&#39;s native byte order.</p>
+<p><strong>Annotated teaching version — guide-added loop over the same eight masks; independently verified.</strong> This uses the written scratch number in place of the changing identity integer, so the results are reproducible.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>n = 0b1010101010101001101010101010101001010001000  # The written input, unchanged by the loop.
+octet = bytearray(8)                             # Start a NEW eight-slot result, initially zero.
+for i in range(8):                               # Visit every slot from 0 through 7 once.
+    shift = 8 * i                                # Which group? 0, 8, 16, ..., 56 bits up.
+    mask = 0xff &lt;&lt; shift                         # Place eight ones over that group of input bits.
+    octet[i] = (n &amp; mask) &gt;&gt; shift               # Keep them, slide them down, replace this slot.
+print(list(octet))                               # Display unsigned byte values, low group first.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>[136, 82, 85, 77, 85, 5, 0, 0]</code></pre></div>
+<p>The final two zeros are meaningful: the scratch number has no ones that high. A stored zero is still a byte in its assigned position. Knowing which place each byte came from is what makes it possible to put the integer back together.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>octet[1] = (objId &amp; 0xff00) &gt;&gt; 8</code></strong> — select the second group, move it to the bottom, then store it in the second slot.</li>
+<li><strong><code>0xff00</code></strong> — selects positions 8–15; for the written input the masked number is <code>0x5200</code>, not yet a one-byte value.</li>
+<li><strong><code>&gt;&gt; 8</code></strong> — removes the eight now-zero low positions; <code>0x5200</code> becomes <code>0x52</code> (82).</li>
+<li><strong><code>0xff0000</code></strong> — selects the third-lowest group; shift right 16 to obtain that group&#39;s byte value.</li>
+<li><strong>Little-endian byte order</strong> — the least significant group, 136 here, goes in slot zero; subsequent slots hold successively higher groups.</li>
+</ul>
+</section><section id="s-6" class="passage"><h2 class="source-heading">Start putting the bytes back: why OR rather than AND? (0:19:00–0:24:31)</h2>
+<p>The first byte in the instructor’s drawing is <strong><code>10001000</code></strong>. It came from the rightmost eight positions of the original number, so it is already in the right place. The statement <strong><code>mem = octet[0]</code></strong> gives the name <strong><code>mem</code></strong> that byte’s integer value. It does not remove the byte from the array. The next byte, <strong><code>01010010</code></strong>, belongs <em>to the left</em> of the first. If we combine the two immediately, the two groups compete for the same eight positions. We must position the second group before combining it.</p>
+<p>The instructor pauses over the symbols in the program. Bitwise <strong><code>&amp;</code></strong> keeps a 1 only where <em>both</em> inputs have a 1; that is why it made a useful filter earlier. Bitwise <strong><code>^</code></strong> (exclusive OR, or XOR) sets a bit when <em>exactly one</em> input has a 1. Bitwise <strong><code>|</code></strong> (inclusive OR) sets a bit when <em>at least one</em> input has a 1, even if both do. Ordinary <strong><code>=</code></strong> assigns a result to a target; it does not test equality. Put an operation before the equals sign and the old value participates in the update: <strong><code>&amp;=</code></strong>, <strong><code>^=</code></strong>, and <strong><code>|=</code></strong> are AND-, XOR-, and OR-assignment. The scratchpad actually shows a bar followed by a plus in the last slot; the working program uses bar–equals.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> This independently run two-byte example uses the class’s hand-drawn values, not a live object ID. The two-step spelling comes from the scratchpad at 0:24:00.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>octet = bytearray([0b10001000, 0b01010010])  # First slot: 0x88; next slot: 0x52.
+mem = octet[0]                            # Start the rebuilt integer with 0x88.
+temp = octet[1] &lt;&lt; 8                      # Move 0x52 up one byte: 0x5200.
+mem = mem | temp                          # Keep bits from both positions: 0x5288.
+print(hex(mem))                           # Display the integer in hexadecimal.</code></pre></div>
+<p>Independently verified output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x5288</code></pre></div>
+<p>In the actual program <strong><code>mem |= octet[1] &lt;&lt; 8</code></strong> performs that update without naming the intermediate result. For this integer variable, read it as “shift the next byte, OR that shifted value with the old integer, then rebind the name to the result.” The array and its two entries remain unchanged. AND would erase both groups here: where one positioned input carries a bit, the other input is zero. XOR would happen to agree with OR for disjoint groups, but “keep a 1 from either input” is the rule we want.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>mem = octet[0]</code></strong> — starts <strong><code>mem</code></strong>, the integer being rebuilt, with the low byte <strong><code>10001000</code></strong>.</li>
+<li><strong><code>01010010</code></strong> — the next byte, not yet in its old position until shifted left eight places.</li>
+<li><strong><code>&amp;</code></strong>, <strong><code>&amp;=</code></strong> — require a 1 on both sides; the assignment form stores the AND result.</li>
+<li><strong><code>^</code></strong>, <strong><code>^=</code></strong> — require a 1 on exactly one side; the assignment form stores the XOR result.</li>
+<li><strong><code>|</code></strong>, <strong><code>|=</code></strong> — keep a 1 from either or both sides; the assignment form updates the accumulated integer.</li>
+<li><strong><code>=</code></strong> — binds the target to the result on the right. The scratchpad’s <strong><code>temp</code></strong> names a shifted value, not another byte-array slot.</li>
+<li><strong><code>mem |= octet[1] &lt;&lt; 8</code></strong> — shifts before combining, so the first and second bytes occupy distinct positions.</li>
+</ul>
+</section><section id="s-7" class="passage"><h2 class="source-heading">The student’s objection: what width are we shifting in? (0:24:31–0:31:07)</h2>
+<p>If you shift <strong><code>01010010</code></strong> left eight places, do you get <strong><code>0101001000000000</code></strong>, or do you get zero? The instructor asks the class to defend an answer rather than guess which one an exam expects. A student describes a limited range of place values: once a bit moves past that range, it no longer counts. The instructor accepts the reasoning. The two answers describe <em>different destinations</em>.</p>
+<p>In an eight-position register, a left shift drops the bit that passes the left edge and brings in a zero at the right. After three shifts the low byte reads <strong><code>10010000</code></strong>, a value visible on the scratchpad at 0:28:00. After eight shifts none of the original eight bits remains. But storing the <em>input</em> in one byte does not force the <em>result</em> into one byte. The class reserves room for a 64-bit ID. Python’s integer shift itself does not wrap at eight bits or at 64 bits; here its result fits within the instructor’s 64-position drawing.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> The following independently tested comparison makes the width assumption explicit. The final mask models keeping only eight positions; it is not an extra operation in the class’s packing code.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>second = 0b01010010                       # The second array element is 0x52.
+wide = second &lt;&lt; 8                        # Shift into a wider result: 0x5200.
+narrow = wide &amp; 0xff                      # Retain only the lowest eight bits: 0.
+print(f&quot;{wide:016b}&quot;, f&quot;{narrow:08b}&quot;)     # Display 16 and 8 positions, respectively.</code></pre></div>
+<p>Independently verified output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0101001000000000 00000000</code></pre></div>
+<p>In the wider model, put the two values above each other with the <em>right edges aligned</em>. The instructor’s scratchpad shows the following OR at 0:31:00. Spaces within bytes are added here for reading; each row shows the low 16 positions, not all 64. The other 48 positions are zero at this stage.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>00000000 10001000    old mem: the first byte is still at the right
+01010010 00000000    shifted second byte: eight empty places at the right
+-----------------    inclusive OR, one column at a time
+01010010 10001000    both bytes recovered in their original order</code></pre></div>
+<p>A zero in one OR input lets the other input’s bit through. Read the top half of the result from the second row and the bottom half from the first. Checking those 16 positions against the <em>right edge</em> of the original scratch number gives the same pattern. This check does not assert that the entire scratch line was 64 digits long.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>01010010</code></strong> — eight input bits; their storage width does not determine the width of a Python shift result.</li>
+<li><strong><code>10010000</code></strong> — one intermediate low-byte state, not the eight-shift answer or the combined result.</li>
+<li><strong><code>0101001000000000</code></strong> — the wide result of the left shift, before OR fills its low byte.</li>
+<li><strong><code>&amp; 0xff</code></strong> — in the width comparison only, deliberately discards positions above the low eight and leaves zero.</li>
+<li><strong><code>01010010 10001000</code></strong> — after OR, these are the low 16 bits. The classroom model has room for another six bytes.</li>
+</ul>
+</section><section id="s-8" class="passage"><h2 class="source-heading">Reverse all eight placements, then ask what was recovered (0:31:07–0:34:03)</h2>
+<p>To split the original integer, a mask kept one group in place and a right shift brought it down to array-element size. To reverse that operation, take each element <em>unchanged</em> and shift it left by the same distance. The byte at index 2 goes up 16 places; the one at index 7 goes up 56. No shift or OR here modifies the source array. Only the accumulated integer changes.</p>
+<p><strong>Annotated teaching version — guide-added comments.</strong> The code below follows the program’s eight placements. Its input is a teaching fixture derived from the <em>43 written digits</em> on scratch line 1 at 0:20:00, with leading zeros added to fill eight bytes. It is not the recorded ID of the float. Hexadecimal makes each two-digit byte easy to track.</p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>octet = bytearray([0x88, 0x52, 0x55, 0x4d, 0x55, 0x05, 0x00, 0x00])  # Low byte first.
+mem = octet[0]            # Index 0 needs no shift.
+mem |= octet[1] &lt;&lt; 8      # Bring 0x52 back above 0x88.
+mem |= octet[2] &lt;&lt; 16     # Place 0x55 in the third byte position.
+mem |= octet[3] &lt;&lt; 24     # Place 0x4d in the fourth.
+mem |= octet[4] &lt;&lt; 32     # This 0x55 belongs in the fifth, not the third.
+mem |= octet[5] &lt;&lt; 40     # The sixth byte holds 0x05.
+mem |= octet[6] &lt;&lt; 48     # OR with a positioned zero; the number stays the same.
+mem |= octet[7] &lt;&lt; 56     # Highest byte is also zero in this fixture.
+print(hex(mem))           # Display the number without leading zero padding.</code></pre></div>
+<p>Independently verified output:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>0x5554d555288</code></pre></div>
+<p>The derived trace shows the whole <em>64-position representation</em>, unlike the unpadded printout. Read each pair of hex digits as one byte; the next source byte belongs immediately to the left of the bytes already restored.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Array index</th>
+<th align="right">Byte (hex)</th>
+<th align="right">Shift left</th>
+<th>Accumulated integer, shown as eight hex byte pairs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0</td>
+<td align="right">88</td>
+<td align="right">0</td>
+<td><code>00 00 00 00 00 00 00 88</code></td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td align="right">52</td>
+<td align="right">8</td>
+<td><code>00 00 00 00 00 00 52 88</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">55</td>
+<td align="right">16</td>
+<td><code>00 00 00 00 00 55 52 88</code></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">4d</td>
+<td align="right">24</td>
+<td><code>00 00 00 00 4d 55 52 88</code></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">55</td>
+<td align="right">32</td>
+<td><code>00 00 00 55 4d 55 52 88</code></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">05</td>
+<td align="right">40</td>
+<td><code>00 00 05 55 4d 55 52 88</code></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right">00</td>
+<td align="right">48</td>
+<td><code>00 00 05 55 4d 55 52 88</code></td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="right">00</td>
+<td align="right">56</td>
+<td><code>00 00 05 55 4d 55 52 88</code></td>
+</tr>
+</tbody></table>
+<p>Now return to the program rather than the scratch fixture. <strong><code>obj</code></strong> still names the float <strong><code>123.45</code></strong>. <strong><code>objId</code></strong> is the integer originally obtained from its identity, <strong><code>octet</code></strong> holds the separated bytes of that integer, and <strong><code>mem</code></strong> holds the integer reconstructed from the bytes. The logical test at this point is numeric equality, <strong><code>mem == objId</code></strong>. It is <em>not</em> whether the two integer objects themselves have identical identities. Nor did copying the ID serialize the float’s value: rebuilding the integer does not, by itself, produce a float.</p>
+<p>The instructor then introduces a separate, implementation-dependent operation intended to refer to the still-live original object as <strong><code>back</code></strong>. The program has <strong><code>print(back)</code></strong> and <strong><code>print(type(back))</code></strong> ready to display the value and type. This is the setup and prediction, not terminal output at 0:34:00. Matching value and type would be consistent with the original float; those two outputs alone do not prove object identity. An integer from another run, or one whose original object no longer exists, is not a reusable object reference. No raw-memory operation is needed to test the numerical round trip.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>octet</code></strong> — stores one byte at each index; the class chose least-significant byte first.</li>
+<li><strong><code>mem</code></strong> — gathers those bytes into one integer. Its numeric value, not its own identity, is the round-trip result.</li>
+<li><strong><code>obj</code></strong> and <strong><code>123.45</code></strong> — the original live float; its value is not the byte sequence being packed.</li>
+<li><strong><code>objId</code></strong> and <strong><code>mem == objId</code></strong> — the original identity number and a safe numerical check (guide-added, not a visible classroom assertion).</li>
+<li><strong><code>back</code></strong>, <strong><code>print(back)</code></strong>, <strong><code>print(type(back))</code></strong> — the proposed object reference, then the two separate value and type displays. Neither display is itself an identity comparison.</li>
+</ul>
+</section><section id="s-9" class="passage"><h2 class="source-heading">Reading the run: where is 123.45, and what do the eight bytes contain? (0:34:55–0:38:04)</h2>
+<p>After locating the program in the <code>src</code> directory, the instructor runs it from the project prompt. Read the two lines labeled <strong><code>Bytes:</code></strong> as a before-and-after pair. The program first creates <strong><code>octet</code></strong>, an eight-element byte array whose elements all start at zero. It then sets <strong><code>obj = 123.45</code></strong> and obtains <strong><code>objId = id(obj)</code></strong>. Look at which of those two names the masks operate on: it is <strong><code>objId</code></strong>, not <strong><code>obj</code></strong>. The program splits the integer identifying the float into eight bytes. It does <strong>not</strong> split the number 123.45 into its floating-point digits or its stored numeric payload.</p>
+<p>Observed PowerShell command and output (0:34:55; the same run remains on screen at 0:38:00). This is a record of the class run, not an instruction to run the original program:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>(Numerical) PS C:\com\joesta\Numerical&gt; py .\src\jstruct.py
+Python ID size: 64 bits
+Bytes: bytearray(b&#39;\x00\x00\x00\x00\x00\x00\x00\x00&#39;)
+obj id: 0x2847db4adf0
+Bytes: bytearray(b&#39;\xf0\xad\xb4}\x84\x02\x00\x00&#39;)
+0x2847db4adf0
+123.45
+&lt;class &#39;float&#39;&gt;</code></pre></div>
+<p>A student asks about eight bits per element (0:35:22–0:35:58). Yes: index 0 holds one byte, index 1 holds another, and the eighth byte is at index 7. In the first printout, <strong><code>\x00</code></strong> is Python’s way of <em>showing one zero byte</em>; the backslash, x, and two zeros are not four elements. In the second printout the contents have changed, not the length. The program provides the label, but Python supplies the mixed byte-array display without the instructor formatting each element.</p>
+<p>Why do the last three lines differ? <strong><code>hex(mem)</code></strong> returns a string showing the reconstructed integer; the surrounding print call displays it, and it matches the earlier object ID exactly. Here, in CPython, the ID identifies the location of the live float object. The subsequent classroom-only low-level step used that address to get back to the original object; <strong><code>print(back)</code></strong> then displayed its value and <strong><code>print(type(back))</code></strong> its type. The integer had not turned into a floating-point encoding. The printed address belongs to this run; it is not a permanent address for 123.45. The program’s size label reports its width calculation on this system, not a guarantee that every Python ID has 64 significant bits.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>Bytes:</code></strong> — the same label precedes the initial zero array and the filled array; compare what follows it.</li>
+<li><strong><code>octet</code></strong> — eight mutable slots, numbered 0 through 7; <strong><code>\x00</code></strong> represents one zero-valued slot.</li>
+<li><strong><code>obj = 123.45</code></strong> — gives the float object a name. <strong><code>objId = id(obj)</code></strong> obtains its identity as an integer; <strong><code>objId</code></strong>, not <strong><code>obj</code></strong>, supplies the bits that fill the array.</li>
+<li><strong><code>hex(mem)</code></strong> — formats the reassembled integer as <code>0x2847db4adf0</code>. This is the address again, not the float’s value.</li>
+<li><strong><code>print(back)</code></strong> — displays <code>123.45</code>; <strong><code>print(type(back))</code></strong> displays <code>&lt;class &#39;float&#39;&gt;</code>.</li>
+</ul>
+</section><section id="s-10" class="passage"><h2 class="source-heading">The brace puzzle: compare whole bytes, not printed characters (0:38:04–0:45:26)</h2>
+<p>The two displays looked nothing alike. The instructor copied them into a plain-text editor and stripped off the hexadecimal markers to compare them. The class could match <strong><code>f0</code></strong>, <strong><code>ad</code></strong>, and <strong><code>b4</code></strong> at the start of the array to pairs at the <em>right</em> of the number. Then a student spotted <strong><code>}</code></strong> where two hex digits seemed to be missing. These observations lead to two separate questions: in what <strong>order</strong> were the bytes written, and by what <strong>notation</strong> is each byte being shown?</p>
+<p>For order, write the ID with all eight two-digit slots. Ordinary hexadecimal writes the most significant digit on the left; the code instead placed the <em>least</em> significant byte at array index 0. Read the rows below in opposite directions to find the same byte pairs. Do not reverse the digits <em>within</em> a pair: <code>f0</code> is still <code>f0</code>, not <code>0f</code>. The top row’s leading zeros do not change the integer. This is the little-endian order chosen by the program, not a test of the machine’s native memory order.</p>
+<table>
+<thead>
+<tr>
+<th>Reading the same fixed number (guide reconstruction)</th>
+<th>Eight byte values, left to right</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hex number, highest place first</td>
+<td><code>00 00 02 84 7d b4 ad f0</code></td>
+</tr>
+<tr>
+<td>Array, index 0 through index 7</td>
+<td><code>f0 ad b4 7d 84 02 00 00</code></td>
+</tr>
+</tbody></table>
+<p>A student wondered whether half the ID was numeric data and the other half an address (0:40:55). There is no dividing line of that kind here: all eight slots came from the <strong>same integer</strong>. The instructor’s test was to compare the bits. One hexadecimal digit corresponds to four bits, a <em>nibble</em>, and two nibbles make a byte. Using place weights 8, 4, 2, 1, the class worked up to three bytes. A student caught the skipped D: without its four bits the grouping would shift and the comparisons would no longer line up.</p>
+<table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Left digit: four bits</th>
+<th>Right digit: four bits</th>
+<th>Joined byte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>f0</code></td>
+<td>F = 15 → <code>1111</code></td>
+<td>0 → <code>0000</code></td>
+<td><code>11110000</code></td>
+</tr>
+<tr>
+<td><code>ad</code></td>
+<td>A = 8 + 2 → <code>1010</code></td>
+<td>D = 8 + 4 + 1 → <code>1101</code></td>
+<td><code>10101101</code></td>
+</tr>
+<tr>
+<td><code>b4</code></td>
+<td>B = 8 + 2 + 1 → <code>1011</code></td>
+<td>4 → <code>0100</code></td>
+<td><code>10110100</code></td>
+</tr>
+</tbody></table>
+<p>The joined groups above are visible at 0:43:00. For the brace, the instructor connected the display to character encodings and a student asked where that character had actually come from. At 0:45:26 the instructor deferred a fuller answer and said they would post something in Discord; that is a promise, not an observed post. Here is the missing link, checked separately: array index 3 contains <strong><code>0x7d</code></strong>, decimal 125, binary <code>01111101</code>. Python’s byte-array representation shows this printable ASCII byte as <strong><code>}</code></strong> instead of writing <code>\x7d</code>. It does not decode the array as UTF-8, insert a ninth byte, or interpret a brace as Python syntax. A display choice changes how a byte <em>looks</em>, not what is stored.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>f0</code></strong>, <strong><code>ad</code></strong>, <strong><code>b4</code></strong> — the first three array bytes, also the last three pairs of the numeric hex form in reverse pair order.</li>
+<li><strong>Little-endian</strong> — the least significant byte is at the lowest index; reversing whole byte positions gives the usual high-to-low written number.</li>
+<li><strong>Nibble</strong> — four bits per hex digit. Keep the leading zero in <code>0100</code> when joining B and 4.</li>
+<li><strong><code>0x7d</code></strong> and <strong><code>}</code></strong> — two ways to display byte 125, in the fourth slot. Only one byte is stored.</li>
+</ul>
+</section><section id="s-11" class="passage"><h2 class="source-heading">Reproduce the display without using an address</h2>
+<p>Use the digits from the screen as a <strong>fixed integer</strong>, not as a live object ID. This lets you reproduce the representation on another run or machine. Nothing below accesses memory by address. The loop is a shorter teaching version of the class’s eight mask-and-shift assignments; the two calls at the end test what happens when the reader agrees or disagrees with the writer’s byte order.</p>
+<p><strong>Annotated teaching version — guide-added comments; independently executed:</strong></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>pattern = 0x2847db4adf0                # Fixed input copied from the screen; just a number.
+octets = bytearray(8)                  # Create a new array of eight zero bytes.
+print(f&quot;Bytes: {octets}&quot;)              # Show the zero-filled starting state.
+for i in range(len(octets)):           # Visit indices 0 through 7, lowest place first.
+    octets[i] = (pattern &gt;&gt; (8 * i)) &amp; 0xff  # Move the chosen byte down; keep its eight bits.
+print(f&quot;Bytes: {octets}&quot;)              # Show the same array after filling it; } appears.
+print(octets.hex(&quot; &quot;))                 # Show every byte as a two-digit hex pair, including 7d.
+print(octets[3], chr(octets[3]))       # Show 125 and its corresponding character: }.
+print(hex(int.from_bytes(octets, &quot;little&quot;)))  # Read index 0 as the lowest byte: original number.
+print(hex(int.from_bytes(octets, &quot;big&quot;)))     # Read index 0 as the highest byte: different number.</code></pre></div>
+<p><strong>Independently verified output (fixed data, not a second classroom run):</strong></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>Bytes: bytearray(b&#39;\x00\x00\x00\x00\x00\x00\x00\x00&#39;)
+Bytes: bytearray(b&#39;\xf0\xad\xb4}\x84\x02\x00\x00&#39;)
+f0 ad b4 7d 84 02 00 00
+125 }
+0x2847db4adf0
+0xf0adb47d84020000</code></pre></div>
+<p>Follow the fourth pass: index 3 moves the number right by 24 bit positions. The mask keeps only <code>7d</code>; the assignment puts that integer into slot 3 without changing the original number. Later, the little-endian reader gives that byte its original place back. The big-endian reader uses the <em>same unchanged slots</em> but gives each a different weight. This is why the classroom statement “unstuff them in the right order” matters.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>bytearray(8)</code></strong> — creates eight zeros; assigning to a slot changes this array rather than creating a new one.</li>
+<li><strong><code>(pattern &gt;&gt; (8 * i)) &amp; 0xff</code></strong> — isolates exactly the byte for index <code>i</code>; nothing is fetched from an address.</li>
+<li><strong><code>octets.hex(&quot; &quot;)</code></strong> — requests uniform hex pairs so the fourth slot appears as <code>7d</code>, not <code>}</code>.</li>
+<li><strong><code>chr(octets[3])</code></strong> — makes the numeric-byte-to-character connection explicit for the single value 125.</li>
+<li><strong><code>int.from_bytes</code></strong> — turns the ordered bytes back into an integer. Only the <code>&quot;little&quot;</code> interpretation undoes this particular write order.</li>
+</ul>
+</section><section id="s-12" class="passage"><h2 class="source-heading">Why does an eight-byte number occupy 24 bytes? (0:46:00–0:54:56)</h2>
+<p>The earlier example recovered <strong><code>123.45</code></strong> from a reference. Now the question changes: what belongs to the float object, and which part actually encodes its number? The roadmap names <strong><code>floatBytes.py</code></strong> next. At 0:46:14 its launch command is at the PowerShell prompt, not yet followed by a result. At 0:48:00 the completed run is visible. Its new input is <strong><code>12.34</code></strong>; the identity from the previous example is not the address of this float.</p>
+<p><em>Annotated teaching version — guide-added comments; safe opening statements from the editor at 0:47:00. The size and address below belong to the classroom run.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import sys                      # Supplies the object-size query.
+f = 12.34                       # Bind f to the float whose value will be examined.
+objectSize = sys.getsizeof(f)    # 24 bytes in the displayed interpreter, including overhead.
+address = id(f)                 # Identify this live object; does not read its contents.
+print(f, objectSize, hex(address))  # Adapted display: value, size, identity in hexadecimal.</code></pre></div>
+<p><em>Observed PowerShell command and output, 0:48:00; spacing and the wrapped byte row reflowed for print. These are the instructor’s labels, including the precision label.</em></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>py .\src\floatBytes.py
+
+float value: 12.34, object memory (bytes): 24, object address: 0x1fb4537adf0
+
+Byte values of object:
+0x3  0x0  0x0  0x0  0x0  0x0  0x0  0x0
+0xf0  0xe5  0x78  0x15  0xfc  0x7f  0x0  0x0
+0xae  0x47  0xe1  0x7a  0x14  0xae  0x28  0x40
+
+Float type value bytes:
+0xae  0x47  0xe1  0x7a  0x14  0xae  0x28  0x40
+
+Sign bit:         0 (Positive)
+Biased Exponent:  1026 (Binary: 10000000010)
+Mantissa:         1000101011100001010001111010111000010100011110101110
+Precision:        2^52 -&gt; 2.220446049250313e-16
+
+value: 12.34, type: &lt;class &#39;float&#39;&gt;</code></pre></div>
+<p>To read these bytes, first decide <em>whose format</em> applies. The classroom interpreter’s object header tells Python about the object. The IEEE format describes only its numeric payload. The type answers two practical questions: how much data follows the header here, and how should those bits be interpreted? In the caption at 0:51:50 the size is called “24 bits”; the three eight-<strong>byte</strong> groups in the run settle the units.</p>
+<table>
+<thead>
+<tr>
+<th>Byte offsets in this run</th>
+<th>Read these eight bytes as…</th>
+<th>What the class finds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–7</td>
+<td>A little-endian reference count, least-significant byte first</td>
+<td><code>03 00 00 00 00 00 00 00</code> means 3, not 3 followed by seven significant hex zeros. The count includes references held by the runtime; the dump alone does not name three variables.</td>
+</tr>
+<tr>
+<td>8–15</td>
+<td>A reference to the type object</td>
+<td><code>f0 e5 78 15 fc 7f 00 00</code> represents <code>0x00007ffc1578e5f0</code>. At 0:53:21 the instructor starts to say this is the float’s own ID, then corrects it: this is the type reference, <strong>not</strong> <code>0x1fb4537adf0</code>.</td>
+</tr>
+<tr>
+<td>16–23</td>
+<td>The value, in the order its bytes were stored</td>
+<td><code>ae 47 e1 7a 14 ae 28 40</code> is the eight-byte float payload. Read as a single numeric word, most significant byte first, it is <code>4028ae147ae147ae</code>.</td>
+</tr>
+</tbody></table>
+<p>The editor’s explanatory text gives a reference-count <em>example</em> of 1; the live bytes give 3. Reference counting lets this implementation know when an ordinary object no longer has any references and can be reclaimed. That is not a rule that a collector must scan every object looking for a zero. Nor is this header layout a Python file format: size, identity and object bookkeeping are implementation details. To study the number, use just its payload, as in the next example.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>123.45</code></strong> — preceding reference demonstration; <strong><code>12.34</code></strong> — new float whose bytes are on screen.</li>
+<li><strong><code>floatBytes.py</code></strong> — classroom script that separates the object dump from “Float type value bytes.”</li>
+<li><strong><code>sys.getsizeof(f)</code></strong> — whole object size here, 24 bytes; <strong><code>id(f)</code></strong> — identity of the live float, not its bit pattern.</li>
+<li><strong><code>ob_refcnt</code></strong> — count of references, 3 in the run; <strong><code>ob_type</code></strong> — reference to the float’s type, not the float’s own ID.</li>
+<li><strong><code>ob_fval</code></strong> — last eight bytes, the part to interpret using the binary64 format.</li>
+</ul>
+</section><section id="s-13" class="passage"><h2 class="source-heading">Read the fields of 12.34 without reading process memory (0:54:56–0:59:11)</h2>
+<p>Why does the first byte printed start with <strong><code>ae</code></strong>, when the instructor says the sign bit is zero? The dump is in little-endian <em>byte</em> order. The sign is the high bit of the <strong>last</strong> byte, <strong><code>40</code></strong> hexadecimal, or <code>01000000</code> in binary. Do not reverse the bits inside each byte. Here is the safe alternative: ask <strong><code>struct.pack</code></strong> to make a new eight-byte representation of the <em>value</em>. This does not access an address, depend on the classroom header layout or alter the original float.</p>
+<p><em>Annotated teaching version — guide-created and independently executed, not the instructor’s script.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import struct                                # Encode the value in a specified format.
+f = 12.34                                    # Same numeric input as in class.
+b = struct.pack(&#39;&lt;d&#39;, f)                     # d: binary64; &lt;: least-significant byte first.
+word = int.from_bytes(b, &#39;little&#39;)           # Read that same byte order as an unsigned integer.
+sign = word &gt;&gt; 63                            # Move just the high bit down to position zero.
+E = (word &gt;&gt; 52) &amp; 0x7ff                     # Keep the 11 bits immediately below the sign.
+T = word &amp; ((1 &lt;&lt; 52) - 1)                   # Keep every one of the 52 stored fraction bits.
+print(b.hex(&#39; &#39;))                            # Show all eight bytes, separated by spaces.
+print(sign, E, E - 1023)                     # Sign, stored exponent, actual exponent.
+print(f&#39;{T:052b}&#39;)                           # Exactly 52 binary digits, including leading zeros.
+print((1 + T / 2**52) * 2**(E - 1023))      # Rebuild this positive, normal float.</code></pre></div>
+<p><em>Independently verified output:</em></p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>ae 47 e1 7a 14 ae 28 40
+0 1026 3
+1000101011100001010001111010111000010100011110101110
+12.34</code></pre></div>
+<p>The instructor’s script gets the same fields one byte at a time. The interesting boundary is the penultimate byte <strong><code>0x28</code></strong>: its upper four bits (<code>0010</code>) finish the exponent; its lower four (<code>1000</code>) start the fraction. Dropping that whole byte, or using it twice without separate masks, would corrupt both fields. The following safe fixture follows the classroom grouping, with an actual loop in place of its six written-out OR assignments; its input comes only from the packed value above.</p>
+<p><em>Annotated teaching version — independently tested; continue from the previous example.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>sign_mask = b[7] &amp; 0x80                      # 0x40 &amp; 0x80 = 0, an unset sign.
+E_bytes = ((b[7] &amp; 0x7f) &lt;&lt; 4) | ((b[6] &amp; 0xf0) &gt;&gt; 4)  # Join 1024 and 2.
+T_bytes = (b[6] &amp; 0x0f) &lt;&lt; 48               # Put the 8 from 0x28 into the top fraction nibble.
+for i in range(5, -1, -1):                   # Take bytes 5, 4, 3, 2, 1, 0 in that order.
+    T_bytes |= b[i] &lt;&lt; (8 * i)               # Fill this byte’s position; earlier bits stay set.
+print(sign_mask, E_bytes, hex(T_bytes))      # Check all three fields against the word method.</code></pre></div>
+<p><em>Independently verified output:</em> <code>0 1026 0x8ae147ae147ae</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Byte used</th>
+<th>Part added</th>
+<th>Fraction accumulator after this step (hex)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>6: <code>28</code></td>
+<td>Low nibble <code>8</code>, shifted 48</td>
+<td><code>8000000000000</code></td>
+</tr>
+<tr>
+<td>5: <code>ae</code></td>
+<td>Shift 40</td>
+<td><code>8ae0000000000</code></td>
+</tr>
+<tr>
+<td>4: <code>14</code></td>
+<td>Shift 32</td>
+<td><code>8ae1400000000</code></td>
+</tr>
+<tr>
+<td>3: <code>7a</code></td>
+<td>Shift 24</td>
+<td><code>8ae147a000000</code></td>
+</tr>
+<tr>
+<td>2: <code>e1</code></td>
+<td>Shift 16</td>
+<td><code>8ae147ae10000</code></td>
+</tr>
+<tr>
+<td>1: <code>47</code></td>
+<td>Shift 8</td>
+<td><code>8ae147ae14700</code></td>
+</tr>
+<tr>
+<td>0: <code>ae</code></td>
+<td>No shift</td>
+<td><code>8ae147ae147ae</code></td>
+</tr>
+</tbody></table>
+<p><em>Guide-derived trace checked against the code at 0:49:00 and output at 0:48:00.</em> The printed “Mantissa” row contains all 52 stored bits, including the low byte; no stored fraction bit is skipped. It does not print the <strong>implicit leading one</strong> of a normal number, because there is no separate bit for that one in the payload. The sign mask, unlike a normalized sign digit, would equal 128 rather than 1 on a negative input; it still works as a truth test.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>ae</code></strong> — first byte in memory order; <strong><code>40</code></strong> — last byte, containing the zero sign bit.</li>
+<li><strong><code>struct.pack</code></strong>, <strong><code>&#39;&lt;d&#39;</code></strong> — produce eight little-endian binary64 bytes for the value, without reading process memory.</li>
+<li><strong><code>int.from_bytes(b, &#39;little&#39;)</code></strong> — turns those bytes into the word whose high bit is bit 63.</li>
+<li><strong><code>0x28</code></strong> — split this byte, giving <code>2</code> to the exponent and <code>8</code> to the fraction.</li>
+<li><strong><code>&amp;</code></strong>, <strong><code>&lt;&lt;</code></strong>, <strong><code>&gt;&gt;</code></strong>, <strong><code>|</code></strong> — select bits, move them into position, then join disjoint fields. <strong><code>|=</code></strong> updates the accumulator.</li>
+<li><strong>Implicit leading one</strong> — included in the normal number’s precision, but not among the 52 digits printed after <code>Mantissa:</code>.</li>
+</ul>
+</section><section id="s-14" class="passage"><h2 class="source-heading">What the IEEE diagram explains, and what “precision” measures (0:55:33–1:01:38)</h2>
+<p>The instructor opens the local <strong><code>IEEE Standard 754-2019.pdf</code></strong>. In its contents (0:56:00), §3.4, <em>Binary interchange format encodings</em>, leads to printed page 19. Figure 3.1, <em>Binary interchange floating-point format</em>, shows how to split the word: sign <strong><code>S</code></strong>, biased exponent <strong><code>E</code></strong>, and trailing significand field <strong><code>T</code></strong> (0:57:00–0:57:23). At 0:58:00 PowerShell scrollback shows the document command <code>&amp; &#39;.\doc\IEEE Standard 754-2019.pdf&#39;</code>. The page identifies zero and all-ones exponents as reserved: zeros/subnormals use the former, infinities/NaNs the latter. The normal-number calculation below is for neither reserved case.</p>
+<table>
+<thead>
+<tr>
+<th>Figure 3.1 applied to this word</th>
+<th>What the bits mean</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>S = 0</code> (bit 63)</td>
+<td>Use the positive sign.</td>
+</tr>
+<tr>
+<td><code>E = 10000000010₂ = 1026</code> (bits 62–52)</td>
+<td>Subtract the fixed bias: <code>1026 − 1023 = 3</code>. The instructor’s spoken “more like two” comes from noticing the low <code>10₂</code>; removing a high bit would subtract 1024, <strong>not</strong> the bias 1023.</td>
+</tr>
+<tr>
+<td><code>T = 0x8ae147ae147ae</code> (bits 51–0)</td>
+<td>The integer is 2443202797848494. Divide by <code>2^52</code> to place those digits after the binary point, then add 1 for the unstored leading bit.</td>
+</tr>
+<tr>
+<td>Normal value: <code>(-1)^S × (1 + T/2^52) × 2^(E−1023)</code></td>
+<td>The binary significand begins <code>1.10001010…₂</code>; multiplying by <code>2^3</code> moves the point three places, to <code>1100.01010…₂</code>. This gives a number between 8 and 16, as 12.34 must be.</td>
+</tr>
+</tbody></table>
+<p>Like decimal scientific notation, this uses a significand times a power, but the base is two. For this normal number the <em>fractional part</em> is between 0 and 1; the full significand is at least 1 and less than 2. The transcript says “54 bits” and describes normalization between 0 and 1 (0:56:33). Here the correct count is 52 stored fraction bits plus one implicit bit: <strong>53 bits of precision</strong>. The largest normal <em>unbiased</em> exponent is +1023; the displayed 1026 is a <em>biased field</em>, not an exponent of 1026 in the value formula.</p>
+<p>The instructor calls “mantissa” the older name and recalls its association with the fractional part of a logarithm. Use <strong>significand</strong> for the complete factor multiplying the power of two; the displayed <code>Mantissa:</code> line gives only its trailing field. A large exponent changes the scale, not the number of available significant bits. That is why precision matters even before a calculation overflows or underflows.</p>
+<p><em>Independently tested precision check — guide-added comments; not a classroom run.</em></p>
+<div class="listing"><div class="listing-bar"><span>python</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>import math                                  # Provides the spacing at a specified float.
+print(2**52, 2**-52)                         # Count of fraction patterns; gap just above 1.
+print(math.ulp(12.34))                       # Gap to the next larger float at this magnitude.
+print(format(12.34, &#39;.48f&#39;))                 # Display the binary64 approximation in decimal.</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>4503599627370496 2.220446049250313e-16
+1.7763568394002505e-15
+12.339999999999999857891452847979962825775146484375</code></pre></div>
+<p>The historical <code>Precision: 2^52 -&gt; 2.220446049250313e-16</code> combines a positive exponent in its label with the numerical value of <strong>2⁻⁵²</strong>. That small number is the spacing just above 1, not a fixed absolute gap everywhere. At 12.34 the exponent is 3, so the adjacent spacing is eight times that large: <strong>2⁻⁴⁹</strong>. Python’s short display <code>12.34</code> is not claiming that the stored value equals the exact decimal fraction. At 1:00:36 the instructor previews computations with very large or very small values; their applications are left for Wednesday, not demonstrated here. The sign-off at 1:01:20 invites questions in Discord.</p>
+<p><strong>Key items to scan</strong></p>
+<ul>
+<li><strong><code>IEEE Standard 754-2019.pdf</code></strong> — local document consulted in class; Figure 3.1 distinguishes a stored field from the number inferred from it.</li>
+<li><strong><code>S</code></strong> — sign; <strong><code>E</code></strong> — stored exponent, 1026 here; <strong><code>T</code></strong> — trailing significand bits, not the complete significand.</li>
+<li><strong>53 bits of precision</strong> — for a normal binary64 value, one inferred leading digit plus 52 stored digits; no 54th bit.</li>
+<li><strong>Significand</strong> — in this example <code>1.10001010…₂</code>; multiply it by <code>2³</code>, not <code>2²</code>.</li>
+<li><strong>2⁻⁵²</strong> — gap above 1; <strong>2⁻⁴⁹</strong> — gap above 12.34. An ULP is one unit in the last place at the selected magnitude.</li>
+</ul>
+</section><section id="s-15" class="passage"><h2 class="source-heading">Syntax to remember</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Read it as an action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>value &amp; 0xff</code></td>
+<td>Keep just the last eight bits; their value fits in one byte.</td>
+</tr>
+<tr>
+<td><code>(value &amp; 0xff00) &gt;&gt; 8</code></td>
+<td>Select the next eight bits, then move them into the low byte position.</td>
+</tr>
+<tr>
+<td>&lt;code&gt;mem &#124;= octet[i] &lt;&lt; (8 * i)&lt;/code&gt;</td>
+<td>Put one byte back in its original place and preserve all positions already filled.</td>
+</tr>
+<tr>
+<td><code>octets.hex(&#39; &#39;)</code></td>
+<td>Show every byte with two hex digits, including printable bytes such as <code>7d</code>.</td>
+</tr>
+<tr>
+<td><code>rawBytes[16:]</code></td>
+<td>In the classroom layout only: skip the two eight-byte header fields and keep the rest.</td>
+</tr>
+<tr>
+<td><code>struct.pack(&#39;&lt;d&#39;, f)</code></td>
+<td>Encode the value as an eight-byte little-endian double, independent of the Python object header.</td>
+</tr>
+</tbody></table>
+</section><section id="s-16" class="passage"><h2 class="source-heading">Knowledge check</h2>
+<ol>
+<li>The class ID ends in <code>adf0</code>. Why does masking it with <code>0xff00</code> not yet give a value you can assign to a single byte? What two results should you expect, before and after shifting?</li>
+<li>You have stored <code>f0</code> at index 0 and <code>ad</code> at index 1. A classmate combines them with OR and gets <code>fd</code>. Which step did they omit? Would their result be correct if the container were only eight bits wide?</li>
+<li>The printed byte array contains a <code>}</code> between two hex escapes. Does this add punctuation to the float, end a Python expression, or record a byte? How would you check without interpreting text?</li>
+<li>After reassembly the first program prints the original hex number. Has it reconstructed the floating-point encoding of <code>123.45</code>? Why did the instructor need a separate step to display the float again?</li>
+<li>In the second run the display reports 24 bytes. Which eight bytes does the binary64 standard describe? What does the middle group identify?</li>
+<li>The biased exponent for <code>12.34</code> is <code>1026</code>. What exponent actually scales the value? Explain why the answer fits even without looking at the bits. Does moving the binary point give a float more significant digits?</li>
+</ol>
+</section><section id="s-17" class="passage"><h3 class="source-heading">Answer key</h3>
+<ol>
+<li>AND clears the low eight bits but leaves the selected bits <strong>in their original positions</strong>: the intermediate integer is <code>0xad00</code>. Shift it right eight places to obtain <code>0xad</code>. A byte slot accepts the latter value; it does not automatically slide the high bits into place.</li>
+<li><code>0xf0 | 0xad</code> overlays both bytes in the <strong>same</strong> eight columns. Move <code>0xad</code> left eight places before combining: <code>0xad00 | 0xf0</code> gives <code>0xadf0</code>. An eight-bit destination cannot hold both bytes. Deliberately narrowing the correct result to eight bits keeps <code>f0</code>, not <code>fd</code>.</li>
+<li>It records one byte, <code>7d</code>. In a bytes representation Python can show printable ASCII characters directly. Displaying the sequence with <code>.hex(&#39; &#39;)</code> makes that slot unambiguous without decoding it as text.</li>
+<li>No. It reconstructed the integer identifying the live object, just as reassembling the digits of a street address does not rebuild the building. The classroom program’s implementation-specific final step referred back to that existing object; numeric equality between the two ID values was already testable without it.</li>
+<li>IEEE binary64 describes the final eight <strong>payload</strong> bytes in this particular object layout. The first group was interpreted as the reference count and the middle group as the pointer to the <strong>type object</strong>. That pointer is not the address printed for the float instance.</li>
+<li><code>1026 − 1023 = 3</code>. The normalized significand is at least 1 and less than 2; multiplying by 8 puts the value between 8 and 16, just where <code>12.34</code> belongs. Moving the binary point changes scale, not the number of available significand bits.</li>
+</ol>
+</section><section id="s-18" class="passage"><h2 class="source-heading">Library of definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this session</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Identity; object ID</td>
+<td>The identity of one live Python object; <code>id(obj)</code> returns an integer representing it. In CPython this is its address. An ID is not the object’s value or a persistent serial number.</td>
+</tr>
+<tr>
+<td>Octet; nibble</td>
+<td>An octet is eight bits, displayed by two hexadecimal digits. One digit covers four bits, sometimes called a nibble.</td>
+</tr>
+<tr>
+<td>Most/least significant</td>
+<td>The positions with the greatest/least numerical weight. The least-significant bit is the ones place, regardless of which byte a machine stores first.</td>
+</tr>
+<tr>
+<td>Mask</td>
+<td>An integer whose bit pattern selects positions. With AND, a mask bit of one passes the corresponding input bit; a zero clears it.</td>
+</tr>
+<tr>
+<td>Shift</td>
+<td>Moves bits between place values. A right shift here brings a selected byte down to the ones end; a left shift restores its original place.</td>
+</tr>
+<tr>
+<td>Augmented assignment</td>
+<td>Combines an operation with writing the result back to the target. For the integer accumulator, &lt;code&gt;mem &#124;= part&lt;/code&gt; preserves the bits already set and adds any set bits in <code>part</code>.</td>
+</tr>
+<tr>
+<td>Byte order; little-endian</td>
+<td>Byte order says which byte occupies the first storage position. Least-significant byte first is little-endian; it does not reverse the bits or hex digits <em>within</em> a byte.</td>
+</tr>
+<tr>
+<td>Representation versus decoding</td>
+<td><code>repr</code>-style bytes output describes stored byte values; decoding interprets a byte sequence as characters under a chosen text encoding. The displayed brace needed no UTF-8 conversion.</td>
+</tr>
+<tr>
+<td>Header; payload</td>
+<td>Runtime bookkeeping versus the data representing the value. The 24-byte float object observed in class includes both; binary64 alone occupies eight bytes.</td>
+</tr>
+<tr>
+<td>Reference count; type pointer</td>
+<td>The count tracks references in the demonstrated CPython build. The type pointer identifies the type object, which provides the information and operations appropriate to the instance. Layout and counts are implementation-dependent.</td>
+</tr>
+<tr>
+<td>Binary64</td>
+<td>IEEE 754 double-precision binary format: one sign bit, eleven exponent bits and 52 stored fraction bits. It specifies the numeric encoding, not a Python object header.</td>
+</tr>
+<tr>
+<td>Biased exponent</td>
+<td>A stored offset exponent. For a normal binary64 number, subtract 1023 to get the power of two that scales the significand.</td>
+</tr>
+<tr>
+<td>Fraction field; significand</td>
+<td>The field stores the bits after the binary point. For a normal value, the implied leading 1 plus those bits form a 53-bit significand. The classroom output calls its stored field “Mantissa.”</td>
+</tr>
+<tr>
+<td>Precision versus range</td>
+<td>Precision controls how finely neighboring values can be distinguished; range controls how large or small their magnitudes can be. A bigger exponent does not buy extra fraction bits.</td>
+</tr>
+</tbody></table>
+</section><section id="s-19" class="passage"><h2 class="source-heading">Supplemental references</h2>
+<p>These references clarify Python guarantees and implementation-specific behavior; they are not evidence that a particular line ran in class.</p>
+<ul>
+<li><a href="https://docs.python.org/3/library/functions.html#id">Python built-ins: <code>id</code>, <code>bytes</code>, <code>bytearray</code></a> — identity is guaranteed during an object’s lifetime; interpreting it as an address is a CPython detail.</li>
+<li><a href="https://docs.python.org/3/c-api/structures.html#pyobject">CPython C API: common object structures</a> — distinguishes the reference count from the pointer to the corresponding type object; build details matter.</li>
+<li><a href="https://docs.python.org/3/library/struct.html">Python <code>struct</code>: packed binary data</a> — an explicit byte order and <code>d</code> format let you study the double value without reading an object header.</li>
+<li><a href="https://docs.python.org/3/tutorial/floatingpoint.html">Python tutorial: floating-point arithmetic</a> — why the machine value can be a binary approximation even when the displayed decimal looks exact.</li>
+</ul>
+</section><section id="s-20" class="passage"><h2 class="source-heading">Historical screen-code appendix</h2>
+<p>Editor numbers are a gutter for reference, not text to type. The arithmetic listings preserve the classroom spelling; annotations and independently executed versions appear in the main lesson.</p>
+</section><section id="s-21" class="passage"><h3 class="source-heading">The source file before the hand calculation · 0:02:00 and 0:08:00</h3>
+<p>Assembled visual reconstruction of <strong><code>jstruct.py</code></strong> in Sublime Text. The first frame supports lines 1–30; the second supports lines 10–37 and supplies the lower portion. The overlapping lines and gutter agree, but two editor views do not prove a save or an execution. Line 2 extends beyond the right edge. This is a <strong>non-runnable historical listing</strong>: the numbers and bar at the left reproduce the gutter, not Python source. The platform-specific operation below the arithmetic is deliberately not transcribed.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | &quot;&quot;&quot;
+ 2 | Note: The Python language specification only guarantees that id() returns a u[remainder not visible]
+ 3 | &quot;&quot;&quot;
+ 4 |
+ 5 | import sys
+ 6 | import ctypes
+ 7 |
+ 8 | idSize = (sys.maxsize.bit_length() + 1)
+ 9 | print(f&quot;Python ID size: {idSize} bits&quot;)
+10 |
+11 | octet = bytearray(int(idSize/8))
+12 | print(f&quot;Bytes: {octet}&quot;)
+13 |
+14 | obj = 123.45
+15 | objId = id(obj)
+16 | print(f&quot;obj id: {hex(objId)}&quot;)
+17 |
+18 | octet[0] = objId &amp; 0xff
+19 | octet[1] = (objId &amp; 0xff00) &gt;&gt; 8
+20 | octet[2] = (objId &amp; 0xff0000) &gt;&gt; 16
+21 | octet[3] = (objId &amp; 0xff000000) &gt;&gt; 24
+22 | octet[4] = (objId &amp; 0xff00000000) &gt;&gt; 32
+23 | octet[5] = (objId &amp; 0xff0000000000) &gt;&gt; 40
+24 | octet[6] = (objId &amp; 0xff000000000000) &gt;&gt; 48
+25 | octet[7] = (objId &amp; 0xff00000000000000) &gt;&gt; 56
+26 |
+27 | print(f&quot;Bytes: {octet}&quot;)
+28 |
+29 | mem = octet[0]
+30 | mem |= octet[1] &lt;&lt; 8
+31 | mem |= octet[2] &lt;&lt; 16
+32 | mem |= octet[3] &lt;&lt; 24
+33 | mem |= octet[4] &lt;&lt; 32
+34 | mem |= octet[5] &lt;&lt; 40
+35 | mem |= octet[6] &lt;&lt; 48
+36 | mem |= octet[7] &lt;&lt; 56
+37 | print(hex(mem))</code></pre></div>
+<ul>
+<li><strong>1–16:</strong> The triple-quoted opening note is text, not an executable check. The program then obtains a width estimate, allocates the zero-filled array, and obtains the float object&#39;s identity integer. The two print labels describe the container and identity, respectively.</li>
+<li><strong>18–27:</strong> Compare the adjacent masks: the two <code>f</code> digits move left as zero pairs are appended; the right shifts increase by eight. Index zero needs no shift. Both array displays use the same <code>Bytes:</code> label; their positions distinguish <em>before</em> from <em>after</em> filling.</li>
+<li><strong>29–37:</strong> The later inverse is already visible on screen: the low byte starts the integer, and each higher byte is shifted left to its own position and combined with it. Line 37 asks for hexadecimal display of the rebuilt number, not its ID. No command or resulting terminal lines accompany these editor views.</li>
+</ul>
+<p>The later editor at 0:23:00 shows the file under <code>C:\com\joesta\Numerical\src\jstruct.py</code>. Line 38 is blank. Line 39 is an implementation-specific address-to-object operation, not a numeric conversion. Its operational expression is intentionally omitted. The remaining gutter, visible at 0:23:00 and 0:34:00, reads:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>40 |
+41 | print(back)
+42 | print(type(back))</code></pre></div>
+<p>Lines 41–42 request separate value and type displays; the later PowerShell run is transcribed in the main lesson at 0:34:55. Overlapping views at 0:35:00, 0:36:52 and 0:38:00 corroborate the arithmetic listing and print statements; seeing the same scrollback again does not establish a second execution.</p>
+</section><section id="s-22" class="passage"><h3 class="source-heading">Hand calculation: first align the ones places · 0:12:00–0:14:14</h3>
+<p>These numbered rows are <strong>plain-text scratch work, not Python and not terminal output</strong>. At 0:11:00 only the first row is populated. At 0:12:00 a second row of eight ones appears at the left margin:</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | 1010101010101001101010101010101001010001000
+ 2 | 11111111</code></pre></div>
+<p>At 0:13:00 the mask has leading zeros, so its eight ones end under the eight rightmost bits of the input. At 0:14:00 the <code>AND</code> label and dashed rule are present; at 0:14:14 the instructor has entered only the blocked columns of the answer. The line below is in progress, not clipped. The final eight low-result bits are not visible in this sampled state.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | 1010101010101001101010101010101001010001000
+ 2 | 0000000000000000000000000000000000011111111 AND
+ 3 | -------------------------------------------
+ 4 | 00000000000000000000000000000000000</code></pre></div>
+</section><section id="s-23" class="passage"><h3 class="source-heading">Hand calculation: the second mask before and after shifting · 0:17:00–0:18:00</h3>
+<p>At 0:17:00 the eight ones have moved one byte left. Read straight down: only columns beneath those eight mask ones can survive in row 4; the eight low bits must now all be zero.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | 1010101010101001101010101010101001010001000
+ 2 | 0000000000000000000000000001111111100000000 AND
+ 3 | -------------------------------------------
+ 4 | 0000000000000000000000000000101001000000000</code></pre></div>
+<p>At 0:17:54 (also 0:18:00) rows 1–3 still show the mask calculation, but row 4 has been changed to the <strong>right-shifted</strong> answer. It no longer shows the raw AND. The instructor&#39;s verbal “into the abyss” refers to the low positions dropped during that right shift.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1 | 1010101010101001101010101010101001010001000
+ 2 | 0000000000000000000000000001111111100000000 AND
+ 3 | -------------------------------------------
+ 4 | 0000000000000000000000000000000000001010010</code></pre></div>
+</section><section id="s-24" class="passage"><h3 class="source-heading">Plain-text scratchpad: the mask, vocabulary, and hand-worked OR (0:20:00–0:32:00)</h3>
+<p>This is the right-hand scratch buffer, <strong>not Python source or printed output</strong>. The complete state below is visible at 0:31:00; the lower rows are independently legible again at 0:32:00. Gutter numbers and the two spaces after each number are editorial separators. The 43 binary digits on line 1 are the digits actually written, not a transcription padded out to 64. Lines 2–4 use that same written width. The eight mask bits at the right preserve <strong><code>10001000</code></strong>; rows 23–28 later work on just the rightmost 16 positions. Line 18 really ends in a plus, unlike line 30 in the Python file.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1  1010101010101001101010101010101001010001000
+ 2  0000000000000000000000000000000000011111111 AND
+ 3  -------------------------------------------
+ 4  0000000000000000000000000000000000010001000
+ 5
+ 6  mem
+ 7  10001000
+ 8
+ 9
+10  &amp; AND
+11  ^ XOR
+12  | OR
+13
+14  = assignment
+15
+16  &amp;=
+17  ^=
+18  |+
+19
+20  temp = octet[1] &lt;&lt; 8
+21  mem = mem | temp
+22
+23  mem:
+24  0000000010001000
+25  0101001000000000
+26  ---------------- OR
+27  0101001010001000
+28  0101001010001000
+29
+30  10010000</code></pre></div>
+<p>At 0:20:00 the mask example occupies rows 1–4 and row 6 is blank. At 0:21:00 rows 6–7 identify the first byte, row 10 reads <strong><code>&amp; AND</code></strong>, and row 11 has only the caret symbol and a space. At 0:22:00 row 14 reads <strong><code>= assignment</code></strong>, row 16 holds <strong><code>&amp;=</code></strong>, and row 17 is still just a caret. At 0:22:10 rows 17–18 show <strong><code>^=</code></strong> and <strong><code>|+</code></strong>. The program itself uses <strong><code>|=</code></strong>: do not type the scratch spelling in its place.</p>
+<p>Rows 20–21 separate the shift from the OR update. In the completed diagram, rows 24–25 are the two operands; rows 27 and 28 visibly contain the <em>same</em> 16 digits, matching the low 16 on row 1. The remaining eight digits on row 30 are an earlier narrow-width scratch state, not a third operand or the result of combining the two bytes.</p>
+</section><section id="s-25" class="passage"><h3 class="source-heading">Earlier scratch states: the meaning changes as the rows are edited (0:24:00–0:30:00)</h3>
+<p>Each entry below describes a separate captured state of the same working area. The line numbers refer to the frame named in that row. Do not read the edits as successive Python assignments or infer the exact keystrokes between stills.</p>
+<table>
+<thead>
+<tr>
+<th>Requested frame</th>
+<th>Numbered scratch state as visible</th>
+<th>Significance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0:24:00</td>
+<td>23: <code>mem = 10001000</code>; 24: <code>01010010</code></td>
+<td>Original low byte and the next unshifted byte, on separate rows.</td>
+</tr>
+<tr>
+<td>0:25:00</td>
+<td>23: <code>mem = 10001000</code>; 24: blank</td>
+<td>Code and scratchpad are side by side; this is not yet the shifted result.</td>
+</tr>
+<tr>
+<td>0:26:00</td>
+<td>23: <code>mem = 10001000</code>; 24: <code>0101001000000000</code></td>
+<td>The wide interpretation: the next group with eight zeros at the right.</td>
+</tr>
+<tr>
+<td>0:26:10</td>
+<td>24: <code>0101001000000000</code>; 25: blank; 26: <code>0000000</code></td>
+<td><strong>Seven</strong> typed zeros in this still. The class discusses an eight-bit zero outcome; the partial row is not an eight-digit display.</td>
+</tr>
+<tr>
+<td>0:27:00</td>
+<td>24: <code>0101001000000000</code>; 26: <code>01010010</code></td>
+<td>The wider result remains above the restored eight-digit starting group.</td>
+</tr>
+<tr>
+<td>0:28:00</td>
+<td>24: <code>0101001000000000</code> (selected); 26: <code>10010000</code></td>
+<td>A different eight-position state, consistent with three one-place shifts of the original byte when overflow is discarded.</td>
+</tr>
+<tr>
+<td>0:29:00, 0:29:44, 0:30:00</td>
+<td>23: <code>mem:</code>; 24: <code>0000000010001000</code>; 25: <code>0101001000000000</code>; 26: <code>---------------- OR</code>; 27–28: blank; 29: <code>10010000</code></td>
+<td>Two aligned operands above a rule. The instructor discusses the other leading zeros; they are not written on these rows. The completed result rows first appear among these samples at 0:31:00.</td>
+</tr>
+</tbody></table>
+</section><section id="s-26" class="passage"><h3 class="source-heading">The brace scratchpad · 0:38:46–0:45:00</h3>
+<p><strong>Observed right-hand plain-text buffer: manual comparison, not Python and not terminal output.</strong> At 0:38:46 the copied text retains an opening quote on line 32; there is no visible closing quote or byte-array wrapper on this line. Line 34 is the number as printed.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>32  &#39;\xf0\xad\xb4}\x84\x02\x00\x00
+33
+34  0x2847db4adf0</code></pre></div>
+<p>At 0:39:00 some escape markers have gone but others remain; the numeric prefix is gone from line 34. At 0:40:00 the brace is still there even though all escape markers have been removed. These are edits to copied <em>text</em>, not mutations of the byte array.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>32  f0adb4}\x84\x02\x00\x00
+33
+34  2847db4adf0</code></pre></div>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>32  f0adb4}84020000
+33
+34  2847db4adf0</code></pre></div>
+<p>At 0:42:00 and 0:42:13, line 33 contains four separated nibbles, with a gap between A and B, and the numeric comparison has moved down to line 35. The student’s question about D helps explain the gap; the caret is not part of the data.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>32  f0adb4}84020000
+33  1111 0000 1010  1011
+34
+35  2847db4adf0</code></pre></div>
+<p>At 0:43:00, three complete bytes are visible. The instructor later selects two leading bits of the third byte (0:44:00) and then the first <code>f</code> on line 32 (0:44:10). The same three-byte conversion remains visible at 0:45:00. Nothing on these lines shows a fourth binary group for the brace; its value <code>01111101</code> in the teaching section is an independent check, not recovered classroom text.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code>32  f0adb4}84020000
+33  11110000 10101101 10110100
+34
+35  2847db4adf0</code></pre></div>
+</section><section id="s-27" class="passage"><h3 class="source-heading"><code>floatBytes.py</code>: object-size notes, numeric fields and observed run</h3>
+<p><em>Assembled visual reconstruction.</em> The left gutter below is the Sublime Text line number, not source to type. The header and wrapping are visible at 0:51:00, 0:51:51 and 0:53:53; the byte processing at 0:47:00, 0:47:51 and 0:49:00; the two formatting statements at 0:53:00. Overlapping lines agree; this establishes the visible sections, not the contents of an independently recovered file. The bracketed row is an editorial omission, not an editor comment. The safe alternative in the main text supplies eight value bytes without reading process memory.</p>
+<div class="listing"><div class="listing-bar"><span>text</span><button type="button" class="copy-code">Copy code</button></div><pre tabindex="0"><code> 1  &quot;&quot;&quot;
+ 2  Python Object:
+ 3  Offset Size Field Meaning
+ 4  0-7 8 bytes ob_refcnt (Reference Count)\x01\x00\x00\x00\x00\x00\x00\x00 -&gt; 1
+ 5  8-15 8 bytes ob_type (Type Pointer)`c\x0f#\xf9\x7f\x00\x00 -&gt; Memory address pointing to float type object
+ 6  16-23 8 bytes ob_fval (The actual float value)\xaeG\xe1z\x14\xae(@ -&gt; IEEE 754 double-precision value
+ 7  &quot;&quot;&quot;
+ 8
+ 9  import ctypes
+10  import sys
+11
+12  f = 12.34
+13  objectSize = sys.getsizeof(f)
+14  address = id(f)
+15  print(f&quot;\nfloat value: {f}, object memory (bytes): {objectSize}, object address: {hex(address)}&quot;)
+16  print(&quot;\nByte values of object:&quot;)
+17  [Raw object-memory read omitted; supplies rawBytes for the following display.]
+18  for byte in rawBytes:
+19      print(f&quot;{hex(byte)}  &quot;, end = &quot;&quot;)
+20
+21  print(&quot;\n\nFloat type value bytes:&quot;)
+22  floatBytes = rawBytes[16:]
+23  for byte in floatBytes:
+24      print(f&quot;{hex(byte)}  &quot;, end = &quot;&quot;)
+25
+26  sign = floatBytes[7] &amp; 0x80
+27  exponent = (floatBytes[7] &amp; 0x7f) &lt;&lt; 4 | ((floatBytes[6] &amp; 0xf0) &gt;&gt; 4)
+28  mantissa = (floatBytes[6] &amp; 0x0f) &lt;&lt; 48
+29  mantissa |= floatBytes[5] &lt;&lt; 40
+30  mantissa |= floatBytes[4] &lt;&lt; 32
+31  mantissa |= floatBytes[3] &lt;&lt; 24
+32  mantissa |= floatBytes[2] &lt;&lt; 16
+33  mantissa |= floatBytes[1] &lt;&lt; 8
+34  mantissa |= floatBytes[0]
+35
+36  print(f&#39;\n\n{&quot;Sign bit:&quot;:&lt;18}{sign} ({&quot;Negative&quot; if sign else &quot;Positive&quot;})&#39;)
+37  print(f&#39;{&quot;Biased Exponent:&quot;:&lt;18}{exponent} (Binary: {exponent:b})&#39;)</code></pre></div>
+<ul>
+<li><strong>Lines 1–7:</strong> The opening triple-quoted text is an illustration, not console output. Its <code>-&gt; 1</code> does not contradict the 3 observed during the run: the two records are different. The printable <code>G</code>, <code>z</code>, <code>(</code> and <code>@</code> on line 6 stand among escaped bytes in that illustrative string; the terminal prints hex instead.</li>
+<li><strong>Lines 12–24:</strong> The first loop displays every captured byte; <code>end = &quot;&quot;</code> keeps them on one line until the terminal wraps it. The slice on line 22 skips the <strong>16 header bytes</strong>, not 16 bytes of the number. The second loop prints only the eight value bytes. The <code>py .\src\floatBytes.py</code> result is fully visible at 0:48:00. At 0:55:00 a later bare <code>.\src\floatBytes.py</code> is followed by another prompt without intervening text; that command is not the source of a second observed dump.</li>
+<li><strong>Lines 26–34:</strong> Row 26 leaves the sign in its original position, so its mask gives <code>0</code> for positive 12.34 or <code>128</code> for the negative counterpart. The seven remaining high-byte bits and four from the next byte make the 11-bit exponent. Lines 28–34 use that next byte’s <em>other</em> four bits plus six whole bytes, assembling exactly 52 fraction bits. No stored value byte is skipped. The implicit one is never read from a byte.</li>
+<li><strong>Lines 36–37:</strong> Each field label is left-aligned in a width of 18, then the extracted value is displayed. The positive label comes from the false branch of the sign test. The terminal also shows the mantissa, precision and final type/value lines; their print statements lie below the recovered gutter and are not reconstructed from the output.</li>
+</ul>
+</section><section id="s-28" class="passage"><h3 class="source-heading">The reference actually opened: IEEE 754-2019</h3>
+<p>At 0:46:00, lines 7–10 of <code>Roadmap.md</code> list <code>floatBytes.py</code>, <code>doc/IEEE Standard 754-2019.pdf</code>, <code>ieee754App.py</code>, and <code>ulp.py</code> in that order. A roadmap entry is not evidence that the corresponding application ran. The PDF contents list §3.4 on printed page 19 (0:56:00); at 0:57:00 Figure 3.1 is on screen, and at 0:57:23 “biased exponent” is highlighted. The caption under the diagram reads <strong>Figure 3.1—Binary interchange floating-point format</strong>. Its three widths are <code>1</code>, <code>w</code>, and <code>t = p − 1</code>: the trailing field does not explicitly store the first digit of a normal significand.</p>
+</section><section id="s-29" class="passage"><h2 class="source-heading">Micro-Learning Insights</h2>
+<p><em>Removable appendix · Use these prompts to reconstruct the lesson without the listings.</em></p>
+<ul>
+<li><strong>Ask “bytes of what?” first.</strong> At 0:07:54 the source number is <code>id(obj)</code>. At 0:47:07 the subject changes to the object holding <code>12.34</code>. Only the second demonstration reaches the floating-point payload.</li>
+<li><strong>Align the ones place, not the left edge.</strong> Leading zeroes do not change a positive integer. Adding them on paper makes it clear why <code>0xff</code> leaves the bottom eight bits and rules out every result above 255 (0:10:12–0:14:44).</li>
+<li><strong>Selection and placement are different jobs.</strong> In <code>(value &amp; 0xff00) &gt;&gt; 8</code>, stop after the parentheses: the chosen bits are still one byte too far left. Only the shift makes them fit at index 1 (0:15:43–0:18:44).</li>
+<li><strong>Name the width before predicting a shift.</strong> The student’s “shift all the bits out” argument works for an eight-bit destination. Python’s integer expression can keep the widened intermediate. The assumption, not the drawing, decides the answer (0:25:49–0:27:58).</li>
+<li><strong>Reassemble without overlap.</strong> An OR accumulates fields because their destination positions have already been separated. If the low byte changes as you insert the next byte, inspect the shift first (0:28:20–0:31:07).</li>
+<li><strong>Group hex digits in pairs before changing order.</strong> In the first run <code>f0 ad b4 7d</code> are successive bytes at the low end. Reverse the order of the <em>pairs</em>, not the digits inside them, to compare against ordinary hexadecimal notation (0:38:04–0:40:12).</li>
+<li><strong>Make a mixed byte display uniform.</strong> <code>}</code> and <code>\x7d</code> can denote the same byte. For diagnosis use <code>.hex(&#39; &#39;)</code> rather than trying to decode the entire buffer as a string (class question, 0:43:24–0:45:26; guide clarification).</li>
+<li><strong>A pointer to a type is not the instance’s ID.</strong> At 0:53:21 the instructor catches this mix-up. Label the three groups “reference count / type / data” before interpreting any individual byte of the 24-byte object.</li>
+<li><strong>Check a decoded exponent against familiar magnitudes.</strong> <code>12.34</code> lies between <code>2**3</code> and <code>2**4</code>; a claimed normalized exponent of 2 cannot fit. This is a quick independent check on the mental estimate at 0:58:13.</li>
+<li><strong>Use the diagram rather than a memory aid.</strong> Figure 3.1 of the classroom reference, <em>IEEE Standard 754-2019</em>, separates the sign, biased exponent, and trailing field. The diagram labels the last width <code>p − 1</code>, a reminder that precision and stored fraction length differ (0:57:00).</li>
+<li><strong>Distinguish the field from the precision.</strong> The printed 52-bit fraction does not display the implicit leading 1. Normal binary64 values have 53 significant binary digits, not 52 or 54. A larger exponent spreads those representable values farther apart; it does not create new digits (0:56:33–1:00:58).</li>
+</ul>
+</section></article></div></main><footer class="wrap foot"><span><b>Fieldnotes</b> · CSCS1240 · Fall 2026</span><a href="../about.html">Course credits &amp; source information</a><p>Independent student resource. AI-generated study guides may contain errors. Refer to the original lectures and course materials for authoritative instruction.</p></footer></body></html>
