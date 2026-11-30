@@ -43,7 +43,7 @@ export const topics = [
   { name: "Interfaces & Kivy", ids: [28, 29, 30, 31], icon: "grid" },
 ];
 export const searchForm = (base = "", large = false) =>
-  `<form action="${base}search.html" class="searchbox ${large ? "large" : ""}" role="search">${icon("search", 17)}<input type="search" name="q" aria-label="Search all guides" placeholder="Search the guides…" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form>`;
+  `<form action="${base}search.html" class="searchbox ${large ? "large" : ""}" role="search">${icon("search", 17)}<input type="search" name="q" aria-label="Search all guides" placeholder="Search guides" required autocomplete="off"><kbd aria-hidden="true">/</kbd></form>`;
 export function page({
   title,
   base = "",
